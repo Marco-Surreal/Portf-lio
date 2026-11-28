@@ -1,0 +1,79 @@
+{
+  "trabalhos": [
+    {
+      "id": "t01",
+      "titulo": "[Título do trabalho]",
+      "categoria": "tatuagem",
+      "ano": "",
+      "imagem": "",
+      "destaque": true,
+      "descricao": "[A PREENCHER]",
+      "ficha": [
+        {
+          "campo": "Área",
+          "valor": "[—]"
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "titulo": "[Título do trabalho]",
+      "categoria": "tatuagem",
+      "ano": "",
+      "imagem": "",
+      "destaque": true,
+      "descricao": "[A PREENCHER]",
+      "ficha": []
+    },
+    {
+      "id": "t03",
+      "titulo": "[Cartaz / Capa]",
+      "categoria": "design",
+      "ano": "",
+      "imagem": "",
+      "destaque": true,
+      "descricao": "[A PREENCHER]",
+      "ficha": [
+        {
+          "campo": "Formato",
+          "valor": "[—]"
+        },
+        {
+          "campo": "Cliente",
+          "valor": "[—]"
+        }
+      ]
+    },
+    {
+      "id": "t04",
+      "titulo": "[Identidade visual]",
+      "categoria": "design",
+      "ano": "",
+      "imagem": "",
+      "destaque": true,
+      "descricao": "[A PREENCHER]",
+      "ficha": []
+    },
+    {
+      "id": "t05",
+      "titulo": "Vaso Totem \"Olho do Sol\"",
+      "categoria": "ceramica",
+      "ano": "",
+      "imagem": "",
+      "destaque": true,
+      "descricao": "[A PREENCHER]",
+      "ficha": [],
+      "produtoId": "p-vaso-olho-do-sol"
+    },
+    {
+      "id": "t06",
+      "titulo": "[Título do trabalho]",
+      "categoria": "ceramica",
+      "ano": "",
+      "imagem": "",
+      "destaque": true,
+      "descricao": "[A PREENCHER]",
+      "ficha": []
+    }
+  ]
+}

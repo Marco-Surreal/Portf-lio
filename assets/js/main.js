@@ -1,7 +1,8 @@
-(function () {
+/* O conteúdo vem de conteudo/*.json, carregado por data.js (window.SITE_DADOS). */
+(window.SITE_DADOS || Promise.resolve(null)).then(function (DATA) {
   'use strict';
 
-  var DATA = window.SITE_DATA || { config: {}, produtos: [], trabalhos: [], flashes: [] };
+  DATA = DATA || { config: {}, produtos: [], trabalhos: [], flashes: [] };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CART_KEY = 'marcosurreal:sacola';
 
@@ -13,7 +14,7 @@
      <body data-pagina="..." data-raiz="../"> diz qual é a página e o caminho até a raiz do site. */
   var PAGINA = document.body.getAttribute('data-pagina') || 'inicio';
   var RAIZ = document.body.getAttribute('data-raiz') || '';
-  /** Caminho de um arquivo do site (ex.: imagens do data.js) a partir da página atual. */
+  /** Caminho de um arquivo do site (ex.: fotos de conteudo/*.json) a partir da página atual. */
   function caminho(src) { return !src || /^(https?:|data:|\/)/.test(src) ? src : RAIZ + src; }
   function linkProduto(id) { return RAIZ + 'produto/?id=' + encodeURIComponent(id); }
 
@@ -883,4 +884,4 @@
 
   $('#year').textContent = new Date().getFullYear();
 
-})();
+}).catch(function (e) { console.error(e); });

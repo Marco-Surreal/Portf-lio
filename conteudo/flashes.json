@@ -1,0 +1,76 @@
+{
+  "flashes": [
+    {
+      "id": "F01",
+      "nome": "[Nome do flash]",
+      "estado": "disponivel",
+      "imagem": ""
+    },
+    {
+      "id": "F02",
+      "nome": "[Nome do flash]",
+      "estado": "disponivel",
+      "imagem": ""
+    },
+    {
+      "id": "F03",
+      "nome": "[Nome do flash]",
+      "estado": "reservado",
+      "imagem": ""
+    },
+    {
+      "id": "F04",
+      "nome": "[Nome do flash]",
+      "estado": "tatuado",
+      "imagem": ""
+    },
+    {
+      "id": "F05",
+      "nome": "[Nome do flash]",
+      "estado": "disponivel",
+      "imagem": ""
+    },
+    {
+      "id": "F06",
+      "nome": "[Nome do flash]",
+      "estado": "disponivel",
+      "imagem": ""
+    },
+    {
+      "id": "F07",
+      "nome": "[Nome do flash]",
+      "estado": "disponivel",
+      "imagem": ""
+    },
+    {
+      "id": "F08",
+      "nome": "[Nome do flash]",
+      "estado": "disponivel",
+      "imagem": ""
+    },
+    {
+      "id": "F09",
+      "nome": "[Nome do flash]",
+      "estado": "disponivel",
+      "imagem": ""
+    },
+    {
+      "id": "F10",
+      "nome": "[Nome do flash]",
+      "estado": "disponivel",
+      "imagem": ""
+    },
+    {
+      "id": "F11",
+      "nome": "[Nome do flash]",
+      "estado": "disponivel",
+      "imagem": ""
+    },
+    {
+      "id": "F12",
+      "nome": "[Nome do flash]",
+      "estado": "disponivel",
+      "imagem": ""
+    }
+  ]
+}

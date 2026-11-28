@@ -17,7 +17,11 @@ Leia este arquivo inteiro antes de mudar qualquer coisa. Ele resume o projeto, a
 - **Páginas:** a fonte fica em `tools/paginas/` (`layout.html` + `inicio`, `loja`, `produto`, `trabalhos`, `flashes`). Depois de editar, rode `node tools/gerar-paginas.js`. **Nunca edite os `.html` gerados** (`index.html`, `loja/index.html` etc.): a próxima geração apaga a mudança.
   - Marcadores do layout: `{{RAIZ}}`, `{{INICIO}}`, `{{PAGINA}}`, `{{RODAPE}}`. O `body` recebe `data-pagina` e `data-raiz`.
   - `rodapeClaro` no gerador liga o rodapé claro (`footer--claro`) em loja, produto e flashes.
-- **Conteúdo:** tudo em `assets/js/data.js`. O HTML não tem texto de produto, trabalho ou flash.
+- **Conteúdo:** fica em `conteudo/*.json` (textos-e-contatos, produtos, trabalhos, flashes). O Marco edita esses arquivos sozinho pelo painel **Pages CMS** (app.pagescms.org), configurado em `.pages.yml`. Guia dele: [docs/como-editar-o-site.md](docs/como-editar-o-site.md).
+  - `assets/js/data.js` busca os JSON e arruma o que o painel salva (preço vazio → `null`, código vazio → id gerado, `detalhes`/`ficha` de lista `{campo, valor}` para objeto, foto com `/` no começo). Entrega em `window.SITE_DADOS` (Promise); `main.js` roda dentro do `.then`.
+  - **Campo novo no conteúdo precisa ir também para `.pages.yml`**, senão o Pages CMS apaga o campo ao salvar. Não ponha no painel campo que o site não usa.
+  - Fotos enviadas pelo painel vão para `assets/img/fotos/`.
+  - Por causa do `fetch`, o site precisa de servidor (GitHub Pages ou `npx serve .`); `file://` não carrega o conteúdo.
 - **`main.js`:** cada parte só roda se o elemento existir na página (o mesmo arquivo serve todas as páginas). Funções auxiliares: `caminho()`, `linkProduto()`, `productCard()`, `flashPage()`.
 - **Celular:** é o mesmo site, com blocos `@media` no `style.css` (640px, 700px, 860px, 960px). **Mudança só para celular vai só dentro dos `@media`**, para não alterar o computador.
 - **Faixas ornamentais:** geradas por `node tools/gerar-ornamentos.js`. Detalhes e versões rejeitadas em [docs/faixas-ornamentais.md](docs/faixas-ornamentais.md).
@@ -48,7 +52,7 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
 - **Contato:** formulário **bem básico**, que ele pediu: nome, "E-mail ou WhatsApp" (um campo só) e mensagem. Sem "sobre o que é", sem campos extras. Envio pelo FormSubmit (`https://formsubmit.co/ajax/<e-mail ou código>`) direto para o e-mail dele. Ele **não faz cerâmica sob encomenda**: o contato é para tatuagem, design e ilustração.
 - **Fontes:** SURREALES (títulos, limpa) e PRINTED BOY SURREAL (menus e botões, com desgaste). Não troque sem ele pedir.
 
-## Contatos (já em `data.js`)
+## Contatos (já em `conteudo/textos-e-contatos.json`)
 - E-mail: omarcosurreal@gmail.com
 - WhatsApp: 62 98286-9136 (`5562982869136`)
 - Instagram: https://www.instagram.com/marcosurreal/
@@ -58,7 +62,8 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
 
 ## Pendente / em aberto
 - **Pedra das faixas:** ele ainda não escolheu entre a pedra antiga (`PEDRA_TESTE = true`, atual) e as pedras desenhadas por ele (`false`).
-- **FormSubmit:** precisa da ativação pelo e-mail que o FormSubmit manda na primeira mensagem. Depois, trocar o e-mail pelo código em `config.formulario`.
+- **FormSubmit:** precisa da ativação pelo e-mail que o FormSubmit manda na primeira mensagem. Depois, pôr o código no campo "Código do FormSubmit" (`formulario`) do painel.
+- **Publicação:** o GitHub Pages ainda publica a partir de `feat/site-e-pesquisa`. O Marco precisa trocar para `main` em Settings → Pages (o acesso da IA não tem permissão). Enquanto isso, o que ele salvar no painel (na `main`) não aparece no site.
 - **Loja:** sem plataforma de pagamento conectada (`commerce.js`); "Finalizar compra" só avisa que é demonstração.
 - **Celular:** o próximo foco do Marco é ajustar a versão de celular.
 - Ideias sugeridas e ainda não respondidas: ordenar a loja, selo de esgotado, "Tenho interesse" em cada flash, carimbo de estado nas páginas do flash book, fotos reais.
@@ -71,7 +76,7 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
 Desenhos, fontes, logo e referências que ele enviou. O site não usa estes arquivos direto: eles foram vetorizados para `assets/`. Não apague nem renomeie sem perguntar. A pasta `MARCO SURREAL AESTHETICS/elementos oriental/` tem imagens de referência baixadas da internet (bancos de imagem, Pinterest, ChatGPT), só para inspiração.
 
 ## Git
-- O site é publicado a partir da branch `main` (GitHub Pages, pasta raiz). A `main` é a única versão oficial.
+- A `main` é a única versão oficial e o painel salva nela. O GitHub Pages deve publicar a partir da `main`, pasta raiz (veja "Publicação" em Pendente).
 - Para mudanças, crie uma branch, abra um pull request para a `main` e junte depois de testar.
 - Commits em português, descrevendo a mudança (ex.: "Contato: formulário simples (nome, e-mail ou WhatsApp, mensagem)").
 - Não force push, não apague histórico.
