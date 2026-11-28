@@ -14,6 +14,7 @@
  *   ponta: comprimento do trecho em que cada ponta solta do traço vai afinando até virar um fio;
  *   pontaMin: meia largura mínima da ponta afinada (para ela não sumir);
  *   abre: alarga os vazados de dentro (bolinhas e linha entre as pedras) nessa medida;
+ *   engrossa: soma essa espessura na borda de tudo (antes das pontas);
  *   afina: tira essa espessura da borda de tudo (deixa o traço mais fino).
  */
 async (page) => {
@@ -21,8 +22,8 @@ async (page) => {
   // pedra: igual ao desenho (cheia, a pedrinha separada pela linha clara), contorno suave do Potrace.
   // (as opções oco/folga e abre, testadas e não aprovadas pelo Marco, ficam disponíveis mas sem uso)
   // fogo: traçado em 2x, sem desfoque e com cantos vivos (alphamax baixo) para as pontas saírem finas;
-  // afina tira um pouco da borda (a ponta continua pontuda, só o corpo do traço fica mais fino).
-  const PEDRA = { alphamax: 1.0, opttolerance: 0.4 }, FOGO = { escala: 2, afina: 3, ponta: 200, pontaMin: 5, alphamax: 0.5, opttolerance: 0.15 };
+  // engrossa: o corpo do traço fica mais perto da grossura do S; as pontas continuam afinando depois.
+  const PEDRA = { alphamax: 1.0, opttolerance: 0.4 }, FOGO = { escala: 2, engrossa: 9, ponta: 200, pontaMin: 5, alphamax: 0.5, opttolerance: 0.15 };
   const RECORTES = {
     pedraM1: [150, 380, 1300, 850, PEDRA], pedraM2: [1450, 380, 1300, 850, PEDRA],
     fogoM1: [100, 1400, 1320, 900, FOGO], fogoM2: [1420, 1400, 1250, 800, FOGO]
@@ -83,6 +84,11 @@ async (page) => {
       x.imageSmoothingQuality = 'high'; x.drawImage(im, rx, ry, rw, rh, 0, 0, W, H); x.filter = 'none';
       const d = x.getImageData(0, 0, W, H); let m = new Uint8Array(W * H);
       for (let i = 0; i < W * H; i++) m[i] = (d.data[i * 4] + d.data[i * 4 + 1] + d.data[i * 4 + 2]) / 3 < 128 ? 1 : 0;
+      if (op.engrossa) {
+        // engrossa o traço por igual (antes de afinar as pontas, para elas continuarem finas)
+        const papel = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) papel[i] = m[i] ? 0 : 1;
+        const Dp = edt(papel, W, H); for (let i = 0; i < W * H; i++) if (!m[i] && Dp[i] <= op.engrossa * E) m[i] = 1;
+      }
       if (op.afina) { const D = edt(m, W, H); for (let i = 0; i < W * H; i++) if (m[i] && D[i] <= op.afina * E) m[i] = 0; }
       if (op.ponta) {
         // Pontas finas: acha o "esqueleto" do traço (a linha do meio), as pontas soltas dele e,

@@ -267,12 +267,33 @@ const BORDA = 'triangulos';
 
 const MOTIVOS = { terung, s: sScroll, arte, olhar, fogo };
 
+/* ---------- equilíbrio ótico ----------
+   Espaço igual entre as caixas das peças não parece igual: o fogo termina em pontas soltas, a pedra
+   tem a base larga, o S fecha nas espirais. Por isso cada peça é medida no navegador
+   (tools/faixa-medir.js grava tools/faixa-medidas.json) e:
+   - esq/dir: quanto da caixa, de cada lado, tem só 3% da tinta. O vão entre duas peças é medido
+     entre essas bordas "visuais", e fica igual (VAO) em toda a faixa;
+   - cy: centro ótico na vertical = média entre o meio da caixa e o centro de massa da tinta.
+     A peça sobe ou desce até esse centro ficar no meio da faixa.
+   Sem medida (peça nova ainda não medida), vale a caixa: vão de 14 e sem ajuste vertical. */
+const VAO = 26;
+const MEDIDAS_ARQ = path.join(__dirname, 'faixa-medidas.json');
+const MEDIDAS = fs.existsSync(MEDIDAS_ARQ) ? JSON.parse(fs.readFileSync(MEDIDAS_ARQ, 'utf8')) : {};
+const chave = (item) => (item.type === 'arte' ? `${item.nome}@${item.h}` : `${item.type}${item.petals || 6}`);
+function medida(item, rev) {
+  const m = MEDIDAS[chave(item)];
+  if (!m) return { esq: (VAO - 14) / 2, dir: (VAO - 14) / 2, dy: 0 };
+  const espelhado = item.type === 'arte' && !!item.flip !== !!(item.segue && rev);
+  return { esq: espelhado ? m.dir : m.esq, dir: espelhado ? m.esq : m.dir, dy: item.type === 'arte' ? f(MID - m.cy) : 0 };
+}
+
 function build(sequence, { ink, accent, paper, rev = false }) {
+  const med = sequence.map((item) => medida(item, rev));
   let x = 0, body = '';
-  sequence.forEach((item) => {
-    const g = MOTIVOS[item.type](x, { ink, accent, paper, rev, ...item });
+  sequence.forEach((item, i) => {
+    const g = MOTIVOS[item.type](x, { ink, accent, paper, rev, ...item, dy: (item.dy || 0) + med[i].dy });
     body += g.svg;
-    x += g.w + (item.gap ?? 14);
+    x += g.w + (item.gap ?? (VAO - med[i].dir - med[(i + 1) % sequence.length].esq));
   });
   const W = Math.round(x);
   const borda = BORDA === 'contas' ? bordaContas(W, ink, paper) : bordaTriangulos(W, ink);
@@ -318,4 +339,16 @@ for (const [name, svg] of Object.entries(files)) {
   fs.writeFileSync(path.join(outDir, name), svg);
   const vb = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
   console.log(`${name}  ${vb[1]}x${vb[2]}  ratio=${(vb[1] / vb[2]).toFixed(4)}  ${(svg.length / 1024).toFixed(1)} KB`);
+}
+
+
+// FAIXA_PECAS=arquivo.json grava cada peça da faixa sozinha, sem espelhar e sem ajuste,
+// para o tools/faixa-medir.js medir.
+if (process.env.FAIXA_PECAS) {
+  const lista = {};
+  for (const item of sequencia) {
+    const g = MOTIVOS[item.type](0, { ink: '#000', accent: '#000', paper: '#fff', ...item, flip: false, dy: 0 });
+    lista[chave(item)] = { w: g.w, svg: g.svg };
+  }
+  fs.writeFileSync(process.env.FAIXA_PECAS, JSON.stringify(lista));
 }
