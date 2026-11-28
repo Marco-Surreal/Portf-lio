@@ -13,6 +13,8 @@
  *   folga: afina as outras peças (a pedrinha da frente), abrindo mais a linha entre as duas;
  *   ponta: comprimento do trecho em que cada ponta solta do traço vai afinando até virar um fio;
  *   pontaMin: meia largura mínima da ponta afinada (para ela não sumir);
+ *   pontaD: meia largura mínima, no esqueleto, para contar como ponta (descarta galhinhos da borda);
+ *   agulha: fração final do trecho da ponta em que até esse mínimo cai a zero (ponta em bico);
  *   abre: alarga os vazados de dentro (bolinhas e linha entre as pedras) nessa medida;
  *   engrossa: soma essa espessura na borda de tudo (antes das pontas);
  *   afina: tira essa espessura da borda de tudo (deixa o traço mais fino).
@@ -23,7 +25,7 @@ async (page) => {
   // (as opções oco/folga e abre, testadas e não aprovadas pelo Marco, ficam disponíveis mas sem uso)
   // fogo: traçado em 2x, sem desfoque e com cantos vivos (alphamax baixo) para as pontas saírem finas;
   // engrossa: o corpo do traço fica mais perto da grossura do S; as pontas continuam afinando depois.
-  const PEDRA = { alphamax: 1.0, opttolerance: 0.4 }, FOGO = { escala: 2, engrossa: 9, ponta: 200, pontaMin: 5, alphamax: 0.5, opttolerance: 0.15 };
+  const PEDRA = { alphamax: 1.0, opttolerance: 0.4 }, FOGO = { escala: 2, engrossa: 9, ponta: 200, pontaD: 8, pontaMin: 5, agulha: 0.3, alphamax: 0.35, opttolerance: 0.15 };
   const RECORTES = {
     pedraM1: [150, 380, 1300, 850, PEDRA], pedraM2: [1450, 380, 1300, 850, PEDRA],
     fogoM1: [100, 1400, 1320, 900, FOGO], fogoM2: [1420, 1400, 1250, 800, FOGO]
@@ -111,33 +113,35 @@ async (page) => {
           }
           vivos = vivos.filter((i) => sk[i]);
         }
-        const viz = (i) => [i - W, i - W + 1, i + 1, i + W + 1, i + W, i + W - 1, i - 1, i - W - 1].filter((j) => sk[j]);
         const D = edt(m, W, H), L = op.ponta * E;
-        // pontas de verdade: o galho até a próxima bifurcação é comprido (descarta os galhinhos de borda)
+        // Ponta do esqueleto = ponto com um único grupo de vizinhos em volta (a linha só segue para um lado).
+        // Os "galhinhos" falsos que o esqueleto solta na borda do traço terminam colados na borda (D pequeno);
+        // a ponta de verdade fica no meio da bolinha da ponta, longe da borda. Fica só quem tem D >= op.pontaD.
         const pontas = [];
-        for (let i = 0; i < W * H; i++) {
-          if (!sk[i] || viz(i).length !== 1) continue;
-          let a = i, ant = -1, n = 0;
-          while (n < L) { const v = viz(a).filter((j) => j !== ant); if (v.length !== 1) break; ant = a; a = v[0]; n++; }
-          if (n >= 3 * D[a]) pontas.push(i);
+        for (const i of vivos) {
+          const p = nb(i); let a = 0; for (let k = 0; k < 8; k++) if (!p[k] && p[(k + 1) % 8]) a++;
+          if (a === 1 && p.reduce((s2, v) => s2 + v, 0) <= 3 && D[i] >= (op.pontaD || 8) * E) pontas.push(i);
         }
-        // distância andando por dentro da tinta, a partir das pontas (só até L)
-        const G = new Float32Array(W * H).fill(Infinity), fila = [];
-        for (const i of pontas) { G[i] = 0; fila.push(i); }
+        // distância andando por dentro da tinta, a partir das pontas (só até L), e de qual ponta veio
+        const G = new Float32Array(W * H).fill(Infinity), dono = new Int32Array(W * H).fill(-1), fila = [];
+        pontas.forEach((i, k) => { G[i] = 0; dono[i] = k; fila.push(i); });
         for (let q = 0; q < fila.length; q++) {
           const i = fila[q]; if (G[i] > L) continue;
-          for (const j of [i - 1, i + 1, i - W, i + W]) if (m[j] && G[j] > G[i] + 1) { G[j] = G[i] + 1; fila.push(j); }
+          for (const j of [i - 1, i + 1, i - W, i + W]) if (m[j] && G[j] > G[i] + 1) { G[j] = G[i] + 1; dono[j] = dono[i]; fila.push(j); }
         }
-        // meia largura do traço em cada ponto = o maior D por perto (o valor no meio do traço)
-        const R = Math.round(14 * E), Wd = new Float32Array(W * H), tmp = new Float32Array(W * H);
-        for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) { let mx = 0; for (let k = Math.max(0, xx - R); k <= Math.min(W - 1, xx + R); k++) mx = Math.max(mx, D[y * W + k]); tmp[y * W + xx] = mx; }
-        for (let xx = 0; xx < W; xx++) for (let y = 0; y < H; y++) { let mx = 0; for (let k = Math.max(0, y - R); k <= Math.min(H - 1, y + R); k++) mx = Math.max(mx, tmp[k * W + xx]); Wd[y * W + xx] = mx; }
+        // largura de referência de cada ponta = a maior meia largura no trecho que afina (o corpo do traço).
+        // Com essa largura fixa, e não a do lugar, a bolinha redonda da ponta fica estreita demais e some:
+        // a ponta fecha em bico.
+        const ref = new Float32Array(pontas.length);
+        for (let i = 0; i < W * H; i++) if (dono[i] >= 0 && G[i] < L && D[i] > ref[dono[i]]) ref[dono[i]] = D[i];
         for (let i = 0; i < W * H; i++) {
           if (!m[i] || !(G[i] < L)) continue;
-          const t = G[i] / L, w = Wd[i];               // t = 0 na ponta, 1 no fim do trecho
-          // fica só a faixa do meio, cada vez mais estreita, mas nunca mais fina que 2 x op.pontaMin
-          // (para a ponta não sumir no tamanho da faixa)
-          if (w - D[i] > Math.max(w * Math.pow(t, 0.8), (op.pontaMin || 0) * E)) m[i] = 0;
+          const t = G[i] / L, w = ref[dono[i]];        // t = 0 na ponta, 1 no fim do trecho
+          // fica só a faixa do meio, cada vez mais estreita. O mínimo op.pontaMin (para a ponta não sumir)
+          // vale até perto do fim; nos últimos op.agulha (fração do trecho) ele também cai a zero,
+          // e a ponta fecha em bico.
+          const minimo = (op.pontaMin || 0) * E * Math.min(1, t / (op.agulha || 1e-9));
+          if (w - D[i] > Math.max(w * Math.pow(t, 0.8), minimo)) m[i] = 0;
         }
       }
       if (op.abre) {
