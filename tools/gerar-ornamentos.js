@@ -291,9 +291,14 @@ const ALT = 50;
 const S = { type: 'arte', nome: 'espiralS', h: ALT }, SR = { ...S, flip: true };
 const FOGO = { type: 'arte', h: 62, cor: 'acc', segue: true }; // o fogo é largo: um pouco maior que as outras peças
 const PEDRA = { type: 'arte', h: 52, menorAcc: true };
+// Teste para o Marco visualizar: a pedra de antes (pedra1, a das referências) no lugar das pedras dele.
+// Para voltar às pedras do Marco, troque PEDRA_TESTE para false.
+const PEDRA_TESTE = true;
+const PEDRA_A = PEDRA_TESTE ? { ...PEDRA, nome: 'pedra1', h: 50 } : { ...PEDRA, nome: 'pedraM1' };
+const PEDRA_B = PEDRA_TESTE ? { ...PEDRA, nome: 'pedra1', h: 50, flip: true } : { ...PEDRA, nome: 'pedraM2' };
 const sequencia = [
-  { type: 'terung' }, S, { ...FOGO, nome: 'fogoM1' }, SR, { ...PEDRA, nome: 'pedraM1' }, S,
-  { type: 'terung', petals: 7 }, SR, { ...FOGO, nome: 'fogoM2' }, S, { ...PEDRA, nome: 'pedraM2' }, SR
+  { type: 'terung' }, S, { ...FOGO, nome: 'fogoM1' }, SR, PEDRA_A, S,
+  { type: 'terung', petals: 7 }, SR, { ...FOGO, nome: 'fogoM2' }, S, PEDRA_B, SR
 ];
 // faixa creme: a mesma sequência começando na outra metade
 const sequenciaCreme = [...sequencia.slice(6), ...sequencia.slice(0, 6)];
