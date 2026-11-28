@@ -139,7 +139,7 @@
   function near(a, b, eps) { return Math.abs(a - b) < eps; }
 
   /* A barra do topo fica escura quando passa sobre uma seção escura */
-  var DARK = '.theme-dark, .shop, .footer, .ornament-band--dark, .ornament-band--forest';
+  var DARK = '.theme-dark, .shop, .footer:not(.footer--claro), .ornament-band--dark, .ornament-band--forest';
   var navH = $('.navbar').offsetHeight;
   function updateNav() {
     var el = document.elementFromPoint(window.innerWidth / 2, navH + 2);
