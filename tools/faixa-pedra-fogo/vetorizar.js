@@ -3,13 +3,20 @@
  * "MARCO SURREAL AESTHETICS/elementos oriental/PEDRA E FOGO.png" (3000x3000)
  * e grava tools/faixa-pedra-fogo/pedra-fogo.json.
  * Trecho para o browser_run_code_unsafe do Playwright (usa o potrace.js no navegador).
- * Cada recorte = [x, y, largura, altura] na imagem original; o desenho é recortado justo depois.
+ * Cada recorte = [x, y, largura, altura, opções] na imagem original; o desenho é recortado justo depois.
+ * Opções (em px da imagem original):
+ *   suave: desfoque antes de separar tinta e papel, para limpar a borda serrilhada;
+ *   oco: a peça maior (a pedra de trás) vira só um contorno com essa espessura, e as
+ *        bolinhas dela, que no desenho são furos, viram bolinhas cheias dentro do vazado;
+ *   folga: afina as outras peças (a pedrinha da frente), abrindo mais a linha entre as duas;
+ *   afina: tira essa espessura da borda de tudo (deixa o traço mais fino).
  */
 async (page) => {
   const ARQ = '/projects/sandbox/Portf-lio/MARCO SURREAL AESTHETICS/elementos oriental/PEDRA E FOGO.png';
+  const PEDRA = { suave: 5, oco: 46, folga: 14 }, FOGO = { suave: 1.5, afina: 2 };
   const RECORTES = {
-    pedraM1: [150, 380, 1300, 850], pedraM2: [1450, 380, 1300, 850],
-    fogoM1: [100, 1400, 1320, 900], fogoM2: [1420, 1400, 1250, 800]
+    pedraM1: [150, 380, 1300, 850, PEDRA], pedraM2: [1450, 380, 1300, 850, PEDRA],
+    fogoM1: [100, 1400, 1320, 900, FOGO], fogoM2: [1420, 1400, 1250, 800, FOGO]
   };
   for (const p of page.context().pages()) if (p !== page) await p.close();
   await page.unrouteAll({ behavior: 'ignoreErrors' });
@@ -23,26 +30,98 @@ async (page) => {
   const dlP = page.waitForEvent('download', { timeout: 300000 });
   const info = await page.evaluate(async (RECORTES) => {
     const im = new Image(); im.src = '/a.png'; await im.decode();
+    // transformada de distância (Felzenszwalb): para cada ponto marcado, a distância até o ponto não marcado mais perto
+    function edt(m, W, H) {
+      const INF = 1e12, f = new Float64Array(Math.max(W, H)), o = new Float64Array(W * H);
+      const dt1 = (len, get, set) => {
+        const v = new Int32Array(len), z = new Float64Array(len + 1); let k = 0; v[0] = 0; z[0] = -INF; z[1] = INF;
+        for (let q = 0; q < len; q++) f[q] = get(q);
+        for (let q = 1; q < len; q++) {
+          let s; do { const p = v[k]; s = ((f[q] + q * q) - (f[p] + p * p)) / (2 * q - 2 * p); if (s <= z[k]) k--; else break; } while (k >= 0);
+          k++; v[k] = q; z[k] = s; z[k + 1] = INF;
+        }
+        k = 0; for (let q = 0; q < len; q++) { while (z[k + 1] < q) k++; set(q, (q - v[k]) * (q - v[k]) + f[v[k]]); }
+      };
+      for (let i = 0; i < W * H; i++) o[i] = m[i] ? INF : 0;
+      for (let xx = 0; xx < W; xx++) dt1(H, (q) => o[q * W + xx], (q, val) => { o[q * W + xx] = val; });
+      for (let y = 0; y < H; y++) dt1(W, (q) => o[y * W + q], (q, val) => { o[y * W + q] = val; });
+      for (let i = 0; i < W * H; i++) o[i] = Math.sqrt(o[i]);
+      return o;
+    }
+    // separa em grupos ligados (4 vizinhos) os pontos com m[i] === val; devolve o número do grupo de cada ponto
+    function grupos(m, val, W, H) {
+      const g = new Int32Array(W * H).fill(-1), tam = [], borda = [], pilha = new Int32Array(W * H);
+      let n = 0;
+      for (let s = 0; s < W * H; s++) {
+        if (m[s] !== val || g[s] >= 0) continue;
+        let top = 0, t = 0, b = false; pilha[top++] = s; g[s] = n;
+        while (top) {
+          const i = pilha[--top], x = i % W, y = (i / W) | 0; t++;
+          if (x === 0 || y === 0 || x === W - 1 || y === H - 1) b = true;
+          for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1])
+            if (j >= 0 && m[j] === val && g[j] < 0) { g[j] = n; pilha[top++] = j; }
+        }
+        tam.push(t); borda.push(b); n++;
+      }
+      return { g, tam, borda };
+    }
     const out = {}, log = [];
-    for (const [nome, [rx, ry, rw, rh]] of Object.entries(RECORTES)) {
+    for (const [nome, [rx, ry, rw, rh, op]] of Object.entries(RECORTES)) {
       const W = rw, H = rh;
       const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-      x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.drawImage(im, rx, ry, rw, rh, 0, 0, W, H);
-      const d = x.getImageData(0, 0, W, H); const ink = new Uint8Array(W * H);
-      for (let i = 0; i < W * H; i++) {
-        const v = (d.data[i * 4] + d.data[i * 4 + 1] + d.data[i * 4 + 2]) / 3 < 128 && d.data[i * 4 + 3] > 128 ? 0 : 255;
-        d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; ink[i] = v ? 0 : 1;
+      x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+      if (op.suave) x.filter = `blur(${op.suave}px)`;
+      x.drawImage(im, rx, ry, rw, rh, 0, 0, W, H); x.filter = 'none';
+      const d = x.getImageData(0, 0, W, H); let m = new Uint8Array(W * H);
+      for (let i = 0; i < W * H; i++) m[i] = (d.data[i * 4] + d.data[i * 4 + 1] + d.data[i * 4 + 2]) / 3 < 128 ? 1 : 0;
+      if (op.afina) { const D = edt(m, W, H); for (let i = 0; i < W * H; i++) if (m[i] && D[i] <= op.afina) m[i] = 0; }
+      if (op.oco) {
+        const tinta = grupos(m, 1, W, H);
+        const maior = tinta.tam.indexOf(Math.max(...tinta.tam));
+        // furos (papel que não encosta na borda do recorte) que ficam dentro da pedra maior = as bolinhas dela
+        const papel = grupos(m, 0, W, H), bolinha = new Uint8Array(papel.tam.length);
+        for (let i = 0; i < W * H; i++) {
+          const p = papel.g[i]; if (p < 0 || papel.borda[p] || bolinha[p]) continue;
+          const xx = i % W;
+          for (const j of [xx > 0 ? i - 1 : -1, xx < W - 1 ? i + 1 : -1, i - W, i + W])
+            if (j >= 0 && j < W * H && tinta.g[j] === maior) { bolinha[p] = 1; break; }
+        }
+        const outras = new Uint8Array(W * H);
+        for (let i = 0; i < W * H; i++) outras[i] = m[i] && tinta.g[i] !== maior ? 1 : 0;
+        // silhueta: a pedra maior com o chão fechado embaixo (a pedrinha fica num vão aberto para baixo)
+        let yBase = 0, xa = W, xb = 0;
+        for (let i = 0; i < W * H; i++) if (tinta.g[i] === maior) { const xx = i % W, yy = (i / W) | 0; if (yy > yBase) yBase = yy; if (xx < xa) xa = xx; if (xx > xb) xb = xx; }
+        const sil = new Uint8Array(W * H);
+        for (let i = 0; i < W * H; i++) { const xx = i % W, yy = (i / W) | 0; sil[i] = tinta.g[i] === maior || (yy > yBase - op.oco && yy <= yBase && xx >= xa && xx <= xb) ? 1 : 0; }
+        // tira o chão onde ele passaria do lado de fora da pedra (só fecha o vão entre os dois pés)
+        const fundo = grupos(sil, 0, W, H);
+        for (let i = 0; i < W * H; i++) if (fundo.g[i] >= 0 && !fundo.borda[fundo.g[i]]) sil[i] = 1;  // enche o miolo
+        const D = edt(sil, W, H);
+        const novo = new Uint8Array(W * H);
+        for (let i = 0; i < W * H; i++) {
+          const naBolinha = papel.g[i] >= 0 && bolinha[papel.g[i]];
+          if (naBolinha) novo[i] = 1;                                  // bolinha cheia no vazado
+          else if (sil[i] && D[i] <= op.oco) novo[i] = 1;               // contorno da silhueta
+          else if (outras[i] && D[i] > op.oco + op.folga) novo[i] = 1;  // pedrinha da frente, solta do contorno
+        }
+        // a bolinha cheia não pode grudar no contorno: abre um respiro em volta dela
+        const fora = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) fora[i] = papel.g[i] >= 0 && bolinha[papel.g[i]] ? 0 : 1;
+        const Db = edt(fora, W, H);
+        for (let i = 0; i < W * H; i++) if (fora[i] && Db[i] <= 12) novo[i] = 0;
+        m = novo;
       }
-      // caixa justa ignorando sujeirinhas: só conta linha/coluna com pelo menos 6 pontos de tinta
+      let x0 = W, y0 = H, x1 = 0, y1 = 0;
       const col = new Int32Array(W), row = new Int32Array(H);
-      for (let i = 0; i < W * H; i++) if (ink[i]) { col[i % W]++; row[(i / W) | 0]++; }
-      let x0 = 0, x1 = W - 1, y0 = 0, y1 = H - 1;
+      for (let i = 0; i < W * H; i++) if (m[i]) { col[i % W]++; row[(i / W) | 0]++; }
+      x0 = 0; x1 = W - 1; y0 = 0; y1 = H - 1;
       while (col[x0] < 6) x0++; while (col[x1] < 6) x1--; while (row[y0] < 6) y0++; while (row[y1] < 6) y1--;
       const Q = 4; x0 = Math.max(0, x0 - Q); y0 = Math.max(0, y0 - Q); x1 = Math.min(W - 1, x1 + Q); y1 = Math.min(H - 1, y1 + Q);
+      for (let i = 0; i < W * H; i++) { const v = m[i] ? 0 : 255; d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; }
       x.putImageData(d, 0, 0);
       const CW = x1 - x0 + 1, CH = y1 - y0 + 1;
       const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH; cv.getContext('2d').drawImage(c, x0, y0, CW, CH, 0, 0, CW, CH);
-      Potrace.setParameter({ turdsize: 200, alphamax: 1.0, opttolerance: 0.6, optcurve: true, turnpolicy: 'minority' });
+      // alphamax menor = cantos mais vivos (menos arredondado); opttolerance baixa = segue melhor o desenho
+      Potrace.setParameter({ turdsize: 200, alphamax: 0.8, opttolerance: 0.25, optcurve: true, turnpolicy: 'minority' });
       Potrace.loadImageFromUrl(cv.toDataURL()); await new Promise((r) => setTimeout(r, 30)); await new Promise((r) => Potrace.process(r));
       const dd = (Potrace.getSVG(1).match(/ d="([^"]*)"/) || [, ''])[1];
       out[nome] = { w: CW, h: CH, d: dd }; log.push(`${nome} ${CW}x${CH} ${dd.length}`);

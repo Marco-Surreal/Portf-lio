@@ -205,8 +205,9 @@ function arte(ox, { nome, h = 50, rot = 0, flip = false, flipY = false, cor, dy 
   const tr = `transform="translate(${f(tx)} ${f(ty)}) scale(${f(flip ? -k : k)} ${f(flipY ? -k : k)})${giro}"`;
   // menorAcc: a peça menor do desenho (ex. a pedrinha da frente) vai na cor de destaque
   if (menorAcc) {
-    const [maior, ...resto] = pecas(a.d);
-    return { svg: `<g fill-rule="evenodd" ${tr}><path fill="${fill}"${st} d="${maior}"/><path fill="${accent}"${st} d="${resto.join(' ')}"/></g>`, w };
+    // só a 2ª maior peça (com os furos dela) muda de cor; bolinhas soltas seguem na cor da pedra
+    const [maior, segunda, ...resto] = pecas(a.d);
+    return { svg: `<g fill-rule="evenodd" ${tr}><path fill="${fill}"${st} d="${[maior, ...resto].join(' ')}"/><path fill="${accent}"${st} d="${segunda}"/></g>`, w };
   }
   return { svg: `<path fill="${fill}"${st} fill-rule="evenodd" ${tr} d="${a.d}"/>`, w };
 }
@@ -288,8 +289,8 @@ const INK = '#121110', COTTON = '#ECE8D4', VERMILION = '#D93829', OCHRE = '#E2A0
 // na pedra, só a pedrinha da frente vai na cor de destaque.
 const ALT = 50;
 const S = { type: 'arte', nome: 'espiralS', h: ALT }, SR = { ...S, flip: true };
-const FOGO = { type: 'arte', h: ALT, cor: 'acc', segue: true, engrossa: 1.4 }; // engrossa: o traço fino do fogo não some no tamanho da faixa
-const PEDRA = { type: 'arte', h: ALT, menorAcc: true };
+const FOGO = { type: 'arte', h: 64, cor: 'acc', segue: true }; // o fogo é largo e de traço fino: vai maior
+const PEDRA = { type: 'arte', h: 58, menorAcc: true };
 const sequencia = [
   { type: 'terung' }, S, { ...FOGO, nome: 'fogoM1' }, SR, { ...PEDRA, nome: 'pedraM1' }, S,
   { type: 'terung', petals: 7 }, SR, { ...FOGO, nome: 'fogoM2' }, S, { ...PEDRA, nome: 'pedraM2' }, SR
