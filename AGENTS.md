@@ -1,0 +1,77 @@
+# AGENTS.md — instruções para qualquer IA que trabalhar neste repositório
+
+Leia este arquivo inteiro antes de mudar qualquer coisa. Ele resume o projeto, as regras do Marco e as decisões já tomadas, para você não refazer o que ele já recusou. O formato segue a convenção [AGENTS.md](https://agents.md/).
+
+## Quem é o dono
+- **Marco Surreal** (nunca "Marcos"). Tatuador, designer gráfico, ilustrador e ceramista. Instagram `@marcosurreal`.
+- Fala português do Brasil. Responda em **português simples e direto**, passo a passo, sem jargão. Ele não é programador.
+- Ele quer coisas **básicas e diretas**. Não faça muitas perguntas; quando der, faça e mostre. Não complique.
+- Ele não tem editor nem terminal: mostre o resultado com capturas de tela, ou mande para o GitHub e passe o link.
+
+## O projeto
+- Site estático: HTML, CSS e JavaScript puros. **Sem framework, sem build, sem dependências novas.**
+- Publicado no GitHub Pages: https://marco-surreal.github.io/Portf-lio/ (o Pages atualiza 1 a 2 minutos depois do push).
+- Estrutura de pastas e como preencher o conteúdo: veja o [README](README.md).
+
+## Como trabalhar no código
+- **Páginas:** a fonte fica em `tools/paginas/` (`layout.html` + `inicio`, `loja`, `produto`, `trabalhos`, `flashes`). Depois de editar, rode `node tools/gerar-paginas.js`. **Nunca edite os `.html` gerados** (`index.html`, `loja/index.html` etc.): a próxima geração apaga a mudança.
+  - Marcadores do layout: `{{RAIZ}}`, `{{INICIO}}`, `{{PAGINA}}`, `{{RODAPE}}`. O `body` recebe `data-pagina` e `data-raiz`.
+  - `rodapeClaro` no gerador liga o rodapé claro (`footer--claro`) em loja, produto e flashes.
+- **Conteúdo:** tudo em `assets/js/data.js`. O HTML não tem texto de produto, trabalho ou flash.
+- **`main.js`:** cada parte só roda se o elemento existir na página (o mesmo arquivo serve todas as páginas). Funções auxiliares: `caminho()`, `linkProduto()`, `productCard()`, `flashPage()`.
+- **Celular:** é o mesmo site, com blocos `@media` no `style.css` (640px, 700px, 860px, 960px). **Mudança só para celular vai só dentro dos `@media`**, para não alterar o computador.
+- **Faixas ornamentais:** geradas por `node tools/gerar-ornamentos.js`. Detalhes e versões rejeitadas em [docs/faixas-ornamentais.md](docs/faixas-ornamentais.md).
+- **Fontes e logo:** [docs/fontes-e-logo.md](docs/fontes-e-logo.md).
+
+### Conferir antes de cada commit
+```bash
+python3 -c "s=open('assets/css/style.css').read();print(s.count('{'),s.count('}'))"   # os dois números iguais
+node -e "new Function(require('fs').readFileSync('assets/js/main.js','utf8'))"        # sem erro
+node tools/gerar-paginas.js
+```
+Teste no navegador (computador 1440px e celular 390px) antes de dizer que está pronto.
+
+## Regras do Marco (não quebrar)
+- **Não invente** bio, produtos, preços ou nomes. Itens de exemplo usam "[Nome do flash]", "[Título do trabalho]" ou `demo: true`.
+- **Não crie função falsa** (botão que finge fazer algo). Se algo não funciona de verdade, o site avisa.
+- **Frases proibidas:** "A agulha, o grid e o barro", "Três ofícios irreversíveis", "Onde a arte encontra a matéria", "Transformando ideias em realidade". Evite slogans desse tipo.
+- **Não aumente o espaço acima das faixas ornamentais.**
+- **O fundo é o padrão de escamas (seigaiha) liso.** Não troque.
+- **Mudanças pequenas, uma de cada vez.** Nada de refatorar ou acrescentar coisa que ele não pediu; sugira e espere.
+- No momento ele está pensando **só na estrutura**. Textos e imagens ele vê depois.
+
+## Decisões já tomadas
+- **Páginas ("meio-termo"):** inicial com amostras (3 produtos, 3 trabalhos, flash book fechado que abre `flashes/?abrir=1`, contato) + páginas `loja/`, `produto/?id=`, `trabalhos/`, `flashes/`.
+- **Menu:** Sobre | Loja | Trabalhos | Flashes | Contato. ("Agendar" virou "Contato".)
+- **Cores:** loja, produto e flashes têm seção escura (verde `--bg-forest`), faixa clara e rodapé claro. Na página de flashes o livro é 8% menor.
+- **Flashes:** estados DISPONÍVEL / RESERVADO / TATUADO e botão "Tenho interesse", que leva ao contato com o flash escrito na mensagem.
+- **Contato:** formulário **bem básico**, que ele pediu: nome, "E-mail ou WhatsApp" (um campo só) e mensagem. Sem "sobre o que é", sem campos extras. Envio pelo FormSubmit (`https://formsubmit.co/ajax/<e-mail ou código>`) direto para o e-mail dele. Ele **não faz cerâmica sob encomenda**: o contato é para tatuagem, design e ilustração.
+- **Fontes:** SURREALES (títulos, limpa) e PRINTED BOY SURREAL (menus e botões, com desgaste). Não troque sem ele pedir.
+
+## Contatos (já em `data.js`)
+- E-mail: omarcosurreal@gmail.com
+- WhatsApp: 62 98286-9136 (`5562982869136`)
+- Instagram: https://www.instagram.com/marcosurreal/
+- Behance: https://www.behance.net/marcomachado3
+- Spotify: https://open.spotify.com/user/tonikow
+- Pinterest: https://br.pinterest.com/marcosurreal/
+
+## Pendente / em aberto
+- **Pedra das faixas:** ele ainda não escolheu entre a pedra antiga (`PEDRA_TESTE = true`, atual) e as pedras desenhadas por ele (`false`).
+- **FormSubmit:** precisa da ativação pelo e-mail que o FormSubmit manda na primeira mensagem. Depois, trocar o e-mail pelo código em `config.formulario`.
+- **Loja:** sem plataforma de pagamento conectada (`commerce.js`); "Finalizar compra" só avisa que é demonstração.
+- **Celular:** o próximo foco do Marco é ajustar a versão de celular.
+- Ideias sugeridas e ainda não respondidas: ordenar a loja, selo de esgotado, "Tenho interesse" em cada flash, carimbo de estado nas páginas do flash book, fotos reais.
+- Textos, fotos, nomes de produtos e flashes ainda são provisórios.
+
+## Documentos antigos (`docs/`)
+`manifesto_design_system.md`, `blueprint_template_alien.md` e `pesquisa_fundamentos_e_conceito.md` foram escritos no começo do projeto. Use só como referência de estética. **Quando eles discordarem deste arquivo, vale este arquivo.** Exemplos: a pesquisa usa a frase proibida "A agulha, o grid e o barro" e o blueprint fala em cerâmica sob encomenda e paleta antiga.
+
+## Material do Marco (`material-do-marco/`)
+Desenhos, fontes, logo e referências que ele enviou. O site não usa estes arquivos direto: eles foram vetorizados para `assets/`. Não apague nem renomeie sem perguntar. A pasta `MARCO SURREAL AESTHETICS/elementos oriental/` tem imagens de referência baixadas da internet (bancos de imagem, Pinterest, ChatGPT), só para inspiração.
+
+## Git
+- O site é publicado a partir da branch `main` (GitHub Pages, pasta raiz). A `main` é a única versão oficial.
+- Para mudanças, crie uma branch, abra um pull request para a `main` e junte depois de testar.
+- Commits em português, descrevendo a mudança (ex.: "Contato: formulário simples (nome, e-mail ou WhatsApp, mensagem)").
+- Não force push, não apague histórico.
