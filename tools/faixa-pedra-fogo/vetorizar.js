@@ -23,9 +23,10 @@ async (page) => {
   const ARQ = '/projects/sandbox/Portf-lio/MARCO SURREAL AESTHETICS/elementos oriental/PEDRA E FOGO.png';
   // pedra: igual ao desenho (cheia, a pedrinha separada pela linha clara), contorno suave do Potrace.
   // (as opções oco/folga e abre, testadas e não aprovadas pelo Marco, ficam disponíveis mas sem uso)
-  // fogo: traçado em 2x, sem desfoque e com cantos vivos (alphamax baixo) para as pontas saírem finas;
-  // engrossa: o corpo do traço fica mais perto da grossura do S; as pontas continuam afinando depois.
-  const PEDRA = { alphamax: 1.0, opttolerance: 0.4 }, FOGO = { escala: 2, engrossa: 9, ponta: 200, pontaD: 8, pontaMin: 5, agulha: 0.3, alphamax: 0.35, opttolerance: 0.15 };
+  // fogo: igual ao desenho do Marco, sem engrossar, afinar nem mexer nas pontas; só vetorizado
+  // (em 2x e com tolerância baixa, para o contorno seguir o traço dele de perto).
+  // (as opções engrossa/ponta/pontaD/pontaMin/agulha foram testadas e ficam disponíveis, sem uso)
+  const PEDRA = { alphamax: 1.0, opttolerance: 0.4 }, FOGO = { escala: 2, alphamax: 0.8, opttolerance: 0.2 };
   const RECORTES = {
     pedraM1: [150, 380, 1300, 850, PEDRA], pedraM2: [1450, 380, 1300, 850, PEDRA],
     fogoM1: [100, 1400, 1320, 900, FOGO], fogoM2: [1420, 1400, 1250, 800, FOGO]
