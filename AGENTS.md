@@ -71,6 +71,7 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
 Desenhos, fontes, logo e referências que ele enviou. O site não usa estes arquivos direto: eles foram vetorizados para `assets/`. Não apague nem renomeie sem perguntar. A pasta `MARCO SURREAL AESTHETICS/elementos oriental/` tem imagens de referência baixadas da internet (bancos de imagem, Pinterest, ChatGPT), só para inspiração.
 
 ## Git
-- O site é publicado a partir da branch `feat/site-e-pesquisa` (GitHub Pages, pasta raiz). A `main` ainda não tem o site.
+- O site é publicado a partir da branch `main` (GitHub Pages, pasta raiz). A `main` é a única versão oficial.
+- Para mudanças, crie uma branch, abra um pull request para a `main` e junte depois de testar.
 - Commits em português, descrevendo a mudança (ex.: "Contato: formulário simples (nome, e-mail ou WhatsApp, mensagem)").
 - Não force push, não apague histórico.
