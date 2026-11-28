@@ -26,9 +26,9 @@ tools/                 Gerador das faixas ornamentais
 
 O site tem uma página inicial e quatro páginas internas:
 
-- **Inicial (`index.html`):** apresentação, uma amostra de cada área com um botão para a página completa (3 produtos, 3 trabalhos, 4 flashes) e o contato.
-- **`loja/`:** todos os produtos, com filtros por categoria. Clicar num produto abre a página dele.
-- **`produto/?id=...`:** fotos, preço, detalhes e o botão de sacola de um produto. O link pode ser enviado direto para alguém.
+- **Inicial (`index.html`):** apresentação, uma amostra de cada área com um botão para a página completa (3 produtos e 3 trabalhos), o flash book fechado (clicar abre a página dos flashes com o livro abrindo) e o contato.
+- **`loja/`:** todos os produtos, com filtros por categoria. `loja/?categoria=ceramica` já abre filtrada. Clicar num produto abre a página dele.
+- **`produto/?id=...`:** fotos, preço, detalhes, o botão de sacola e "Você também pode gostar" (até 3 produtos, primeiro os da mesma categoria). O link pode ser enviado direto para alguém.
 - **`trabalhos/`:** todos os trabalhos, com filtros (Tatuagem, Design, Cerâmica).
 - **`flashes/`:** o flash book completo.
 
@@ -63,7 +63,7 @@ Abra `index.html` no navegador ou rode um servidor estático na pasta (ex.: `npx
   - C, Ç, G e S foram ampliados para a mesma altura do O (letras redondas passam um pouco da linha, como o O). Antes o C era 2,5% mais baixo e G e S 3,6%. Script: `tools/fontes/ajustar-redondas.js`.
   - O nome MARCO SURREAL da barra superior usa a SURREALES.
   - A SURREALES é limpa, sem distress. No site ela aparece sempre em maiúsculas (`text-transform: uppercase`), para ficar legível em qualquer tela.
-  - `PRINTED BOY SURREAL.ttf`: menus, filtros, botões e etiquetas pequenas (categorias, status, preços). Proporções no estilo da Squid Boy (traço grosso e uniforme, pontas retas com cantos macios), desgaste leve de tinta preta (borda levemente ondulada e gasta, poucas lascas e respingos) e desalinhamento leve. Tem maiúsculas e minúsculas. É a única fonte do site com distress.
+  - `PRINTED BOY SURREAL.ttf`: menus, filtros, botões e etiquetas pequenas (categorias, status, preços). Proporções no estilo da Squid Boy (traço grosso e uniforme, pontas retas com cantos macios), desgaste de tinta preta (borda gasta e irregular, lascas, poros e respingos; aparece mais nos tamanhos grandes e fica limpo nos pequenos) e desalinhamento leve. Tem maiúsculas e minúsculas. É a única fonte do site com distress.
   - Os arquivos `.woff` (`SURREALES.woff` e `printed-boy-surreal.woff`) são as mesmas fontes comprimidas, usadas pelo site.
   - Ambas têm A–Z, a–z, números, pontuação, acentos do português (á à â ã é ê í ó ô õ ú ç) e a estrela ✦.
 - As duas são desenhos originais feitos em código (`tools/fontes/`), sem copiar contornos de outras fontes.

@@ -445,6 +445,10 @@
     updateShopNav();
     $('#shop-empty').hidden = shown > 0;
   });
+  // loja/?categoria=ceramica já abre com o filtro marcado (links da página do produto)
+  var catURL = new URLSearchParams(window.location.search).get('categoria');
+  var catBtn = shopFilters && catURL && $('[data-shop-filter="' + catURL.replace(/[^a-z-]/g, '') + '"]', shopFilters);
+  if (catBtn) catBtn.click();
   }
 
   /* ---------- Página do produto (produto/?id=...) ---------- */
@@ -465,7 +469,8 @@
         'Disponibilidade': DISP[pp.disponibilidade] || pp.disponibilidade
       }, pp.detalhes || {});
       productPage.innerHTML =
-        '<a class="pp-back mono-small" href="' + RAIZ + 'loja/">← Voltar para a loja</a>' +
+        '<a class="pp-back mono-small" href="' + RAIZ + 'loja/"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Voltar para a loja</a>' +
+        '<a class="pp-crumb mono-small" href="' + RAIZ + 'loja/?categoria=' + encodeURIComponent(pp.categoria) + '">Ver ' + esc((PROD_CAT_PL[pp.categoria] || pp.categoria).toLowerCase()) + '</a>' +
         '<div class="pp-grid">' +
           '<div class="pp-media">' +
             '<div class="pp-main" id="pp-main">' + media(fotos[0], pp.nome) + '</div>' +
@@ -488,6 +493,13 @@
             '</div>' +
           '</div>' +
         '</div>';
+      // Você também pode gostar: primeiro os da mesma categoria, depois os outros (até 3)
+      var rel = (DATA.produtos || []).filter(function (q) { return q.id !== pp.id; })
+        .sort(function (x, y) { return (y.categoria === pp.categoria) - (x.categoria === pp.categoria); }).slice(0, 3);
+      if (rel.length) {
+        productPage.insertAdjacentHTML('beforeend', '<div class="pp-related"><h2 class="section-title">Você também pode gostar</h2>' +
+          '<div class="shop-grid vitrine vitrine--linha" id="pp-related">' + rel.map(productCard).join('') + '</div></div>');
+      }
       productPage.addEventListener('click', function (e) {
         var t = e.target.closest('[data-foto]');
         if (!t) return;
@@ -571,14 +583,6 @@
         '<figcaption class="fb-art__name">' + esc(f.nome) + '</figcaption>' +
       '</figure>';
   }
-  // Página inicial: amostra de alguns flashes, com link para o flash book completo.
-  var teaser = $('#flash-teaser');
-  if (teaser) {
-    var nT = parseInt(teaser.getAttribute('data-limite'), 10) || 4;
-    teaser.innerHTML = (DATA.flashes || []).slice(0, nT).map(function (f) {
-      return '<a class="flash-card" href="' + RAIZ + 'flashes/" data-reveal>' + flashPage(f) + '</a>';
-    }).join('');
-  }
   var fbook = $('#flash-grid');
   if (fbook) {
   var mobileBook = window.matchMedia('(max-width: 700px)');
@@ -639,6 +643,8 @@
   function fbGo(d) { var t = Math.max(0, Math.min(fbMax, fbAt + d)); if (t !== fbAt) { fbAt = t; fbShow(); } }
   buildBook();
   if (mobileBook.addEventListener) mobileBook.addEventListener('change', buildBook);
+  // Vindo do livro fechado da página inicial (?abrir=1): o livro já abre sozinho na primeira dupla
+  if (new URLSearchParams(window.location.search).get('abrir')) setTimeout(function () { fbGo(1); }, reduceMotion ? 0 : 650);
   fbook.addEventListener('click', function (e) {
     if (fbook._swiped) { fbook._swiped = false; return; }
     if (e.target.closest('[data-flash], .fb-nav, .btn')) return;

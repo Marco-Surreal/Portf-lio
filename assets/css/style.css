@@ -722,16 +722,23 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: 4px 4px 0
 a.product-media { display: block; color: inherit; }
 .product-link { color: inherit; text-decoration: none; }
 .product-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-/* amostra do flash book: páginas soltas no mesmo papel do livro */
-.flash-teaser { --pw: min(22vw, 260px); display: grid; grid-template-columns: repeat(4, var(--pw)); justify-content: center; gap: 1.5rem; margin-top: 2.5rem; }
-.flash-card { position: relative; display: block; aspect-ratio: 3 / 4; background: #ECE8D4; color: #121110; border-radius: 4px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); text-decoration: none; transition: transform 0.25s; }
-.flash-card { --ink-sumi: #121110; --border: 1.5px solid #121110; --bg-cotton: #ECE8D4; }
-.flash-card:hover { transform: translateY(-6px); }
+/* flash book fechado na página inicial: a capa abre um pouco quando o mouse passa */
+.flash-preview { --pw: min(72vw, 330px); }
+.fb-closed { position: relative; display: block; width: var(--pw); height: calc(var(--pw) * 4 / 3); margin: 2.5rem auto 0; perspective: 1800px; text-decoration: none; }
+.fb-closed__pages { position: absolute; inset: 0.35rem 0 0.35rem 0.25rem; border-radius: 0 6px 6px 0; background: repeating-linear-gradient(90deg, #ECE8D4 0 3px, #d9d3ba 3px 4px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+.fb-closed__cover { position: absolute; inset: 0; border-radius: 0 6px 6px 0; overflow: hidden; transform-origin: left center; transition: transform 0.7s var(--ease-expo); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+.fb-closed__cover .fb-cover { display: flex; }
+.fb-closed__cover .fb-cover__name, .fb-closed__cover .fb-cover__title, .fb-closed__cover .fb-cover__hint { display: block; }
+.fb-closed:hover .fb-closed__cover, .fb-closed:focus-visible .fb-closed__cover { transform: rotateY(-24deg); }
+.fb-closed:focus-visible { outline: 2px solid var(--accent-ochre); outline-offset: 10px; }
 /* página do produto */
 .product-page > .pp { max-width: var(--grid-max); margin: 0 auto; --ink-sumi: #ECE8D4; --border: 1.5px solid #ECE8D4; color: #ECE8D4; }
 .pp-back .arw { width: 1rem; height: auto; vertical-align: -0.1em; margin-right: 0.5em; }
 .pp-back { display: inline-block; margin-bottom: 2rem; color: inherit; text-decoration: none; }
-.pp-back:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.pp-back:hover, .pp-crumb:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.pp-crumb { display: inline-block; margin: 0 0 2rem 1.5rem; color: inherit; text-decoration: none; opacity: 0.75; }
+.pp-related { margin-top: 5rem; --ink-sumi: #ECE8D4; }
+.pp-related .section-title { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 1.75rem; }
 .pp-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
 .pp-main { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
 .pp-main img, .pp-main .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -749,7 +756,6 @@ a.product-media { display: block; color: inherit; }
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 960px) {
-  .flash-teaser { --pw: min(40vw, 260px); grid-template-columns: repeat(2, var(--pw)); }
   .shop-grid:not(.vitrine) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pp-grid { grid-template-columns: 1fr; gap: 2rem; }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
@@ -774,6 +780,9 @@ a.product-media { display: block; color: inherit; }
   .footer-col a { overflow-wrap: anywhere; }
   .vitrine { --cols: 2; gap: 1rem; grid-auto-columns: calc((100% - 1rem) / 2); }
   .shop-grid:not(.vitrine) { gap: 1.5rem 1rem; }
+  /* menu do celular: os 5 links cabem na largura, sem cortar o último */
+  .nav-links { justify-content: space-between; gap: 0.5rem; overflow-x: visible; }
+  .nav-links a { font-size: 0.72rem; letter-spacing: 0.05em; }
   .page-first { padding-top: calc(var(--nav-h) + 2rem); }
   .contact-form { grid-template-columns: 1fr; }
   .modal-panel { grid-template-columns: 1fr; }

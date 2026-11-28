@@ -79,8 +79,12 @@
         <h2 class="sr-only" id="flashes-title">Flashes</h2>
         <p class="section-lead">Folheie o flash book e escolha o seu desenho: artes autorais criadas para a pele, esperando a próxima sessão para ganhar vida.</p>
       </div>
-      <div class="flash-teaser" id="flash-teaser" data-limite="4"></div>
-      <div class="section-more section-more--center"><a class="btn btn--primary" href="{{RAIZ}}flashes/">Abrir o flash book</a></div>
+      <!-- o flash book fechado: clicar abre a página dos flashes já com o livro abrindo -->
+      <a class="fb-closed" href="{{RAIZ}}flashes/?abrir=1" aria-label="Abrir o flash book">
+        <span class="fb-closed__pages" aria-hidden="true"></span>
+        <span class="fb-closed__cover" aria-hidden="true"><span class="fb-cover"><span class="fb-cover__frame"></span><span class="fb-cover__name">Marco Surreal</span><span class="fb-cover__title">Flash<br>Book</span><span class="fb-cover__hint">Abrir ✦</span></span></span>
+      </a>
+      <div class="section-more section-more--center"><a class="btn btn--primary" href="{{RAIZ}}flashes/?abrir=1">Abrir o flash book</a></div>
     </section>
 
     <div class="ornament-band ornament-band--terung" aria-hidden="true"><div class="ornament-track"></div></div>

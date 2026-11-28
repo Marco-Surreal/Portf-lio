@@ -1,5 +1,6 @@
 // PRINTED BOY SURREAL v2 — desenho original nas proporções da Squid Boy: traço grosso e uniforme (150),
-// letras estreitas, pontas cortadas retas com cantos macios, altura x grande. Borda de tinta impressa leve.
+// letras estreitas, pontas cortadas retas com cantos macios, altura x grande. Borda de tinta impressa gasta
+// (v3: mais distress que a v2, com borda mais irregular, lascas, poros e respingos, sem perder a leitura).
 window.PRINTED = (function () {
   const F = FL;
   const W = 150, h = W / 2, CAP = 718, XH = 480, ASC = 705, DSC = -200;
@@ -148,5 +149,5 @@ window.PRINTED = (function () {
       ctx.restore();
     } };
   });
-  return { name: 'PRINTED BOY SURREAL', glyphs, metrics: { asc: 900, desc: -230, cap: 718, x: 480 }, opts: { soft: 13, post: FL.ink({ amp: 0.5, feat: 26, blur: 10, bias: 0, rough: 0.12, inward: 0.4, chips: 2, chipMax: 14, pores: 0, specks: 3, sMin: 3, sMax: 6, blobs: 1 }) } };
+  return { name: 'PRINTED BOY SURREAL', glyphs, metrics: { asc: 900, desc: -230, cap: 718, x: 480 }, opts: { soft: 13, post: FL.ink({ amp: 0.6, feat: 22, blur: 10, bias: 0, rough: 0.25, inward: 0.65, chips: 5, chipMax: 24, pores: 4, specks: 5, sMin: 3, sMax: 8, blobs: 1 }) } };
 })();
