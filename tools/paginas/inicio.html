@@ -105,45 +105,19 @@
             <span class="field-error" id="e-nome"></span>
           </div>
           <div class="field">
-            <label for="f-email">E-mail</label>
-            <input id="f-email" name="email" type="email" required autocomplete="email" inputmode="email" />
-            <span class="field-error" id="e-email"></span>
-          </div>
-          <fieldset class="field field--full chips">
-            <legend>Sobre o que é <span class="opt">opcional</span></legend>
-            <div class="chip-row">
-              <label class="chip"><input type="radio" name="tipo" value="tatuagem" /><span>Tatuagem</span></label>
-              <label class="chip"><input type="radio" name="tipo" value="design" /><span>Design</span></label>
-              <label class="chip"><input type="radio" name="tipo" value="ilustracao" /><span>Ilustração</span></label>
-              <label class="chip"><input type="radio" name="tipo" value="outro" /><span>Outro</span></label>
-            </div>
-          </fieldset>
-          <!-- só aparece quando escolhe Tatuagem -->
-          <div class="field" data-so-tattoo hidden>
-            <label for="f-local">Onde no corpo <span class="opt">opcional</span></label>
-            <input id="f-local" name="local" type="text" placeholder="Ex.: antebraço" />
-          </div>
-          <div class="field" data-so-tattoo hidden>
-            <label for="f-tamanho">Tamanho aproximado <span class="opt">opcional</span></label>
-            <input id="f-tamanho" name="tamanho" type="text" placeholder="Ex.: 10 cm" />
-          </div>
-          <div class="field">
-            <label for="f-cidade">Sua cidade <span class="opt">opcional</span></label>
-            <input id="f-cidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Goiânia, GO" />
-          </div>
-          <div class="field">
-            <label for="f-whats">WhatsApp <span class="opt">opcional</span></label>
-            <input id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(DDD) número" />
+            <label for="f-contato">E-mail ou WhatsApp</label>
+            <input id="f-contato" name="contato" type="text" required autocomplete="email" />
+            <span class="field-error" id="e-contato"></span>
           </div>
           <div class="field field--full">
-            <label for="f-mensagem">Conte sua ideia</label>
+            <label for="f-mensagem">Mensagem</label>
             <textarea id="f-mensagem" name="mensagem" rows="4" required></textarea>
             <span class="field-error" id="e-mensagem"></span>
           </div>
           <input type="hidden" name="flash" id="f-flash" />
           <div class="field field--full form-actions">
             <button type="submit" class="btn btn--primary" id="contact-submit">Enviar mensagem</button>
-            <p class="form-hint" id="contact-hint">Chega direto no meu e-mail. Respondo pelo e-mail ou pelo WhatsApp que você deixar.</p>
+            <p class="form-hint" id="contact-hint"></p>
           </div>
           <p class="form-status field--full" id="form-status" role="status" aria-live="polite"></p>
         </form>
