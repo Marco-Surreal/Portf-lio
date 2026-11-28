@@ -5,15 +5,22 @@
  * Trecho para o browser_run_code_unsafe do Playwright (usa o potrace.js no navegador).
  * Cada recorte = [x, y, largura, altura, opções] na imagem original; o desenho é recortado justo depois.
  * Opções (em px da imagem original):
+ *   escala: traça o recorte ampliado (mais detalhe nas pontas finas);
+ *   alphamax/opttolerance: parâmetros do Potrace (alphamax baixo = mais cantos vivos, menos arredondado);
  *   suave: desfoque antes de separar tinta e papel, para limpar a borda serrilhada;
  *   oco: a peça maior (a pedra de trás) vira só um contorno com essa espessura, e as
  *        bolinhas dela, que no desenho são furos, viram bolinhas cheias dentro do vazado;
  *   folga: afina as outras peças (a pedrinha da frente), abrindo mais a linha entre as duas;
+ *   ponta: comprimento do trecho em que cada ponta solta do traço vai afinando até virar um fio;
  *   afina: tira essa espessura da borda de tudo (deixa o traço mais fino).
  */
 async (page) => {
   const ARQ = '/projects/sandbox/Portf-lio/MARCO SURREAL AESTHETICS/elementos oriental/PEDRA E FOGO.png';
-  const PEDRA = { suave: 5, oco: 46, folga: 14 }, FOGO = { suave: 1.5, afina: 2 };
+  // pedra: igual ao desenho (cheia, a pedrinha separada pela linha clara), contorno suave do Potrace.
+  // (as opções oco/folga, da versão vazada que o Marco não aprovou, ficam disponíveis mas sem uso)
+  // fogo: traçado em 2x, sem desfoque e com cantos vivos (alphamax baixo) para as pontas saírem finas;
+  // afina tira um pouco da borda (a ponta continua pontuda, só o corpo do traço fica mais fino).
+  const PEDRA = { alphamax: 1.0, opttolerance: 0.4 }, FOGO = { escala: 2, afina: 3, ponta: 200, alphamax: 0.5, opttolerance: 0.15 };
   const RECORTES = {
     pedraM1: [150, 380, 1300, 850, PEDRA], pedraM2: [1450, 380, 1300, 850, PEDRA],
     fogoM1: [100, 1400, 1320, 900, FOGO], fogoM2: [1420, 1400, 1250, 800, FOGO]
@@ -67,14 +74,62 @@ async (page) => {
     }
     const out = {}, log = [];
     for (const [nome, [rx, ry, rw, rh, op]] of Object.entries(RECORTES)) {
-      const W = rw, H = rh;
+      const E = op.escala || 1, W = rw * E, H = rh * E;
       const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
       x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
       if (op.suave) x.filter = `blur(${op.suave}px)`;
-      x.drawImage(im, rx, ry, rw, rh, 0, 0, W, H); x.filter = 'none';
+      x.imageSmoothingQuality = 'high'; x.drawImage(im, rx, ry, rw, rh, 0, 0, W, H); x.filter = 'none';
       const d = x.getImageData(0, 0, W, H); let m = new Uint8Array(W * H);
       for (let i = 0; i < W * H; i++) m[i] = (d.data[i * 4] + d.data[i * 4 + 1] + d.data[i * 4 + 2]) / 3 < 128 ? 1 : 0;
-      if (op.afina) { const D = edt(m, W, H); for (let i = 0; i < W * H; i++) if (m[i] && D[i] <= op.afina) m[i] = 0; }
+      if (op.afina) { const D = edt(m, W, H); for (let i = 0; i < W * H; i++) if (m[i] && D[i] <= op.afina * E) m[i] = 0; }
+      if (op.ponta) {
+        // Pontas finas: acha o "esqueleto" do traço (a linha do meio), as pontas soltas dele e,
+        // num trecho de comprimento op.ponta a partir de cada ponta, estreita o traço aos poucos
+        // até virar um fio. O resto do desenho não muda.
+        const sk = m.slice(), nb = (i) => [i - W, i - W + 1, i + 1, i + W + 1, i + W, i + W - 1, i - 1, i - W - 1].map((j) => sk[j] || 0);
+        let vivos = []; for (let i = 0; i < W * H; i++) { const xx = i % W, y = (i / W) | 0; if (sk[i] && xx > 0 && y > 0 && xx < W - 1 && y < H - 1) vivos.push(i); }
+        for (let mudou = true; mudou;) {   // afinamento de Zhang-Suen
+          mudou = false;
+          for (const passo of [0, 1]) {
+            const tira = [];
+            for (const i of vivos) {
+              if (!sk[i]) continue;
+              const p = nb(i), b = p.reduce((s, v) => s + v, 0); if (b < 2 || b > 6) continue;
+              let a = 0; for (let k = 0; k < 8; k++) if (!p[k] && p[(k + 1) % 8]) a++; if (a !== 1) continue;
+              if (passo === 0 ? (p[0] * p[2] * p[4] || p[2] * p[4] * p[6]) : (p[0] * p[2] * p[6] || p[0] * p[4] * p[6])) continue;
+              tira.push(i);
+            }
+            if (tira.length) mudou = true; for (const i of tira) sk[i] = 0;
+          }
+          vivos = vivos.filter((i) => sk[i]);
+        }
+        const viz = (i) => [i - W, i - W + 1, i + 1, i + W + 1, i + W, i + W - 1, i - 1, i - W - 1].filter((j) => sk[j]);
+        const D = edt(m, W, H), L = op.ponta * E;
+        // pontas de verdade: o galho até a próxima bifurcação é comprido (descarta os galhinhos de borda)
+        const pontas = [];
+        for (let i = 0; i < W * H; i++) {
+          if (!sk[i] || viz(i).length !== 1) continue;
+          let a = i, ant = -1, n = 0;
+          while (n < L) { const v = viz(a).filter((j) => j !== ant); if (v.length !== 1) break; ant = a; a = v[0]; n++; }
+          if (n >= 3 * D[a]) pontas.push(i);
+        }
+        // distância andando por dentro da tinta, a partir das pontas (só até L)
+        const G = new Float32Array(W * H).fill(Infinity), fila = [];
+        for (const i of pontas) { G[i] = 0; fila.push(i); }
+        for (let q = 0; q < fila.length; q++) {
+          const i = fila[q]; if (G[i] > L) continue;
+          for (const j of [i - 1, i + 1, i - W, i + W]) if (m[j] && G[j] > G[i] + 1) { G[j] = G[i] + 1; fila.push(j); }
+        }
+        // meia largura do traço em cada ponto = o maior D por perto (o valor no meio do traço)
+        const R = Math.round(14 * E), Wd = new Float32Array(W * H), tmp = new Float32Array(W * H);
+        for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) { let mx = 0; for (let k = Math.max(0, xx - R); k <= Math.min(W - 1, xx + R); k++) mx = Math.max(mx, D[y * W + k]); tmp[y * W + xx] = mx; }
+        for (let xx = 0; xx < W; xx++) for (let y = 0; y < H; y++) { let mx = 0; for (let k = Math.max(0, y - R); k <= Math.min(H - 1, y + R); k++) mx = Math.max(mx, tmp[k * W + xx]); Wd[y * W + xx] = mx; }
+        for (let i = 0; i < W * H; i++) {
+          if (!m[i] || !(G[i] < L)) continue;
+          const t = G[i] / L, w = Wd[i];               // t = 0 na ponta, 1 no fim do trecho
+          if (w - D[i] > w * Math.pow(t, 0.8)) m[i] = 0; // fica só a faixa do meio, cada vez mais estreita
+        }
+      }
       if (op.oco) {
         const tinta = grupos(m, 1, W, H);
         const maior = tinta.tam.indexOf(Math.max(...tinta.tam));
@@ -110,21 +165,23 @@ async (page) => {
         for (let i = 0; i < W * H; i++) if (fora[i] && Db[i] <= 12) novo[i] = 0;
         m = novo;
       }
+      // tira as sujeirinhas (manchas pequenas) antes de medir a caixa, para não cortar as pontas finas
+      { const t = grupos(m, 1, W, H); for (let i = 0; i < W * H; i++) if (m[i] && t.tam[t.g[i]] < 300 * E * E) m[i] = 0; }
       let x0 = W, y0 = H, x1 = 0, y1 = 0;
       const col = new Int32Array(W), row = new Int32Array(H);
       for (let i = 0; i < W * H; i++) if (m[i]) { col[i % W]++; row[(i / W) | 0]++; }
       x0 = 0; x1 = W - 1; y0 = 0; y1 = H - 1;
-      while (col[x0] < 6) x0++; while (col[x1] < 6) x1--; while (row[y0] < 6) y0++; while (row[y1] < 6) y1--;
+      while (!col[x0]) x0++; while (!col[x1]) x1--; while (!row[y0]) y0++; while (!row[y1]) y1--;
       const Q = 4; x0 = Math.max(0, x0 - Q); y0 = Math.max(0, y0 - Q); x1 = Math.min(W - 1, x1 + Q); y1 = Math.min(H - 1, y1 + Q);
       for (let i = 0; i < W * H; i++) { const v = m[i] ? 0 : 255; d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; }
       x.putImageData(d, 0, 0);
       const CW = x1 - x0 + 1, CH = y1 - y0 + 1;
       const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH; cv.getContext('2d').drawImage(c, x0, y0, CW, CH, 0, 0, CW, CH);
       // alphamax menor = cantos mais vivos (menos arredondado); opttolerance baixa = segue melhor o desenho
-      Potrace.setParameter({ turdsize: 200, alphamax: 0.8, opttolerance: 0.25, optcurve: true, turnpolicy: 'minority' });
+      Potrace.setParameter({ turdsize: 200 * E * E, alphamax: op.alphamax, opttolerance: op.opttolerance, optcurve: true, turnpolicy: 'minority' });
       Potrace.loadImageFromUrl(cv.toDataURL()); await new Promise((r) => setTimeout(r, 30)); await new Promise((r) => Potrace.process(r));
       const dd = (Potrace.getSVG(1).match(/ d="([^"]*)"/) || [, ''])[1];
-      out[nome] = { w: CW, h: CH, d: dd }; log.push(`${nome} ${CW}x${CH} ${dd.length}`);
+      out[nome] = { w: CW, h: CH, d: dd, ...(E > 1 ? { escala: E } : {}) }; log.push(`${nome} ${CW}x${CH} ${dd.length}`);
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' })); a.download = 'p.json'; document.body.appendChild(a); a.click();
     return log.join(', ');
