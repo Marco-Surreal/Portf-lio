@@ -20,6 +20,10 @@ window.SITE_DATA = {
       'Neste site estão a loja, uma seleção de trabalhos, o flash book com os desenhos disponíveis e o contato para agendar uma sessão ou encomendar um projeto.'
     ],
     email: 'omarcosurreal@gmail.com',
+    // Formulário de contato: as mensagens chegam neste e-mail pelo formsubmit.co.
+    // Na primeira mensagem o FormSubmit manda um e-mail de ativação para esse endereço (é só confirmar).
+    // Depois ele manda um código (ex.: 'a1b2c3...'); colocando o código aqui, o e-mail some do código do site.
+    formulario: '',
     // WhatsApp só com números, com DDI e DDD. Ex.: '5511999998888'.
     // Se ficar vazio, o formulário envia por e-mail e o link de WhatsApp fica oculto.
     whatsapp: '5562982869136',

@@ -663,21 +663,25 @@
   /* ---------- [05] Contato ---------- */
   var form = $('#contact-form');
   if (form) {
-  var fAssunto = $('#f-assunto'), fMsg = $('#f-mensagem'), fFlash = $('#f-flash');
-  var ASSUNTO = { tatuagem: 'Sessão de tatuagem', ceramica: 'Cerâmica sob encomenda', outro: 'Outro assunto' };
-  var via = CFG.whatsapp ? 'whatsapp' : (CFG.email ? 'email' : '');
-  $('#contact-submit').textContent = via === 'whatsapp' ? 'Enviar pelo WhatsApp' : via === 'email' ? 'Enviar por e-mail' : 'Envio indisponível';
-  $('#contact-submit').disabled = !via;
-  $('#contact-hint').textContent = via === 'whatsapp'
-    ? 'Abre o WhatsApp com a mensagem pronta.'
-    : via === 'email' ? 'Abre seu aplicativo de e-mail com a mensagem pronta para ' + CFG.email + '.'
-    : 'Envio ainda não configurado.';
+  var fMsg = $('#f-mensagem'), fFlash = $('#f-flash');
+  var TIPO = { tatuagem: 'Tatuagem', design: 'Design', ilustracao: 'Ilustração', outro: 'Outro' };
+  // a mensagem vai para este e-mail pelo formsubmit.co (depois de ativado, dá para trocar pelo código que ele manda)
+  var destino = CFG.formulario || CFG.email;
+  if (!destino) { $('#contact-submit').disabled = true; $('#contact-hint').textContent = 'Envio ainda não configurado.'; }
 
-  /** Preenche o formulário a partir de um flash (clique aqui ou ?assunto=tatuagem&flash=F01 vindo de outra página). */
+  // Local no corpo e tamanho só aparecem quando a pessoa escolhe Tatuagem
+  function syncTipo() {
+    var t = form.elements.tipo.value;
+    $$('[data-so-tattoo]', form).forEach(function (el) { el.hidden = t !== 'tatuagem'; });
+  }
+  form.addEventListener('change', function (e) { if (e.target.name === 'tipo') syncTipo(); });
+  function setTipo(t) { var r = form.querySelector('input[name="tipo"][value="' + t + '"]'); if (r) { r.checked = true; syncTipo(); } }
+
+  /** Preenche o formulário a partir de um flash (?flash=F01 vindo de outra página). */
   function prefillFlash(id, scroll) {
-    var f = flashes[id] || (DATA.flashes || []).filter(function (x) { return x.id === id; })[0];
+    var f = (DATA.flashes || []).filter(function (x) { return x.id === id; })[0];
     if (!f) return;
-    fAssunto.value = 'tatuagem';
+    setTipo('tatuagem');
     fFlash.value = f.id;
     var line = 'Tenho interesse no flash ' + f.id + ' (' + f.nome + ').';
     if (fMsg.value.indexOf(f.id) === -1) fMsg.value = fMsg.value.trim() ? line + '\n' + fMsg.value : line;
@@ -693,26 +697,20 @@
   (function fromURL() {
     var q = new URLSearchParams(window.location.search);
     if (q.get('flash')) prefillFlash(q.get('flash'), false);
-    else if (ASSUNTO[q.get('assunto')]) fAssunto.value = q.get('assunto');
+    else if (TIPO[q.get('tipo') || q.get('assunto')]) setTipo(q.get('tipo') || q.get('assunto'));
   })();
 
   var RULES = {
     nome: function (v) { return v ? '' : 'Informe seu nome.'; },
-    contato: function (v) {
-      if (!v) return 'Informe um e-mail ou WhatsApp.';
-      var mail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), phone = v.replace(/\D/g, '').length >= 10;
-      return mail || phone ? '' : 'Use um e-mail válido ou um telefone com DDD.';
-    },
-    assunto: function (v) { return v ? '' : 'Escolha um assunto.'; },
-    mensagem: function (v) { return v ? '' : 'Escreva uma mensagem.'; }
+    email: function (v) { return !v ? 'Informe seu e-mail.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Confira o e-mail.'; },
+    mensagem: function (v) { return v ? '' : 'Conte um pouco da sua ideia.'; }
   };
   function validate(name) {
     var input = form.elements[name], msg = RULES[name](input.value.trim());
     var field = input.closest('.field');
     field.classList.toggle('has-error', !!msg);
     input.setAttribute('aria-invalid', String(!!msg));
-    var err = $('#e-' + name);
-    err.textContent = msg;
+    $('#e-' + name).textContent = msg;
     if (msg) input.setAttribute('aria-describedby', 'e-' + name); else input.removeAttribute('aria-describedby');
     return !msg;
   }
@@ -721,9 +719,13 @@
     form.elements[n].addEventListener('input', function () { if (this.closest('.field').classList.contains('has-error')) validate(n); });
   });
 
+  var status = $('#form-status'), btn = $('#contact-submit');
+  function falha() {
+    status.className = 'form-status err';
+    status.innerHTML = 'Não foi possível enviar agora. Tente de novo ou escreva direto para <a href="mailto:' + esc(CFG.email) + '">' + esc(CFG.email) + '</a>.';
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var status = $('#form-status');
     var bad = Object.keys(RULES).filter(function (n) { return !validate(n); });
     if (bad.length) {
       status.className = 'form-status err';
@@ -733,22 +735,27 @@
     }
     var d = {};
     new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
-    var assunto = ASSUNTO[d.assunto] + (d.flash ? ' · Flash ' + d.flash : '');
-    var texto = 'Olá, Marco! Sou ' + d.nome + '.\n\nAssunto: ' + assunto + '\n\n' + d.mensagem + '\n\nContato: ' + d.contato;
-    // O site não envia sozinho: abre o WhatsApp ou o e-mail com tudo preenchido.
-    // A mensagem só chega quando a pessoa confirma o envio no aplicativo, e o aviso diz isso.
-    if (via === 'whatsapp') {
-      // Sem 'noopener' no terceiro argumento: com ele, window.open sempre devolve null
-      // e a página atual também seria trocada. O opener é cortado logo em seguida.
-      var w = window.open(waLink(texto), '_blank');
-      if (w) w.opener = null; else window.location.href = waLink(texto);
-    } else {
-      window.location.href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent('[Site] ' + assunto) + '&body=' + encodeURIComponent(texto);
-    }
-    status.className = 'form-status ok';
-    status.textContent = via === 'whatsapp'
-      ? 'Abrimos o WhatsApp com sua mensagem. Para concluir, toque em enviar por lá.'
-      : 'Abrimos seu e-mail com a mensagem pronta. Para concluir, envie por lá. Se nada abriu, escreva para ' + CFG.email + '.';
+    if (d._honey) return; // robô: não envia
+    var tipo = TIPO[d.tipo] || '';
+    // O que chega no e-mail (só os campos preenchidos). "email" vira o endereço de resposta.
+    var corpo = {
+      _subject: 'Site · ' + (tipo || 'Contato') + (d.flash ? ' · Flash ' + d.flash : '') + ' · ' + d.nome,
+      _template: 'table', _captcha: 'false',
+      'Nome': d.nome, email: d.email, 'Sobre': tipo, 'Flash': d.flash,
+      'Onde no corpo': tipo === 'Tatuagem' ? d.local : '', 'Tamanho': tipo === 'Tatuagem' ? d.tamanho : '',
+      'Cidade': d.cidade, 'WhatsApp': d.whatsapp, 'Mensagem': d.mensagem
+    };
+    Object.keys(corpo).forEach(function (k) { if (!corpo[k]) delete corpo[k]; });
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    status.className = 'form-status'; status.textContent = '';
+    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(destino), {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(corpo)
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (String(res.success) !== 'true') throw new Error(res.message || 'erro');
+      status.className = 'form-status ok';
+      status.textContent = 'Mensagem enviada! Vou responder no e-mail que você deixou.';
+      form.reset(); syncTipo();
+    }).catch(falha).then(function () { btn.disabled = false; btn.textContent = 'Enviar mensagem'; });
   });
   }
 

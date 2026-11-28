@@ -125,43 +125,61 @@
 
     <div class="ornament-band ornament-band--terung" aria-hidden="true"><div class="ornament-track"></div></div>
 
-    <!-- [05] CONTATO -->
+    <!-- [05] CONTATO: a mensagem vai direto para o e-mail (formsubmit.co; ver "formulario" em data.js) -->
     <section class="contact seigaiha" id="contato" aria-labelledby="contato-title">
       <div class="contact-grid">
         <div>
           <h2 class="section-title" id="contato-title"><span class="kern-c">C</span>ontato</h2>
-          <p class="section-lead">Entre em contato para sessões de tatuagem, cerâmicas sob encomenda ou outros projetos.</p>
+          <p class="section-lead">Orçamento de tatuagem, freela de design ou ilustração, ou qualquer outra ideia: me escreva por aqui.</p>
         </div>
         <form class="contact-form" id="contact-form" novalidate>
+          <!-- campo invisível contra robôs (pessoas não veem nem preenchem) -->
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="field">
             <label for="f-nome">Nome</label>
             <input id="f-nome" name="nome" type="text" required autocomplete="name" />
             <span class="field-error" id="e-nome"></span>
           </div>
           <div class="field">
-            <label for="f-contato">E-mail ou WhatsApp</label>
-            <input id="f-contato" name="contato" type="text" required autocomplete="email" />
-            <span class="field-error" id="e-contato"></span>
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email" inputmode="email" />
+            <span class="field-error" id="e-email"></span>
+          </div>
+          <fieldset class="field field--full chips">
+            <legend>Sobre o que é <span class="opt">opcional</span></legend>
+            <div class="chip-row">
+              <label class="chip"><input type="radio" name="tipo" value="tatuagem" /><span>Tatuagem</span></label>
+              <label class="chip"><input type="radio" name="tipo" value="design" /><span>Design</span></label>
+              <label class="chip"><input type="radio" name="tipo" value="ilustracao" /><span>Ilustração</span></label>
+              <label class="chip"><input type="radio" name="tipo" value="outro" /><span>Outro</span></label>
+            </div>
+          </fieldset>
+          <!-- só aparece quando escolhe Tatuagem -->
+          <div class="field" data-so-tattoo hidden>
+            <label for="f-local">Onde no corpo <span class="opt">opcional</span></label>
+            <input id="f-local" name="local" type="text" placeholder="Ex.: antebraço" />
+          </div>
+          <div class="field" data-so-tattoo hidden>
+            <label for="f-tamanho">Tamanho aproximado <span class="opt">opcional</span></label>
+            <input id="f-tamanho" name="tamanho" type="text" placeholder="Ex.: 10 cm" />
+          </div>
+          <div class="field">
+            <label for="f-cidade">Sua cidade <span class="opt">opcional</span></label>
+            <input id="f-cidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Goiânia, GO" />
+          </div>
+          <div class="field">
+            <label for="f-whats">WhatsApp <span class="opt">opcional</span></label>
+            <input id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(DDD) número" />
           </div>
           <div class="field field--full">
-            <label for="f-assunto">Assunto</label>
-            <select id="f-assunto" name="assunto" required>
-              <option value="">Selecione</option>
-              <option value="tatuagem">Sessão de tatuagem</option>
-              <option value="ceramica">Cerâmica sob encomenda</option>
-              <option value="outro">Outro assunto</option>
-            </select>
-            <span class="field-error" id="e-assunto"></span>
-          </div>
-          <div class="field field--full">
-            <label for="f-mensagem">Mensagem</label>
-            <textarea id="f-mensagem" name="mensagem" rows="3" required></textarea>
+            <label for="f-mensagem">Conte sua ideia</label>
+            <textarea id="f-mensagem" name="mensagem" rows="4" required></textarea>
             <span class="field-error" id="e-mensagem"></span>
           </div>
           <input type="hidden" name="flash" id="f-flash" />
           <div class="field field--full form-actions">
             <button type="submit" class="btn btn--primary" id="contact-submit">Enviar mensagem</button>
-            <p class="form-hint" id="contact-hint"></p>
+            <p class="form-hint" id="contact-hint">Chega direto no meu e-mail. Respondo pelo e-mail ou pelo WhatsApp que você deixar.</p>
           </div>
           <p class="form-status field--full" id="form-status" role="status" aria-live="polite"></p>
         </form>

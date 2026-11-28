@@ -1,6 +1,6 @@
 # Portf-lio — Marco Surreal (`@marcosurreal`)
 
-Site-portfólio de tatuagem, design gráfico e cerâmica. HTML, CSS e JavaScript puros, sem build.
+Site-portfólio de tatuagem, design gráfico, ilustração e cerâmica. HTML, CSS e JavaScript puros, sem build.
 
 ## Documentos
 
@@ -45,6 +45,7 @@ Tudo fica em `assets/js/data.js`:
 - **`produtos`:** loja. Todos aparecem em `loja/`. `destaque: true` coloca o produto na amostra da página inicial (os 3 primeiros; no celular, 2 por vez, deslizando para o lado). Os botões de categoria da loja são criados a partir das categorias presentes. `preco: null` mostra "Preço a definir" e esconde o botão de compra. `demo: true` mostra o selo DEMO.
 - **`trabalhos`:** portfólio. Todos aparecem em `trabalhos/`; os 3 primeiros com `destaque: true` vão para a página inicial. `produtoId` liga um trabalho a um produto da loja, como uma cerâmica à venda.
 - **`flashes`:** `estado` pode ser `disponivel`, `reservado` ou `tatuado`. "Tenho interesse" preenche o contato. A seção não tem título (o nome FLASH BOOK já está na capa): só a explicação, tudo centrado no eixo do livro, sem moldura, com a textura de escamas do site aparecendo atrás. Não há botão "Ver todos os flashes", o espaço acima e abaixo do livro é menor e o livro é um pouco maior (página de até 470px). Na página inicial os flashes aparecem num **flash book** (protótipo): um livro com capa, páginas que viram em 3D (2 flashes por página no computador, 1 no celular) e contracapa. Para passar: clicar na página da direita (avança) ou da esquerda (volta), setas abaixo do livro, setas do teclado ou arrastar no celular.
+- **Contato:** formulário geral (tatuagem, design, ilustração ou outro). Obrigatórios: nome, e-mail e mensagem. Opcionais: tipo de pedido, cidade e WhatsApp. "Onde no corpo" e "Tamanho" só aparecem quando "Tatuagem" é escolhido. `?tipo=tatuagem` e `?flash=` preenchem o formulário. O envio vai direto para o e-mail pelo [FormSubmit](https://formsubmit.co) (gratuito). Na primeira mensagem o FormSubmit manda um e-mail de ativação para `config.email`: é preciso clicar nele. Depois da ativação ele manda um código; coloque em `config.formulario` para o endereço não aparecer no código do site. Se o envio falhar, o site oferece abrir o e-mail.
 - **Fotos:** coloque em `assets/img/` e preencha `imagem` (ou `imagens`).
 - **Faixas ornamentais:** `assets/img/ornamento-*.svg`, geradas por `node tools/gerar-ornamentos.js`.
 
