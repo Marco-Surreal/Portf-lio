@@ -1,0 +1,137 @@
+{
+  "produtos": [
+    {
+      "id": "p-vaso-olho-do-sol",
+      "nome": "Vaso Totem \"Olho do Sol\"",
+      "categoria": "ceramica",
+      "preco": 540,
+      "estoque": 1,
+      "disponibilidade": "disponivel",
+      "edicao": "Peça única",
+      "destaque": true,
+      "demo": true,
+      "imagens": [],
+      "descricao": "[A PREENCHER: descrição da peça]",
+      "detalhes": [
+        {
+          "campo": "Material",
+          "valor": "[grés]"
+        },
+        {
+          "campo": "Acabamento",
+          "valor": "[esmalte]"
+        },
+        {
+          "campo": "Dimensões",
+          "valor": "[cm]"
+        }
+      ]
+    },
+    {
+      "id": "p-serigrafia-01",
+      "nome": "[Serigrafia — título] (A2)",
+      "categoria": "print",
+      "preco": 260,
+      "estoque": 30,
+      "disponibilidade": "disponivel",
+      "edicao": "[Tiragem de 30]",
+      "destaque": true,
+      "demo": true,
+      "imagens": [],
+      "descricao": "[A PREENCHER]",
+      "detalhes": [
+        {
+          "campo": "Técnica",
+          "valor": "[serigrafia]"
+        },
+        {
+          "campo": "Papel",
+          "valor": "[—]"
+        },
+        {
+          "campo": "Formato",
+          "valor": "A2"
+        }
+      ]
+    },
+    {
+      "id": "p-print-01",
+      "nome": "[Print — título] (A3)",
+      "categoria": "print",
+      "preco": 190,
+      "estoque": 10,
+      "disponibilidade": "disponivel",
+      "edicao": "",
+      "destaque": true,
+      "demo": true,
+      "imagens": [],
+      "descricao": "[A PREENCHER]",
+      "detalhes": [
+        {
+          "campo": "Papel",
+          "valor": "[—]"
+        },
+        {
+          "campo": "Formato",
+          "valor": "A3"
+        }
+      ]
+    },
+    {
+      "id": "p-camiseta-01",
+      "nome": "[Camiseta — estampa]",
+      "categoria": "camiseta",
+      "preco": null,
+      "estoque": 10,
+      "disponibilidade": "disponivel",
+      "edicao": "",
+      "destaque": true,
+      "demo": true,
+      "imagens": [],
+      "descricao": "[A PREENCHER]",
+      "detalhes": [
+        {
+          "campo": "Tamanhos",
+          "valor": "[—]"
+        },
+        {
+          "campo": "Tecido",
+          "valor": "[—]"
+        }
+      ]
+    },
+    {
+      "id": "p-adesivo-01",
+      "nome": "[Adesivo — nome]",
+      "categoria": "adesivo",
+      "preco": null,
+      "estoque": 50,
+      "disponibilidade": "disponivel",
+      "edicao": "",
+      "destaque": true,
+      "demo": true,
+      "imagens": [],
+      "descricao": "[A PREENCHER]",
+      "detalhes": [
+        {
+          "campo": "Tamanho",
+          "valor": "[cm]"
+        }
+      ]
+    },
+    {
+      "id": "p-produto-06",
+      "nome": "[Produto — nome]",
+      "categoria": "camiseta",
+      "preco": null,
+      "estoque": 10,
+      "disponibilidade": "disponivel",
+      "edicao": "",
+      "destaque": true,
+      "demo": true,
+      "imagens": [],
+      "descricao": "[A PREENCHER]",
+      "detalhes": []
+    }
+  ]
+}

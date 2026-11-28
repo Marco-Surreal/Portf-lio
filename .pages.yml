@@ -1,0 +1,144 @@
+# Painel do site: Pages CMS (https://app.pagescms.org). Documentação: https://pagescms.org/docs
+# Cada campo dos arquivos conteudo/*.json precisa estar listado aqui: o Pages CMS apaga, ao salvar,
+# os campos que não conhece. Se acrescentar um campo no site, acrescente aqui também.
+
+media:
+  input: assets/img/fotos
+  output: assets/img/fotos
+
+content:
+  # ------------------------------------------------------------ textos e contatos
+  - name: textos
+    label: Textos e contatos
+    type: file
+    path: conteudo/textos-e-contatos.json
+    format: json
+    fields:
+      - { name: nome, label: Nome, type: string, required: true }
+      - { name: apresentacao, label: "Apresentação (primeiro parágrafo, maior)", type: text }
+      - { name: bio, label: Bio (parágrafos menores), type: text, list: true, description: "Um parágrafo por item. Em telas baixas só o primeiro aparece." }
+      - { name: email, label: E-mail, type: string, description: "As mensagens do formulário de contato chegam aqui." }
+      - { name: formulario, label: Código do FormSubmit, type: string, description: "Opcional. Depois de ativar o FormSubmit, cole aqui o código que ele mandou por e-mail. Assim o e-mail não aparece no código do site." }
+      - { name: whatsapp, label: WhatsApp, type: string, description: "Só números, com 55 e DDD. Ex.: 5562982869136. Vazio esconde o link." }
+      - { name: instagram, label: Instagram (link), type: string, description: "Link completo. Vazio esconde." }
+      - { name: behance, label: Behance (link), type: string }
+      - { name: spotify, label: Spotify (link), type: string }
+      - { name: pinterest, label: Pinterest (link), type: string }
+
+  # ------------------------------------------------------------ produtos
+  - name: produtos
+    label: Loja (produtos)
+    type: file
+    path: conteudo/produtos.json
+    format: json
+    fields:
+      - name: produtos
+        label: Produtos
+        type: object
+        description: "A ordem aqui é a ordem na loja. Arraste para mudar."
+        list:
+          collapsible: { collapsed: true, summary: "{nome}" }
+        fields:
+          - { name: nome, label: Nome, type: string, required: true }
+          - name: categoria
+            label: Categoria
+            type: select
+            default: camiseta
+            options:
+              values:
+                - { name: camiseta, label: Camiseta }
+                - { name: print, label: Print }
+                - { name: adesivo, label: Adesivo }
+                - { name: ceramica, label: Cerâmica }
+                - { name: objeto, label: Objeto }
+          - { name: imagens, label: Fotos, type: image, list: true, description: "A primeira foto é a capa." }
+          - { name: preco, label: Preço (R$), type: number, description: "Só o número, ex.: 190. Vazio mostra \"Preço a definir\" e esconde o botão de compra." }
+          - { name: estoque, label: Estoque, type: number, default: 1, description: "Quantas dá para pôr na sacola. Peça única = 1." }
+          - name: disponibilidade
+            label: Disponibilidade
+            type: select
+            default: disponivel
+            options:
+              values:
+                - { name: disponivel, label: Disponível }
+                - { name: esgotado, label: Esgotado }
+                - { name: sob-encomenda, label: Sob encomenda }
+          - { name: edicao, label: Edição, type: string, description: "Opcional. Ex.: Peça única, Tiragem de 30." }
+          - { name: descricao, label: Descrição, type: text }
+          - name: detalhes
+            label: Detalhes
+            type: object
+            description: "Ex.: Material / grés, Tamanho / 30 cm."
+            list: true
+            fields:
+              - { name: campo, label: Campo, type: string }
+              - { name: valor, label: Valor, type: string }
+          - { name: destaque, label: Mostrar na página inicial, type: boolean, default: true }
+          - { name: demo, label: Exemplo (mostra o selo DEMO), type: boolean, default: false, description: "Desmarque quando o produto for real." }
+          - { name: id, label: Código (não mexa), type: string, description: "Usado no endereço da página do produto. Deixe vazio num produto novo: o site cria sozinho." }
+
+  # ------------------------------------------------------------ trabalhos
+  - name: trabalhos
+    label: Trabalhos
+    type: file
+    path: conteudo/trabalhos.json
+    format: json
+    fields:
+      - name: trabalhos
+        label: Trabalhos
+        type: object
+        description: "A ordem aqui é a ordem no site. Arraste para mudar."
+        list:
+          collapsible: { collapsed: true, summary: "{titulo}" }
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - name: categoria
+            label: Categoria
+            type: select
+            default: tatuagem
+            options:
+              values:
+                - { name: tatuagem, label: Tatuagem }
+                - { name: design, label: Design }
+                - { name: ceramica, label: Cerâmica }
+          - { name: imagem, label: Foto, type: image }
+          - { name: ano, label: Ano, type: string }
+          - { name: descricao, label: Descrição, type: text }
+          - name: ficha
+            label: Ficha
+            type: object
+            description: "Ex.: Cliente / Banda X, Formato / Cartaz A2."
+            list: true
+            fields:
+              - { name: campo, label: Campo, type: string }
+              - { name: valor, label: Valor, type: string }
+          - { name: destaque, label: Mostrar na página inicial, type: boolean, default: true, description: "Só os 3 primeiros marcados aparecem na inicial." }
+          - { name: produtoId, label: Código do produto à venda, type: string, description: "Opcional. Se a peça está na loja, cole o código do produto." }
+          - { name: id, label: Código (não mexa), type: string, description: "Deixe vazio num trabalho novo." }
+
+  # ------------------------------------------------------------ flashes
+  - name: flashes
+    label: Flashes
+    type: file
+    path: conteudo/flashes.json
+    format: json
+    fields:
+      - name: flashes
+        label: Flashes
+        type: object
+        description: "A ordem aqui é a ordem no flash book. Arraste para mudar."
+        list:
+          collapsible: { collapsed: true, summary: "{id} {nome}" }
+        fields:
+          - { name: nome, label: Nome, type: string, required: true }
+          - { name: imagem, label: Desenho, type: image }
+          - name: estado
+            label: Estado
+            type: select
+            default: disponivel
+            options:
+              values:
+                - { name: disponivel, label: Disponível }
+                - { name: reservado, label: Reservado }
+                - { name: tatuado, label: Tatuado }
+          - { name: id, label: Código, type: string, description: "Ex.: F13. Deixe vazio e o site numera sozinho." }

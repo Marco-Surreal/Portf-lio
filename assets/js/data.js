@@ -1,124 +1,99 @@
 /*
- * CONTEÚDO EDITÁVEL DO SITE — fonte única de dados
+ * CARREGA O CONTEÚDO DO SITE
  * ------------------------------------------------------------
- * Edite aqui textos, contatos, produtos, trabalhos e flashes. Não é preciso mexer no HTML.
+ * O conteúdo NÃO fica mais aqui. Ele fica em conteudo/*.json:
+ *   textos-e-contatos.json  apresentação, bio, e-mail, WhatsApp, redes
+ *   produtos.json           loja
+ *   trabalhos.json          portfólio
+ *   flashes.json            flash book
+ * Esses arquivos são editados pelo painel Pages CMS (app.pagescms.org), configurado em .pages.yml.
  *
- * imagem / imagens: caminho da foto (ex.: "assets/img/vaso-olho-do-sol.jpg").
- *                   Deixe "" (ou []) para mostrar o placeholder hachurado.
- * destaque: true  → aparece na página inicial.
- * demo: true      → dado de demonstração; mostra o selo "DEMO". Remova quando a informação for real.
+ * Este arquivo busca os 4 arquivos, arruma o que vem do painel (campos vazios, ids, listas)
+ * e entrega o resultado em window.SITE_DADOS (uma Promise), que o main.js espera.
+ *
+ * Campos:
+ * - imagem / imagens: caminho da foto (ex.: "assets/img/fotos/vaso.jpg"). Vazio mostra o placeholder hachurado.
+ * - destaque: true  → aparece na página inicial.
+ * - demo: true      → dado de demonstração; mostra o selo "DEMO".
+ * - produtos: categoria "camiseta" | "print" | "adesivo" | "ceramica" | "objeto";
+ *   preco vazio = "Preço a definir" (sem botão de compra); estoque = máximo na sacola;
+ *   disponibilidade "disponivel" | "esgotado" | "sob-encomenda".
+ * - trabalhos: categoria "tatuagem" | "design" | "ceramica"; produtoId liga o trabalho a um produto.
+ * - flashes: estado "disponivel" | "reservado" | "tatuado".
  */
-window.SITE_DATA = {
-  /* ---------- Contato e redes ---------- */
-  config: {
-    nome: 'Marco Surreal',
-    // Apresentação da abertura (texto provisório, resumido da bio do Marco; ele vai reescrever)
-    apresentacao: 'Tatuador, designer e artista multidisciplinar. Com base na tatuagem tradicional e forte influência da psicodelia dos anos 60, do surrealismo e da op art, trabalha com cores vibrantes, distorções visuais e a mistura entre referências clássicas e contemporâneas.',
-    // Parágrafos seguintes da bio na abertura (TEXTO DE PROTÓTIPO, só para testar a diagramação; trocar pela bio final)
-    bio: [
-      'No estúdio, cada projeto começa no desenho. Pode ser um flash pronto, uma peça criada a partir da ideia de quem chega, um estudo que vira cerâmica ou uma identidade visual. O mesmo traço passa da pele para o papel e para a peça.',
-      'Neste site estão a loja, uma seleção de trabalhos, o flash book com os desenhos disponíveis e o contato para agendar uma sessão ou encomendar um projeto.'
-    ],
-    email: 'omarcosurreal@gmail.com',
-    // Formulário de contato: as mensagens chegam neste e-mail pelo formsubmit.co.
-    // Na primeira mensagem o FormSubmit manda um e-mail de ativação para esse endereço (é só confirmar).
-    // Depois ele manda um código (ex.: 'a1b2c3...'); colocando o código aqui, o e-mail some do código do site.
-    formulario: '',
-    // WhatsApp só com números, com DDI e DDD. Ex.: '5511999998888'.
-    // Se ficar vazio, o formulário envia por e-mail e o link de WhatsApp fica oculto.
-    whatsapp: '5562982869136',
-    instagram: 'https://www.instagram.com/marcosurreal/',
-    behance: 'https://www.behance.net/marcomachado3',
-    spotify: 'https://open.spotify.com/user/tonikow',
-    pinterest: 'https://br.pinterest.com/marcosurreal/'
-  },
+(function () {
+  'use strict';
+  var RAIZ = document.body.getAttribute('data-raiz') || '';
+  var ARQUIVOS = ['textos-e-contatos', 'produtos', 'trabalhos', 'flashes'];
 
-  /* ---------- Produtos (loja) ----------
-   * categoria: "camiseta" | "print" | "adesivo" | "ceramica" | "objeto"
-   * preco: número em reais, ou null para "Preço a definir" (sem botão de compra)
-   * estoque: quantidade máxima na sacola (peça única = 1)
-   * disponibilidade: "disponivel" | "esgotado" | "sob-encomenda"
-   * edicao: texto curto opcional (ex.: "Peça única", "Tiragem de 30")
-   * detalhes: pares "Campo": "Valor" (materiais, dimensões, acabamento...) */
-  produtos: [
-    {
-      id: 'p-vaso-olho-do-sol', nome: 'Vaso Totem "Olho do Sol"', categoria: 'ceramica',
-      preco: 540, estoque: 1, disponibilidade: 'disponivel', edicao: 'Peça única',
-      destaque: true, demo: true, imagens: [],
-      descricao: '[A PREENCHER: descrição da peça]',
-      detalhes: { 'Material': '[grés]', 'Acabamento': '[esmalte]', 'Dimensões': '[cm]' }
-    },
-    {
-      id: 'p-serigrafia-01', nome: '[Serigrafia — título] (A2)', categoria: 'print',
-      preco: 260, estoque: 30, disponibilidade: 'disponivel', edicao: '[Tiragem de 30]',
-      destaque: true, demo: true, imagens: [],
-      descricao: '[A PREENCHER]',
-      detalhes: { 'Técnica': '[serigrafia]', 'Papel': '[—]', 'Formato': 'A2' }
-    },
-    {
-      id: 'p-print-01', nome: '[Print — título] (A3)', categoria: 'print',
-      preco: 190, estoque: 10, disponibilidade: 'disponivel', edicao: '',
-      destaque: true, demo: true, imagens: [],
-      descricao: '[A PREENCHER]',
-      detalhes: { 'Papel': '[—]', 'Formato': 'A3' }
-    },
-    {
-      id: 'p-camiseta-01', nome: '[Camiseta — estampa]', categoria: 'camiseta',
-      preco: null, estoque: 10, disponibilidade: 'disponivel', edicao: '',
-      destaque: true, demo: true, imagens: [],
-      descricao: '[A PREENCHER]',
-      detalhes: { 'Tamanhos': '[—]', 'Tecido': '[—]' }
-    },
-    {
-      id: 'p-adesivo-01', nome: '[Adesivo — nome]', categoria: 'adesivo',
-      preco: null, estoque: 50, disponibilidade: 'disponivel', edicao: '',
-      destaque: true, demo: true, imagens: [],
-      descricao: '[A PREENCHER]',
-      detalhes: { 'Tamanho': '[cm]' }
-    },
-    {
-      // Espaço reservado para completar a grade de 6 da vitrine; troque por um produto real
-      id: 'p-produto-06', nome: '[Produto — nome]', categoria: 'camiseta',
-      preco: null, estoque: 10, disponibilidade: 'disponivel', edicao: '',
-      destaque: true, demo: true, imagens: [],
-      descricao: '[A PREENCHER]',
-      detalhes: {}
-    }
-  ],
+  function buscar(nome) {
+    // no-cache: o navegador confere se o arquivo mudou, para a edição do painel aparecer logo
+    return fetch(RAIZ + 'conteudo/' + nome + '.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(nome + ': ' + r.status); return r.json(); })
+      .catch(function (e) { console.error('Conteúdo não carregou:', e); return {}; });
+  }
 
-  /* ---------- Trabalhos (portfólio) ----------
-   * categoria: "tatuagem" | "design" | "ceramica"
-   * produtoId: opcional. Liga o trabalho a um produto da loja (preço e estoque ficam só no produto). */
-  trabalhos: [
-    { id: 't01', titulo: '[Título do trabalho]', categoria: 'tatuagem', ano: '', imagem: '', destaque: true,
-      descricao: '[A PREENCHER]', ficha: { 'Área': '[—]' } },
-    { id: 't02', titulo: '[Título do trabalho]', categoria: 'tatuagem', ano: '', imagem: '', destaque: true,
-      descricao: '[A PREENCHER]', ficha: {} },
-    { id: 't03', titulo: '[Cartaz / Capa]', categoria: 'design', ano: '', imagem: '', destaque: true,
-      descricao: '[A PREENCHER]', ficha: { 'Formato': '[—]', 'Cliente': '[—]' } },
-    { id: 't04', titulo: '[Identidade visual]', categoria: 'design', ano: '', imagem: '', destaque: true,
-      descricao: '[A PREENCHER]', ficha: {} },
-    { id: 't05', titulo: 'Vaso Totem "Olho do Sol"', categoria: 'ceramica', ano: '', imagem: '', destaque: true,
-      descricao: '[A PREENCHER]', ficha: {}, produtoId: 'p-vaso-olho-do-sol' },
-    { id: 't06', titulo: '[Título do trabalho]', categoria: 'ceramica', ano: '', imagem: '', destaque: true,
-      descricao: '[A PREENCHER]', ficha: {} }
-  ],
+  function texto(v) { return v == null ? '' : String(v).trim(); }
+  function numeroOuNulo(v) { return v === '' || v == null || isNaN(Number(v)) ? null : Number(v); }
+  function lista(v) { return Array.isArray(v) ? v : (v ? [v] : []); }
+  /** Foto salva pelo painel. "/assets/..." vira "assets/..." porque o site fica em /Portf-lio/, não na raiz do domínio. */
+  function foto(v) { return texto(v).replace(/^\/(?=assets\/)/, ''); }
+  /** [{campo, valor}] do painel → { campo: valor } que o site usa. Linhas vazias saem. */
+  function pares(v) {
+    if (!Array.isArray(v)) return v || {};
+    var o = {};
+    v.forEach(function (p) { if (p && texto(p.campo)) o[texto(p.campo)] = texto(p.valor); });
+    return o;
+  }
+  /** Gera um id a partir do nome quando o painel deixou o campo vazio (ex.: "Vaso Azul" → "vaso-azul"). */
+  function slug(s) {
+    return texto(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function idsUnicos(itens, prefixo, base) {
+    var usados = {};
+    itens.forEach(function (it, i) {
+      var id = texto(it.id) || slug(base(it)) || (prefixo + (i + 1));
+      var final = id, n = 2;
+      while (usados[final]) final = id + '-' + n++;
+      usados[final] = true;
+      it.id = final;
+    });
+    return itens;
+  }
 
-  /* ---------- Flashes (desenhos para tatuagem) ----------
-   * estado: "disponivel" | "reservado" | "tatuado"
-   * tamanho, preco e exclusivo são opcionais. Não são vendidos pela sacola. */
-  flashes: [
-    { id: 'F01', nome: '[Nome do flash]', estado: 'disponivel', tamanho: '', preco: null, exclusivo: false, imagem: '', destaque: true, demo: true },
-    { id: 'F02', nome: '[Nome do flash]', estado: 'disponivel', tamanho: '', preco: null, exclusivo: false, imagem: '', destaque: true, demo: true },
-    { id: 'F03', nome: '[Nome do flash]', estado: 'reservado', tamanho: '', preco: null, exclusivo: false, imagem: '', destaque: true, demo: true },
-    { id: 'F04', nome: '[Nome do flash]', estado: 'tatuado', tamanho: '', preco: null, exclusivo: false, imagem: '', destaque: true, demo: true },
-    { id: 'F05', nome: '[Nome do flash]', estado: 'disponivel', tamanho: '', preco: null, exclusivo: false, imagem: '', destaque: true, demo: true },
-    { id: 'F06', nome: '[Nome do flash]', estado: 'disponivel', tamanho: '', preco: null, exclusivo: false, imagem: '', destaque: true, demo: true },
-    { id: 'F07', nome: '[Nome do flash]', estado: 'disponivel', tamanho: '', preco: null, exclusivo: false, imagem: '', destaque: true, demo: true },
-    { id: 'F08', nome: '[Nome do flash]', estado: 'disponivel', tamanho: '', preco: null, exclusivo: false, imagem: '', destaque: true, demo: true },
-    { id: 'F09', nome: '[Nome do flash]', estado: 'disponivel', tamanho: '', preco: null, exclusivo: false, imagem: '', destaque: true, demo: true },
-    { id: 'F10', nome: '[Nome do flash]', estado: 'disponivel', tamanho: '', preco: null, exclusivo: false, imagem: '', destaque: true, demo: true },
-    { id: 'F11', nome: '[Nome do flash]', estado: 'disponivel', tamanho: '', preco: null, exclusivo: false, imagem: '', destaque: true, demo: true },
-    { id: 'F12', nome: '[Nome do flash]', estado: 'disponivel', tamanho: '', preco: null, exclusivo: false, imagem: '', destaque: true, demo: true }
-  ]
-};
+  window.SITE_DADOS = Promise.all(ARQUIVOS.map(buscar)).then(function (r) {
+    var config = r[0] || {};
+    config.bio = lista(config.bio).map(texto).filter(Boolean);
+
+    var produtos = lista(r[1].produtos).filter(Boolean).map(function (p) {
+      p.preco = numeroOuNulo(p.preco);
+      var est = numeroOuNulo(p.estoque);
+      p.estoque = est == null ? 1 : est;
+      p.disponibilidade = p.disponibilidade || 'disponivel';
+      p.imagens = lista(p.imagens).map(foto).filter(Boolean);
+      p.detalhes = pares(p.detalhes);
+      return p;
+    });
+    idsUnicos(produtos, 'p', function (p) { return p.nome; });
+
+    var trabalhos = lista(r[2].trabalhos).filter(Boolean).map(function (t) {
+      t.ficha = pares(t.ficha);
+      t.imagem = foto(t.imagem);
+      if (!texto(t.produtoId)) delete t.produtoId;
+      return t;
+    });
+    idsUnicos(trabalhos, 't', function () { return ''; });
+
+    var flashes = lista(r[3].flashes).filter(Boolean).map(function (f) {
+      f.estado = f.estado || 'disponivel';
+      f.imagem = foto(f.imagem);
+      return f;
+    });
+    // flashes sem código ganham F01, F02... pela ordem
+    flashes.forEach(function (f, i) { if (!texto(f.id)) f.id = 'F' + (i < 9 ? '0' : '') + (i + 1); });
+    idsUnicos(flashes, 'F', function () { return ''; });
+
+    return { config: config, produtos: produtos, trabalhos: trabalhos, flashes: flashes };
+  });
+})();
