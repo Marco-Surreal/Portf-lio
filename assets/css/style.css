@@ -707,8 +707,51 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: 4px 4px 0
 .filter { font-size: 0.8rem; }
 .portfolio .filter, .portfolio .btn, .contact .btn { font-weight: 400; font-size: 0.9rem; letter-spacing: 0.06em; }
 
+/* ---------- Páginas (inicial como vitrine + loja/, trabalhos/, flashes/, produto/) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* primeira seção das páginas internas: desce o conteúdo para baixo da barra fixa */
+.page-first { padding-top: calc(var(--nav-h) + 3.5rem); }
+/* "Ver tudo" no fim das amostras da página inicial */
+.section-more { display: flex; justify-content: flex-end; margin-top: 2.25rem; }
+.section-more--center { justify-content: center; }
+.shop > .section-more .btn--primary { background: var(--accent-vermilion); color: #ECE8D4; border-color: #ECE8D4; }
+/* amostra da loja na inicial: uma linha só (no celular desliza para o lado) */
+.vitrine--linha { grid-template-rows: auto; }
+/* página da loja: 3 colunas, como os Trabalhos (2 no tablet e no celular) */
+.shop-grid:not(.vitrine) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+a.product-media { display: block; color: inherit; }
+.product-link { color: inherit; text-decoration: none; }
+.product-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+/* amostra do flash book: páginas soltas no mesmo papel do livro */
+.flash-teaser { --pw: min(22vw, 260px); display: grid; grid-template-columns: repeat(4, var(--pw)); justify-content: center; gap: 1.5rem; margin-top: 2.5rem; }
+.flash-card { position: relative; display: block; aspect-ratio: 3 / 4; background: #ECE8D4; color: #121110; border-radius: 4px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); text-decoration: none; transition: transform 0.25s; }
+.flash-card { --ink-sumi: #121110; --border: 1.5px solid #121110; --bg-cotton: #ECE8D4; }
+.flash-card:hover { transform: translateY(-6px); }
+/* página do produto */
+.product-page > .pp { max-width: var(--grid-max); margin: 0 auto; --ink-sumi: #ECE8D4; --border: 1.5px solid #ECE8D4; color: #ECE8D4; }
+.pp-back .arw { width: 1rem; height: auto; vertical-align: -0.1em; margin-right: 0.5em; }
+.pp-back { display: inline-block; margin-bottom: 2rem; color: inherit; text-decoration: none; }
+.pp-back:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.pp-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.pp-main { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
+.pp-main img, .pp-main .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pp-thumbs { display: flex; gap: 0.6rem; margin-top: 0.75rem; }
+.pp-thumb { position: relative; width: 4.5rem; aspect-ratio: 1 / 1; padding: 0; border: var(--border); background: none; overflow: hidden; opacity: 0.6; }
+.pp-thumb.is-active, .pp-thumb:hover { opacity: 1; }
+.pp-thumb img, .pp-thumb .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pp-title { font-family: var(--f-titulo), var(--font-display-alt); font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.05; margin: 0.75rem 0 0.5rem; }
+.pp-price { font-family: var(--font-mono); font-size: 1.1rem; margin: 0 0 1.25rem; }
+.pp-desc { margin: 0; max-width: 52ch; line-height: 1.5; }
+.pp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 2rem; }
+.pp-actions .btn:not(.btn--primary) { background: transparent; color: inherit; }
+.pp-missing { text-align: left; }
+.pp-missing .section-lead { margin-bottom: 2rem; }
+
 /* ---------- Responsivo ---------- */
 @media (max-width: 960px) {
+  .flash-teaser { --pw: min(40vw, 260px); grid-template-columns: repeat(2, var(--pw)); }
+  .shop-grid:not(.vitrine) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-grid { grid-template-columns: 1fr; gap: 2rem; }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -730,6 +773,8 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: 4px 4px 0
   .footer-col--end { align-items: flex-start; text-align: left; } /* no celular, tudo na mesma margem esquerda */
   .footer-col a { overflow-wrap: anywhere; }
   .vitrine { --cols: 2; gap: 1rem; grid-auto-columns: calc((100% - 1rem) / 2); }
+  .shop-grid:not(.vitrine) { gap: 1.5rem 1rem; }
+  .page-first { padding-top: calc(var(--nav-h) + 2rem); }
   .contact-form { grid-template-columns: 1fr; }
   .modal-panel { grid-template-columns: 1fr; }
   .modal-media { min-height: 260px; border-right: 0; border-bottom: var(--border); }

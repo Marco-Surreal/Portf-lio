@@ -8,6 +8,15 @@
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
+  /* O site tem várias páginas: a inicial (vitrine) e loja/, trabalhos/, flashes/ e produto/.
+     Todas usam este arquivo; cada parte abaixo só roda se a página tiver o bloco dela.
+     <body data-pagina="..." data-raiz="../"> diz qual é a página e o caminho até a raiz do site. */
+  var PAGINA = document.body.getAttribute('data-pagina') || 'inicio';
+  var RAIZ = document.body.getAttribute('data-raiz') || '';
+  /** Caminho de um arquivo do site (ex.: imagens do data.js) a partir da página atual. */
+  function caminho(src) { return !src || /^(https?:|data:|\/)/.test(src) ? src : RAIZ + src; }
+  function linkProduto(id) { return RAIZ + 'produto/?id=' + encodeURIComponent(id); }
+
   function esc(str) {
     return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -18,7 +27,7 @@
   /** Foto real se existir, senão placeholder hachurado. */
   function media(src, label) {
     return src
-      ? '<img src="' + esc(src) + '" alt="' + esc(label) + '" loading="lazy" />'
+      ? '<img src="' + esc(caminho(src)) + '" alt="' + esc(label) + '" loading="lazy" />'
       : '<div class="ph" data-label="' + esc(label) + '"></div>';
   }
 
@@ -30,7 +39,12 @@
   }
 
   /* ---------- Barra do topo: marca o destino da seção visível ---------- */
-  var navLinks = $$('.nav-links a');
+  // Links para outras páginas: o da página atual fica marcado (data-pagina no link).
+  $$('.nav-links a[data-pagina]').forEach(function (a) {
+    if (a.getAttribute('data-pagina') === PAGINA) a.setAttribute('aria-current', 'page');
+  });
+  // Links de âncora (#topo, #contato) na própria página: marca o da seção visível.
+  var navLinks = $$('.nav-links a[href^="#"]').filter(function (a) { return $(a.getAttribute('href')); });
   var navTargets = navLinks.map(function (a) { return $(a.getAttribute('href')); });
   function updateCurrent() {
     var line = window.innerHeight * 0.35, current = null;
@@ -111,7 +125,7 @@
   var desktop = window.matchMedia('(min-width: 992px)');
 
   var mouse = { tx: 0, ty: 0, x: 0, y: 0 };
-  var heroP = progressOf(hero);
+  var heroP = hero ? progressOf(hero) : 0;
   var cards = [];   // estados dos cards em movimento
   var drifts = [];  // fotos das seções que acompanham o mouse (preenchido depois de montar as grades)
   var running = false;
@@ -136,20 +150,20 @@
     var settled = true;
     updateNav();
     updateCurrent();
-    var hp = progressOf(hero);
+    var hp = hero ? progressOf(hero) : 0;
     heroP += (hp - heroP) * 0.19;
     mouse.x += (mouse.tx - mouse.x) * 0.08;
     mouse.y += (mouse.ty - mouse.y) * 0.08;
     if (!near(hp, heroP, 0.0005) || !near(mouse.tx, mouse.x, 0.0005) || !near(mouse.ty, mouse.y, 0.0005)) settled = false;
 
-    blockFill.style.height = (heroP * 100).toFixed(2) + '%';
+    if (blockFill) blockFill.style.height = (heroP * 100).toFixed(2) + '%';
 
     if (!reduceMotion) {
       var big = desktop.matches;
       // Desconta o ponto de partida (p0 = topo da página) para as imagens não começarem
       // empurradas para baixo e cortadas; elas descem a partir dali conforme a rolagem.
-      var p0 = window.innerHeight / (window.innerHeight + hero.offsetHeight);
-      heroHolder.style.transform = big ? 'translate3d(' + (-110 * (heroP - p0)).toFixed(2) + 'px,' + (150 * (heroP - p0)).toFixed(2) + 'px,0)' : '';
+      var p0 = hero ? window.innerHeight / (window.innerHeight + hero.offsetHeight) : 0;
+      if (heroHolder) heroHolder.style.transform = big ? 'translate3d(' + (-110 * (heroP - p0)).toFixed(2) + 'px,' + (150 * (heroP - p0)).toFixed(2) + 'px,0)' : '';
       heroLayers.forEach(function (el) {
         var d = parseFloat(el.getAttribute('data-depth')) || 1;
         el.style.transform = 'translate3d(' + (mouse.x * 11 * d).toFixed(2) + 'px,' + (mouse.y * 8 * d).toFixed(2) + 'px,0)';
@@ -286,12 +300,12 @@
     $('.modal-close', modal).focus();
   }
   function closeModal() {
-    if (modal.hidden) return;
+    if (!modal || modal.hidden) return;
     modal.hidden = true;
     lock(false);
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
   }
-  $$('[data-close]', modal).forEach(function (el) { el.addEventListener('click', closeModal); });
+  if (modal) $$('[data-close]', modal).forEach(function (el) { el.addEventListener('click', closeModal); });
 
   /* ---------- Loja: dados e textos de produto ---------- */
   var PROD_CAT = { camiseta: 'Camiseta', print: 'Print', adesivo: 'Adesivo', ceramica: 'Cerâmica', objeto: 'Objeto' };
@@ -302,22 +316,6 @@
 
   function canBuy(p) { return p.preco != null && p.disponibilidade === 'disponivel' && p.estoque > 0; }
   function priceText(p) { return p.preco != null ? brl.format(p.preco) : 'Preço a definir'; }
-
-  function openProduct(id) {
-    var p = products[id];
-    if (!p) return;
-    var spec = Object.assign({
-      'Categoria': PROD_CAT[p.categoria] || p.categoria,
-      'Edição': p.edicao,
-      'Disponibilidade': DISP[p.disponibilidade] || p.disponibilidade,
-      'Preço': priceText(p)
-    }, p.detalhes || {});
-    openModal({
-      imagem: (p.imagens || [])[0], titulo: p.nome, descricao: p.descricao, spec: spec,
-      cat: '#LOJA · ' + (PROD_CAT[p.categoria] || p.categoria).toUpperCase() + (p.demo ? ' · DEMO' : ''),
-      actions: canBuy(p) ? '<button class="btn btn--primary" data-add="' + esc(p.id) + '">+ Sacola</button>' : ''
-    });
-  }
 
   /* ---------- [02] Loja: produtos em destaque ---------- */
   // Vitrine: grade de 6 produtos (3 × 2). Se houver mais, ela desliza para o lado (setas, arrastar ou rolar).
@@ -345,9 +343,8 @@
   if (window.ResizeObserver) new ResizeObserver(alignTexture).observe(document.body);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignTexture);
 
-  var shopGrid = $('#shop-grid');
-  var vitrine = (DATA.produtos || []).filter(function (p) { return p.destaque; });
-  shopGrid.innerHTML = vitrine.map(function (p) {
+  /** Cartão de produto (usado na vitrine da página inicial e na página da loja). */
+  function productCard(p) {
     var selo = p.edicao && /única/i.test(p.edicao) ? 'ÚNICA' : '';
     // categoria (e edição) passam numa faixa sobre a imagem, igual ao "ver detalhes" dos Trabalhos
     var tag = '<span>' + esc((PROD_CAT[p.categoria] || p.categoria) + (p.edicao ? ' · ' + p.edicao : '')) + ' ✦</span>', strip = '';
@@ -356,11 +353,11 @@
       '<article class="product" data-cat="' + esc(p.categoria) + '" data-reveal>' +
         (selo ? '<span class="hanko">' + selo + '</span>' : '') +
         (p.demo ? '<span class="demo-tag">DEMO</span>' : '') +
-        // clicar na imagem abre os detalhes do produto
-        floatOpen() + '<div class="product-media tilt" data-tilt data-view="' + esc(p.id) + '" role="button" tabindex="0" aria-label="Ver detalhes: ' + esc(p.nome) + '">' + media((p.imagens || [])[0], p.nome) +
+        // clicar na imagem ou no nome abre a página do produto
+        floatOpen() + '<a class="product-media tilt" data-tilt href="' + esc(linkProduto(p.id)) + '" aria-label="Ver detalhes: ' + esc(p.nome) + '" draggable="false">' + media((p.imagens || [])[0], p.nome) +
           '<div class="view-project" aria-hidden="true"><div class="marquee-track"><div class="marquee-group">' + strip + '</div><div class="marquee-group">' + strip + '</div><div class="marquee-group">' + strip + '</div></div></div>' +
-        '</div></div></div>' +
-        '<h3>' + esc(p.nome) + '</h3>' +
+        '</a></div></div>' +
+        '<h3><a class="product-link" href="' + esc(linkProduto(p.id)) + '">' + esc(p.nome) + '</a></h3>' +
         '<div class="product-foot">' +
           '<span class="price">' + priceText(p) + '</span>' +
           '<span class="product-btns">' +
@@ -368,23 +365,34 @@
           '</span>' +
         '</div>' +
       '</article>';
-  }).join('');
+  }
+
+  var shopGrid = $('#shop-grid');
+  if (shopGrid) {
+  // Página da loja: todos os produtos. Página inicial: só os de destaque, até o limite (data-limite).
+  var limite = parseInt(shopGrid.getAttribute('data-limite'), 10) || Infinity;
+  var vitrine = (DATA.produtos || []).filter(function (p) { return PAGINA === 'loja' || p.destaque; }).slice(0, limite);
+  shopGrid.innerHTML = vitrine.map(productCard).join('');
 
   // Setas e arrastar com o mouse. As setas só aparecem quando há mais produtos do que cabem na tela.
   var shopPrev = $('#shop-prev'), shopNext = $('#shop-next'), shopNav = $('#shop-nav');
   function shopStep() { return shopGrid.clientWidth; }
   function updateShopNav() {
+    if (!shopNav) return;
     var max = shopGrid.scrollWidth - shopGrid.clientWidth;
     shopNav.hidden = max <= 2;
     shopPrev.disabled = shopGrid.scrollLeft <= 2;
     shopNext.disabled = shopGrid.scrollLeft >= max - 2;
   }
-  shopPrev.addEventListener('click', function () { shopGrid.scrollBy({ left: -shopStep(), behavior: 'smooth' }); });
-  shopNext.addEventListener('click', function () { shopGrid.scrollBy({ left: shopStep(), behavior: 'smooth' }); });
+  if (shopNav) {
+    shopPrev.addEventListener('click', function () { shopGrid.scrollBy({ left: -shopStep(), behavior: 'smooth' }); });
+    shopNext.addEventListener('click', function () { shopGrid.scrollBy({ left: shopStep(), behavior: 'smooth' }); });
+  }
   shopGrid.addEventListener('scroll', updateShopNav, { passive: true });
   window.addEventListener('resize', updateShopNav);
   var drag = null;
   shopGrid.addEventListener('pointerdown', function (e) {
+    if (!shopGrid.classList.contains('vitrine')) return; // arrastar só na vitrine que desliza
     if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button, a')) return; // no toque, o celular já rola sozinho
     drag = { x: e.clientX, left: shopGrid.scrollLeft, moved: false };
   });
@@ -394,9 +402,12 @@
     if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; shopGrid.classList.add('is-dragging'); }
     if (drag.moved) { shopGrid.scrollLeft = drag.left - dx; e.preventDefault(); }
   });
+  // depois de arrastar, o clique que vem junto não abre o produto
+  shopGrid.addEventListener('click', function (e) { if (shopGrid._dragged) { e.preventDefault(); shopGrid._dragged = false; } }, true);
   window.addEventListener('pointerup', function () {
     if (!drag) return;
     var moved = drag.moved; drag = null;
+    shopGrid._dragged = moved;
     shopGrid.classList.remove('is-dragging');
     if (!moved) return;
     // ao soltar, encaixa na coluna mais próxima
@@ -410,14 +421,14 @@
   // Botões de categoria: só aparecem as categorias que existem na vitrine, e só se houver mais de uma
   var shopCats = vitrine.map(function (p) { return p.categoria; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
   var shopFilters = $('#shop-filters');
-  if (shopCats.length > 1) {
+  if (shopFilters && shopCats.length > 1) {
     shopFilters.innerHTML = ['todos'].concat(shopCats).map(function (c, i) {
       return '<button class="filter' + (i ? '' : ' is-active') + '" data-shop-filter="' + esc(c) + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + esc(c === 'todos' ? 'Todos' : (PROD_CAT_PL[c] || c)) + '</button>';
     }).join('');
-  } else {
+  } else if (shopFilters) {
     shopFilters.hidden = true;
   }
-  shopFilters.addEventListener('click', function (e) {
+  if (shopFilters) shopFilters.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-shop-filter]');
     if (!btn) return;
     var f = btn.getAttribute('data-shop-filter'), shown = 0;
@@ -434,12 +445,66 @@
     updateShopNav();
     $('#shop-empty').hidden = shown > 0;
   });
+  }
+
+  /* ---------- Página do produto (produto/?id=...) ---------- */
+  var productPage = $('#product-page');
+  if (productPage) {
+    var pid = new URLSearchParams(window.location.search).get('id');
+    var pp = products[pid];
+    if (!pp) {
+      productPage.innerHTML = '<div class="pp-missing"><h1 class="section-title">Produto não encontrado</h1>' +
+        '<p class="section-lead">Esse produto não está mais na loja ou o link está incompleto.</p>' +
+        '<a class="btn btn--primary" href="' + RAIZ + 'loja/">Ver a loja</a></div>';
+    } else {
+      document.title = pp.nome + ' · Loja · Marco Surreal';
+      var fotos = (pp.imagens || []).length ? pp.imagens : [''];
+      var ppSpec = Object.assign({
+        'Categoria': PROD_CAT[pp.categoria] || pp.categoria,
+        'Edição': pp.edicao,
+        'Disponibilidade': DISP[pp.disponibilidade] || pp.disponibilidade
+      }, pp.detalhes || {});
+      productPage.innerHTML =
+        '<a class="pp-back mono-small" href="' + RAIZ + 'loja/">← Voltar para a loja</a>' +
+        '<div class="pp-grid">' +
+          '<div class="pp-media">' +
+            '<div class="pp-main" id="pp-main">' + media(fotos[0], pp.nome) + '</div>' +
+            (fotos.length > 1 ? '<div class="pp-thumbs">' + fotos.map(function (f, i) {
+              return '<button class="pp-thumb' + (i ? '' : ' is-active') + '" data-foto="' + i + '" aria-label="Foto ' + (i + 1) + '">' + media(f, pp.nome) + '</button>';
+            }).join('') + '</div>' : '') +
+          '</div>' +
+          '<div class="pp-info">' +
+            '<span class="mono-tag">#LOJA · ' + esc((PROD_CAT[pp.categoria] || pp.categoria).toUpperCase()) + (pp.demo ? ' · DEMO' : '') + '</span>' +
+            '<h1 class="pp-title">' + esc(pp.nome) + '</h1>' +
+            '<p class="pp-price">' + priceText(pp) + '</p>' +
+            (pp.descricao ? '<p class="pp-desc">' + esc(pp.descricao) + '</p>' : '') +
+            '<dl class="spec">' + Object.keys(ppSpec).filter(function (k) { return ppSpec[k]; }).map(function (k) {
+              return '<dt>' + esc(k) + '</dt><dd>' + esc(ppSpec[k]) + '</dd>';
+            }).join('') + '</dl>' +
+            '<div class="pp-actions">' +
+              (canBuy(pp) ? '<button class="btn btn--primary" data-add="' + esc(pp.id) + '">+ Sacola</button>'
+                : '<p class="mono-small">' + (pp.preco == null ? 'Preço a definir. Fale comigo para saber mais.' : (DISP[pp.disponibilidade] || '')) + '</p>') +
+              '<a class="btn" href="' + RAIZ + '#contato">Tirar dúvidas</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      productPage.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-foto]');
+        if (!t) return;
+        $('#pp-main').innerHTML = media(fotos[+t.getAttribute('data-foto')], pp.nome);
+        $$('.pp-thumb', productPage).forEach(function (b) { b.classList.toggle('is-active', b === t); });
+      });
+    }
+  }
 
   /* ---------- [03] Trabalhos selecionados ---------- */
   var CATEGORIAS = { tatuagem: 'Tatuagem', design: 'Design', ceramica: 'Cerâmica' };
   var works = {};
   var grid = $('#portfolio-grid');
-  var selected = (DATA.trabalhos || []).filter(function (t) { return t.destaque; }).slice(0, 6);
+  if (grid) {
+  // Página de trabalhos: todos. Página inicial: os de destaque, até o limite (data-limite).
+  var selected = (DATA.trabalhos || []).filter(function (t) { return PAGINA === 'trabalhos' || t.destaque; })
+    .slice(0, parseInt(grid.getAttribute('data-limite'), 10) || Infinity);
   grid.innerHTML = selected.map(function (p) {
     works[p.id] = p;
     var m = media(p.imagem, p.titulo);
@@ -460,10 +525,10 @@
       '</article>';
   }).join('');
 
-  $$('#trabalhos .filter').forEach(function (btn) {
+  $$('.portfolio .filter').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var f = btn.getAttribute('data-filter'), shown = 0;
-      $$('#trabalhos .filter').forEach(function (b) {
+      $$('.portfolio .filter').forEach(function (b) {
         var active = b === btn;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
@@ -482,13 +547,14 @@
     if (!btn) return;
     var p = works[btn.getAttribute('data-id')];
     var prod = p.produtoId && products[p.produtoId];
-    var actions = prod ? '<p class="mono-small">Disponível na loja · ' + priceText(prod) + '</p><button class="btn btn--primary" data-view="' + esc(prod.id) + '">Ver na loja</button>' : '';
+    var actions = prod ? '<p class="mono-small">Disponível na loja · ' + priceText(prod) + '</p><a class="btn btn--primary" href="' + esc(linkProduto(prod.id)) + '">Ver na loja</a>' : '';
     openModal({
       imagem: p.imagem, titulo: p.titulo, descricao: p.descricao,
       cat: '#' + (CATEGORIAS[p.categoria] || p.categoria).toUpperCase(),
       spec: Object.assign({ 'Ano': p.ano }, p.ficha || {}), actions: actions
     });
   });
+  }
 
   /* ---------- [04] Flash Book ---------- */
   var ESTADO = { disponivel: 'Disponível', reservado: 'Reservado', tatuado: 'Tatuado' };
@@ -498,9 +564,6 @@
      No computador o livro abre em duas páginas (frente da folha = direita, verso = esquerda da dupla seguinte).
      No celular aparece uma página por vez: só a frente das folhas tem arte, e a folha vira para fora da tela.
      Clique na página da direita para avançar e na da esquerda para voltar; setas, teclado e arrastar também. */
-  var fbook = $('#flash-grid');
-  var mobileBook = window.matchMedia('(max-width: 700px)');
-  var fbSheets = [], fbAt = 0, fbMax = 0, fbSingle = false;
   function flashPage(f) {
     flashes[f.id] = f;
     return '<figure class="fb-art">' +
@@ -508,6 +571,18 @@
         '<figcaption class="fb-art__name">' + esc(f.nome) + '</figcaption>' +
       '</figure>';
   }
+  // Página inicial: amostra de alguns flashes, com link para o flash book completo.
+  var teaser = $('#flash-teaser');
+  if (teaser) {
+    var nT = parseInt(teaser.getAttribute('data-limite'), 10) || 4;
+    teaser.innerHTML = (DATA.flashes || []).slice(0, nT).map(function (f) {
+      return '<a class="flash-card" href="' + RAIZ + 'flashes/" data-reveal>' + flashPage(f) + '</a>';
+    }).join('');
+  }
+  var fbook = $('#flash-grid');
+  if (fbook) {
+  var mobileBook = window.matchMedia('(max-width: 700px)');
+  var fbSheets = [], fbAt = 0, fbMax = 0, fbSingle = false;
   function buildBook() {
     var list = DATA.flashes || [], pages = [];
     fbSingle = mobileBook.matches;
@@ -577,9 +652,11 @@
   var fbX = null;
   fbook.addEventListener('pointerdown', function (e) { fbX = e.clientX; });
   fbook.addEventListener('pointerup', function (e) { if (fbX != null && Math.abs(e.clientX - fbX) > 50) { fbook._swiped = true; fbGo(e.clientX < fbX ? 1 : -1); } fbX = null; });
+  }
 
   /* ---------- [05] Contato ---------- */
   var form = $('#contact-form');
+  if (form) {
   var fAssunto = $('#f-assunto'), fMsg = $('#f-mensagem'), fFlash = $('#f-flash');
   var ASSUNTO = { tatuagem: 'Sessão de tatuagem', ceramica: 'Cerâmica sob encomenda', outro: 'Outro assunto' };
   var via = CFG.whatsapp ? 'whatsapp' : (CFG.email ? 'email' : '');
@@ -603,7 +680,7 @@
       setTimeout(function () { $('#f-nome').focus({ preventScroll: true }); }, reduceMotion ? 0 : 700);
     }
   }
-  $('#flash-grid').addEventListener('click', function (e) {
+  if (fbook) fbook.addEventListener('click', function (e) {
     var b = e.target.closest('[data-flash]');
     if (b) prefillFlash(b.getAttribute('data-flash'), true);
   });
@@ -667,6 +744,7 @@
       ? 'Abrimos o WhatsApp com sua mensagem. Para concluir, toque em enviar por lá.'
       : 'Abrimos seu e-mail com a mensagem pronta. Para concluir, envie por lá. Se nada abriu, escreva para ' + CFG.email + '.';
   });
+  }
 
   /* ---------- Sacola ---------- */
   var cart = loadCart();
@@ -730,14 +808,7 @@
   // Botões de produto podem estar na loja ou dentro do modal
   document.addEventListener('click', function (e) {
     var add = e.target.closest('[data-add]');
-    var view = e.target.closest('[data-view]');
     if (add) addToCart(add.getAttribute('data-add'));
-    else if (view) openProduct(view.getAttribute('data-view'));
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    var view = e.target.closest && e.target.closest('.product-media[data-view]');
-    if (view) { e.preventDefault(); openProduct(view.getAttribute('data-view')); }
   });
 
   $('#cart-list').addEventListener('click', function (e) {
@@ -781,7 +852,7 @@
   /* ---------- Entrada dos elementos + linhas ---------- */
   $$('[data-tilt]').forEach(bindTilt);
   drifts = $$('.drift');
-  $$('.card', grid).forEach(bindCard);
+  if (grid) $$('.card', grid).forEach(bindCard);
   var targets = $$('[data-reveal], .lines');
   if ('IntersectionObserver' in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
@@ -799,7 +870,7 @@
   /* ---------- Esc fecha camadas ---------- */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (!modal.hidden) closeModal();
+    if (modal && !modal.hidden) closeModal();
     else if (drawer.classList.contains('is-open')) setDrawer(false);
   });
 

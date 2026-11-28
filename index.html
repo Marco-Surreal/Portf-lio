@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Gerado por tools/gerar-paginas.js a partir de tools/paginas/. Edite lá e rode: node tools/gerar-paginas.js -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -15,18 +16,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body>
+<body data-pagina="inicio" data-raiz="">
   <div class="paper-grain" aria-hidden="true"></div>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- CABEÇALHO: todos os destinos ficam visíveis na barra -->
+  <!-- CABEÇALHO: igual em todas as páginas. Loja, Trabalhos e Flashes são páginas; Sobre e Agendar ficam na inicial -->
   <header class="navbar">
     <a href="#topo" class="nav-logo" aria-label="Marco Surreal, início">MARCO SURREAL</a>
     <nav class="nav-links" aria-label="Menu principal">
       <a href="#topo">Sobre</a>
-      <a href="#loja" class="is-shop">Loja</a>
-      <a href="#trabalhos">Trabalhos</a>
-      <a href="#flashes">Flashes</a>
+      <a href="loja/" class="is-shop" data-pagina="loja">Loja</a>
+      <a href="trabalhos/" data-pagina="trabalhos">Trabalhos</a>
+      <a href="flashes/" data-pagina="flashes">Flashes</a>
       <a href="#contato">Agendar</a>
     </nav>
     <button class="nav-btn nav-btn--bag" id="bag-toggle" aria-controls="cart-drawer">Sacola [<span id="bag-count">0</span>]</button>
@@ -57,8 +58,8 @@
           <p class="hero-intro" data-text="apresentacao"></p>
           <div class="hero-more" data-paras="bio"></div>
           <div class="hero-ctas">
-            <a href="#loja" class="btn btn--primary">Ver loja</a>
-            <a href="#trabalhos" class="btn">Explorar trabalhos</a>
+            <a href="loja/" class="btn btn--primary">Ver loja</a>
+            <a href="trabalhos/" class="btn">Explorar trabalhos</a>
           </div>
         </div>
       </div>
@@ -79,49 +80,43 @@
 
     <div class="ornament-band ornament-band--forest" aria-hidden="true"><div class="ornament-track"></div></div>
 
-    <!-- [02] SHOP -->
+    <!-- [02] LOJA: amostra; a loja completa fica em loja/ -->
     <section class="shop seigaiha" id="loja" aria-labelledby="loja-title">
-      <!-- Título à esquerda; à direita, os filtros por categoria e as setas (só com mais de 6 produtos) -->
       <div class="section-intro">
         <h2 class="section-title" id="loja-title">Loja</h2>
         <div class="section-tools">
-          <div class="filters shop-filters" id="shop-filters" role="group" aria-label="Filtrar produtos"></div>
           <div class="shop-nav" id="shop-nav" hidden>
             <button class="shop-arrow" id="shop-prev" aria-label="Produtos anteriores"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
             <button class="shop-arrow" id="shop-next" aria-label="Mais produtos"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
           </div>
         </div>
       </div>
-      <div class="shop-grid vitrine" id="shop-grid"></div>
-      <p class="empty-note" id="shop-empty" hidden>Nenhum produto nesta categoria.</p>
+      <!-- data-limite: quantos produtos de destaque aparecem aqui -->
+      <div class="shop-grid vitrine vitrine--linha" id="shop-grid" data-limite="3"></div>
+      <div class="section-more"><a class="btn btn--primary" href="loja/">Ver a loja toda</a></div>
     </section>
 
     <div class="ornament-band ornament-band--terung ornament-band--reverse" aria-hidden="true"><div class="ornament-track"></div></div>
 
-    <!-- [03] SELECTED WORKS -->
+    <!-- [03] TRABALHOS: amostra; todos ficam em trabalhos/ -->
     <section class="portfolio seigaiha" id="trabalhos" aria-labelledby="trabalhos-title">
       <div class="section-intro">
         <h2 class="section-title" id="trabalhos-title">Trabalhos seleciona<span class="kern-d">d</span>os</h2>
-        <div class="section-tools filters" role="group" aria-label="Filtrar trabalhos">
-          <button class="filter is-active" data-filter="todos" aria-pressed="true">Todos</button>
-          <button class="filter" data-filter="tatuagem" aria-pressed="false">Tatuagem</button>
-          <button class="filter" data-filter="design" aria-pressed="false">Design</button>
-          <button class="filter" data-filter="ceramica" aria-pressed="false">Cerâmica</button>
-        </div>
       </div>
-      <div class="portfolio-grid" id="portfolio-grid"></div>
-      <p class="empty-note" id="portfolio-empty" hidden>Nenhum trabalho selecionado nesta categoria.</p>
+      <div class="portfolio-grid" id="portfolio-grid" data-limite="3"></div>
+      <div class="section-more"><a class="btn" href="trabalhos/">Ver todos os trabalhos</a></div>
     </section>
 
     <div class="ornament-band ornament-band--dark" aria-hidden="true"><div class="ornament-track"></div></div>
 
-    <!-- [04] FLASH BOOK -->
-    <section class="flashbook theme-dark seigaiha" id="flashes" aria-label="Flash book">
-      <!-- Sem título: o nome FLASH BOOK já está na capa do livro. Só a explicação, centrada no eixo do livro. -->
+    <!-- [04] FLASHES: amostra; o flash book fica em flashes/ -->
+    <section class="flashbook flash-preview theme-dark seigaiha" id="flashes" aria-labelledby="flashes-title">
       <div class="fb-intro">
+        <h2 class="sr-only" id="flashes-title">Flashes</h2>
         <p class="section-lead">Folheie o flash book e escolha o seu desenho: artes autorais criadas para a pele, esperando a próxima sessão para ganhar vida.</p>
       </div>
-      <div class="fbook" id="flash-grid"></div>
+      <div class="flash-teaser" id="flash-teaser" data-limite="4"></div>
+      <div class="section-more section-more--center"><a class="btn btn--primary" href="flashes/">Abrir o flash book</a></div>
     </section>
 
     <div class="ornament-band ornament-band--terung" aria-hidden="true"><div class="ornament-track"></div></div>
