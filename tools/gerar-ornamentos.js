@@ -289,7 +289,7 @@ const INK = '#121110', COTTON = '#ECE8D4', VERMILION = '#D93829', OCHRE = '#E2A0
 // na pedra, só a pedrinha da frente vai na cor de destaque.
 const ALT = 50;
 const S = { type: 'arte', nome: 'espiralS', h: ALT }, SR = { ...S, flip: true };
-const FOGO = { type: 'arte', h: 72, cor: 'acc', segue: true }; // o fogo é largo e de traço fino: vai maior
+const FOGO = { type: 'arte', h: 62, cor: 'acc', segue: true }; // o fogo é largo: um pouco maior que as outras peças
 const PEDRA = { type: 'arte', h: 52, menorAcc: true };
 const sequencia = [
   { type: 'terung' }, S, { ...FOGO, nome: 'fogoM1' }, SR, { ...PEDRA, nome: 'pedraM1' }, S,

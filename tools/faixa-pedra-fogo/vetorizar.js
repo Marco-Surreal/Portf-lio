@@ -12,6 +12,8 @@
  *        bolinhas dela, que no desenho são furos, viram bolinhas cheias dentro do vazado;
  *   folga: afina as outras peças (a pedrinha da frente), abrindo mais a linha entre as duas;
  *   ponta: comprimento do trecho em que cada ponta solta do traço vai afinando até virar um fio;
+ *   pontaMin: meia largura mínima da ponta afinada (para ela não sumir);
+ *   abre: alarga os vazados de dentro (bolinhas e linha entre as pedras) nessa medida;
  *   afina: tira essa espessura da borda de tudo (deixa o traço mais fino).
  */
 async (page) => {
@@ -20,7 +22,7 @@ async (page) => {
   // (as opções oco/folga, da versão vazada que o Marco não aprovou, ficam disponíveis mas sem uso)
   // fogo: traçado em 2x, sem desfoque e com cantos vivos (alphamax baixo) para as pontas saírem finas;
   // afina tira um pouco da borda (a ponta continua pontuda, só o corpo do traço fica mais fino).
-  const PEDRA = { alphamax: 1.0, opttolerance: 0.4 }, FOGO = { escala: 2, afina: 3, ponta: 200, alphamax: 0.5, opttolerance: 0.15 };
+  const PEDRA = { abre: 3, alphamax: 1.0, opttolerance: 0.4 }, FOGO = { escala: 2, afina: 3, ponta: 200, pontaMin: 5, alphamax: 0.5, opttolerance: 0.15 };
   const RECORTES = {
     pedraM1: [150, 380, 1300, 850, PEDRA], pedraM2: [1450, 380, 1300, 850, PEDRA],
     fogoM1: [100, 1400, 1320, 900, FOGO], fogoM2: [1420, 1400, 1250, 800, FOGO]
@@ -127,8 +129,23 @@ async (page) => {
         for (let i = 0; i < W * H; i++) {
           if (!m[i] || !(G[i] < L)) continue;
           const t = G[i] / L, w = Wd[i];               // t = 0 na ponta, 1 no fim do trecho
-          if (w - D[i] > w * Math.pow(t, 0.8)) m[i] = 0; // fica só a faixa do meio, cada vez mais estreita
+          // fica só a faixa do meio, cada vez mais estreita, mas nunca mais fina que 2 x op.pontaMin
+          // (para a ponta não sumir no tamanho da faixa)
+          if (w - D[i] > Math.max(w * Math.pow(t, 0.8), (op.pontaMin || 0) * E)) m[i] = 0;
         }
+      }
+      if (op.abre) {
+        // Abre um pouco os vazados de dentro (as bolinhas e a linha entre as pedras), sem mexer na
+        // silhueta de fora. A linha entre as pedras sai pela base; fechando a base com uma reta,
+        // ela vira um furo como as bolinhas. Vazado de dentro = papel que não encosta na borda do recorte.
+        let yb = 0, xa = W, xb = 0;
+        for (let i = 0; i < W * H; i++) if (m[i]) { const xx = i % W, yy = (i / W) | 0; if (yy > yb) yb = yy; if (xx < xa) xa = xx; if (xx > xb) xb = xx; }
+        const fech = m.slice();
+        for (let yy = yb - 10 * E; yy <= yb; yy++) for (let xx = xa; xx <= xb; xx++) fech[yy * W + xx] = 1;
+        const pp = grupos(fech, 0, W, H), dentro = new Uint8Array(W * H).fill(1);
+        for (let i = 0; i < W * H; i++) if (pp.g[i] >= 0 && !pp.borda[pp.g[i]]) dentro[i] = 0;  // 0 = vazado de dentro
+        const De = edt(dentro, W, H);
+        for (let i = 0; i < W * H; i++) if (m[i] && De[i] <= op.abre * E) m[i] = 0;
       }
       if (op.oco) {
         const tinta = grupos(m, 1, W, H);
