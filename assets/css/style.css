@@ -530,11 +530,14 @@ a.btn { display: inline-block; text-decoration: none; }
 .fb-intro { display: flex; flex-direction: column; align-items: center; padding-top: 1rem; } /* texto mais perto da faixa de cima */
 .fb-intro .section-lead { width: min(100%, calc(var(--pw) * 2)); max-width: none; margin: 0 auto; text-align: center; text-wrap: balance; } /* mesma largura do livro aberto: 2 linhas */
 .flashbook .fbook { margin-top: 2rem; padding-bottom: 2.5rem; }
+/* página dos flashes: o livro 8% menor que o padrão */
+body[data-pagina="flashes"] .flashbook { --pw: calc(min(46vw, 564px, calc((100vh - 9rem) * 0.75)) * 0.92); }
 .fb-nav { display: flex; align-items: center; gap: 1.25rem; }
 .fb-nav .mono-small { min-width: 9rem; text-align: center; margin: 0; }
 @media (max-width: 700px) {
   /* celular: uma página por vez, bem maior; a folha que vira sai pela esquerda */
   .fbook { --pw: min(84vw, 420px); }
+  body[data-pagina="flashes"] .fbook { --pw: calc(min(84vw, 420px) * 0.92); }
   .fb-stage.is-single { width: var(--pw); overflow: hidden; border-radius: 0 6px 6px 0; }
   .fb-stage.is-single .fb-book, .fb-stage.is-single .fb-book.is-closed { width: calc(var(--pw) * 2); transform: translateX(-50%); }
   .fb-cover__frame { inset: 0.8rem; }
@@ -577,7 +580,7 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: 4px 4px 0
 .footer-links { display: flex; flex-direction: column; gap: 0.5rem; align-items: inherit; }
 .footer-col a { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
 .footer-col a:hover { color: var(--accent-ochre); }
-/* rodapé claro (loja e produto): papel com tinta escura, como as outras seções claras */
+/* rodapé claro (loja, produto e flashes): papel com tinta escura, como as outras seções claras */
 .footer--claro { background: var(--bg-cotton); color: var(--ink-sumi); }
 .footer--claro .footer-col a:hover { color: var(--accent-vermilion); }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; flex-wrap: wrap; gap: 1rem; }

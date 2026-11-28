@@ -19,7 +19,7 @@ const PAGINAS = [
     descricao: 'Loja do Marco Surreal: prints, camisetas, adesivos e cerâmicas.' },
   { nome: 'trabalhos', saida: 'trabalhos/index.html', titulo: 'Trabalhos · Marco Surreal',
     descricao: 'Trabalhos do Marco Surreal em tatuagem, design gráfico e cerâmica.' },
-  { nome: 'flashes', saida: 'flashes/index.html', titulo: 'Flash book · Marco Surreal',
+  { nome: 'flashes', saida: 'flashes/index.html', rodapeClaro: true, titulo: 'Flash book · Marco Surreal',
     descricao: 'Flash book do Marco Surreal: desenhos autorais para tatuagem.' },
   { nome: 'produto', saida: 'produto/index.html', rodapeClaro: true, titulo: 'Produto · Loja · Marco Surreal',
     descricao: 'Produto da loja do Marco Surreal.' }
@@ -28,7 +28,7 @@ const PAGINAS = [
 for (const p of PAGINAS) {
   const nivel = p.saida.split('/').length - 1;
   const R = '../'.repeat(nivel);
-  // rodapé claro onde a última seção é verde-escura (loja e produto), para as cores continuarem alternando
+  // rodapé claro onde a última seção é verde-escura (loja, produto e flashes), para as cores continuarem alternando
   const vars = { RODAPE: p.rodapeClaro ? ' footer--claro' : '', RAIZ: R, INICIO: R, PAGINA: p.nome, TITULO: p.titulo, DESCRICAO: p.descricao };
   const conteudo = fs.readFileSync(path.join(dir, p.nome + '.html'), 'utf8').replace(/\s+$/, '');
   const html = layout.replace('{{CONTEUDO}}', conteudo).replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
