@@ -1,6 +1,6 @@
 /*
  * Vetoriza os elementos (fogo, água, vento, pedra) das imagens de referência em
- * "MARCO SURREAL AESTHETICS/elementos oriental" e grava tools/faixa-elementos/elementos.json.
+ * "material-do-marco/MARCO SURREAL AESTHETICS/elementos oriental" e grava tools/faixa-elementos/elementos.json.
  * Opções por recorte: vermelho = só a tinta vermelha conta (ignora marca d'água cinza);
  * contorno = [de, ate] abre uma linha clara por dentro da borda, nessa distância (px da imagem),
  * como as pedras das tatuagens japonesas.
@@ -8,7 +8,7 @@
  * Cada recorte = [arquivo, x, y, largura, altura, opções] na imagem original.
  */
 async (page) => {
-  const DIR = '/projects/sandbox/Portf-lio/MARCO SURREAL AESTHETICS/elementos oriental/';
+  const DIR = '/projects/sandbox/Portf-lio/material-do-marco/MARCO SURREAL AESTHETICS/elementos oriental/';
   const A = 'IMAGENS CHAT/Imagem do ChatGPT 27 de nov. de 2026, 17_01_02.png', B = 'IMAGENS CHAT/Imagem do ChatGPT 27 de nov. de 2026, 17_00_57.png';
   const C = 'IMAGENS CHAT/Imagem do ChatGPT 27 de nov. de 2026, 16_59_19-1.png';
   const FA = 'hand-drawn-japanese-traditional-flame-600w-2732272269.webp', FB = '75765296-japones-tradicional-tatuagem-chama-forma-ilustracoes-vetor.jpg';

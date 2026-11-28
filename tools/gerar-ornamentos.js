@@ -150,11 +150,11 @@ function fogo(ox, { h = 50, flipY = false, rev = false, accent }) {
   return { svg: `<path fill="${accent}" transform="translate(${f(tx)} ${f(ty)}) scale(${f(fx)} ${f(fy)})" d="${FOGO_D}"/>`, w };
 }
 
-/* ---------- artes do Marco (MARCO SURREAL AESTHETICS/ARTES FAIXA SITE.png) ----------
+/* ---------- artes do Marco (material-do-marco/MARCO SURREAL AESTHETICS/ARTES FAIXA SITE.png) ----------
    Vetorizadas com tools/faixa-artes/vetorizar.js (Potrace) e guardadas em tools/faixa-artes/artes.json. */
 const ARTES = JSON.parse(fs.readFileSync(path.join(__dirname, 'faixa-artes', 'artes.json'), 'utf8'));
 /* Elementos orientais antigos (água, vento, pedra; não usados hoje): vetorizados das imagens de referência do Marco em
-   "MARCO SURREAL AESTHETICS/elementos oriental/IMAGENS CHAT" com tools/faixa-elementos/vetorizar.js. */
+   "material-do-marco/MARCO SURREAL AESTHETICS/elementos oriental/IMAGENS CHAT" com tools/faixa-elementos/vetorizar.js. */
 Object.assign(ARTES, JSON.parse(fs.readFileSync(path.join(__dirname, 'faixa-elementos', 'elementos.json'), 'utf8')));
 /* As 2 pedras e os 2 fogos desenhados pelo Marco ("elementos oriental/PEDRA E FOGO.png"),
    vetorizados com tools/faixa-pedra-fogo/vetorizar.js: pedraM1, pedraM2, fogoM1, fogoM2. */

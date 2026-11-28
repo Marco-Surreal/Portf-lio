@@ -1,4 +1,4 @@
-// Vetoriza "LOGO MARCO SURREAL/LOGO FINAL CONCERTO TUNEL.png" (desenho final do Marco).
+// Vetoriza "material-do-marco/LOGO MARCO SURREAL/LOGO FINAL CONCERTO TUNEL.png" (desenho final do Marco).
 // Roda no Playwright (browser_run_code) com /a.png servindo o PNG e /potrace.js servindo o Potrace.
 // Cada pixel vai para a cor mais próxima da paleta do desenho; cada cor vira uma camada vetorial.
 async (page) => {

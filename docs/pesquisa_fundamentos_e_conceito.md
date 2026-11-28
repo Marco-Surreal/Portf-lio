@@ -1,6 +1,6 @@
 # MARCO SURREAL — Pesquisa: Fundamentos & Conceito
 
-> Documento complementar ao [Blueprint de Arquitetura](../blueprint_completo_marco_surreal_fus_o_editorial_alien_template.md).
+> Documento complementar ao [Blueprint de Arquitetura](blueprint_template_alien.md).
 > O blueprint define **como o site se parece e se move**. Este documento define **por que ele é assim**: as raízes históricas de cada linguagem, a tese que une tudo e os princípios que devem guiar decisões futuras.
 >
 > Trechos marcados com `[A PREENCHER]` dependem da voz e da experiência do Marco. Trechos marcados com `[VERIFICAR]` são dados históricos que vale confirmar antes de publicar no site.

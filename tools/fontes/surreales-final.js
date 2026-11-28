@@ -1,4 +1,4 @@
-// SURREALES final: parte da SURREALES.ttf escolhida pelo Marco (FONTES SITE SURREAL/SURREALES.ttf, branch main),
+// SURREALES final: parte da SURREALES.ttf escolhida pelo Marco (material-do-marco/FONTES SITE SURREAL/SURREALES.ttf),
 // troca O U Y, 2 5 6 8 9 0 e a b d e p q n v t r y o u pelos desenhos dele (MAIUSCULAS.png e "números e minúsculas.png")
 // e uniformiza a espessura do traço de todas as letras (engorda as finas e afina as grossas, no máximo 10 e 6 unidades).
 // Corpo de um script do Playwright; parâmetros usados: {"mode":"final","tCap":120,"tLow":88,"corr":0.5,"max":10,"maxThin":6,"min":3}

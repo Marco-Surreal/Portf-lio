@@ -1,4 +1,4 @@
-// SVG da logo a partir de LOGO MARCO SURREAL/LOGO FINAL CONCERTO TUNEL.png (desenho final do Marco).
+// SVG da logo a partir de material-do-marco/LOGO MARCO SURREAL/LOGO FINAL CONCERTO TUNEL.png (desenho final do Marco).
 // Formas do desenho final; cores da versão anterior da logo.
 // Uso: node montar-svg.js trace-out.json   (trace-out.json = resultado de vetorizar-logo-final.js)
 const fs = require('fs');

@@ -3,7 +3,7 @@ async (page) => {
   await page.unrouteAll({ behavior: 'ignoreErrors' });
   await page.route('https://trace.test/**', (route) => {
     const u = route.request().url();
-    if (u.endsWith('/a.png')) return route.fulfill({ path: '/projects/sandbox/Portf-lio/MARCO SURREAL AESTHETICS/ARTES FAIXA SITE.png', contentType: 'image/png' });
+    if (u.endsWith('/a.png')) return route.fulfill({ path: '/projects/sandbox/Portf-lio/material-do-marco/MARCO SURREAL AESTHETICS/ARTES FAIXA SITE.png', contentType: 'image/png' });
     if (u.endsWith('/potrace.js')) return route.fulfill({ path: '/projects/sandbox/.preview/potrace-js/potrace.js', contentType: 'application/javascript' });
     return route.fulfill({ status: 200, contentType: 'text/html', body: '<html><body><script src="/potrace.js"></script></body></html>' });
   });

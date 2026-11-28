@@ -1,6 +1,6 @@
 /*
  * Vetoriza as 2 pedras e os 2 fogos que o Marco desenhou em
- * "MARCO SURREAL AESTHETICS/elementos oriental/PEDRA E FOGO.png" (3000x3000)
+ * "material-do-marco/MARCO SURREAL AESTHETICS/elementos oriental/PEDRA E FOGO.png" (3000x3000)
  * e grava tools/faixa-pedra-fogo/pedra-fogo.json.
  * Trecho para o browser_run_code_unsafe do Playwright (usa o potrace.js no navegador).
  * Cada recorte = [x, y, largura, altura, opções] na imagem original; o desenho é recortado justo depois.
@@ -20,7 +20,7 @@
  *   afina: tira essa espessura da borda de tudo (deixa o traço mais fino).
  */
 async (page) => {
-  const ARQ = '/projects/sandbox/Portf-lio/MARCO SURREAL AESTHETICS/elementos oriental/PEDRA E FOGO.png';
+  const ARQ = '/projects/sandbox/Portf-lio/material-do-marco/MARCO SURREAL AESTHETICS/elementos oriental/PEDRA E FOGO.png';
   // pedra: igual ao desenho (cheia, a pedrinha separada pela linha clara), contorno suave do Potrace.
   // (as opções oco/folga e abre, testadas e não aprovadas pelo Marco, ficam disponíveis mas sem uso)
   // fogo: igual ao desenho do Marco, sem engrossar, afinar nem mexer nas pontas; só vetorizado
