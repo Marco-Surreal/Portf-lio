@@ -8,10 +8,12 @@ const [W, H] = t.size, r = (d) => d.replace(/(\d+\.\d)\d+/g, '$1'), C = t.colors
 // Sem brilho em volta: o fundo da logo é transparente.
 const COR = { face: '#f1c233', linhas: '#5c6a31' };
 const vb = `0 0 ${W} ${H}`;
-// Remendo no M: no lado direito do V do alto do M a vetorização deixou um dente escuro
-// (o amarelo não chegava até a borda). Este trecho amarelo cobre o dente; recortado pela
-// silhueta, ele não passa para o fundo. A borda esquerda segue a diagonal do V.
-const REMENDO_M = 'M670 214 L701 160 L720 160 L720 214 Z';
+// Remendo no M: no lado direito do V do alto do M a vetorização deixou um degrau (borda reta
+// na vertical) e um dente escuro. Este trecho amarelo refaz esse lado como uma linha só, como no
+// desenho: sai da borda escura do V (y 240) numa curva suave e encosta na diagonal de cima (y 209),
+// com a mesma inclinação das duas bordas (medidas no SVG sem o remendo).
+// Recortado pela silhueta, ele não passa para o fundo.
+const REMENDO_M = 'M659 245 L659 240 C663.5 234 667.9 215 672 209 L690 160 L720 160 L720 245 Z';
 const defs = `<defs>`
   + `<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0.5" stop-color="#162925"/><stop offset="0.8" stop-color="#2a3a28"/><stop offset="1" stop-color="#34442a"/></linearGradient>`
   + `<clipPath id="sil"><path d="${r(t.sil)}"/></clipPath></defs>`;
