@@ -8,14 +8,21 @@ const [W, H] = t.size, r = (d) => d.replace(/(\d+\.\d)\d+/g, '$1'), C = t.colors
 // Sem brilho em volta: o fundo da logo é transparente.
 const COR = { face: '#f1c233', linhas: '#5c6a31' };
 const vb = `0 0 ${W} ${H}`;
+// Remendo no M: no lado direito do V do alto do M a vetorização deixou um dente escuro
+// (o amarelo não chegava até a borda). Este trecho amarelo cobre o dente; recortado pela
+// silhueta, ele não passa para o fundo. A borda esquerda segue a diagonal do V.
+const REMENDO_M = 'M670 214 L701 160 L720 160 L720 214 Z';
 const defs = `<defs>`
   + `<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0.5" stop-color="#162925"/><stop offset="0.8" stop-color="#2a3a28"/><stop offset="1" stop-color="#34442a"/></linearGradient>`
   + `<clipPath id="sil"><path d="${r(t.sil)}"/></clipPath></defs>`;
 // silhueta com o degradê escuro (o túnel fica nela), linhas do túnel recortadas pela silhueta e a face amarela por cima
 const full = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${W}" height="${H}">${defs}`
   + `<path fill="url(#t)" d="${r(t.sil)}"/>`
-  + `<path fill="${COR.linhas}" clip-path="url(#sil)" d="${r(t.lines)}"/><path fill="${COR.face}" d="${r(t.face)}"/></svg>`;
-const faceSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${W}" height="${H}"><path fill="${COR.face}" d="${r(t.face)}"/></svg>`;
+  + `<path fill="${COR.linhas}" clip-path="url(#sil)" d="${r(t.lines)}"/><path fill="${COR.face}" d="${r(t.face)}"/>`
+  + `<path fill="${COR.face}" clip-path="url(#sil)" d="${REMENDO_M}"/></svg>`;
+const faceSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${W}" height="${H}">`
+  + `<defs><clipPath id="sil"><path d="${r(t.sil)}"/></clipPath></defs>`
+  + `<path fill="${COR.face}" d="${r(t.face)}"/><path fill="${COR.face}" clip-path="url(#sil)" d="${REMENDO_M}"/></svg>`;
 const out = __dirname + '/../../assets/img/';
 fs.writeFileSync(out + 'logo-marco-surreal.svg', full);
 fs.writeFileSync(out + 'logo-marco-surreal-face.svg', faceSvg);
