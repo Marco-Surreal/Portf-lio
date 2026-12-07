@@ -574,8 +574,7 @@
   var flashes = {};
   /* Flash book em formato de livro: capa, folhas que viram pela lombada e contracapa.
      Cada página mostra uma arte inteira e o nome dela embaixo, e só isso.
-     No computador o livro abre em duas páginas (frente da folha = direita, verso = esquerda da dupla seguinte).
-     No celular aparece uma página por vez: só a frente das folhas tem arte, e a folha vira para fora da tela.
+     O livro abre em duas páginas, no computador e no celular (frente da folha = direita, verso = esquerda da dupla seguinte).
      Clique na página da direita para avançar e na da esquerda para voltar; setas, teclado e arrastar também. */
   function flashPage(f) {
     flashes[f.id] = f;
@@ -586,35 +585,26 @@
   }
   var fbook = $('#flash-grid');
   if (fbook) {
-  var mobileBook = window.matchMedia('(max-width: 700px)');
-  var fbSheets = [], fbAt = 0, fbMax = 0, fbSingle = false;
+  var fbSheets = [], fbAt = 0, fbMax = 0;
   function buildBook() {
     var list = DATA.flashes || [], pages = [];
-    fbSingle = mobileBook.matches;
     var cover = '<div class="fb-cover"><span class="fb-cover__frame"></span><p class="fb-cover__name">Marco Surreal</p><p class="fb-cover__title">Flash<br>Book</p><span class="fb-cover__hint">Abrir ✦</span></div>';
     var back = '<div class="fb-cover fb-cover--back"><span class="fb-cover__frame"></span><p class="fb-cover__name">Marco Surreal</p></div>';
     var blank = '<div class="fb-blank"></div>';
-    if (fbSingle) {
-      // uma página por vez: [frente, verso] = [arte, em branco]; a última folha (que não vira) é a contracapa
-      pages.push(cover, blank);
-      list.forEach(function (f) { pages.push(flashPage(f), blank); });
-      pages.push(back, blank);
-    } else {
-      pages.push(cover);
-      list.forEach(function (f) { pages.push(flashPage(f)); });
-      if (pages.length % 2 === 0) pages.push(blank);
-      pages.push(back);
-    }
+    pages.push(cover);
+    list.forEach(function (f) { pages.push(flashPage(f)); });
+    if (pages.length % 2 === 0) pages.push(blank);
+    pages.push(back);
     var html = '', n = pages.length / 2;
     for (var sIdx = 0; sIdx < n; sIdx++) {
       html += '<div class="fb-leaf" style="z-index:' + (n - sIdx) + '">' +
         '<div class="fb-page fb-page--front">' + pages[2 * sIdx] + '</div>' +
         '<div class="fb-page fb-page--back">' + pages[2 * sIdx + 1] + '</div></div>';
     }
-    fbook.innerHTML = '<div class="fb-stage' + (fbSingle ? ' is-single' : '') + '" tabindex="0" aria-label="Flash book: use as setas para folhear"><div class="fb-book is-closed" id="fb-book">' + html + '</div></div>' +
+    fbook.innerHTML = '<div class="fb-stage" tabindex="0" aria-label="Flash book: use as setas para folhear"><div class="fb-book is-closed" id="fb-book">' + html + '</div></div>' +
       '<div class="fb-nav"><button class="shop-arrow" id="fb-prev" aria-label="Página anterior"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="mono-small" id="fb-label"></span><button class="shop-arrow" id="fb-next" aria-label="Próxima página"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>';
     fbSheets = $$('.fb-leaf', fbook);
-    fbMax = fbSingle ? fbSheets.length - 1 : fbSheets.length;
+    fbMax = fbSheets.length;
     fbAt = 0;
     fbShow(true);
     $('#fb-prev').addEventListener('click', function () { fbGo(-1); });
@@ -632,18 +622,16 @@
       sh.classList.toggle('is-flipped', flip);
     });
     book.classList.toggle('is-closed', fbAt === 0);
-    book.classList.toggle('is-end', !fbSingle && fbAt === n);
+    book.classList.toggle('is-end', fbAt === n);
     $('#fb-prev').disabled = fbAt === 0; $('#fb-next').disabled = fbAt === fbMax;
     var label;
     if (fbAt === 0) label = 'Capa';
     else if (fbAt === fbMax) label = 'Contracapa';
-    else if (fbSingle) label = fbAt + ' de ' + total;
     else { var a = 2 * fbAt - 1, b = Math.min(2 * fbAt, total); label = (a === b ? a : a + '–' + b) + ' de ' + total; }
     $('#fb-label').textContent = label;
   }
   function fbGo(d) { var t = Math.max(0, Math.min(fbMax, fbAt + d)); if (t !== fbAt) { fbAt = t; fbShow(); } }
   buildBook();
-  if (mobileBook.addEventListener) mobileBook.addEventListener('change', buildBook);
   // Vindo do livro fechado da página inicial (?abrir=1): o livro já abre sozinho na primeira dupla
   if (new URLSearchParams(window.location.search).get('abrir')) setTimeout(function () { fbGo(1); }, reduceMotion ? 0 : 650);
   fbook.addEventListener('click', function (e) {
