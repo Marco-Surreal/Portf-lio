@@ -535,12 +535,15 @@ body[data-pagina="flashes"] .flashbook { --pw: calc(min(46vw, 564px, calc((100vh
 .fb-nav { display: flex; align-items: center; gap: 1.25rem; }
 .fb-nav .mono-small { min-width: 9rem; text-align: center; margin: 0; }
 @media (max-width: 700px) {
-  /* celular: o livro abre em duas páginas, ocupando a largura da tela, e a folha que vira continua visível */
-  .fbook, body[data-pagina="flashes"] .fbook { --pw: calc((100vw - 2 * var(--pad)) / 2); }
-  .fb-cover__frame { inset: 0.7rem; }
-  .fb-cover__name { font-size: 0.6rem; }
-  .fb-art { padding: 8% 7% 6%; gap: 0.5rem; }
-  .fb-art__name { font-size: 0.8rem; }
+  /* celular: a página da direita fica grande (o mesmo tamanho de antes) e a da esquerda aparece cortada
+     no canto da tela, para dar a ideia de livro aberto; a folha que vira passa por cima dela */
+  .fbook { --pw: min(84vw, 420px); }
+  body[data-pagina="flashes"] .fbook { --pw: calc(min(84vw, 420px) * 0.92); }
+  .fb-stage { align-self: flex-end; } /* lombada perto da esquerda: o livro passa da tela pela esquerda */
+  /* fechado: a capa no centro da tela; no fim: a contracapa no centro */
+  .fb-book.is-closed { transform: translateX(calc((var(--pw) - 100vw) / 2 + var(--pad))); }
+  .fb-book.is-end { transform: translateX(calc((3 * var(--pw) - 100vw) / 2 + var(--pad))); }
+  .fb-cover__frame { inset: 0.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { .fb-book, .fb-leaf { transition: none; } .fb-cover__hint { animation: none; } }
 
@@ -785,7 +788,12 @@ a.product-media { display: block; color: inherit; }
   .hero-layer--b { width: 52%; left: -30%; }
   .hero-layer--c { width: 38%; right: -19%; }
   .hero-image-holder { left: 0.75rem; }
-  .portfolio-grid { grid-template-columns: 1fr; }
+  /* trabalhos no mesmo formato da loja: 2 colunas (4 por tela) */
+  .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+  .portfolio-grid .card { min-width: 0; }
+  .portfolio-grid .card-info { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+  .portfolio-grid .card-title-wrap { font-size: 0.95rem; max-width: 100%; }
+  .portfolio-grid .card-title { overflow: hidden; text-overflow: ellipsis; }
   .footer-grid { grid-template-columns: 1fr; }
   /* no celular: logo um pouco menor à esquerda e a foto do Marco maior à direita */
   .hero-title { flex: 0 0 55%; min-width: 0; }
@@ -804,10 +812,7 @@ a.product-media { display: block; color: inherit; }
     padding-block: 0.75rem; margin-block: -0.75rem;
   }
   body[data-pagina="inicio"] .portfolio-grid::-webkit-scrollbar { display: none; }
-  body[data-pagina="inicio"] .portfolio-grid .card { scroll-snap-align: start; min-width: 0; }
-  body[data-pagina="inicio"] .portfolio-grid .card-info { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
-  body[data-pagina="inicio"] .portfolio-grid .card-title-wrap { font-size: 0.95rem; max-width: 100%; }
-  body[data-pagina="inicio"] .portfolio-grid .card-title { overflow: hidden; text-overflow: ellipsis; }
+  body[data-pagina="inicio"] .portfolio-grid .card { scroll-snap-align: start; }
   .shop-grid:not(.vitrine) { gap: 1.5rem 1rem; }
   /* menu do celular: os 5 links cabem na largura, sem cortar o último */
   .nav-links { justify-content: space-between; gap: 0.5rem; overflow-x: visible; }
