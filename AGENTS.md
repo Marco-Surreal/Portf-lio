@@ -11,6 +11,8 @@ Leia este arquivo inteiro antes de mudar qualquer coisa. Ele resume o projeto, a
 ## O projeto
 - Site estático: HTML, CSS e JavaScript puros. **Sem framework, sem build, sem dependências novas.**
 - Publicado no GitHub Pages: https://marco-surreal.github.io/Portf-lio/ (o Pages atualiza 1 a 2 minutos depois do push).
+  - **O Pages publica a branch `feat/site-e-pesquisa`, não a `main`.** Fluxo combinado com o Marco: cada mudança vai num PR, é mesclada na `main` na hora e a `feat/site-e-pesquisa` avança até a `main` (só avanço, sem forçar), para ele ver no iPhone logo em seguida.
+  - Os links do CSS e do JS levam `?v=<código do arquivo>` (gerado por `tools/gerar-paginas.js`), para o Safari do iPhone não usar arquivo antigo guardado. Por isso, depois de mudar CSS ou JS, sempre rode o gerador.
 - Estrutura de pastas e como preencher o conteúdo: veja o [README](README.md).
 
 ## Como trabalhar no código
