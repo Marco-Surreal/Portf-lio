@@ -11,6 +11,9 @@ const path = require('path');
 const raiz = path.join(__dirname, '..');
 const dir = path.join(__dirname, 'paginas');
 const layout = fs.readFileSync(path.join(dir, 'layout.html'), 'utf8');
+// versão de cada arquivo (muda quando o arquivo muda): força o celular a baixar o CSS e o JS novos em vez de usar o guardado
+const versao = (f) => require('crypto').createHash('md5').update(fs.readFileSync(path.join(raiz, f))).digest('hex').slice(0, 8);
+const VERSOES = { V_CSS: versao('assets/css/style.css'), V_DATA: versao('assets/js/data.js'), V_COMMERCE: versao('assets/js/commerce.js'), V_MAIN: versao('assets/js/main.js') };
 
 const PAGINAS = [
   { nome: 'inicio', saida: 'index.html', titulo: 'Marco Surreal — Artista multidisciplinar',
@@ -29,7 +32,7 @@ for (const p of PAGINAS) {
   const nivel = p.saida.split('/').length - 1;
   const R = '../'.repeat(nivel);
   // rodapé claro onde a última seção é verde-escura (loja, produto e flashes), para as cores continuarem alternando
-  const vars = { RODAPE: p.rodapeClaro ? ' footer--claro' : '', RAIZ: R, INICIO: R, PAGINA: p.nome, TITULO: p.titulo, DESCRICAO: p.descricao };
+  const vars = { RODAPE: p.rodapeClaro ? ' footer--claro' : '', RAIZ: R, INICIO: R, PAGINA: p.nome, TITULO: p.titulo, DESCRICAO: p.descricao, ...VERSOES };
   const conteudo = fs.readFileSync(path.join(dir, p.nome + '.html'), 'utf8').replace(/\s+$/, '');
   const html = layout.replace('{{CONTEUDO}}', conteudo).replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
   const out = path.join(raiz, p.saida);
