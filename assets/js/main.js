@@ -633,10 +633,12 @@
     fbMax = fbSheets.length;
     fbAt = 0;
     fbShow(true);
-    $('#fb-prev').addEventListener('click', function () { fbGo(-1); });
-    $('#fb-next').addEventListener('click', function () { fbGo(1); });
-    $('#fb-prev3').addEventListener('click', function () { fbGo(-3); });
-    $('#fb-next3').addEventListener('click', function () { fbGo(3); });
+    // depois de segurar (várias folhas passando), soltar não vira mais uma
+    var aoClicar = function (d) { return function () { if (fbook._segurou) { fbook._segurou = false; return; } fbGo(d); }; };
+    $('#fb-prev').addEventListener('click', aoClicar(-1));
+    $('#fb-next').addEventListener('click', aoClicar(1));
+    $('#fb-prev3').addEventListener('click', aoClicar(-3));
+    $('#fb-next3').addEventListener('click', aoClicar(3));
   }
   function fbShow(instant) {
     var n = fbSheets.length, book = $('#fb-book'), total = (DATA.flashes || []).length;
@@ -701,6 +703,7 @@
   if (new URLSearchParams(window.location.search).get('abrir')) setTimeout(function () { fbGo(1); }, reduceMotion ? 0 : 650);
   fbook.addEventListener('click', function (e) {
     if (fbook._swiped) { fbook._swiped = false; return; }
+    if (fbook._segurou) { fbook._segurou = false; return; }
     if (e.target.closest('[data-flash], .fb-nav, .btn')) return;
     var pg = e.target.closest('.fb-page'); if (!pg) return;
     fbGo(pg.classList.contains('fb-page--front') ? 1 : -1);
@@ -709,11 +712,29 @@
     if (e.key === 'ArrowRight') { fbGo(1); e.preventDefault(); }
     if (e.key === 'ArrowLeft') { fbGo(-1); e.preventDefault(); }
   });
-  var fbX = null;
-  fbook.addEventListener('pointerdown', function (e) { fbX = e.clientX; });
+  /* Segurar o clique (ou o dedo) numa página ou numa seta: as folhas vão passando uma atrás da outra até soltar. */
+  var fbX = null, fbSegura = null;
+  function fbSolta() { clearTimeout(fbSegura); fbSegura = null; }
+  fbook.addEventListener('pointerdown', function (e) {
+    fbX = e.clientX;
+    fbook._segurou = false;
+    var d = 0, bt = e.target.closest('.fb-nav button'), pg = e.target.closest('.fb-page');
+    if (bt) d = /prev/.test(bt.id) ? -1 : 1;
+    else if (pg) d = pg.classList.contains('fb-page--front') ? 1 : -1;
+    if (!d) return;
+    fbSolta();
+    fbSegura = setTimeout(function repete() {
+      fbook._segurou = true;
+      fbGo(d);
+      if ((d > 0 && fbAt < fbMax) || (d < 0 && fbAt > 0)) fbSegura = setTimeout(repete, 150); else fbSolta();
+    }, 350);
+  });
+  fbook.addEventListener('pointermove', function (e) { if (fbSegura && fbX != null && Math.abs(e.clientX - fbX) > 12) fbSolta(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { fbook.addEventListener(ev, fbSolta); });
+  fbook.addEventListener('contextmenu', function (e) { if (fbook._segurou) e.preventDefault(); }); // segurar o dedo no celular não abre o menu
   // arrastar: curto vira 1 folha, arrasto longo vira 3 de uma vez
   fbook.addEventListener('pointerup', function (e) {
-    if (fbX != null && Math.abs(e.clientX - fbX) > 50) {
+    if (fbX != null && !fbook._segurou && Math.abs(e.clientX - fbX) > 50) {
       fbook._swiped = true;
       var passo = Math.abs(e.clientX - fbX) > Math.min(260, window.innerWidth * 0.45) ? 3 : 1;
       fbGo(e.clientX < fbX ? passo : -passo);
