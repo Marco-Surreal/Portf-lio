@@ -51,9 +51,11 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
 - **Menu:** Sobre | Loja | Trabalhos | Flashes | Contato. ("Agendar" virou "Contato".)
 - **Cores:** loja, produto e flashes têm seção escura (verde `--bg-forest`), faixa clara e rodapé claro. Na página de flashes o livro é 8% menor.
 - **Flashes:** estados DISPONÍVEL / RESERVADO / TATUADO e botão "Tenho interesse", que leva ao contato com o flash escrito na mensagem.
-- **Flash book:** 21 **folhas montadas** (`assets/img/flashbook/folha-XX.jpg`, `tamanho: "pagina"`), com as 102 artes do carrossel "muitas arts 2026" (PSD do Marco), **5 artes por folha** (ele pediu 3 a 5 e umas 15–20 folhas).
-  - Ele **não quer grade**: as artes ficam encaixadas pelo contorno, como no carrossel. As 16 folhas do carrossel viraram folhas do livro (3:4) mantendo o arranjo dele; as artes que sobraram (as menores) viraram 5 folhas novas encaixadas pelo mesmo método. As duas onças ficam em folhas diferentes.
-  - **Favoritas dele:** folhas 2, 6, 8, 10 e 11 do carrossel. Estão no começo do livro.
+- **Flash book:** **folhas montadas** (`assets/img/flashbook/folha-XX.jpg`, `tamanho: "pagina"`), com as 102 artes do carrossel "muitas arts 2026" (PSD do Marco), 3 a 4 artes por folha.
+  - Ele **não quer grade**: as artes ficam encaixadas pelo contorno, levemente giradas, como no carrossel (script `fb_folhas2.py` na pasta de trabalho do agente, fora do repositório).
+  - As **artes detalhadas que ele listou ficam grandes** (2 grandes + 1 ou 2 simples por folha); as simples que sobram fecham folhas de 4. As duas onças ficam em folhas diferentes.
+  - **Favoritas dele:** folhas 2, 6, 8, 10 e 11 do carrossel. As artes delas abrem o livro.
+  - **Capa dura:** placas de couro vermelho com filete dourado por baixo das folhas (a moldura do livro aberto) e a borda do miolo aparecendo; fechado, o livro inclina e mostra a grossura (aqui e na página inicial). Setas duplas e arrasto longo viram 3 folhas em cascata.
   - Papel velho com o tratamento do carrossel (Edge Stain, Texture multiplicar, Highlight tela 20%) já está na imagem da folha. **Sem sombra nas folhas** (ele achou tosca).
   - Virada de 0,6 s (ele quer passar rápido). As folhas longe da dupla aberta não são desenhadas e as imagens são baixadas em segundo plano (`fbPerto` e `fbFila` em `main.js`).
   - Os tamanhos "folha" (uma arte) e "pequena" (até 3 por folha) continuam funcionando para flashes soltos.
