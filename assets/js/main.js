@@ -579,8 +579,12 @@
      Clique na página da direita para avançar e na da esquerda para voltar; setas, teclado e arrastar também. */
   function flashPage(f) {
     flashes[f.id] = f;
+    // a imagem só é baixada quando a folha chega perto (ver fbPerto): o livro abre rápido
+    var img = f.imagem
+      ? '<img data-src="' + esc(caminho(f.imagem)) + '" alt="' + esc(f.nome) + '" decoding="async" />'
+      : media('', f.id);
     return '<figure class="fb-art">' +
-        '<div class="fb-art__img">' + media(f.imagem, f.imagem ? f.nome : f.id) + '</div>' +
+        '<div class="fb-art__img">' + img + '</div>' +
         '<figcaption class="fb-art__name">' + esc(f.nome) + '</figcaption>' +
       '</figure>';
   }
@@ -631,6 +635,7 @@
         clearTimeout(sh._t); sh._t = setTimeout(function () { sh.style.zIndex = sh.classList.contains('is-flipped') ? i + 1 : n - i; }, instant || reduceMotion ? 0 : 900);
       } else sh.style.zIndex = flip ? i + 1 : n - i;
       sh.classList.toggle('is-flipped', flip);
+      fbPerto(sh, i >= fbAt - 3 && i <= fbAt + 2);
     });
     book.classList.toggle('is-closed', fbAt === 0);
     book.classList.toggle('is-end', fbAt === n);
@@ -645,6 +650,13 @@
       label = (a === b ? a : a + '–' + b) + ' de ' + total;
     }
     $('#fb-label').textContent = label;
+  }
+  /* Só as folhas perto da dupla aberta são desenhadas (as outras ficam escondidas embaixo das pilhas),
+     e as artes delas são baixadas aos poucos, as próximas antes de você chegar nelas. */
+  function fbPerto(sh, perto) {
+    sh.classList.toggle('is-longe', !perto);
+    if (!perto) return;
+    $$('img[data-src]', sh).forEach(function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
   }
   function fbGo(d) { var t = Math.max(0, Math.min(fbMax, fbAt + d)); if (t !== fbAt) { fbAt = t; fbShow(); } }
   buildBook();
