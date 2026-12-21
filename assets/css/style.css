@@ -499,11 +499,14 @@ a.btn { display: inline-block; text-decoration: none; }
 .fb-leaf.is-flipped { transform: rotateY(-180deg); }
 .fb-page { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; cursor: pointer;
   --ink-sumi: #121110; --border: 1.5px solid #121110; --bg-cotton: #ECE8D4; color: #121110;
-  background: #ECE8D4; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+  background: #ECE8D4 url("../img/flashbook/papel.jpg") center / 100% 100% no-repeat; }
 .fb-page--back { transform: rotateY(180deg); }
-/* sombra da lombada: na página da direita fica à esquerda, na da esquerda fica à direita */
-.fb-page--front { border-radius: 0 6px 6px 0; background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0) 9%); }
-.fb-page--back { border-radius: 6px 0 0 6px; background-image: linear-gradient(270deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0) 9%); }
+/* papel velho com as bordas manchadas, igual às folhas do carrossel; sem sombra */
+.fb-page--front { border-radius: 0 6px 6px 0; }
+.fb-page--back { border-radius: 6px 0 0 6px; }
+/* folhas longe da dupla aberta ficam escondidas embaixo das pilhas: não são desenhadas (o livro fica leve).
+   Somem só depois de terminar de virar. */
+.fb-leaf.is-longe { visibility: hidden; transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1), visibility 0s 0.9s; }
 /* a face que está virada para trás não recebe clique */
 .fb-leaf.is-flipped .fb-page--front, .fb-leaf:not(.is-flipped) .fb-page--back { pointer-events: none; }
 /* capa e contracapa */
@@ -522,6 +525,7 @@ a.btn { display: inline-block; text-decoration: none; }
 .fb-art { position: absolute; inset: 0; margin: 0; padding: 9% 9% 7%; display: flex; flex-direction: column; gap: 0.9rem; }
 .fb-art__img { position: relative; flex: 1; min-height: 0; }
 .fb-art__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.fb-art__img img:not([src]) { visibility: hidden; } /* arte ainda não baixada */
 .fb-art__img .ph { position: absolute; inset: 0; }
 .fb-art__name { margin: 0; text-align: center; font-family: var(--f-titulo), var(--font-display-alt); font-weight: 400; font-synthesis: none; text-transform: uppercase; letter-spacing: -0.01em; font-size: clamp(1rem, calc(var(--pw) * 0.04), 1.35rem); line-height: 1.2; }
 .fb-blank { position: absolute; inset: 0; }
