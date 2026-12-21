@@ -36,6 +36,7 @@ Dica: use JPG ou WebP com até uns 1600 px de largura. Fotos muito grandes deixa
 - **Mostrar na página inicial:** os 3 primeiros marcados vão para a inicial.
 - **Exemplo (selo DEMO):** desmarque quando o produto for real.
 - **Estado do flash:** Disponível, Reservado ou Tatuado.
+- **Tamanho na folha (flash):** "Folha inteira" ocupa a página toda. "Pequena" divide a página: até 3 pequenas seguidas na lista ficam juntas na mesma folha.
 - **Código (não mexa):** é o endereço da página do produto. Se mudar, links que você já mandou para alguém param de funcionar.
 
 ## Se algo der errado

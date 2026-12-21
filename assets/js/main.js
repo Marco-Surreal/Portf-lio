@@ -574,6 +574,7 @@
   var flashes = {};
   /* Flash book em formato de livro: capa, folhas que viram pela lombada e contracapa.
      Cada página mostra uma arte inteira e o nome dela embaixo, e só isso.
+     Flashes com tamanho "pequena" seguidos dividem a mesma página, até 3 por página.
      O livro abre em duas páginas, no computador e no celular (frente da folha = direita, verso = esquerda da dupla seguinte).
      Clique na página da direita para avançar e na da esquerda para voltar; setas, teclado e arrastar também. */
   function flashPage(f) {
@@ -585,14 +586,24 @@
   }
   var fbook = $('#flash-grid');
   if (fbook) {
-  var fbSheets = [], fbAt = 0, fbMax = 0;
+  var fbSheets = [], fbAt = 0, fbMax = 0, fbFaixa = [];
   function buildBook() {
     var list = DATA.flashes || [], pages = [];
+    fbFaixa = [null]; // números dos flashes em cada página (a capa não tem)
     var cover = '<div class="fb-cover"><span class="fb-cover__frame"></span><p class="fb-cover__name">Marco Surreal</p><p class="fb-cover__title">Flash<br>Book</p><span class="fb-cover__hint">Abrir ✦</span></div>';
     var back = '<div class="fb-cover fb-cover--back"><span class="fb-cover__frame"></span><p class="fb-cover__name">Marco Surreal</p></div>';
     var blank = '<div class="fb-blank"></div>';
     pages.push(cover);
-    list.forEach(function (f) { pages.push(flashPage(f)); });
+    for (var i = 0; i < list.length;) {
+      var grupo = [list[i]];
+      if (list[i].tamanho === 'pequena') {
+        while (grupo.length < 3 && list[i + grupo.length] && list[i + grupo.length].tamanho === 'pequena') grupo.push(list[i + grupo.length]);
+      }
+      pages.push(grupo.length === 1 ? flashPage(grupo[0])
+        : '<div class="fb-trio fb-trio--' + grupo.length + '">' + grupo.map(flashPage).join('') + '</div>');
+      fbFaixa.push([i + 1, i + grupo.length]);
+      i += grupo.length;
+    }
     if (pages.length % 2 === 0) pages.push(blank);
     pages.push(back);
     var html = '', n = pages.length / 2;
@@ -627,7 +638,12 @@
     var label;
     if (fbAt === 0) label = 'Capa';
     else if (fbAt === fbMax) label = 'Contracapa';
-    else { var a = 2 * fbAt - 1, b = Math.min(2 * fbAt, total); label = (a === b ? a : a + '–' + b) + ' de ' + total; }
+    else {
+      // páginas da dupla aberta: 2·fbAt − 1 (esquerda) e 2·fbAt (direita)
+      var esq = fbFaixa[2 * fbAt - 1], dir = fbFaixa[2 * fbAt] || esq;
+      var a = esq[0], b = dir[1];
+      label = (a === b ? a : a + '–' + b) + ' de ' + total;
+    }
     $('#fb-label').textContent = label;
   }
   function fbGo(d) { var t = Math.max(0, Math.min(fbMax, fbAt + d)); if (t !== fbAt) { fbAt = t; fbShow(); } }
