@@ -141,4 +141,13 @@ content:
                 - { name: disponivel, label: Disponível }
                 - { name: reservado, label: Reservado }
                 - { name: tatuado, label: Tatuado }
+          - name: tamanho
+            label: Tamanho na folha
+            type: select
+            default: folha
+            description: "Pequena: até 3 pequenas seguidas dividem a mesma folha."
+            options:
+              values:
+                - { name: folha, label: Folha inteira }
+                - { name: pequena, label: Pequena }
           - { name: id, label: Código, type: string, description: "Ex.: F13. Deixe vazio e o site numera sozinho." }

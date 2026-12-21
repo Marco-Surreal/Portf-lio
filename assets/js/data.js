@@ -19,7 +19,8 @@
  *   preco vazio = "Preço a definir" (sem botão de compra); estoque = máximo na sacola;
  *   disponibilidade "disponivel" | "esgotado" | "sob-encomenda".
  * - trabalhos: categoria "tatuagem" | "design" | "ceramica"; produtoId liga o trabalho a um produto.
- * - flashes: estado "disponivel" | "reservado" | "tatuado".
+ * - flashes: estado "disponivel" | "reservado" | "tatuado";
+ *   tamanho "folha" (a arte ocupa a folha inteira) | "pequena" (até 3 pequenas seguidas dividem a mesma folha).
  */
 (function () {
   'use strict';
@@ -87,6 +88,7 @@
 
     var flashes = lista(r[3].flashes).filter(Boolean).map(function (f) {
       f.estado = f.estado || 'disponivel';
+      f.tamanho = f.tamanho === 'pequena' ? 'pequena' : 'folha';
       f.imagem = foto(f.imagem);
       return f;
     });

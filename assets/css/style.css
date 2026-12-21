@@ -525,6 +525,12 @@ a.btn { display: inline-block; text-decoration: none; }
 .fb-art__img .ph { position: absolute; inset: 0; }
 .fb-art__name { margin: 0; text-align: center; font-family: var(--f-titulo), var(--font-display-alt); font-weight: 400; font-synthesis: none; text-transform: uppercase; letter-spacing: -0.01em; font-size: clamp(1rem, calc(var(--pw) * 0.04), 1.35rem); line-height: 1.2; }
 .fb-blank { position: absolute; inset: 0; }
+/* página com flashes pequenos: 2 em cima e 1 embaixo, no centro (com 2, um embaixo do outro) */
+.fb-trio { position: absolute; inset: 0; padding: 7% 7% 6%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 5% 6%; }
+.fb-trio .fb-art { position: relative; inset: auto; padding: 0; gap: 0.45rem; min-height: 0; }
+.fb-trio--3 .fb-art:nth-child(3) { grid-column: 1 / -1; justify-self: center; width: 47%; }
+.fb-trio--2 .fb-art { grid-column: 1 / -1; }
+.fb-trio .fb-art__name { font-size: clamp(0.7rem, calc(var(--pw) * 0.028), 0.95rem); }
 /* Seção do flash book: tudo no eixo central do livro, sobre a mesma textura de escamas do site */
 .flashbook { text-align: center; }
 .fb-intro { display: flex; flex-direction: column; align-items: center; padding-top: 1rem; } /* texto mais perto da faixa de cima */
