@@ -195,20 +195,6 @@
       "estado": "disponivel",
       "tamanho": "pagina",
       "imagem": "assets/img/flashbook/folha-28.jpg"
-    },
-    {
-      "id": "F29",
-      "nome": "Folha 29",
-      "estado": "disponivel",
-      "tamanho": "pagina",
-      "imagem": "assets/img/flashbook/folha-29.jpg"
-    },
-    {
-      "id": "F30",
-      "nome": "Folha 30",
-      "estado": "disponivel",
-      "tamanho": "pagina",
-      "imagem": "assets/img/flashbook/folha-30.jpg"
     }
   ]
 }
