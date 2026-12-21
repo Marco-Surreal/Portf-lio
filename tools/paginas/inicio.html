@@ -81,13 +81,8 @@
       </div>
       <!-- o flash book fechado: clicar abre a página dos flashes já com o livro abrindo -->
       <a class="fb-closed" href="{{RAIZ}}flashes/?abrir=1" aria-label="Abrir o flash book">
-        <!-- livro em 3D: contracapa, lateral e base do miolo (folhas empilhadas) e a capa na frente -->
-        <span class="fb-closed__box" aria-hidden="true">
-          <span class="fb-closed__back"></span>
-          <span class="fb-closed__pages"></span>
-          <span class="fb-closed__base"></span>
-          <span class="fb-closed__cover"><span class="fb-cover"><span class="fb-cover__frame"></span><span class="fb-cover__name">Marco Surreal</span><span class="fb-cover__title">Flash<br>Book</span><span class="fb-cover__hint">Abrir ✦</span></span></span>
-        </span>
+        <!-- a grossura do livro (folhas em camadas e contracapa) é desenhada pela sombra da capa, no CSS -->
+        <span class="fb-closed__cover" aria-hidden="true"><span class="fb-cover"><span class="fb-cover__frame"></span><span class="fb-cover__name">Marco Surreal</span><span class="fb-cover__title">Flash<br>Book</span><span class="fb-cover__hint">Abrir ✦</span></span></span>
       </a>
       <div class="section-more section-more--center"><a class="btn btn--primary" href="{{RAIZ}}flashes/?abrir=1">Abrir o flash book</a></div>
     </section>

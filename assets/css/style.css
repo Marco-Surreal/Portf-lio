@@ -508,39 +508,50 @@ a.btn { display: inline-block; text-decoration: none; }
    Somem só depois de terminar de virar. */
 .fb-leaf.is-longe { visibility: hidden; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.6s; }
 /* folha montada (imagem da página inteira: papel e artes já juntos) */
+.fb-full { position: absolute; inset: 0; }
+.fb-full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* a face que está virada para trás não recebe clique */
+.fb-leaf.is-flipped .fb-page--front, .fb-leaf:not(.is-flipped) .fb-page--back { pointer-events: none; }
+/* capa e contracapa */
+.fb-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center;
+  background: radial-gradient(120% 90% at 50% 30%, #c4553b, #8f3523); color: #ECE8D4; }
+.fb-cover__frame { position: absolute; inset: 1.1rem; border: 2px solid var(--accent-ochre); border-radius: 4px; pointer-events: none; }
+.fb-cover__frame::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(226, 160, 37, 0.55); border-radius: 2px; }
+.fb-cover__name { margin: 0; font-family: var(--f-ui), var(--font-mono); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-ochre); }
+.fb-cover__title { margin: 0; font-family: var(--f-titulo), var(--font-display-alt); text-transform: uppercase; font-size: calc(var(--pw) * 0.24); line-height: 0.9; letter-spacing: -0.02em; }
+.fb-cover__hint { font-family: var(--f-ui), var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8; animation: fb-hint 2.4s ease-in-out infinite; }
+@keyframes fb-hint { 50% { opacity: 0.35; } }
+.fb-cover--back { background: radial-gradient(120% 90% at 50% 70%, #c4553b, #8f3523); }
+.fb-page--front:has(.fb-cover) { background: none; }
 /* ---------- Capa dura do flash book ----------
-   Por baixo das folhas há duas placas de capa (couro vermelho com filete dourado) um pouco maiores que as folhas,
-   com a borda do miolo (folhas empilhadas) aparecendo entre a folha e a capa: é a moldura do livro aberto.
-   Fechado, o livro inclina e mostra a grossura (lateral e base do miolo). */
-.fb-book { --capa-borda: 14px; --grossura: 40px; }
+   Por baixo das folhas há duas placas de capa (couro vermelho com filete dourado), um pouco maiores que as folhas:
+   é a moldura do livro aberto. Fechado, a grossura aparece como camadas de folhas e a contracapa por trás (sem inclinar). */
+.fbook { --capa-borda: 14px; }
+/* espaço em cima e embaixo para a capa (maior que as folhas) e as camadas de folhas não encostarem no texto e nas setas */
+.fb-stage { margin: calc(var(--capa-borda) + 2px) 0 calc(var(--capa-borda) + 18px); }
 .fb-board { position: absolute; top: calc(var(--capa-borda) * -1); bottom: calc(var(--capa-borda) * -1); width: calc(50% + var(--capa-borda));
-  background: radial-gradient(130% 90% at 50% 40%, #b44a32, #7c2c1d); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.4);
-  transform: translateZ(-2px); transition: opacity 0.3s 0.25s, transform 0.6s var(--ease-expo); pointer-events: none; }
+  background: radial-gradient(130% 90% at 50% 40%, #b44a32, #7c2c1d); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+  transform: translateZ(-2px); transition: opacity 0.3s 0.25s; pointer-events: none; }
 .fb-board--esq { left: calc(var(--capa-borda) * -1); border-radius: 8px 0 0 8px; }
 .fb-board--dir { left: 50%; border-radius: 0 8px 8px 0; }
-/* borda do miolo (as folhas empilhadas) e o filete dourado */
-.fb-board::before { content: ""; position: absolute; top: 6px; bottom: 6px; width: 7px; background: repeating-linear-gradient(0deg, #ECE8D4 0 1px, #cdc3a2 1px 2px); }
-.fb-board--esq::before { left: 7px; border-radius: 3px 0 0 3px; }
-.fb-board--dir::before { right: 7px; border-radius: 0 3px 3px 0; }
-.fb-board::after { content: ""; position: absolute; inset: 3px; border: 1px solid rgba(226, 160, 37, 0.7); border-radius: 6px; }
+.fb-board::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(226, 160, 37, 0.75); border-radius: 6px; }
 .fb-board--esq::after { right: 0; border-right: 0; border-radius: 6px 0 0 6px; }
 .fb-board--dir::after { left: 0; border-left: 0; border-radius: 0 6px 6px 0; }
 .fb-book.is-closed .fb-board--esq, .fb-book.is-end .fb-board--dir { opacity: 0; transition: opacity 0.2s; }
-/* capa e contracapa do tamanho da placa (cobrem a borda quando o livro está fechado) */
-.fb-leaf:first-child .fb-page--front { inset: calc(var(--capa-borda) * -1) calc(var(--capa-borda) * -1) calc(var(--capa-borda) * -1) 0; border-radius: 0 8px 8px 0; }
-.fb-leaf:last-child .fb-page--back { inset: calc(var(--capa-borda) * -1) 0 calc(var(--capa-borda) * -1) calc(var(--capa-borda) * -1); border-radius: 8px 0 0 8px; }
-/* grossura do miolo: só aparece com o livro fechado e inclinado */
-.fb-miolo { position: absolute; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
-.fb-miolo--lado { top: calc(var(--capa-borda) * -1); height: calc(100% + 2 * var(--capa-borda)); left: calc(100% + var(--capa-borda)); width: var(--grossura);
-  transform-origin: left center; transform: rotateY(90deg); border-radius: 0 3px 3px 0;
-  background: linear-gradient(90deg, #8a3220 0 4px, transparent 4px calc(100% - 4px), #6d2517 calc(100% - 4px)), repeating-linear-gradient(90deg, #EFEAD6 0 1.4px, #c9bf9e 1.4px 2.4px); }
-.fb-miolo--base { left: 50%; width: calc(50% + var(--capa-borda)); top: calc(100% + var(--capa-borda)); height: var(--grossura);
-  transform-origin: center top; transform: rotateX(-90deg);
-  background: linear-gradient(180deg, #8a3220 0 4px, transparent 4px calc(100% - 4px), #6d2517 calc(100% - 4px)), repeating-linear-gradient(180deg, #E6E0C8 0 1.4px, #bfb592 1.4px 2.4px); }
-.fb-book.is-closed .fb-miolo { opacity: 1; transition: opacity 0.2s 0.2s; }
-.fb-book.is-closed .fb-board--dir { transform: translateZ(calc(var(--grossura) * -1)); }
-.fb-stage { perspective: 2400px; }
-.fb-book.is-closed { transform: translateX(-25%) rotateX(12deg) rotateY(-24deg); }
+/* capa e contracapa do tamanho da placa */
+.fb-leaf--capa .fb-page--front { inset: calc(var(--capa-borda) * -1) calc(var(--capa-borda) * -1) calc(var(--capa-borda) * -1) 0; border-radius: 0 8px 8px 0; transition: box-shadow 0.25s; }
+.fb-leaf--contra .fb-page--back { inset: calc(var(--capa-borda) * -1) 0 calc(var(--capa-borda) * -1) calc(var(--capa-borda) * -1); border-radius: 8px 0 0 8px; }
+/* livro fechado: as folhas aparecendo em camadas na lateral e embaixo, e a contracapa por trás */
+.fb-book.is-closed .fb-leaf--capa .fb-page--front, .fb-closed__cover {
+  box-shadow: 2px 2px 0 #7a2a1b, 3px 3px 0 #efe9d3, 4px 4px 0 #cfc6a6, 5px 5px 0 #efe9d3, 6px 6px 0 #cfc6a6, 7px 7px 0 #efe9d3, 8px 8px 0 #cfc6a6,
+    9px 9px 0 #efe9d3, 10px 10px 0 #c9bf9c, 13px 13px 0 #8f3523, 14px 14px 0 #6d2517, 18px 26px 34px rgba(0, 0, 0, 0.38); }
+/* cada folha com um contorno fino, para não sumir uma em cima da outra (papel claro sobre papel claro) */
+.fb-full::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(80, 52, 24, 0.28); border-radius: inherit; }
+/* a folha que está virando ganha uma sombra leve, só enquanto vira */
+.fb-full::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+  background: linear-gradient(90deg, rgba(40, 24, 10, 0.16), rgba(40, 24, 10, 0) 45%); }
+.fb-page--back .fb-full::before { background: linear-gradient(270deg, rgba(40, 24, 10, 0.16), rgba(40, 24, 10, 0) 45%); }
+.fb-leaf.is-virando .fb-full::before { opacity: 1; }
 /* capa: couro com textura, dobradiça perto da lombada e título dourado */
 .fb-cover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 30%, #c4553b, #7f2d1e); }
 .fb-cover--back { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 70%, #c4553b, #7f2d1e); }
@@ -557,21 +568,6 @@ a.btn { display: inline-block; text-decoration: none; }
 .fb-cover__name, .fb-cover__hint { padding-left: 6%; }
 /* setas duplas: pulam 3 folhas */
 .fb-pula .arw { width: 1.35em; }
-.fb-full { position: absolute; inset: 0; }
-.fb-full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-/* a face que está virada para trás não recebe clique */
-.fb-leaf.is-flipped .fb-page--front, .fb-leaf:not(.is-flipped) .fb-page--back { pointer-events: none; }
-/* capa e contracapa */
-.fb-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center;
-  background: radial-gradient(120% 90% at 50% 30%, #c4553b, #8f3523); color: #ECE8D4; }
-.fb-cover__frame { position: absolute; inset: 1.1rem; border: 2px solid var(--accent-ochre); border-radius: 4px; pointer-events: none; }
-.fb-cover__frame::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(226, 160, 37, 0.55); border-radius: 2px; }
-.fb-cover__name { margin: 0; font-family: var(--f-ui), var(--font-mono); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-ochre); }
-.fb-cover__title { margin: 0; font-family: var(--f-titulo), var(--font-display-alt); text-transform: uppercase; font-size: calc(var(--pw) * 0.24); line-height: 0.9; letter-spacing: -0.02em; }
-.fb-cover__hint { font-family: var(--f-ui), var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8; animation: fb-hint 2.4s ease-in-out infinite; }
-@keyframes fb-hint { 50% { opacity: 0.35; } }
-.fb-cover--back { background: radial-gradient(120% 90% at 50% 70%, #c4553b, #8f3523); }
-.fb-page--front:has(.fb-cover) { background: none; }
 /* verso da capa */
 /* página com um flash: a arte inteira (sem cortar) e o nome embaixo */
 .fb-art { position: absolute; inset: 0; margin: 0; padding: 9% 9% 7%; display: flex; flex-direction: column; gap: 0.9rem; }
@@ -603,8 +599,8 @@ body[data-pagina="flashes"] .flashbook { --pw: calc(min(46vw, 564px, calc((100vh
   body[data-pagina="flashes"] .fbook { --pw: calc(min(84vw, 420px) * 0.92); }
   .fb-stage { align-self: flex-end; } /* lombada perto da esquerda: o livro passa da tela pela esquerda */
   /* fechado: a capa no centro da tela; no fim: a contracapa no centro */
-  .fb-book.is-closed { transform: translateX(calc((var(--pw) - 100vw) / 2 + var(--pad))) rotateX(8deg) rotateY(-16deg); }
-  .fb-book { --capa-borda: 9px; --grossura: 22px; }
+  .fb-book.is-closed { transform: translateX(calc((var(--pw) - 100vw) / 2 + var(--pad))); }
+  .fbook { --capa-borda: 9px; }
   .fb-nav { gap: 0.55rem; }
   .fb-nav .mono-small { min-width: 6.5rem; }
   .fb-book.is-end { transform: translateX(calc((3 * var(--pw) - 100vw) / 2 + var(--pad))); }
@@ -801,19 +797,9 @@ a.product-media { display: block; color: inherit; }
 .product-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 /* flash book fechado na página inicial: a capa abre um pouco quando o mouse passa */
 .flash-preview { --pw: min(72vw, 330px); }
-.fb-closed { --grossura: 34px; position: relative; display: block; width: var(--pw); height: calc(var(--pw) * 4 / 3); margin: 2.5rem auto 0; perspective: 1600px; text-decoration: none; }
-/* sombra no chão, embaixo do livro */
-.fb-closed::before { content: ""; position: absolute; left: 4%; right: -8%; bottom: -26px; height: 40px; background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); filter: blur(4px); }
-.fb-closed__box { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(12deg) rotateY(-28deg); transition: transform 0.7s var(--ease-expo); }
-.fb-closed:hover .fb-closed__box, .fb-closed:focus-visible .fb-closed__box { transform: rotateX(8deg) rotateY(-30deg); }
-.fb-closed__back { position: absolute; inset: 0; border-radius: 0 6px 6px 0; background: #6d2517; transform: translateZ(calc(var(--grossura) * -1)); }
-/* lateral do miolo: as folhas empilhadas, entre a capa e a contracapa */
-.fb-closed__pages { position: absolute; top: 0; height: 100%; left: 100%; width: var(--grossura); transform-origin: left center; transform: rotateY(90deg); border-radius: 0 3px 3px 0;
-  background: linear-gradient(90deg, #8a3220 0 4px, transparent 4px calc(100% - 4px), #6d2517 calc(100% - 4px)), repeating-linear-gradient(90deg, #EFEAD6 0 1.4px, #c9bf9e 1.4px 2.4px); }
-.fb-closed__base { position: absolute; left: 0; width: 100%; top: 100%; height: var(--grossura); transform-origin: center top; transform: rotateX(-90deg);
-  background: linear-gradient(180deg, #8a3220 0 4px, transparent 4px calc(100% - 4px), #6d2517 calc(100% - 4px)), repeating-linear-gradient(180deg, #E6E0C8 0 1.4px, #bfb592 1.4px 2.4px); }
-.fb-closed__cover { position: absolute; inset: 0; border-radius: 0 6px 6px 0; overflow: hidden; transform-origin: left center; transition: transform 0.7s var(--ease-expo); }
-.fb-closed:hover .fb-closed__cover, .fb-closed:focus-visible .fb-closed__cover { transform: rotateY(-18deg); }
+.fb-closed { position: relative; display: block; width: var(--pw); height: calc(var(--pw) * 4 / 3); margin: 2.5rem auto 0; text-decoration: none; }
+.fb-closed__cover { position: absolute; inset: 0; border-radius: 0 8px 8px 0; overflow: hidden; transition: transform 0.5s var(--ease-expo); }
+.fb-closed:hover .fb-closed__cover, .fb-closed:focus-visible .fb-closed__cover { transform: translate(-3px, -4px); }
 .fb-closed__cover .fb-cover { display: flex; }
 .fb-closed__cover .fb-cover__name, .fb-closed__cover .fb-cover__title, .fb-closed__cover .fb-cover__hint { display: block; }
 .fb-closed:focus-visible { outline: 2px solid var(--accent-ochre); outline-offset: 10px; }

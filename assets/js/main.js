@@ -614,13 +614,13 @@
     pages.push(back);
     var html = '', n = pages.length / 2;
     for (var sIdx = 0; sIdx < n; sIdx++) {
-      html += '<div class="fb-leaf" style="z-index:' + (n - sIdx) + '">' +
+      var tipoFolha = sIdx === 0 ? ' fb-leaf--capa' : (sIdx === n - 1 ? ' fb-leaf--contra' : '');
+      html += '<div class="fb-leaf' + tipoFolha + '" style="z-index:' + (n - sIdx) + '">' +
         '<div class="fb-page fb-page--front">' + pages[2 * sIdx] + '</div>' +
         '<div class="fb-page fb-page--back">' + pages[2 * sIdx + 1] + '</div></div>';
     }
-    // capa dura por baixo das folhas (moldura do livro aberto) e a grossura do miolo (aparece com o livro fechado)
-    var capaDura = '<div class="fb-board fb-board--esq" aria-hidden="true"></div><div class="fb-board fb-board--dir" aria-hidden="true"></div>' +
-      '<div class="fb-miolo fb-miolo--lado" aria-hidden="true"></div><div class="fb-miolo fb-miolo--base" aria-hidden="true"></div>';
+    // capa dura por baixo das folhas (a moldura do livro aberto)
+    var capaDura = '<div class="fb-board fb-board--esq" aria-hidden="true"></div><div class="fb-board fb-board--dir" aria-hidden="true"></div>';
     var seta = function (id, rot, d, dupla) {
       var p = d > 0 ? 'M1 6h17M13 1l5 5-5 5' : 'M19 6H2M7 1 2 6l5 5';
       var p2 = dupla ? (d > 0 ? '<path d="M7 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/>' : '<path d="M13 1 8 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/>') : '';
@@ -651,7 +651,8 @@
         sh.style.transitionDelay = atraso + 'ms';
         // a folha que está virando fica por cima das outras durante o giro (a mais recente por cima)
         sh.style.zIndex = 100 + mudam.indexOf(sh);
-        clearTimeout(sh._t); sh._t = setTimeout(function () { sh.style.zIndex = sh.classList.contains('is-flipped') ? i + 1 : n - i; sh.style.transitionDelay = ''; }, instant || reduceMotion ? 0 : 600 + atraso);
+        if (!instant && !reduceMotion) sh.classList.add('is-virando');
+        clearTimeout(sh._t); sh._t = setTimeout(function () { sh.style.zIndex = sh.classList.contains('is-flipped') ? i + 1 : n - i; sh.style.transitionDelay = ''; sh.classList.remove('is-virando'); }, instant || reduceMotion ? 0 : 600 + atraso);
       } else sh.style.zIndex = flip ? i + 1 : n - i;
       sh.classList.toggle('is-flipped', flip);
       fbPerto(sh, i >= fbAt - 4 && i <= fbAt + 3);
@@ -679,16 +680,20 @@
     $$('img[data-src]', sh).forEach(fbBaixa);
   }
   function fbBaixa(im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }
-  /* Depois que a página carrega, baixa as outras folhas em segundo plano, uma por vez,
-     para dar para folhear rápido sem esperar imagem aparecer. */
+  /* Em segundo plano, baixa as próximas folhas (até 8 à frente da dupla aberta), uma por vez,
+     para dar para folhear rápido sem esperar imagem aparecer e sem gastar dados com o livro todo de uma vez. */
+  var fbBaixando = false;
   function fbFila() {
-    var im = $('img[data-src]', fbook);
+    if (fbBaixando) return;
+    var im = null;
+    for (var k = 0; k < fbSheets.length && k <= fbAt + 8 && !im; k++) im = $('img[data-src]', fbSheets[k]);
     if (!im) return;
+    fbBaixando = true;
     fbBaixa(im);
-    var seg = function () { setTimeout(fbFila, 80); };
+    var seg = function () { fbBaixando = false; setTimeout(fbFila, 60); };
     if (im.complete) seg(); else { im.addEventListener('load', seg, { once: true }); im.addEventListener('error', seg, { once: true }); }
   }
-  function fbGo(d) { var t = Math.max(0, Math.min(fbMax, fbAt + d)); if (t !== fbAt) { fbAt = t; fbShow(); } }
+  function fbGo(d) { var t = Math.max(0, Math.min(fbMax, fbAt + d)); if (t !== fbAt) { fbAt = t; fbShow(); fbFila(); } }
   buildBook();
   if (document.readyState === 'complete') setTimeout(fbFila, 600);
   else window.addEventListener('load', function () { setTimeout(fbFila, 600); }, { once: true });
