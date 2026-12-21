@@ -150,4 +150,5 @@ content:
               values:
                 - { name: folha, label: Folha inteira }
                 - { name: pequena, label: Pequena }
+                - { name: pagina, label: "Folha montada (a imagem já é a folha inteira)" }
           - { name: id, label: Código, type: string, description: "Ex.: F13. Deixe vazio e o site numera sozinho." }
