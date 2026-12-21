@@ -618,30 +618,48 @@
         '<div class="fb-page fb-page--front">' + pages[2 * sIdx] + '</div>' +
         '<div class="fb-page fb-page--back">' + pages[2 * sIdx + 1] + '</div></div>';
     }
-    fbook.innerHTML = '<div class="fb-stage" tabindex="0" aria-label="Flash book: use as setas para folhear"><div class="fb-book is-closed" id="fb-book">' + html + '</div></div>' +
-      '<div class="fb-nav"><button class="shop-arrow" id="fb-prev" aria-label="Página anterior"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="mono-small" id="fb-label"></span><button class="shop-arrow" id="fb-next" aria-label="Próxima página"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>';
+    // capa dura por baixo das folhas (moldura do livro aberto) e a grossura do miolo (aparece com o livro fechado)
+    var capaDura = '<div class="fb-board fb-board--esq" aria-hidden="true"></div><div class="fb-board fb-board--dir" aria-hidden="true"></div>' +
+      '<div class="fb-miolo fb-miolo--lado" aria-hidden="true"></div><div class="fb-miolo fb-miolo--base" aria-hidden="true"></div>';
+    var seta = function (id, rot, d, dupla) {
+      var p = d > 0 ? 'M1 6h17M13 1l5 5-5 5' : 'M19 6H2M7 1 2 6l5 5';
+      var p2 = dupla ? (d > 0 ? '<path d="M7 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/>' : '<path d="M13 1 8 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/>') : '';
+      return '<button class="shop-arrow' + (dupla ? ' fb-pula' : '') + '" id="' + id + '" aria-label="' + rot + '"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="' + p + '" fill="none" stroke="currentColor" stroke-width="1.6"/>' + p2 + '</svg></button>';
+    };
+    fbook.innerHTML = '<div class="fb-stage" tabindex="0" aria-label="Flash book: use as setas para folhear"><div class="fb-book is-closed" id="fb-book">' + capaDura + html + '</div></div>' +
+      '<div class="fb-nav">' + seta('fb-prev3', 'Voltar 3 folhas', -1, true) + seta('fb-prev', 'Página anterior', -1) +
+      '<span class="mono-small" id="fb-label"></span>' + seta('fb-next', 'Próxima página', 1) + seta('fb-next3', 'Avançar 3 folhas', 1, true) + '</div>';
     fbSheets = $$('.fb-leaf', fbook);
     fbMax = fbSheets.length;
     fbAt = 0;
     fbShow(true);
     $('#fb-prev').addEventListener('click', function () { fbGo(-1); });
     $('#fb-next').addEventListener('click', function () { fbGo(1); });
+    $('#fb-prev3').addEventListener('click', function () { fbGo(-3); });
+    $('#fb-next3').addEventListener('click', function () { fbGo(3); });
   }
   function fbShow(instant) {
     var n = fbSheets.length, book = $('#fb-book'), total = (DATA.flashes || []).length;
+    // quando várias folhas viram juntas, elas saem em cascata (uma logo atrás da outra), como folhear com o dedo
+    var mudam = fbSheets.filter(function (sh, i) { return (i < fbAt) !== sh.classList.contains('is-flipped'); });
+    var indo = mudam.length && !mudam[0].classList.contains('is-flipped');
+    if (!indo) mudam.reverse();
     fbSheets.forEach(function (sh, i) {
       var flip = i < fbAt;
       if (flip !== sh.classList.contains('is-flipped')) {
-        // a folha que está virando fica por cima das outras durante o giro
-        sh.style.zIndex = 100;
-        clearTimeout(sh._t); sh._t = setTimeout(function () { sh.style.zIndex = sh.classList.contains('is-flipped') ? i + 1 : n - i; }, instant || reduceMotion ? 0 : 600);
+        var atraso = instant || reduceMotion ? 0 : mudam.indexOf(sh) * 110;
+        sh.style.transitionDelay = atraso + 'ms';
+        // a folha que está virando fica por cima das outras durante o giro (a mais recente por cima)
+        sh.style.zIndex = 100 + mudam.indexOf(sh);
+        clearTimeout(sh._t); sh._t = setTimeout(function () { sh.style.zIndex = sh.classList.contains('is-flipped') ? i + 1 : n - i; sh.style.transitionDelay = ''; }, instant || reduceMotion ? 0 : 600 + atraso);
       } else sh.style.zIndex = flip ? i + 1 : n - i;
       sh.classList.toggle('is-flipped', flip);
       fbPerto(sh, i >= fbAt - 4 && i <= fbAt + 3);
     });
     book.classList.toggle('is-closed', fbAt === 0);
     book.classList.toggle('is-end', fbAt === n);
-    $('#fb-prev').disabled = fbAt === 0; $('#fb-next').disabled = fbAt === fbMax;
+    $('#fb-prev').disabled = $('#fb-prev3').disabled = fbAt === 0;
+    $('#fb-next').disabled = $('#fb-next3').disabled = fbAt === fbMax;
     var label;
     if (fbAt === 0) label = 'Capa';
     else if (fbAt === fbMax) label = 'Contracapa';
@@ -688,7 +706,15 @@
   });
   var fbX = null;
   fbook.addEventListener('pointerdown', function (e) { fbX = e.clientX; });
-  fbook.addEventListener('pointerup', function (e) { if (fbX != null && Math.abs(e.clientX - fbX) > 50) { fbook._swiped = true; fbGo(e.clientX < fbX ? 1 : -1); } fbX = null; });
+  // arrastar: curto vira 1 folha, arrasto longo vira 3 de uma vez
+  fbook.addEventListener('pointerup', function (e) {
+    if (fbX != null && Math.abs(e.clientX - fbX) > 50) {
+      fbook._swiped = true;
+      var passo = Math.abs(e.clientX - fbX) > Math.min(260, window.innerWidth * 0.45) ? 3 : 1;
+      fbGo(e.clientX < fbX ? passo : -passo);
+    }
+    fbX = null;
+  });
   }
 
   /* ---------- [05] Contato ---------- */
