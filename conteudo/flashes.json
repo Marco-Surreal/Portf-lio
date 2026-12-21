@@ -209,34 +209,6 @@
       "estado": "disponivel",
       "tamanho": "pagina",
       "imagem": "assets/img/flashbook/folha-30.jpg"
-    },
-    {
-      "id": "F31",
-      "nome": "Folha 31",
-      "estado": "disponivel",
-      "tamanho": "pagina",
-      "imagem": "assets/img/flashbook/folha-31.jpg"
-    },
-    {
-      "id": "F32",
-      "nome": "Folha 32",
-      "estado": "disponivel",
-      "tamanho": "pagina",
-      "imagem": "assets/img/flashbook/folha-32.jpg"
-    },
-    {
-      "id": "F33",
-      "nome": "Folha 33",
-      "estado": "disponivel",
-      "tamanho": "pagina",
-      "imagem": "assets/img/flashbook/folha-33.jpg"
-    },
-    {
-      "id": "F34",
-      "nome": "Folha 34",
-      "estado": "disponivel",
-      "tamanho": "pagina",
-      "imagem": "assets/img/flashbook/folha-34.jpg"
     }
   ]
 }
