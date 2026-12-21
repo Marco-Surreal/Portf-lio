@@ -583,6 +583,8 @@
     var img = f.imagem
       ? '<img data-src="' + esc(caminho(f.imagem)) + '" alt="' + esc(f.nome) + '" decoding="async" />'
       : media('', f.id);
+    // folha montada: a imagem já é a página inteira (papel e artes juntos), sem nome embaixo
+    if (f.tamanho === 'pagina' && f.imagem) return '<div class="fb-full">' + img + '</div>';
     return '<figure class="fb-art">' +
         '<div class="fb-art__img">' + img + '</div>' +
         '<figcaption class="fb-art__name">' + esc(f.nome) + '</figcaption>' +
@@ -632,10 +634,10 @@
       if (flip !== sh.classList.contains('is-flipped')) {
         // a folha que está virando fica por cima das outras durante o giro
         sh.style.zIndex = 100;
-        clearTimeout(sh._t); sh._t = setTimeout(function () { sh.style.zIndex = sh.classList.contains('is-flipped') ? i + 1 : n - i; }, instant || reduceMotion ? 0 : 900);
+        clearTimeout(sh._t); sh._t = setTimeout(function () { sh.style.zIndex = sh.classList.contains('is-flipped') ? i + 1 : n - i; }, instant || reduceMotion ? 0 : 600);
       } else sh.style.zIndex = flip ? i + 1 : n - i;
       sh.classList.toggle('is-flipped', flip);
-      fbPerto(sh, i >= fbAt - 3 && i <= fbAt + 2);
+      fbPerto(sh, i >= fbAt - 4 && i <= fbAt + 3);
     });
     book.classList.toggle('is-closed', fbAt === 0);
     book.classList.toggle('is-end', fbAt === n);
@@ -656,10 +658,22 @@
   function fbPerto(sh, perto) {
     sh.classList.toggle('is-longe', !perto);
     if (!perto) return;
-    $$('img[data-src]', sh).forEach(function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
+    $$('img[data-src]', sh).forEach(fbBaixa);
+  }
+  function fbBaixa(im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }
+  /* Depois que a página carrega, baixa as outras folhas em segundo plano, uma por vez,
+     para dar para folhear rápido sem esperar imagem aparecer. */
+  function fbFila() {
+    var im = $('img[data-src]', fbook);
+    if (!im) return;
+    fbBaixa(im);
+    var seg = function () { setTimeout(fbFila, 80); };
+    if (im.complete) seg(); else { im.addEventListener('load', seg, { once: true }); im.addEventListener('error', seg, { once: true }); }
   }
   function fbGo(d) { var t = Math.max(0, Math.min(fbMax, fbAt + d)); if (t !== fbAt) { fbAt = t; fbShow(); } }
   buildBook();
+  if (document.readyState === 'complete') setTimeout(fbFila, 600);
+  else window.addEventListener('load', function () { setTimeout(fbFila, 600); }, { once: true });
   // Vindo do livro fechado da página inicial (?abrir=1): o livro já abre sozinho na primeira dupla
   if (new URLSearchParams(window.location.search).get('abrir')) setTimeout(function () { fbGo(1); }, reduceMotion ? 0 : 650);
   fbook.addEventListener('click', function (e) {
