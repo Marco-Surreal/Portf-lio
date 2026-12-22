@@ -620,6 +620,70 @@
       ]
     },
     {
+      "id": "disperso-e-fanatico",
+      "titulo": "Disperso e Fanático",
+      "categoria": "design",
+      "ano": "2024",
+      "imagem": "assets/img/fotos/trabalhos/disperso-e-fanatico/capa.webp",
+      "destaque": true,
+      "descricao": "Disperso e Fanático é um EP de rock psicodélico para o qual desenvolvi a capa. A ideia dos tons quentes veio do Pedro, que queria algo intenso, e segui nessa direção, explorando principalmente o vermelho. A composição combina fotografia e ilustração, com elementos gráficos que trazem uma estética lisérgica. O lettering foi desenhado à mão, inspirado na tipografia psicodélica. Os detalhes gráficos e as distorções criam uma atmosfera imersiva, acompanhando o tom do disco e sua energia psicodélica.",
+      "ficha": [
+        {
+          "campo": "Tipo",
+          "valor": "Capa de álbum",
+          "valor_en": "Album cover",
+          "valor_es": "Portada de álbum"
+        },
+        {
+          "campo": "Ferramentas",
+          "campo_en": "Tools",
+          "campo_es": "Herramientas",
+          "valor": "Adobe Photoshop, Procreate"
+        }
+      ],
+      "behance": "https://www.behance.net/gallery/219763405/Capa-Disperso-e-Fanatico",
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/01-560x560.webp",
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/02-560x560.webp",
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/03-560x560.webp",
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/04-560x560.webp"
+          ]
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/05-560x560.webp",
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/06-560x248.webp",
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/07-560x560.webp",
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/08-480x258.webp"
+          ],
+          "texto": "Processo de criação, rascunhos, estudos e experimentos. O Pedro me enviou a foto, tive que expandir ela um pouco com IA e usei de base para a capa.",
+          "texto_en": "Creation process, sketches, studies, and experiments. Pedro sent me the photo, and I had to expand it a bit with AI, using it as the base for the cover.",
+          "texto_es": "Proceso de creación, bocetos, estudios y experimentos. Pedro me envió la foto, tuve que ampliarla un poco con IA y la usé como base para la portada."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/09-1400x1400.webp"
+          ],
+          "texto": "Capa original.",
+          "texto_en": "Original cover.",
+          "texto_es": "Portada original."
+        },
+        {
+          "video": "https://cdn.knightlab.com/libs/juxtapose/latest/embed/index.html?uid=c79613a2-f131-11ef-9397-d93975fe8866",
+          "formato": "quadrado"
+        },
+        {
+          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens.",
+          "texto_en": "© Marco Surreal, 2024. All rights reserved. Reproduction, distribution or any use of the images is prohibited.",
+          "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes."
+        }
+      ],
+      "descricao_en": "Disperso e Fanático is a psychedelic rock EP for which I developed the cover. The idea of warm tones came from Pedro, who wanted something intense, and I followed that direction, mainly exploring red. The composition combines photography and illustration, with graphic elements that bring a psychedelic aesthetic. The lettering was hand-drawn, inspired by the psychedelic typography of the 60s. The graphic details and distortions create an immersive atmosphere, following the tone of the album and its psychedelic energy.",
+      "descricao_es": "Disperso e Fanático es un EP de rock psicodélico para el que desarrollé la portada. La idea de los tonos cálidos vino de Pedro, que quería algo intenso, y seguí en esa dirección, explorando principalmente el rojo. La composición combina fotografía e ilustración, con elementos gráficos que aportan una estética lisérgica. El lettering fue dibujado a mano, inspirado en la tipografía psicodélica. Los detalles gráficos y las distorsiones crean una atmósfera inmersiva, que acompaña el tono del disco y su energía psicodélica."
+    },
+    {
       "id": "t01",
       "titulo": "[Título do trabalho]",
       "categoria": "tatuagem",
