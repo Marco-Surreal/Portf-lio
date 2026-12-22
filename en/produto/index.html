@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- Gerado por tools/gerar-paginas.js a partir de tools/paginas/. Edite lá e rode: node tools/gerar-paginas.js -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product · Shop · Marco Surreal</title>
+  <meta name="description" content="A product from Marco Surreal's shop." />
+  <link rel="alternate" hreflang="pt-BR" href="https://marco-surreal.github.io/Portf-lio/produto/" />
+  <link rel="alternate" hreflang="en" href="https://marco-surreal.github.io/Portf-lio/en/produto/" />
+  <link rel="alternate" hreflang="es" href="https://marco-surreal.github.io/Portf-lio/es/produto/" />
+  <link rel="alternate" hreflang="x-default" href="https://marco-surreal.github.io/Portf-lio/produto/" />
+  <meta property="og:title" content="Product · Shop · Marco Surreal" />
+  <meta property="og:description" content="Tattoo, graphic design, illustration and ceramics. Shop, work and flashes." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ECE8D4" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/style.css?v=4e6ade17" />
+</head>
+<body data-pagina="produto" data-raiz="../../" data-inicio="../" data-lingua="en">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Skip to content</a>
+
+  <!-- CABEÇALHO: igual em todas as páginas. Loja, Trabalhos e Flashes são páginas; Sobre e Contato ficam na inicial.
+       Os links usam o marcador INICIO (páginas da mesma língua); os arquivos usam RAIZ (assets/) -->
+  <header class="navbar">
+    <a href="../#topo" class="nav-logo" aria-label="Marco Surreal, home">MARCO SURREAL</a>
+    <nav class="nav-links" aria-label="Main menu">
+      <a href="../#topo">About</a>
+      <a href="../loja/" class="is-shop" data-pagina="loja">Shop</a>
+      <a href="../trabalhos/" data-pagina="trabalhos">Work</a>
+      <a href="../flashes/" data-pagina="flashes">Flashes</a>
+      <a href="../#contato">Contact</a>
+    </nav>
+    <!-- PT · EN · ES: a mesma página nas outras línguas (montado pelo gerador) -->
+    <nav class="nav-langs" aria-label="Language"><a href="../../produto/" hreflang="pt-BR" lang="pt-BR" title="Português" aria-label="Português">PT</a><a href="../../en/produto/" hreflang="en" lang="en" title="English" aria-label="English" aria-current="true">EN</a><a href="../../es/produto/" hreflang="es" lang="es" title="Español" aria-label="Español">ES</a></nav>
+    <button class="nav-btn nav-btn--bag" id="bag-toggle" aria-controls="cart-drawer">Bag [<span id="bag-count">0</span>]</button>
+  </header>
+
+  <main id="conteudo">
+    <!-- PRODUTO: produto/?id=... (os dados vêm de conteudo/produtos.json) -->
+    <section class="shop product-page seigaiha page-first" id="topo" aria-label="Product">
+      <div class="pp" id="product-page"></div>
+    </section>
+
+    <div class="ornament-band ornament-band--terung ornament-band--reverse" aria-hidden="true"><div class="ornament-track"></div></div>
+  </main>
+
+  <!-- [06] RODAPÉ -->
+  <footer class="footer seigaiha footer--claro" id="rodape">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-big">MARCO SURREAL</p>
+        <p class="mono-small footer-roles">Tattoo · Graphic design · Illustration · Ceramics</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-label">Social</p>
+        <div class="footer-links" data-social></div>
+      </div>
+      <div class="footer-col footer-col--end">
+        <p class="footer-label">Contact</p>
+        <div class="footer-links" data-contact-links></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="mono-small">© <span id="year"></span> Marco Surreal</span>
+      <a href="#topo" class="back-to-top">Back to top <span class="back-line" aria-hidden="true"></span></a>
+    </div>
+  </footer>
+
+  <!-- MODAL (ficha de trabalho ou detalhes de produto) -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <div class="modal-media" id="modal-media"></div>
+      <div class="modal-body">
+        <span class="mono-tag" id="modal-cat"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+        <dl class="spec" id="modal-spec"></dl>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SACOLA -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Bag" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="mono-tag">#BAG</span>
+      <button class="modal-close" id="drawer-close" aria-label="Close bag">✕</button>
+    </div>
+    <p class="drawer-note" id="drawer-note">Demo shop: purchases can't be completed on the site yet.</p>
+    <ul class="cart-list" id="cart-list"></ul>
+    <div class="drawer-foot">
+      <div class="cart-total"><span>Total</span><strong id="cart-total">R$ 0,00</strong></div>
+      <button class="btn btn--primary" id="checkout">Checkout</button>
+      <p class="form-status" id="cart-status" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <script src="../../assets/js/data.js?v=2d4cf98d"></script>
+  <script src="../../assets/js/commerce.js?v=b17e0587"></script>
+  <script src="../../assets/js/main.js?v=53fb5ac8"></script>
+</body>
+</html>

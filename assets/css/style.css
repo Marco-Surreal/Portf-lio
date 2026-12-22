@@ -154,6 +154,14 @@ body.nav-dark .nav-links a.is-shop { color: var(--accent-ochre); }
 .nav-btn--bag:hover { background: var(--ink-sumi); color: var(--bg-cotton); }
 .nav-btn--bag.bump { animation: bump 0.4s var(--ease-out); }
 @keyframes bump { 50% { transform: scale(1.12); } }
+/* Línguas (PT · EN · ES): discretas, ao lado da sacola. A atual fica sublinhada; as outras, mais apagadas */
+.nav-langs { display: flex; align-items: center; gap: 0.35rem; }
+.nav-langs a {
+  font-family: var(--f-ui), var(--font-mono); font-synthesis: none; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+  text-decoration: none; padding: 0.35rem 0.15rem; opacity: 0.45; transition: opacity 0.25s;
+}
+.nav-langs a:hover, .nav-langs a:focus-visible { opacity: 1; }
+.nav-langs a[aria-current] { opacity: 1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; }
 
 /* A barra do topo acompanha a seção que está passando por baixo dela */
 body.nav-dark .navbar { background: var(--bg-forest); color: #ECE8D4; }
@@ -169,6 +177,9 @@ body.nav-dark .nav-btn--bag { border-color: #ECE8D4; }
     overflow-x: auto; scrollbar-width: none; gap: 1.4rem;
   }
   .nav-links::-webkit-scrollbar { display: none; }
+  /* no celular as línguas ficam na linha de cima, coladas na sacola */
+  .nav-langs { margin-left: auto; }
+  .nav-langs + .nav-btn--bag { margin-left: 0; }
 }
 
 .social a { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.18em; text-decoration: none; }

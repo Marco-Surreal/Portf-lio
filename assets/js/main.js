@@ -14,9 +14,87 @@
      <body data-pagina="..." data-raiz="../"> diz qual é a página e o caminho até a raiz do site. */
   var PAGINA = document.body.getAttribute('data-pagina') || 'inicio';
   var RAIZ = document.body.getAttribute('data-raiz') || '';
+  /* Língua da página (data-lingua no body: pt, en ou es). Os links entre páginas usam INICIO (a inicial da mesma língua);
+     os arquivos usam RAIZ. Os textos fixos do site em inglês e espanhol ficam em TEXTOS: a chave é o texto em português.
+     Texto novo aqui no main.js: escreva t('texto em português') e acrescente as traduções em TEXTOS. */
+  var LINGUA = document.body.getAttribute('data-lingua') || 'pt';
+  var INICIO = document.body.getAttribute('data-inicio');
+  if (INICIO == null) INICIO = RAIZ;
+  var TEXTOS = {
+    en: {
+      'Camiseta': 'T-shirt', 'Adesivo': 'Sticker', 'Cerâmica': 'Ceramics', 'Objeto': 'Object',
+      'Camisetas': 'T-shirts', 'Adesivos': 'Stickers', 'Cerâmicas': 'Ceramics', 'Objetos': 'Objects',
+      'Disponível': 'Available', 'Esgotado': 'Sold out', 'Sob encomenda': 'Made to order',
+      'Preço a definir': 'Price to be set', 'ÚNICA': 'UNIQUE',
+      'Ver detalhes': 'See details', 'Adicionar à sacola': 'Add to bag', '+ Sacola': '+ Bag', 'Todos': 'All',
+      'Produto não encontrado': 'Product not found',
+      'Esse produto não está mais na loja ou o link está incompleto.': 'This product is no longer in the shop, or the link is incomplete.',
+      'Ver a loja': 'See the shop', 'Loja': 'Shop', 'Categoria': 'Category', 'Edição': 'Edition', 'Disponibilidade': 'Availability',
+      'Voltar para a loja': 'Back to the shop', 'Ver {cat}': 'See {cat}', 'Foto': 'Photo',
+      'Preço a definir. Fale comigo para saber mais.': 'Price to be set. Get in touch to know more.',
+      'Tirar dúvidas': 'Ask a question', 'Você também pode gostar': 'You may also like',
+      'Tatuagem': 'Tattoo', 'VER PROJETO': 'VIEW PROJECT', 'VER DETALHES': 'VIEW DETAILS', 'Ver o projeto': 'View the project',
+      'Disponível na loja': 'Available in the shop', 'Ver na loja': 'See in the shop', 'Ano': 'Year', 'Tipo': 'Type',
+      'Trabalho não encontrado': 'Project not found',
+      'Esse trabalho não está mais no site ou o link está incompleto.': 'This project is no longer on the site, or the link is incomplete.',
+      'Ver os trabalhos': 'See all work', 'Trabalhos': 'Work', 'Voltar para os trabalhos': 'Back to all work',
+      'Ver no Behance': 'View on Behance', 'Outros trabalhos': 'More work',
+      'Abrir ✦': 'Open ✦', 'Flash book: use as setas para folhear': 'Flash book: use the arrow keys to flip through',
+      'Voltar 3 folhas': 'Back 3 pages', 'Página anterior': 'Previous page', 'Próxima página': 'Next page', 'Avançar 3 folhas': 'Forward 3 pages',
+      'Capa': 'Cover', 'Contracapa': 'Back cover', '{a} de {b}': '{a} of {b}',
+      'Envio ainda não configurado.': 'Sending is not set up yet.',
+      'Tenho interesse no flash {id} ({nome}).': "I'm interested in flash {id} ({nome}).",
+      'Informe seu nome.': 'Please enter your name.', 'Informe seu e-mail ou WhatsApp.': 'Please enter your email or WhatsApp.',
+      'Confira o e-mail.': 'Please check the email.', 'Confira o número (com DDD).': 'Please check the number (with area code).',
+      'Escreva sua mensagem.': 'Please write your message.',
+      'Não foi possível enviar agora. Tente de novo ou escreva direto para': "Couldn't send it right now. Try again or write directly to",
+      'Revise os campos destacados.': 'Please check the highlighted fields.',
+      'Enviando…': 'Sending…', 'Mensagem enviada! Logo eu respondo.': "Message sent! I'll reply soon.", 'Enviar mensagem': 'Send message',
+      'A sacola está vazia.': 'Your bag is empty.', 'peça única': 'one of a kind',
+      'Diminuir quantidade de {nome}': 'Decrease quantity of {nome}', 'Aumentar quantidade de {nome}': 'Increase quantity of {nome}',
+      'Demonstração: a loja ainda não está conectada a uma plataforma de pagamento. Nenhum pedido foi feito.': "Demo: the shop isn't connected to a payment platform yet. No order was placed."
+    },
+    es: {
+      'Adesivo': 'Sticker', 'Cerâmica': 'Cerámica', 'Adesivos': 'Stickers', 'Cerâmicas': 'Cerámicas',
+      'Disponível': 'Disponible', 'Esgotado': 'Agotado', 'Sob encomenda': 'Por encargo',
+      'Preço a definir': 'Precio a definir',
+      'Ver detalhes': 'Ver detalles', 'Adicionar à sacola': 'Añadir a la bolsa', '+ Sacola': '+ Bolsa',
+      'Produto não encontrado': 'Producto no encontrado',
+      'Esse produto não está mais na loja ou o link está incompleto.': 'Este producto ya no está en la tienda o el enlace está incompleto.',
+      'Ver a loja': 'Ver la tienda', 'Loja': 'Tienda', 'Categoria': 'Categoría', 'Edição': 'Edición', 'Disponibilidade': 'Disponibilidad',
+      'Voltar para a loja': 'Volver a la tienda',
+      'Preço a definir. Fale comigo para saber mais.': 'Precio a definir. Escríbeme para saber más.',
+      'Tirar dúvidas': 'Hacer una consulta', 'Você também pode gostar': 'También te puede gustar',
+      'Tatuagem': 'Tatuaje', 'Design': 'Diseño', 'VER PROJETO': 'VER PROYECTO', 'VER DETALHES': 'VER DETALLES', 'Ver o projeto': 'Ver el proyecto',
+      'Disponível na loja': 'Disponible en la tienda', 'Ver na loja': 'Ver en la tienda', 'Ano': 'Año',
+      'Trabalho não encontrado': 'Proyecto no encontrado',
+      'Esse trabalho não está mais no site ou o link está incompleto.': 'Este proyecto ya no está en el sitio o el enlace está incompleto.',
+      'Ver os trabalhos': 'Ver los trabajos', 'Trabalhos': 'Trabajos', 'Voltar para os trabalhos': 'Volver a los trabajos',
+      'Ver no Behance': 'Ver en Behance', 'Outros trabalhos': 'Otros trabajos',
+      'Flash book: use as setas para folhear': 'Flash book: usa las flechas del teclado para hojear',
+      'Voltar 3 folhas': 'Retroceder 3 hojas', 'Próxima página': 'Página siguiente', 'Avançar 3 folhas': 'Avanzar 3 hojas',
+      'Capa': 'Portada', 'Contracapa': 'Contraportada',
+      'Envio ainda não configurado.': 'El envío todavía no está configurado.',
+      'Tenho interesse no flash {id} ({nome}).': 'Me interesa el flash {id} ({nome}).',
+      'Informe seu nome.': 'Escribe tu nombre.', 'Informe seu e-mail ou WhatsApp.': 'Escribe tu correo o WhatsApp.',
+      'Confira o e-mail.': 'Revisa el correo.', 'Confira o número (com DDD).': 'Revisa el número (con código de área).',
+      'Escreva sua mensagem.': 'Escribe tu mensaje.',
+      'Não foi possível enviar agora. Tente de novo ou escreva direto para': 'No se pudo enviar ahora. Intenta de nuevo o escribe directamente a',
+      'Revise os campos destacados.': 'Revisa los campos marcados.',
+      'Mensagem enviada! Logo eu respondo.': '¡Mensaje enviado! Te respondo pronto.', 'Enviar mensagem': 'Enviar mensaje',
+      'A sacola está vazia.': 'La bolsa está vacía.', 'peça única': 'pieza única',
+      'Diminuir quantidade de {nome}': 'Disminuir la cantidad de {nome}', 'Aumentar quantidade de {nome}': 'Aumentar la cantidad de {nome}',
+      'Demonstração: a loja ainda não está conectada a uma plataforma de pagamento. Nenhum pedido foi feito.': 'Demostración: la tienda todavía no está conectada a una plataforma de pago. No se hizo ningún pedido.'
+    }
+  };
+  /** Texto fixo na língua da página; {nome} etc. são trocados pelos valores de v. */
+  function t(s, v) {
+    var r = (TEXTOS[LINGUA] || {})[s] || s;
+    return v ? r.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : r;
+  }
   /** Caminho de um arquivo do site (ex.: fotos de conteudo/*.json) a partir da página atual. */
   function caminho(src) { return !src || /^(https?:|data:|\/)/.test(src) ? src : RAIZ + src; }
-  function linkProduto(id) { return RAIZ + 'produto/?id=' + encodeURIComponent(id); }
+  function linkProduto(id) { return INICIO + 'produto/?id=' + encodeURIComponent(id); }
 
   function esc(str) {
     return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
@@ -44,6 +122,11 @@
   $$('.nav-links a[data-pagina]').forEach(function (a) {
     if (a.getAttribute('data-pagina') === PAGINA) a.setAttribute('aria-current', 'page');
   });
+  // PT · EN · ES: leva para a mesma página na outra língua, com o mesmo ?id= e a mesma #seção
+  var langLinks = $$('.nav-langs a').map(function (a) { return { a: a, base: a.getAttribute('href') }; });
+  function linguaLinks() { langLinks.forEach(function (l) { l.a.setAttribute('href', l.base + window.location.search + window.location.hash); }); }
+  linguaLinks();
+  window.addEventListener('hashchange', linguaLinks);
   // Links de âncora (#topo, #contato) na própria página: marca o da seção visível.
   var navLinks = $$('.nav-links a[href^="#"]').filter(function (a) { return $(a.getAttribute('href')); });
   var navTargets = navLinks.map(function (a) { return $(a.getAttribute('href')); });
@@ -262,7 +345,7 @@
   ].filter(Boolean);
   var contacts = [
     CFG.email && { href: 'mailto:' + CFG.email, label: CFG.email },
-    CFG.whatsapp && { href: waLink(''), label: 'WhatsApp ' + fmtPhone(CFG.whatsapp) }
+    CFG.whatsapp && { href: waLink(''), label: 'WhatsApp ' + (LINGUA === 'pt' ? '' : '+55 ') + fmtPhone(CFG.whatsapp) }
   ].filter(Boolean);
   // '5562982869136' → '(62) 98286-9136'
   function fmtPhone(n) {
@@ -309,14 +392,14 @@
   if (modal) $$('[data-close]', modal).forEach(function (el) { el.addEventListener('click', closeModal); });
 
   /* ---------- Loja: dados e textos de produto ---------- */
-  var PROD_CAT = { camiseta: 'Camiseta', print: 'Print', adesivo: 'Adesivo', ceramica: 'Cerâmica', objeto: 'Objeto' };
-  var PROD_CAT_PL = { camiseta: 'Camisetas', print: 'Prints', adesivo: 'Adesivos', ceramica: 'Cerâmicas', objeto: 'Objetos' };
-  var DISP = { disponivel: 'Disponível', esgotado: 'Esgotado', 'sob-encomenda': 'Sob encomenda' };
+  var PROD_CAT = { camiseta: t('Camiseta'), print: 'Print', adesivo: t('Adesivo'), ceramica: t('Cerâmica'), objeto: t('Objeto') };
+  var PROD_CAT_PL = { camiseta: t('Camisetas'), print: 'Prints', adesivo: t('Adesivos'), ceramica: t('Cerâmicas'), objeto: t('Objetos') };
+  var DISP = { disponivel: t('Disponível'), esgotado: t('Esgotado'), 'sob-encomenda': t('Sob encomenda') };
   var products = {};
   (DATA.produtos || []).forEach(function (p) { products[p.id] = p; });
 
   function canBuy(p) { return p.preco != null && p.disponibilidade === 'disponivel' && p.estoque > 0; }
-  function priceText(p) { return p.preco != null ? brl.format(p.preco) : 'Preço a definir'; }
+  function priceText(p) { return p.preco != null ? brl.format(p.preco) : t('Preço a definir'); }
 
   /* ---------- [02] Loja: produtos em destaque ---------- */
   // Vitrine: grade de 6 produtos (3 × 2). Se houver mais, ela desliza para o lado (setas, arrastar ou rolar).
@@ -346,7 +429,7 @@
 
   /** Cartão de produto (usado na vitrine da página inicial e na página da loja). */
   function productCard(p) {
-    var selo = p.edicao && /única/i.test(p.edicao) ? 'ÚNICA' : '';
+    var selo = p.unica ? t('ÚNICA') : ''; // p.unica: a edição em português diz "única" (data.js)
     // categoria (e edição) passam numa faixa sobre a imagem, igual ao "ver detalhes" dos Trabalhos
     var tag = '<span>' + esc((PROD_CAT[p.categoria] || p.categoria) + (p.edicao ? ' · ' + p.edicao : '')) + ' ✦</span>', strip = '';
     for (var i = 0; i < 6; i++) strip += tag;
@@ -355,14 +438,14 @@
         (selo ? '<span class="hanko">' + selo + '</span>' : '') +
         (p.demo ? '<span class="demo-tag">DEMO</span>' : '') +
         // clicar na imagem ou no nome abre a página do produto
-        floatOpen() + '<a class="product-media tilt" data-tilt href="' + esc(linkProduto(p.id)) + '" aria-label="Ver detalhes: ' + esc(p.nome) + '" draggable="false">' + media((p.imagens || [])[0], p.nome) +
+        floatOpen() + '<a class="product-media tilt" data-tilt href="' + esc(linkProduto(p.id)) + '" aria-label="' + esc(t('Ver detalhes') + ': ' + p.nome) + '" draggable="false">' + media((p.imagens || [])[0], p.nome) +
           '<div class="view-project" aria-hidden="true"><div class="marquee-track"><div class="marquee-group">' + strip + '</div><div class="marquee-group">' + strip + '</div><div class="marquee-group">' + strip + '</div></div></div>' +
         '</a></div></div>' +
         '<h3><a class="product-link" href="' + esc(linkProduto(p.id)) + '">' + esc(p.nome) + '</a></h3>' +
         '<div class="product-foot">' +
           '<span class="price">' + priceText(p) + '</span>' +
           '<span class="product-btns">' +
-            (canBuy(p) ? '<button class="btn btn--small" data-add="' + esc(p.id) + '" aria-label="Adicionar à sacola: ' + esc(p.nome) + '">+ Sacola</button>' : '') +
+            (canBuy(p) ? '<button class="btn btn--small" data-add="' + esc(p.id) + '" aria-label="' + esc(t('Adicionar à sacola') + ': ' + p.nome) + '">' + esc(t('+ Sacola')) + '</button>' : '') +
           '</span>' +
         '</div>' +
       '</article>';
@@ -424,7 +507,7 @@
   var shopFilters = $('#shop-filters');
   if (shopFilters && shopCats.length > 1) {
     shopFilters.innerHTML = ['todos'].concat(shopCats).map(function (c, i) {
-      return '<button class="filter' + (i ? '' : ' is-active') + '" data-shop-filter="' + esc(c) + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + esc(c === 'todos' ? 'Todos' : (PROD_CAT_PL[c] || c)) + '</button>';
+      return '<button class="filter' + (i ? '' : ' is-active') + '" data-shop-filter="' + esc(c) + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + esc(c === 'todos' ? t('Todos') : (PROD_CAT_PL[c] || c)) + '</button>';
     }).join('');
   } else if (shopFilters) {
     shopFilters.hidden = true;
@@ -458,29 +541,29 @@
     var pid = new URLSearchParams(window.location.search).get('id');
     var pp = products[pid];
     if (!pp) {
-      productPage.innerHTML = '<div class="pp-missing"><h1 class="section-title">Produto não encontrado</h1>' +
-        '<p class="section-lead">Esse produto não está mais na loja ou o link está incompleto.</p>' +
-        '<a class="btn btn--primary" href="' + RAIZ + 'loja/">Ver a loja</a></div>';
+      productPage.innerHTML = '<div class="pp-missing"><h1 class="section-title">' + t('Produto não encontrado') + '</h1>' +
+        '<p class="section-lead">' + t('Esse produto não está mais na loja ou o link está incompleto.') + '</p>' +
+        '<a class="btn btn--primary" href="' + INICIO + 'loja/">' + t('Ver a loja') + '</a></div>';
     } else {
-      document.title = pp.nome + ' · Loja · Marco Surreal';
+      document.title = pp.nome + ' · ' + t('Loja') + ' · Marco Surreal';
       var fotos = (pp.imagens || []).length ? pp.imagens : [''];
-      var ppSpec = Object.assign({
-        'Categoria': PROD_CAT[pp.categoria] || pp.categoria,
-        'Edição': pp.edicao,
-        'Disponibilidade': DISP[pp.disponibilidade] || pp.disponibilidade
-      }, pp.detalhes || {});
+      var ppSpec = {};
+      ppSpec[t('Categoria')] = PROD_CAT[pp.categoria] || pp.categoria;
+      ppSpec[t('Edição')] = pp.edicao;
+      ppSpec[t('Disponibilidade')] = DISP[pp.disponibilidade] || pp.disponibilidade;
+      Object.assign(ppSpec, pp.detalhes || {});
       productPage.innerHTML =
-        '<a class="pp-back mono-small" href="' + RAIZ + 'loja/"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Voltar para a loja</a>' +
-        '<a class="pp-crumb mono-small" href="' + RAIZ + 'loja/?categoria=' + encodeURIComponent(pp.categoria) + '">Ver ' + esc((PROD_CAT_PL[pp.categoria] || pp.categoria).toLowerCase()) + '</a>' +
+        '<a class="pp-back mono-small" href="' + INICIO + 'loja/"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + t('Voltar para a loja') + '</a>' +
+        '<a class="pp-crumb mono-small" href="' + INICIO + 'loja/?categoria=' + encodeURIComponent(pp.categoria) + '">' + esc(t('Ver {cat}', { cat: (PROD_CAT_PL[pp.categoria] || pp.categoria).toLowerCase() })) + '</a>' +
         '<div class="pp-grid">' +
           '<div class="pp-media">' +
             '<div class="pp-main" id="pp-main">' + media(fotos[0], pp.nome) + '</div>' +
             (fotos.length > 1 ? '<div class="pp-thumbs">' + fotos.map(function (f, i) {
-              return '<button class="pp-thumb' + (i ? '' : ' is-active') + '" data-foto="' + i + '" aria-label="Foto ' + (i + 1) + '">' + media(f, pp.nome) + '</button>';
+              return '<button class="pp-thumb' + (i ? '' : ' is-active') + '" data-foto="' + i + '" aria-label="' + t('Foto') + ' ' + (i + 1) + '">' + media(f, pp.nome) + '</button>';
             }).join('') + '</div>' : '') +
           '</div>' +
           '<div class="pp-info">' +
-            '<span class="mono-tag">#LOJA · ' + esc((PROD_CAT[pp.categoria] || pp.categoria).toUpperCase()) + (pp.demo ? ' · DEMO' : '') + '</span>' +
+            '<span class="mono-tag">#' + esc(t('Loja').toUpperCase()) + ' · ' + esc((PROD_CAT[pp.categoria] || pp.categoria).toUpperCase()) + (pp.demo ? ' · DEMO' : '') + '</span>' +
             '<h1 class="pp-title">' + esc(pp.nome) + '</h1>' +
             '<p class="pp-price">' + priceText(pp) + '</p>' +
             (pp.descricao ? '<p class="pp-desc">' + esc(pp.descricao) + '</p>' : '') +
@@ -488,9 +571,9 @@
               return '<dt>' + esc(k) + '</dt><dd>' + esc(ppSpec[k]) + '</dd>';
             }).join('') + '</dl>' +
             '<div class="pp-actions">' +
-              (canBuy(pp) ? '<button class="btn btn--primary" data-add="' + esc(pp.id) + '">+ Sacola</button>'
-                : '<p class="mono-small">' + (pp.preco == null ? 'Preço a definir. Fale comigo para saber mais.' : (DISP[pp.disponibilidade] || '')) + '</p>') +
-              '<a class="btn" href="' + RAIZ + '#contato">Tirar dúvidas</a>' +
+              (canBuy(pp) ? '<button class="btn btn--primary" data-add="' + esc(pp.id) + '">' + esc(t('+ Sacola')) + '</button>'
+                : '<p class="mono-small">' + (pp.preco == null ? t('Preço a definir. Fale comigo para saber mais.') : (DISP[pp.disponibilidade] || '')) + '</p>') +
+              '<a class="btn" href="' + INICIO + '#contato">' + t('Tirar dúvidas') + '</a>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -498,7 +581,7 @@
       var rel = (DATA.produtos || []).filter(function (q) { return q.id !== pp.id; })
         .sort(function (x, y) { return (y.categoria === pp.categoria) - (x.categoria === pp.categoria); }).slice(0, 3);
       if (rel.length) {
-        productPage.insertAdjacentHTML('beforeend', '<div class="pp-related"><h2 class="section-title">Você também pode gostar</h2>' +
+        productPage.insertAdjacentHTML('beforeend', '<div class="pp-related"><h2 class="section-title">' + t('Você também pode gostar') + '</h2>' +
           '<div class="shop-grid vitrine vitrine--linha" id="pp-related">' + rel.map(productCard).join('') + '</div></div>');
       }
       productPage.addEventListener('click', function (e) {
@@ -511,9 +594,9 @@
   }
 
   /* ---------- [03] Trabalhos selecionados ---------- */
-  var CATEGORIAS = { tatuagem: 'Tatuagem', design: 'Design', ceramica: 'Cerâmica' };
+  var CATEGORIAS = { tatuagem: t('Tatuagem'), design: t('Design'), ceramica: t('Cerâmica') };
   var works = {};
-  function linkTrabalho(id) { return RAIZ + 'trabalho/?id=' + encodeURIComponent(id); }
+  function linkTrabalho(id) { return INICIO + 'trabalho/?id=' + encodeURIComponent(id); }
   /** Card de trabalho (página de trabalhos, inicial e "outros trabalhos" na página do projeto).
       Com blocos, o card leva à página do projeto; sem blocos, abre a janela de detalhes como antes. */
   function workCard(p) {
@@ -521,7 +604,7 @@
     var pagina = p.blocos && p.blocos.length;
     var m = media(p.imagem, p.titulo);
     var strip = '';
-    for (var i = 0; i < 6; i++) strip += '<span>' + (pagina ? 'VER PROJETO' : 'VER DETALHES') + ' ✦</span>';
+    for (var i = 0; i < 6; i++) strip += '<span>' + t(pagina ? 'VER PROJETO' : 'VER DETALHES') + ' ✦</span>';
     return '' +
       '<article class="card" data-cat="' + esc(p.categoria) + '" data-reveal>' +
         '<div class="card-item">' +
@@ -530,12 +613,12 @@
           '</div></div></div>' +
           '<div class="card-info">' +
             '<div class="card-title-wrap"><h3 class="card-title">' + esc(p.titulo) + '</h3></div>' +
-            '<span class="card-meta">' + esc((p.ficha || {}).Tipo || CATEGORIAS[p.categoria] || p.categoria) + (p.ano ? ' · ' + esc(p.ano) : '') + '</span>' +
+            '<span class="card-meta">' + esc(p.tipo || CATEGORIAS[p.categoria] || p.categoria) + (p.ano ? ' · ' + esc(p.ano) : '') + '</span>' +
           '</div>' +
         '</div>' +
         (pagina
-          ? '<a class="card-open" href="' + esc(linkTrabalho(p.id)) + '" aria-label="Ver o projeto: ' + esc(p.titulo) + '"></a>'
-          : '<button class="card-open" data-id="' + esc(p.id) + '" aria-label="Ver detalhes: ' + esc(p.titulo) + '"></button>') +
+          ? '<a class="card-open" href="' + esc(linkTrabalho(p.id)) + '" aria-label="' + esc(t('Ver o projeto') + ': ' + p.titulo) + '"></a>'
+          : '<button class="card-open" data-id="' + esc(p.id) + '" aria-label="' + esc(t('Ver detalhes') + ': ' + p.titulo) + '"></button>') +
       '</article>';
   }
   var grid = $('#portfolio-grid');
@@ -567,11 +650,14 @@
     if (!btn) return;
     var p = works[btn.getAttribute('data-id')];
     var prod = p.produtoId && products[p.produtoId];
-    var actions = prod ? '<p class="mono-small">Disponível na loja · ' + priceText(prod) + '</p><a class="btn btn--primary" href="' + esc(linkProduto(prod.id)) + '">Ver na loja</a>' : '';
+    var actions = prod ? '<p class="mono-small">' + t('Disponível na loja') + ' · ' + priceText(prod) + '</p><a class="btn btn--primary" href="' + esc(linkProduto(prod.id)) + '">' + t('Ver na loja') + '</a>' : '';
+    var spec = {};
+    spec[t('Ano')] = p.ano;
+    spec[t('Tipo')] = p.tipo;
     openModal({
       imagem: p.imagem, titulo: p.titulo, descricao: p.descricao,
       cat: '#' + (CATEGORIAS[p.categoria] || p.categoria).toUpperCase(),
-      spec: Object.assign({ 'Ano': p.ano }, p.ficha || {}), actions: actions
+      spec: Object.assign(spec, p.ficha || {}), actions: actions
     });
   });
   }
@@ -641,16 +727,16 @@
     var wid = new URLSearchParams(window.location.search).get('id');
     var wk = (DATA.trabalhos || []).filter(function (t) { return t.id === wid; })[0];
     if (!wk) {
-      workPage.innerHTML = '<div class="pp-missing"><h1 class="section-title">Trabalho não encontrado</h1>' +
-        '<p class="section-lead">Esse trabalho não está mais no site ou o link está incompleto.</p>' +
-        '<a class="btn btn--primary" href="' + RAIZ + 'trabalhos/">Ver os trabalhos</a></div>';
+      workPage.innerHTML = '<div class="pp-missing"><h1 class="section-title">' + t('Trabalho não encontrado') + '</h1>' +
+        '<p class="section-lead">' + t('Esse trabalho não está mais no site ou o link está incompleto.') + '</p>' +
+        '<a class="btn btn--primary" href="' + INICIO + 'trabalhos/">' + t('Ver os trabalhos') + '</a></div>';
     } else {
-      document.title = wk.titulo + ' · Trabalhos · Marco Surreal';
+      document.title = wk.titulo + ' · ' + t('Trabalhos') + ' · Marco Surreal';
       var ficha = wk.ficha || {};
-      var meta = [ficha.Tipo || CATEGORIAS[wk.categoria] || wk.categoria, wk.ano].filter(Boolean).join(' · ');
-      var campos = Object.keys(ficha).filter(function (k) { return k !== 'Tipo' && ficha[k]; });
+      var meta = [wk.tipo || CATEGORIAS[wk.categoria] || wk.categoria, wk.ano].filter(Boolean).join(' · ');
+      var campos = Object.keys(ficha).filter(function (k) { return ficha[k]; });
       workPage.innerHTML =
-        '<a class="pp-back mono-small" href="' + RAIZ + 'trabalhos/"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Voltar para os trabalhos</a>' +
+        '<a class="pp-back mono-small" href="' + INICIO + 'trabalhos/"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + t('Voltar para os trabalhos') + '</a>' +
         '<article class="wp-canvas">' +
           '<header class="wp-head">' +
             '<p class="wp-meta mono-small">' + esc(meta) + '</p>' +
@@ -659,7 +745,7 @@
             (campos.length ? '<dl class="wp-ficha">' + campos.map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(ficha[k]) + '</dd></div>'; }).join('') + '</dl>' : '') +
           '</header>' +
           (wk.blocos || []).map(function (b, i) { return blocoHtml(b, i < 2, wk.titulo); }).join('') +
-          (/^https:\/\//.test(wk.behance) ? '<footer class="wp-fim"><a class="btn" href="' + esc(wk.behance) + '" target="_blank" rel="noopener">Ver no Behance</a></footer>' : '') +
+          (/^https:\/\//.test(wk.behance) ? '<footer class="wp-fim"><a class="btn" href="' + esc(wk.behance) + '" target="_blank" rel="noopener">' + t('Ver no Behance') + '</a></footer>' : '') +
         '</article>';
       $$('img.wp-sem-medida', workPage).forEach(function (im) {
         function ajusta() {
@@ -674,7 +760,7 @@
       var outrosT = (DATA.trabalhos || []).filter(function (t) { return t.id !== wk.id && t.blocos && t.blocos.length; })
         .sort(function (a, b) { return (b.categoria === wk.categoria) - (a.categoria === wk.categoria); }).slice(0, 3);
       if (outrosT.length) {
-        workPage.insertAdjacentHTML('beforeend', '<div class="pp-related wp-related"><h2 class="section-title">Outros trabalhos</h2>' +
+        workPage.insertAdjacentHTML('beforeend', '<div class="pp-related wp-related"><h2 class="section-title">' + t('Outros trabalhos') + '</h2>' +
           '<div class="portfolio-grid">' + outrosT.map(workCard).join('') + '</div></div>');
       }
     }
@@ -712,7 +798,7 @@
     var list = DATA.flashes || [], pages = [];
     fbSolo = fbMQ.matches;
     fbFaixa = [null]; // números dos flashes em cada página (a capa não tem)
-    var cover = '<div class="fb-cover"><span class="fb-cover__frame"></span><p class="fb-cover__name">Marco Surreal</p><p class="fb-cover__title">Flash<br>Book</p><span class="fb-cover__hint">Abrir ✦</span></div>';
+    var cover = '<div class="fb-cover"><span class="fb-cover__frame"></span><p class="fb-cover__name">Marco Surreal</p><p class="fb-cover__title">Flash<br>Book</p><span class="fb-cover__hint">' + esc(t('Abrir ✦')) + '</span></div>';
     var back = '<div class="fb-cover fb-cover--back' + (fbSolo ? ' fb-cover--fim' : '') + '"><span class="fb-cover__frame"></span><span class="fb-cover__emblema" aria-hidden="true"></span><p class="fb-cover__name">Marco Surreal</p></div>';
     var blank = '<div class="fb-blank"></div>';
     pages.push(cover);
@@ -755,9 +841,9 @@
       return '<button class="shop-arrow' + (dupla ? ' fb-pula' : '') + '" id="' + id + '" aria-label="' + rot + '"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="' + p + '" fill="none" stroke="currentColor" stroke-width="1.6"/>' + p2 + '</svg></button>';
     };
     fbook.classList.toggle('fb--solo', fbSolo);
-    fbook.innerHTML = '<div class="fb-stage" tabindex="0" aria-label="Flash book: use as setas para folhear"><div class="fb-book is-closed" id="fb-book">' + capaDura + html + '</div></div>' +
-      '<div class="fb-nav">' + seta('fb-prev3', 'Voltar 3 folhas', -1, true) + seta('fb-prev', 'Página anterior', -1) +
-      '<span class="mono-small" id="fb-label"></span>' + seta('fb-next', 'Próxima página', 1) + seta('fb-next3', 'Avançar 3 folhas', 1, true) + '</div>';
+    fbook.innerHTML = '<div class="fb-stage" tabindex="0" aria-label="' + esc(t('Flash book: use as setas para folhear')) + '"><div class="fb-book is-closed" id="fb-book">' + capaDura + html + '</div></div>' +
+      '<div class="fb-nav">' + seta('fb-prev3', t('Voltar 3 folhas'), -1, true) + seta('fb-prev', t('Página anterior'), -1) +
+      '<span class="mono-small" id="fb-label"></span>' + seta('fb-next', t('Próxima página'), 1) + seta('fb-next3', t('Avançar 3 folhas'), 1, true) + '</div>';
     fbSheets = $$('.fb-leaf', fbook);
     fbMax = fbSolo ? fbSheets.length - 1 : fbSheets.length;
     fbAt = 0;
@@ -795,16 +881,16 @@
     $('#fb-prev').disabled = $('#fb-prev3').disabled = fbAt === 0;
     $('#fb-next').disabled = $('#fb-next3').disabled = fbAt === fbMax;
     var label;
-    if (fbAt === 0) label = 'Capa';
-    else if (fbAt === fbMax) label = 'Contracapa';
+    if (fbAt === 0) label = t('Capa');
+    else if (fbAt === fbMax) label = t('Contracapa');
     else if (fbSolo) {
       var pg = fbFaixa[fbAt];
-      label = (pg[0] === pg[1] ? pg[0] : pg[0] + '–' + pg[1]) + ' de ' + total;
+      label = t('{a} de {b}', { a: pg[0] === pg[1] ? pg[0] : pg[0] + '–' + pg[1], b: total });
     } else {
       // páginas da dupla aberta: 2·fbAt − 1 (esquerda) e 2·fbAt (direita)
       var esq = fbFaixa[2 * fbAt - 1], dir = fbFaixa[2 * fbAt] || esq;
       var a = esq[0], b = dir[1];
-      label = (a === b ? a : a + '–' + b) + ' de ' + total;
+      label = t('{a} de {b}', { a: a === b ? a : a + '–' + b, b: total });
     }
     $('#fb-label').textContent = label;
   }
@@ -903,14 +989,14 @@
   var fMsg = $('#f-mensagem'), fFlash = $('#f-flash');
   // a mensagem vai para este e-mail pelo formsubmit.co (depois de ativado, dá para trocar pelo código que ele manda)
   var destino = CFG.formulario || CFG.email;
-  if (!destino) { $('#contact-submit').disabled = true; $('#contact-hint').textContent = 'Envio ainda não configurado.'; }
+  if (!destino) { $('#contact-submit').disabled = true; $('#contact-hint').textContent = t('Envio ainda não configurado.'); }
 
   /** Preenche o formulário a partir de um flash (?flash=F01 vindo de outra página). */
   function prefillFlash(id, scroll) {
     var f = (DATA.flashes || []).filter(function (x) { return x.id === id; })[0];
     if (!f) return;
     fFlash.value = f.id;
-    var line = 'Tenho interesse no flash ' + f.id + ' (' + f.nome + ').';
+    var line = t('Tenho interesse no flash {id} ({nome}).', { id: f.id, nome: f.nome });
     if (fMsg.value.indexOf(f.id) === -1) fMsg.value = fMsg.value.trim() ? line + '\n' + fMsg.value : line;
     if (scroll) {
       $('#contato').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -927,13 +1013,13 @@
   })();
 
   var RULES = {
-    nome: function (v) { return v ? '' : 'Informe seu nome.'; },
+    nome: function (v) { return v ? '' : t('Informe seu nome.'); },
     contato: function (v) {
-      if (!v) return 'Informe seu e-mail ou WhatsApp.';
-      if (v.indexOf('@') !== -1) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Confira o e-mail.';
-      return v.replace(/\D/g, '').length >= 10 ? '' : 'Confira o número (com DDD).';
+      if (!v) return t('Informe seu e-mail ou WhatsApp.');
+      if (v.indexOf('@') !== -1) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : t('Confira o e-mail.');
+      return v.replace(/\D/g, '').length >= 10 ? '' : t('Confira o número (com DDD).');
     },
-    mensagem: function (v) { return v ? '' : 'Escreva sua mensagem.'; }
+    mensagem: function (v) { return v ? '' : t('Escreva sua mensagem.'); }
   };
   function validate(name) {
     var input = form.elements[name], msg = RULES[name](input.value.trim());
@@ -954,14 +1040,14 @@
   form.addEventListener('input', function () { if (status.classList.contains('err')) { status.className = 'form-status'; status.textContent = ''; } });
   function falha() {
     status.className = 'form-status err';
-    status.innerHTML = 'Não foi possível enviar agora. Tente de novo ou escreva direto para <a href="mailto:' + esc(CFG.email) + '">' + esc(CFG.email) + '</a>.';
+    status.innerHTML = esc(t('Não foi possível enviar agora. Tente de novo ou escreva direto para')) + ' <a href="mailto:' + esc(CFG.email) + '">' + esc(CFG.email) + '</a>.';
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var bad = Object.keys(RULES).filter(function (n) { return !validate(n); });
     if (bad.length) {
       status.className = 'form-status err';
-      status.textContent = 'Revise os campos destacados.';
+      status.textContent = t('Revise os campos destacados.');
       form.elements[bad[0]].focus();
       return;
     }
@@ -971,22 +1057,22 @@
     var ehEmail = d.contato.indexOf('@') !== -1;
     // O que chega no e-mail. Se a pessoa deixou e-mail, ele vira o endereço de resposta.
     var corpo = {
-      _subject: 'Site · Contato' + (d.flash ? ' · Flash ' + d.flash : '') + ' · ' + d.nome,
+      _subject: 'Site' + (LINGUA === 'pt' ? '' : ' (' + LINGUA.toUpperCase() + ')') + ' · Contato' + (d.flash ? ' · Flash ' + d.flash : '') + ' · ' + d.nome,
       _template: 'table', _captcha: 'false',
       'Nome': d.nome, email: ehEmail ? d.contato : '', 'WhatsApp': ehEmail ? '' : d.contato,
       'Flash': d.flash, 'Mensagem': d.mensagem
     };
     Object.keys(corpo).forEach(function (k) { if (!corpo[k]) delete corpo[k]; });
-    btn.disabled = true; btn.textContent = 'Enviando…';
+    btn.disabled = true; btn.textContent = t('Enviando…');
     status.className = 'form-status'; status.textContent = '';
     fetch('https://formsubmit.co/ajax/' + encodeURIComponent(destino), {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(corpo)
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (String(res.success) !== 'true') throw new Error(res.message || 'erro');
       status.className = 'form-status ok';
-      status.textContent = 'Mensagem enviada! Logo eu respondo.';
+      status.textContent = t('Mensagem enviada! Logo eu respondo.');
       form.reset();
-    }).catch(falha).then(function () { btn.disabled = false; btn.textContent = 'Enviar mensagem'; });
+    }).catch(falha).then(function () { btn.disabled = false; btn.textContent = t('Enviar mensagem'); });
   });
   }
 
@@ -1017,18 +1103,18 @@
     var list = $('#cart-list');
     var total = 0, count = 0;
     if (!ids.length) {
-      list.innerHTML = '<li class="cart-empty">A sacola está vazia.</li>';
+      list.innerHTML = '<li class="cart-empty">' + t('A sacola está vazia.') + '</li>';
     } else {
       list.innerHTML = ids.map(function (id) {
         var p = products[id], q = cart[id];
         total += p.preco * q; count += q;
         return '' +
           '<li class="cart-item">' +
-            '<div><h4>' + esc(p.nome) + '</h4><p class="mono-small">' + brl.format(p.preco) + (p.estoque === 1 ? ' · peça única' : '') + '</p></div>' +
+            '<div><h4>' + esc(p.nome) + '</h4><p class="mono-small">' + brl.format(p.preco) + (p.estoque === 1 ? ' · ' + esc(t('peça única')) : '') + '</p></div>' +
             '<div class="qty">' +
-              '<button data-dec="' + esc(id) + '" aria-label="Diminuir quantidade de ' + esc(p.nome) + '">−</button>' +
+              '<button data-dec="' + esc(id) + '" aria-label="' + esc(t('Diminuir quantidade de {nome}', { nome: p.nome })) + '">−</button>' +
               '<span aria-live="polite">' + q + '</span>' +
-              '<button data-inc="' + esc(id) + '" aria-label="Aumentar quantidade de ' + esc(p.nome) + '"' + (q >= p.estoque ? ' disabled' : '') + '>+</button>' +
+              '<button data-inc="' + esc(id) + '" aria-label="' + esc(t('Aumentar quantidade de {nome}', { nome: p.nome })) + '"' + (q >= p.estoque ? ' disabled' : '') + '>+</button>' +
             '</div>' +
           '</li>';
       }).join('');
@@ -1087,7 +1173,7 @@
     window.Commerce.checkout(items).catch(function () {
       // Sem plataforma conectada: nenhum pedido é criado e a sacola fica como está.
       st.className = 'form-status err';
-      st.textContent = 'Demonstração: a loja ainda não está conectada a uma plataforma de pagamento. Nenhum pedido foi feito.';
+      st.textContent = t('Demonstração: a loja ainda não está conectada a uma plataforma de pagamento. Nenhum pedido foi feito.');
     });
   });
 

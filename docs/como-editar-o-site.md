@@ -49,6 +49,14 @@ Um trabalho com **Página do projeto** preenchida ganha uma página própria, e 
 3. **Link do Behance:** mostra o botão "Ver no Behance" no fim da página.
 4. A **Foto** do trabalho é a capa do card (aparece quadrada). O **Tipo** na Ficha (ex.: Identidade visual) aparece no card no lugar da categoria.
 
+## Inglês e espanhol
+O site tem três versões: português (o endereço de sempre), inglês (`/en/`) e espanhol (`/es/`). Quem visita troca no **PT · EN · ES** do topo, ao lado da sacola.
+- No painel, cada texto tem logo abaixo um campo **em inglês** e outro **em espanhol**.
+- Campo vazio mostra o texto em português.
+- Mudou o texto em português? Mude também os outros dois, ou apague, para aparecer o português.
+- Menus, botões e avisos do site já estão traduzidos. Eles ficam no código, não no painel.
+- Nos projetos de design, o inglês é o seu texto do Behance e o espanhol foi traduzido do português. Confira quando puder.
+
 ## Se algo der errado
 Cada vez que você salva, o GitHub guarda uma cópia da versão anterior. Dá para voltar atrás no histórico do repositório (ou pedir para uma IA: "volte o arquivo conteudo/produtos.json para a versão anterior").
 

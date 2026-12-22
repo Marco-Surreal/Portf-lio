@@ -1,16 +1,30 @@
 /*
- * Monta as páginas do site a partir de tools/paginas/:
- *   layout.html  = cabeçalho, rodapé, sacola e modal (iguais em todas as páginas)
- *   <página>.html = o conteúdo de cada página (o que vai dentro de <main>)
+ * Monta as páginas do site a partir de tools/paginas/, em português (raiz do site), inglês (en/) e espanhol (es/):
+ *   layout.html    = cabeçalho, rodapé, sacola e modal (iguais em todas as páginas)
+ *   <página>.html  = o conteúdo de cada página (o que vai dentro de <main>)
+ *   traducoes.json = os textos fixos das páginas em inglês e espanhol (a chave é o texto em português)
  * Uso: node tools/gerar-paginas.js
- * Marcadores: {{RAIZ}} caminho até a raiz do site ("" na inicial, "../" nas outras),
- *             {{INICIO}} link da página inicial para âncoras (#topo, #contato).
+ * Marcadores: {{RAIZ}} caminho até a raiz do site, para arquivos (assets/, conteudo/);
+ *             {{INICIO}} caminho até a página inicial da mesma língua, para links entre páginas e âncoras (#topo, #contato);
+ *             {{LANG}} e {{LINGUA}} a língua da página; {{LINGUAS}} os links PT · EN · ES do topo;
+ *             {{ALTERNATES}} os endereços da mesma página nas outras línguas (para o Google).
+ * Tradução: um texto em português é trocado quando é o texto inteiro de um elemento ou o valor inteiro de um atributo
+ *           (ex.: >Loja< ou aria-label="Sacola"). Chave com marcação (com "<") troca o trecho exato.
+ *           Texto novo numa página: acrescente a tradução em traducoes.json. O gerador avisa chave que não foi usada.
  */
 const fs = require('fs');
 const path = require('path');
 const raiz = path.join(__dirname, '..');
 const dir = path.join(__dirname, 'paginas');
 const layout = fs.readFileSync(path.join(dir, 'layout.html'), 'utf8');
+const TRADUCOES = JSON.parse(fs.readFileSync(path.join(dir, 'traducoes.json'), 'utf8'));
+// endereço do site publicado: os links hreflang precisam do endereço completo
+const SITE = 'https://marco-surreal.github.io/Portf-lio/';
+const LINGUAS = [
+  { cod: 'pt', lang: 'pt-BR', nome: 'Português', pasta: '' },
+  { cod: 'en', lang: 'en', nome: 'English', pasta: 'en/' },
+  { cod: 'es', lang: 'es', nome: 'Español', pasta: 'es/' }
+];
 // versão de cada arquivo (muda quando o arquivo muda): força o celular a baixar o CSS e o JS novos em vez de usar o guardado
 const versao = (f) => require('crypto').createHash('md5').update(fs.readFileSync(path.join(raiz, f))).digest('hex').slice(0, 8);
 const VERSOES = { V_CSS: versao('assets/css/style.css'), V_DATA: versao('assets/js/data.js'), V_COMMERCE: versao('assets/js/commerce.js'), V_MAIN: versao('assets/js/main.js') };
@@ -30,15 +44,54 @@ const PAGINAS = [
     descricao: 'Projeto do Marco Surreal: design gráfico, ilustração e tatuagem.' }
 ];
 
-for (const p of PAGINAS) {
-  const nivel = p.saida.split('/').length - 1;
-  const R = '../'.repeat(nivel);
-  // rodapé claro onde a última seção é verde-escura (loja, produto e flashes), para as cores continuarem alternando
-  const vars = { RODAPE: p.rodapeClaro ? ' footer--claro' : '', RAIZ: R, INICIO: R, PAGINA: p.nome, TITULO: p.titulo, DESCRICAO: p.descricao, ...VERSOES };
-  const conteudo = fs.readFileSync(path.join(dir, p.nome + '.html'), 'utf8').replace(/\s+$/, '');
-  const html = layout.replace('{{CONTEUDO}}', conteudo).replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
-  const out = path.join(raiz, p.saida);
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, html);
-  console.log(p.saida);
+/** Troca os textos em português pelos da língua (regras no comentário do começo). */
+function traduz(html, dic, usadas) {
+  const tem = (k) => Object.prototype.hasOwnProperty.call(dic, k);
+  for (const pt of Object.keys(dic)) {
+    if (pt.includes('<') && html.includes(pt)) { html = html.split(pt).join(dic[pt]); usadas.add(pt); }
+  }
+  html = html.replace(/>([^<>]+)</g, (m, t) => {
+    const k = t.trim();
+    if (!tem(k)) return m;
+    usadas.add(k);
+    return '>' + t.replace(k, () => dic[k]) + '<';
+  });
+  return html.replace(/="([^"]*)"/g, (m, v) => {
+    if (!tem(v)) return m;
+    usadas.add(v);
+    return '="' + dic[v] + '"';
+  });
+}
+/** PT · EN · ES do topo: cada um leva para esta mesma página na sua língua (o main.js acrescenta ?id= e #seção). */
+function linguasHtml(L, R, pastaPagina) {
+  return '<nav class="nav-langs" aria-label="Idioma">' + LINGUAS.map((M) =>
+    '<a href="' + (R + M.pasta + pastaPagina || './') + '" hreflang="' + M.lang + '" lang="' + M.lang + '" title="' + M.nome + '" aria-label="' + M.nome + '"' +
+    (M.cod === L.cod ? ' aria-current="true"' : '') + '>' + M.cod.toUpperCase() + '</a>').join('') + '</nav>';
+}
+function alternatesHtml(pastaPagina) {
+  return LINGUAS.map((M) => '<link rel="alternate" hreflang="' + M.lang + '" href="' + SITE + M.pasta + pastaPagina + '" />')
+    .concat('<link rel="alternate" hreflang="x-default" href="' + SITE + pastaPagina + '" />').join('\n  ');
+}
+
+const usadas = {};
+for (const L of LINGUAS) {
+  usadas[L.cod] = new Set();
+  for (const p of PAGINAS) {
+    const saida = L.pasta + p.saida;
+    const R = '../'.repeat(saida.split('/').length - 1);
+    const INICIO = '../'.repeat(p.saida.split('/').length - 1);
+    const pastaPagina = p.saida.replace(/index\.html$/, '');
+    // rodapé claro onde a última seção é verde-escura (loja, produto e flashes), para as cores continuarem alternando
+    const vars = { RODAPE: p.rodapeClaro ? ' footer--claro' : '', RAIZ: R, INICIO, PAGINA: p.nome, TITULO: p.titulo, DESCRICAO: p.descricao,
+      LANG: L.lang, LINGUA: L.cod, LINGUAS: linguasHtml(L, R, pastaPagina), ALTERNATES: alternatesHtml(pastaPagina), ...VERSOES };
+    const conteudo = fs.readFileSync(path.join(dir, p.nome + '.html'), 'utf8').replace(/\s+$/, '');
+    let html = layout.replace('{{CONTEUDO}}', conteudo).replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
+    if (TRADUCOES[L.cod]) html = traduz(html, TRADUCOES[L.cod], usadas[L.cod]);
+    const out = path.join(raiz, saida);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, html);
+    console.log(saida);
+  }
+  const sobra = Object.keys(TRADUCOES[L.cod] || {}).filter((k) => !usadas[L.cod].has(k));
+  if (sobra.length) console.log('AVISO (' + L.cod + '): tradução sem uso: ' + sobra.join(' | '));
 }

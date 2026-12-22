@@ -7,14 +7,20 @@
       "ano": "2023",
       "imagem": "assets/img/fotos/trabalhos/jardim-eletrico/capa.webp",
       "destaque": true,
-      "descricao": "Identidade visual criada para o Festival Jardim Elétrico, um evento dedicado à música psicodélica. O projeto resgata a estética dos pôsters dos anos 60. A fusão entre natureza e eletricidade guia o conceito visual, criando um universo dinâmico onde o orgânico e o sintético se entrelaçam.\n\nA paleta equilibra cores intensas com um fundo de cores mais neutras, proporcionando impacto sem sobrecarga visual. Além do pôster principal, o projeto se desdobra em materiais para redes sociais e uma animação, garantindo uma identidade visual forte e marcante para o festival.\n\nEN - VISUAL IDENTITY \"Festival Jardim Elétrico\"\nVisual identity created for the Electric Garden Festival, an event dedicated to psychedelic music. The project revives the vibrant aesthetics of the 1960s, reinterpreting them with a contemporary approach. The fusion of nature and electricity guides the visual concept, creating a dynamic universe where the organic and the synthetic intertwine.\n\nThe color palette balances intense tones with a neutral tone background, providing impact without visual overload. In addition to the main poster, the project expands into social media materials, physical posters, and an animation, ensuring a strong and striking visual identity for the festival.",
+      "descricao": "Identidade visual criada para o Festival Jardim Elétrico, um evento dedicado à música psicodélica. O projeto resgata a estética dos pôsters dos anos 60. A fusão entre natureza e eletricidade guia o conceito visual, criando um universo dinâmico onde o orgânico e o sintético se entrelaçam.\n\nA paleta equilibra cores intensas com um fundo de cores mais neutras, proporcionando impacto sem sobrecarga visual. Além do pôster principal, o projeto se desdobra em materiais para redes sociais e uma animação, garantindo uma identidade visual forte e marcante para o festival.",
+      "descricao_en": "Visual identity created for the Electric Garden Festival, an event dedicated to psychedelic music. The project revives the vibrant aesthetics of the 1960s, reinterpreting them with a contemporary approach. The fusion of nature and electricity guides the visual concept, creating a dynamic universe where the organic and the synthetic intertwine.\n\nThe color palette balances intense tones with a neutral tone background, providing impact without visual overload. In addition to the main poster, the project expands into social media materials, physical posters, and an animation, ensuring a strong and striking visual identity for the festival.",
+      "descricao_es": "Identidad visual creada para el Festival Jardim Elétrico, un evento dedicado a la música psicodélica. El proyecto rescata la estética de los pósteres de los años 60. La fusión entre naturaleza y electricidad guía el concepto visual, creando un universo dinámico donde lo orgánico y lo sintético se entrelazan.\n\nLa paleta equilibra colores intensos con un fondo de colores más neutros, lo que aporta impacto sin sobrecarga visual. Además del póster principal, el proyecto se despliega en materiales para redes sociales y una animación, garantizando una identidad visual fuerte y memorable para el festival.",
       "ficha": [
         {
           "campo": "Tipo",
-          "valor": "Identidade visual"
+          "valor": "Identidade visual",
+          "valor_en": "Visual identity",
+          "valor_es": "Identidad visual"
         },
         {
           "campo": "Ferramentas",
+          "campo_en": "Tools",
+          "campo_es": "Herramientas",
           "valor": "Adobe Photoshop, Procreate, Adobe After Effects"
         }
       ],
@@ -32,14 +38,18 @@
             "assets/img/fotos/trabalhos/jardim-eletrico/04-740x367.webp",
             "assets/img/fotos/trabalhos/jardim-eletrico/05-480x260.webp"
           ],
-          "texto": "Ilustrações, lettering e paleta de cores que compõem a identidade visual .\nEN - Illustrations, lettering, and color palette that make up the visual identity."
+          "texto": "Ilustrações, lettering e paleta de cores que compõem a identidade visual .",
+          "texto_en": "Illustrations, lettering, and color palette that make up the visual identity.",
+          "texto_es": "Ilustraciones, lettering y paleta de colores que componen la identidad visual."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/jardim-eletrico/06-700x990.webp",
             "assets/img/fotos/trabalhos/jardim-eletrico/07-710x1004.webp"
           ],
-          "texto": "Primeiros protótipos e testes de composição.\nEN- First prototypes and composition tests."
+          "texto": "Primeiros protótipos e testes de composição.",
+          "texto_en": "First prototypes and composition tests.",
+          "texto_es": "Primeros prototipos y pruebas de composición."
         },
         {
           "imagens": [
@@ -47,21 +57,29 @@
             "assets/img/fotos/trabalhos/jardim-eletrico/09-560x996.webp",
             "assets/img/fotos/trabalhos/jardim-eletrico/10-560x996.webp"
           ],
-          "texto": "Imagens feitas para promoção do evento no instagram (feed e stories).\nEN - Images created for the event promotion on Instagram (feed and stories)."
+          "texto": "Imagens feitas para promoção do evento no instagram (feed e stories).",
+          "texto_en": "Images created for the event promotion on Instagram (feed and stories).",
+          "texto_es": "Imágenes hechas para la promoción del evento en Instagram (feed y stories)."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/jardim-eletrico/11-1400x1980.webp"
           ],
-          "texto": "Pôster oficial da primeira edição do evento, feito em resolução para impressão em folha tamanho A2.\nEN - Official poster for the first edition of the event, designed in A2 print resolution."
+          "texto": "Pôster oficial da primeira edição do evento, feito em resolução para impressão em folha tamanho A2.",
+          "texto_en": "Official poster for the first edition of the event, designed in A2 print resolution.",
+          "texto_es": "Póster oficial de la primera edición del evento, hecho en resolución para impresión en tamaño A2."
         },
         {
           "video": "https://www-ccv.adobe.io/v1/player/ccv/-AAJLzsb-uY/embed?api_key=behance1&bgcolor=%23191919",
           "formato": "vertical",
-          "texto": "Animação desenvolvida para post em reels e stories.\nAnimation developed for posts on Reels and Stories."
+          "texto": "Animação desenvolvida para post em reels e stories.",
+          "texto_en": "Animation developed for posts on Reels and Stories.",
+          "texto_es": "Animación desarrollada para publicaciones en reels y stories."
         },
         {
-          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens."
+          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens.",
+          "texto_en": "© Marco Surreal, 2024. All rights reserved. Reproduction, distribution or any use of the images is prohibited.",
+          "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes."
         }
       ]
     },
@@ -72,14 +90,20 @@
       "ano": "2021",
       "imagem": "assets/img/fotos/trabalhos/medicinas-do-tempo/capa.webp",
       "destaque": true,
-      "descricao": "Este projeto nasceu com o intuito de criar uma identidade visual que fosse autêntica e envolvente. Contribuí para o desenvolvimento do conceito, que guiou a criação de uma arte cheia de personalidade. A paleta de cores vibrante e chamativa foi pensada para refletir a energia da marca, que trabalha com enteógenos para promover uma conexão mais profunda consigo mesmo. Cada detalhe da identidade foi pensado para criar uma presença marcante e clara, ao mesmo tempo que transmitisse a essência do trabalho de forma visualmente impactante. O resultado é uma marca que, por meio de sua estética, consegue conversar diretamente com quem a vê. Criada em 2021, a identidade continua sendo usada até hoje, com adesivos e etiquetas circulando por aí, mantendo a essência e a presença da marca.\nEN- VISUAL IDENTITY - Medicinas do Tempo\nThis project was created with the intention of developing a visual identity that is both authentic and engaging. I contributed to the development of the concept, which guided the creation of an artwork full of personality. The vibrant and striking color palette was designed to reflect the energy of the brand, which works with entheogens to promote a deeper connection with oneself. Every detail of the identity was crafted to create a strong and clear presence while visually conveying the essence of the work. The result is a brand that, through its aesthetics, speaks directly to those who encounter it. Created in 2021, the identity is still in use today.",
+      "descricao": "Este projeto nasceu com o intuito de criar uma identidade visual que fosse autêntica e envolvente. Contribuí para o desenvolvimento do conceito, que guiou a criação de uma arte cheia de personalidade. A paleta de cores vibrante e chamativa foi pensada para refletir a energia da marca, que trabalha com enteógenos para promover uma conexão mais profunda consigo mesmo. Cada detalhe da identidade foi pensado para criar uma presença marcante e clara, ao mesmo tempo que transmitisse a essência do trabalho de forma visualmente impactante. O resultado é uma marca que, por meio de sua estética, consegue conversar diretamente com quem a vê. Criada em 2021, a identidade continua sendo usada até hoje, com adesivos e etiquetas circulando por aí, mantendo a essência e a presença da marca.",
+      "descricao_en": "This project was created with the intention of developing a visual identity that is both authentic and engaging. I contributed to the development of the concept, which guided the creation of an artwork full of personality. The vibrant and striking color palette was designed to reflect the energy of the brand, which works with entheogens to promote a deeper connection with oneself. Every detail of the identity was crafted to create a strong and clear presence while visually conveying the essence of the work. The result is a brand that, through its aesthetics, speaks directly to those who encounter it. Created in 2021, the identity is still in use today.",
+      "descricao_es": "Este proyecto nació con el propósito de crear una identidad visual auténtica y envolvente. Contribuí al desarrollo del concepto, que guio la creación de un arte lleno de personalidad. La paleta de colores vibrante y llamativa fue pensada para reflejar la energía de la marca, que trabaja con enteógenos para promover una conexión más profunda con uno mismo. Cada detalle de la identidad fue pensado para crear una presencia marcada y clara, y al mismo tiempo transmitir la esencia del trabajo de forma visualmente impactante. El resultado es una marca que, a través de su estética, logra conversar directamente con quien la ve. Creada en 2021, la identidad se sigue usando hasta hoy, con stickers y etiquetas circulando por ahí, manteniendo la esencia y la presencia de la marca.",
       "ficha": [
         {
           "campo": "Tipo",
-          "valor": "Identidade visual"
+          "valor": "Identidade visual",
+          "valor_en": "Visual identity",
+          "valor_es": "Identidad visual"
         },
         {
           "campo": "Ferramentas",
+          "campo_en": "Tools",
+          "campo_es": "Herramientas",
           "valor": "Adobe Photoshop, Adobe Ilustrator"
         }
       ],
@@ -90,7 +114,9 @@
             "assets/img/fotos/trabalhos/medicinas-do-tempo/01-700x707.webp",
             "assets/img/fotos/trabalhos/medicinas-do-tempo/02-710x710.webp"
           ],
-          "texto": "Artes desenvolvidas para a marca, com destaque para os enteógenos. Criações aplicadas em redes sociais, adesivos e etiquetas.\n\nEN - Visual creations for the brand, highlighting the essence of entheogens, with applications for social media, stickers, and labels."
+          "texto": "Artes desenvolvidas para a marca, com destaque para os enteógenos. Criações aplicadas em redes sociais, adesivos e etiquetas.",
+          "texto_en": "Visual creations for the brand, highlighting the essence of entheogens, with applications for social media, stickers, and labels.",
+          "texto_es": "Artes desarrolladas para la marca, con énfasis en los enteógenos. Creaciones aplicadas en redes sociales, stickers y etiquetas."
         },
         {
           "imagens": [
@@ -105,14 +131,18 @@
             "assets/img/fotos/trabalhos/medicinas-do-tempo/07-700x707.webp",
             "assets/img/fotos/trabalhos/medicinas-do-tempo/08-700x707.webp"
           ],
-          "texto": "Etiquetas-Adesivo para embalagem: Sananga e rapé.\nEN- Sticker Labels for Packaging: Sananga and Rapé"
+          "texto": "Etiquetas-Adesivo para embalagem: Sananga e rapé.",
+          "texto_en": "Sticker Labels for Packaging: Sananga and Rapé",
+          "texto_es": "Etiquetas adhesivas para empaque: Sananga y rapé."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/medicinas-do-tempo/09-600x336.webp",
             "assets/img/fotos/trabalhos/medicinas-do-tempo/10-810x333.webp"
           ],
-          "texto": "Etiquetas para embalagem de cápsulas e tintura de juba de leão (Hericium Erinaceus).\nEN- Packaging Labels for Lion's Mane (Hericium Erinaceus) Capsules and Tincture."
+          "texto": "Etiquetas para embalagem de cápsulas e tintura de juba de leão (Hericium Erinaceus).",
+          "texto_en": "Packaging Labels for Lion's Mane (Hericium Erinaceus) Capsules and Tincture.",
+          "texto_es": "Etiquetas para el empaque de cápsulas y tintura de melena de león (Hericium Erinaceus)."
         },
         {
           "imagens": [
@@ -133,10 +163,14 @@
           "imagens": [
             "assets/img/fotos/trabalhos/medicinas-do-tempo/18-1400x1400.webp"
           ],
-          "texto": "Arte feita para representar portal da ilustração ao fundo.\nEN- Artwork created to represent the portal in the background illustration."
+          "texto": "Arte feita para representar portal da ilustração ao fundo.",
+          "texto_en": "Artwork created to represent the portal in the background illustration.",
+          "texto_es": "Arte hecho para representar el portal de la ilustración del fondo."
         },
         {
-          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens."
+          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens.",
+          "texto_en": "© Marco Surreal, 2024. All rights reserved. Reproduction, distribution or any use of the images is prohibited.",
+          "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes."
         }
       ]
     },
@@ -147,14 +181,20 @@
       "ano": "2019",
       "imagem": "assets/img/fotos/trabalhos/minha-mae-mandou/capa.webp",
       "destaque": true,
-      "descricao": "A capa desse álbum nasceu de um processo de fotomontagem, onde explorei colagem digital e manipulação fotográfica para traduzir visualmente o universo sonoro do Ítalo. Todas as imagens presentes na composição foram capturadas por mim, permitindo uma construção artística autêntica e alinhada à estética do álbum.\n\nA proposta foi criar algo surreal, uma imagem que carregasse a essência melancólica e ao mesmo tempo irônica do título. Pintei o Ítalo como uma caveira, coloquei um boné e inseri elementos visuais que reforçam essa atmosfera. O resultado é uma fusão entre o real e o imaginário, um retrato que não apenas ilustra o álbum, mas dialoga diretamente com sua sonoridade.\n\nEsse processo foi uma experimentação de camadas, texturas e significados. A fotomontagem, além de técnica, foi um meio de construir um conceito, de traduzir graficamente as emoções que permeiam as faixas do álbum. Tudo isso se reflete na imagem final, tornando a capa uma extensão da música.\n\nEssa é literalmente a primeira capa de álbum que fiz na vida, foi uma experiência muito especial para mim.\n\nEN - Album Cover: Minha Mãe Mandou Eu Parar de Fazer Música Triste – Ítalo Ribeiro (2019)\nThe cover of this album was born from a photomontage process, where I explored digital collage and photo manipulation to visually translate Ítalo’s sonic universe. All the images in the composition were captured by me, allowing for an authentic artistic creation aligned with the album's aesthetic.\nThe idea was to create something surreal, an image that carried the melancholic yet ironic essence of the title. I painted Ítalo as a skull, added a cap, and inserted visual elements that reinforce this atmosphere. The result is a fusion of the real and the imaginary, a portrait that not only illustrates the album but also directly engages with its sound.\nThis process was an experimentation of layers, textures, and meanings. The photomontage, beyond being a technique, was a way to build a concept, to graphically translate the emotions that permeate the tracks of the album. All of this is reflected in the final image, making the cover an extension of the music.\nThis is literally the first album cover I’ve ever made, and it was a very special experience for me.",
+      "descricao": "A capa desse álbum nasceu de um processo de fotomontagem, onde explorei colagem digital e manipulação fotográfica para traduzir visualmente o universo sonoro do Ítalo. Todas as imagens presentes na composição foram capturadas por mim, permitindo uma construção artística autêntica e alinhada à estética do álbum.\n\nA proposta foi criar algo surreal, uma imagem que carregasse a essência melancólica e ao mesmo tempo irônica do título. Pintei o Ítalo como uma caveira, coloquei um boné e inseri elementos visuais que reforçam essa atmosfera. O resultado é uma fusão entre o real e o imaginário, um retrato que não apenas ilustra o álbum, mas dialoga diretamente com sua sonoridade.\n\nEsse processo foi uma experimentação de camadas, texturas e significados. A fotomontagem, além de técnica, foi um meio de construir um conceito, de traduzir graficamente as emoções que permeiam as faixas do álbum. Tudo isso se reflete na imagem final, tornando a capa uma extensão da música.\n\nEssa é literalmente a primeira capa de álbum que fiz na vida, foi uma experiência muito especial para mim.",
+      "descricao_en": "The cover of this album was born from a photomontage process, where I explored digital collage and photo manipulation to visually translate Ítalo’s sonic universe. All the images in the composition were captured by me, allowing for an authentic artistic creation aligned with the album's aesthetic.\n\nThe idea was to create something surreal, an image that carried the melancholic yet ironic essence of the title. I painted Ítalo as a skull, added a cap, and inserted visual elements that reinforce this atmosphere. The result is a fusion of the real and the imaginary, a portrait that not only illustrates the album but also directly engages with its sound.\n\nThis process was an experimentation of layers, textures, and meanings. The photomontage, beyond being a technique, was a way to build a concept, to graphically translate the emotions that permeate the tracks of the album. All of this is reflected in the final image, making the cover an extension of the music.\n\nThis is literally the first album cover I’ve ever made, and it was a very special experience for me.",
+      "descricao_es": "La portada de este álbum nació de un proceso de fotomontaje, en el que exploré el collage digital y la manipulación fotográfica para traducir visualmente el universo sonoro de Ítalo. Todas las imágenes de la composición fueron capturadas por mí, lo que permitió una construcción artística auténtica y alineada con la estética del álbum.\n\nLa propuesta era crear algo surreal, una imagen que cargara la esencia melancólica y, al mismo tiempo, irónica del título. Pinté a Ítalo como una calavera, le puse una gorra e inserté elementos visuales que refuerzan esa atmósfera. El resultado es una fusión entre lo real y lo imaginario, un retrato que no solo ilustra el álbum, sino que dialoga directamente con su sonoridad.\n\nEse proceso fue una experimentación de capas, texturas y significados. El fotomontaje, además de técnica, fue un medio para construir un concepto, para traducir gráficamente las emociones que atraviesan las canciones del álbum. Todo eso se refleja en la imagen final, convirtiendo la portada en una extensión de la música.\n\nEsta es literalmente la primera portada de álbum que hice en mi vida, y fue una experiencia muy especial para mí.",
       "ficha": [
         {
           "campo": "Tipo",
-          "valor": "Capa de álbum"
+          "valor": "Capa de álbum",
+          "valor_en": "Album cover",
+          "valor_es": "Portada de álbum"
         },
         {
           "campo": "Ferramentas",
+          "campo_en": "Tools",
+          "campo_es": "Herramientas",
           "valor": "Adobe Photoshop"
         }
       ],
@@ -171,38 +211,52 @@
             "assets/img/fotos/trabalhos/minha-mae-mandou/07-560x560.webp",
             "assets/img/fotos/trabalhos/minha-mae-mandou/08-480x262.webp"
           ],
-          "texto": "Processo da criação da capa, todas as fotos foram tiradas por mim, a do Ítalo, o fundo era a vista do quarto doele, também tirei foto do gato, fui ilustrando e adicionando elementos ao cenário.\n\nEN- Process of creating the cover: all the photos were taken by me. Ítalo’s photo, the background—which was the view from his room—and even the cat’s photo were all captured by me. I then illustrated and added elements to the scene."
+          "texto": "Processo da criação da capa, todas as fotos foram tiradas por mim, a do Ítalo, o fundo era a vista do quarto doele, também tirei foto do gato, fui ilustrando e adicionando elementos ao cenário.",
+          "texto_en": "Process of creating the cover: all the photos were taken by me. Ítalo’s photo, the background—which was the view from his room—and even the cat’s photo were all captured by me. I then illustrated and added elements to the scene.",
+          "texto_es": "Proceso de creación de la portada: todas las fotos las tomé yo, la de Ítalo, el fondo (la vista desde su cuarto) y también la del gato; después fui ilustrando y agregando elementos a la escena."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/minha-mae-mandou/09-1400x1400.webp"
           ],
-          "texto": "Capa original. Álbum disponível para escutar nas plataformas digitais.\n\nEN - Original cover. Album available for streaming on digital platforms."
+          "texto": "Capa original. Álbum disponível para escutar nas plataformas digitais.",
+          "texto_en": "Original cover. Album available for streaming on digital platforms.",
+          "texto_es": "Portada original. Álbum disponible para escuchar en las plataformas digitales."
         },
         {
           "video": "https://cdn.knightlab.com/libs/juxtapose/latest/embed/index.html?uid=27bdddb6-ddc1-11ef-9397-d93975fe8866",
           "formato": "quadrado"
         },
         {
-          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens."
+          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens.",
+          "texto_en": "© Marco Surreal, 2024. All rights reserved. Reproduction, distribution or any use of the images is prohibited.",
+          "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes."
         }
       ]
     },
     {
       "id": "imersoes-graficas",
       "titulo": "Imersões Gráficas",
+      "titulo_en": "Graphic Immersions",
+      "titulo_es": "Inmersiones Gráficas",
       "categoria": "design",
       "ano": "2018–2021",
       "imagem": "assets/img/fotos/trabalhos/imersoes-graficas/capa.webp",
       "destaque": true,
-      "descricao": "No ano de 2018 comecei a estudar e praticar a ilustração digital e mergulhei na criação dessas artes, experimentando formas, cores e texturas para materializar visões que surgiam no fluxo criativo. Cada peça carrega um fragmento desse período, um recorte da minha linguagem visual naquele momento. O digital foi o ponto de partida, mas senti a necessidade de trazer essas obras para o físico, então transformei algumas elas em prints, dando um novo suporte para esses experimentos gráficos. (Artes feitas nos anos de 2018 a 2021).\n\nEN- GRAPHIC IMMERSIONS\n\nIn 2018, I started studying and practicing digital illustration and immersed myself in creating these artworks, experimenting with shapes, colors, and textures to materialize visions that emerged in the creative flow. Each piece carries a fragment of that period, a snapshot of my visual language at that moment. Digital was the starting point, but I felt the need to bring these works into the physical world, so I transformed some of them into prints, giving a new medium to these graphic experiments. (Artworks created between 2018 and 2021).",
+      "descricao": "No ano de 2018 comecei a estudar e praticar a ilustração digital e mergulhei na criação dessas artes, experimentando formas, cores e texturas para materializar visões que surgiam no fluxo criativo. Cada peça carrega um fragmento desse período, um recorte da minha linguagem visual naquele momento. O digital foi o ponto de partida, mas senti a necessidade de trazer essas obras para o físico, então transformei algumas elas em prints, dando um novo suporte para esses experimentos gráficos. (Artes feitas nos anos de 2018 a 2021).",
+      "descricao_en": "In 2018, I started studying and practicing digital illustration and immersed myself in creating these artworks, experimenting with shapes, colors, and textures to materialize visions that emerged in the creative flow. Each piece carries a fragment of that period, a snapshot of my visual language at that moment. Digital was the starting point, but I felt the need to bring these works into the physical world, so I transformed some of them into prints, giving a new medium to these graphic experiments. (Artworks created between 2018 and 2021).",
+      "descricao_es": "En 2018 empecé a estudiar y practicar la ilustración digital y me sumergí en la creación de estas obras, experimentando con formas, colores y texturas para materializar visiones que surgían en el flujo creativo. Cada pieza lleva un fragmento de ese período, un recorte de mi lenguaje visual en aquel momento. Lo digital fue el punto de partida, pero sentí la necesidad de llevar estas obras a lo físico, así que transformé algunas en prints, dándoles un nuevo soporte a estos experimentos gráficos. (Obras hechas entre 2018 y 2021).",
       "ficha": [
         {
           "campo": "Tipo",
-          "valor": "Ilustração digital"
+          "valor": "Ilustração digital",
+          "valor_en": "Digital illustration",
+          "valor_es": "Ilustración digital"
         },
         {
           "campo": "Ferramentas",
+          "campo_en": "Tools",
+          "campo_es": "Herramientas",
           "valor": "Adobe Photoshop, Adobe Illustrator"
         }
       ],
@@ -234,7 +288,9 @@
           "imagens": [
             "assets/img/fotos/trabalhos/imersoes-graficas/11-1400x1400.webp"
           ],
-          "texto": "Artes impressas. Disponíveis para venda! Interessou? Entre em contato!"
+          "texto": "Artes impressas. Disponíveis para venda! Interessou? Entre em contato!",
+          "texto_en": "Printed artworks. Available for sale! Interested? Get in touch!",
+          "texto_es": "Obras impresas. ¡Disponibles para la venta! ¿Te interesa? ¡Escríbeme!"
         },
         {
           "imagens": [
@@ -282,7 +338,9 @@
           ]
         },
         {
-          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens ."
+          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens .",
+          "texto_en": "© Marco Surreal, 2024. All rights reserved. Reproduction, distribution or any use of the images is prohibited.",
+          "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes."
         }
       ]
     },
@@ -293,14 +351,20 @@
       "ano": "",
       "imagem": "assets/img/fotos/trabalhos/marco-surreal/capa.webp",
       "destaque": true,
-      "descricao": "Desenvolvo a identidade visual das minhas redes sociais (Instagram), desde logos, stories até materiais de divulgação. É um jeito de aplicar meu design na minha própria comunicação, criando uma linguagem visual que organiza e fortalece e divulga meu trabalho como tatuador.\nMarco Surreal não é só um nome, é um universo visual. A identidade nasce da interseção entre arte, design e psicodelia traduzindo em imagens aquilo que as palavras nem sempre alcançam. O conceito gira em torno da fluidez, da liberdade criativa, autenticidade e da mistura de estéticas que rompem com o convencional.\nA identidade conta com ilustrações autorais, padrões dinâmicos e grafismos que reforçam a linguagem visual do projeto. Cada detalhe é pensado para criar uma experiência que vai além da estética, mas o universo \"Marco Surreal\".\n\nEN- MARCO SURREAL\" VISUAL IDENTITY\nI develop the visual identity of my social media (Instagram), from logos and stories to promotional materials. It’s a way to apply my design to my own communication, creating a visual language that organizes, strengthens, and promotes my work as a tattoo artist.\nMarco Surreal is not just a name; it’s a visual universe. The identity emerges from the intersection of art, design, and psychedelia, translating into images what words cannot always reach. The concept revolves around fluidity, creative freedom, authenticity, and the blend of aesthetics that break away from the conventional.\nThe identity features original illustrations, dynamic patterns, and graphics that reinforce the visual language of the project. Every detail is designed to create an experience that goes beyond aesthetics, into the universe of \"Marco Surreal.\")",
+      "descricao": "Desenvolvo a identidade visual das minhas redes sociais (Instagram), desde logos, stories até materiais de divulgação. É um jeito de aplicar meu design na minha própria comunicação, criando uma linguagem visual que organiza e fortalece e divulga meu trabalho como tatuador.\nMarco Surreal não é só um nome, é um universo visual. A identidade nasce da interseção entre arte, design e psicodelia traduzindo em imagens aquilo que as palavras nem sempre alcançam. O conceito gira em torno da fluidez, da liberdade criativa, autenticidade e da mistura de estéticas que rompem com o convencional.\nA identidade conta com ilustrações autorais, padrões dinâmicos e grafismos que reforçam a linguagem visual do projeto. Cada detalhe é pensado para criar uma experiência que vai além da estética, mas o universo \"Marco Surreal\".",
+      "descricao_en": "I develop the visual identity of my social media (Instagram), from logos and stories to promotional materials. It’s a way to apply my design to my own communication, creating a visual language that organizes, strengthens, and promotes my work as a tattoo artist.\nMarco Surreal is not just a name; it’s a visual universe. The identity emerges from the intersection of art, design, and psychedelia, translating into images what words cannot always reach. The concept revolves around fluidity, creative freedom, authenticity, and the blend of aesthetics that break away from the conventional.\nThe identity features original illustrations, dynamic patterns, and graphics that reinforce the visual language of the project. Every detail is designed to create an experience that goes beyond aesthetics, into the universe of \"Marco Surreal.\"",
+      "descricao_es": "Desarrollo la identidad visual de mis redes sociales (Instagram), desde logos y stories hasta materiales de difusión. Es una forma de aplicar mi diseño a mi propia comunicación, creando un lenguaje visual que organiza, fortalece y difunde mi trabajo como tatuador.\nMarco Surreal no es solo un nombre, es un universo visual. La identidad nace de la intersección entre arte, diseño y psicodelia, traduciendo en imágenes lo que las palabras no siempre alcanzan. El concepto gira en torno a la fluidez, la libertad creativa, la autenticidad y la mezcla de estéticas que rompen con lo convencional.\nLa identidad cuenta con ilustraciones propias, patrones dinámicos y grafismos que refuerzan el lenguaje visual del proyecto. Cada detalle está pensado para crear una experiencia que va más allá de la estética: el universo \"Marco Surreal\".",
       "ficha": [
         {
           "campo": "Tipo",
-          "valor": "Identidade visual"
+          "valor": "Identidade visual",
+          "valor_en": "Visual identity",
+          "valor_es": "Identidad visual"
         },
         {
           "campo": "Ferramentas",
+          "campo_en": "Tools",
+          "campo_es": "Herramientas",
           "valor": "Adobe Illustrator, Adobe Photoshop, Adobe After Effects, Procreate"
         }
       ],
@@ -316,7 +380,9 @@
             "assets/img/fotos/trabalhos/marco-surreal/01-700x700.webp",
             "assets/img/fotos/trabalhos/marco-surreal/02-700x700.webp"
           ],
-          "texto": "Acima, logos que desenvolvi como experimento e para adesivos para colar em produtos que vender.\nAbaixo uma textura que fiz a partir de uma tipografia, geralmente uso como fundo das minhas artes como marca d'água.\nEN- Above, logos I developed as experiments and for stickers to put on products for sale.\nBelow, a texture I created from typography, which I usually use as a background for my artwork, like a watermark."
+          "texto": "Acima, logos que desenvolvi como experimento e para adesivos para colar em produtos que vender.\nAbaixo uma textura que fiz a partir de uma tipografia, geralmente uso como fundo das minhas artes como marca d'água.",
+          "texto_en": "Above, logos I developed as experiments and for stickers to put on products for sale.\nBelow, a texture I created from typography, which I usually use as a background for my artwork, like a watermark.",
+          "texto_es": "Arriba, logos que desarrollé como experimento y para stickers para pegar en los productos que vendo.\nAbajo, una textura que hice a partir de una tipografía; suelo usarla como fondo de mis artes, como marca de agua."
         },
         {
           "imagens": [
@@ -334,7 +400,9 @@
             "assets/img/fotos/trabalhos/marco-surreal/10-560x996.webp",
             "assets/img/fotos/trabalhos/marco-surreal/11-560x996.webp"
           ],
-          "texto": "Artes para destaques do instagram \"Disponíveis\" (Versão 1)\nEN- Instagram Highlight Covers \"Available\" (Version 1)"
+          "texto": "Artes para destaques do instagram \"Disponíveis\" (Versão 1)",
+          "texto_en": "Instagram Highlight Covers \"Available\" (Version 1)",
+          "texto_es": "Artes para destacadas de Instagram \"Disponibles\" (Versión 1)"
         },
         {
           "imagens": [
@@ -346,10 +414,14 @@
             "assets/img/fotos/trabalhos/marco-surreal/17-560x996.webp",
             "assets/img/fotos/trabalhos/marco-surreal/18-560x996.webp"
           ],
-          "texto": "Artes para destaques do instagram \"Disponíveis\" (VERSÃO 2)\n\nEN- Instagram Highlight Covers \"Available\" (Version 1)"
+          "texto": "Artes para destaques do instagram \"Disponíveis\" (VERSÃO 2)",
+          "texto_en": "Instagram Highlight Covers \"Available\" (Version 2)",
+          "texto_es": "Artes para destacadas de Instagram \"Disponibles\" (Versión 2)"
         },
         {
-          "texto": "Agora abaixo, algumas artes para feed e stories."
+          "texto": "Agora abaixo, algumas artes para feed e stories.",
+          "texto_en": "Below, some artwork for feed and stories.",
+          "texto_es": "Ahora, abajo, algunas artes para feed y stories."
         },
         {
           "imagens": [
@@ -405,25 +477,35 @@
           ]
         },
         {
-          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens sem autorização prévia."
+          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens sem autorização prévia.",
+          "texto_en": "© Marco Surreal, 2024. All rights reserved. Reproduction, distribution or any use of the images without prior authorization is prohibited.",
+          "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes sin autorización previa."
         }
       ]
     },
     {
       "id": "projeto-de-tcc",
       "titulo": "Projeto de TCC",
+      "titulo_en": "Thesis Project",
+      "titulo_es": "Proyecto de tesis",
       "categoria": "design",
       "ano": "2020",
       "imagem": "assets/img/fotos/trabalhos/projeto-de-tcc/capa.webp",
       "destaque": true,
-      "descricao": "Este projeto nasceu como uma experimentação visual para uma capa de álbum, explorando a estética psicodélica aplicada à música. A proposta buscava traduzir sonoridades em imagens, criando uma identidade forte e imersiva. Embora a ideia original não tenha sido levada adiante, o processo de criação foi uma oportunidade rica para aprofundar minha pesquisa sobre design gráfico psicodélico, técnicas analógicas e digitais, e a relação entre arte e música. O resultado é uma peça que resgata referências dos anos 60 e 70, reinterpretadas com uma abordagem contemporânea e autoral.\nEN- My thesis project: A research on Psychedelic Graphic Design applied to the music industry.\n\nThis project began as a visual experiment for an album cover, exploring psychedelic aesthetics applied to music. The concept aimed to translate sounds into images, creating a strong and immersive identity. Although the original idea was not carried forward, the creative process was a rich opportunity to deepen my research on psychedelic graphic design, analog and digital techniques, and the relationship between art and music. The result is a piece that draws on references from the 60s and 70s, reinterpreted with a contemporary and authorial approach.",
+      "descricao": "Este projeto nasceu como uma experimentação visual para uma capa de álbum, explorando a estética psicodélica aplicada à música. A proposta buscava traduzir sonoridades em imagens, criando uma identidade forte e imersiva. Embora a ideia original não tenha sido levada adiante, o processo de criação foi uma oportunidade rica para aprofundar minha pesquisa sobre design gráfico psicodélico, técnicas analógicas e digitais, e a relação entre arte e música. O resultado é uma peça que resgata referências dos anos 60 e 70, reinterpretadas com uma abordagem contemporânea e autoral.",
+      "descricao_en": "My thesis project: A research on Psychedelic Graphic Design applied to the music industry.\n\nThis project began as a visual experiment for an album cover, exploring psychedelic aesthetics applied to music. The concept aimed to translate sounds into images, creating a strong and immersive identity. Although the original idea was not carried forward, the creative process was a rich opportunity to deepen my research on psychedelic graphic design, analog and digital techniques, and the relationship between art and music. The result is a piece that draws on references from the 60s and 70s, reinterpreted with a contemporary and authorial approach.",
+      "descricao_es": "Este proyecto nació como una experimentación visual para una portada de álbum, explorando la estética psicodélica aplicada a la música. La propuesta buscaba traducir sonoridades en imágenes, creando una identidad fuerte e inmersiva. Aunque la idea original no se llevó adelante, el proceso de creación fue una oportunidad rica para profundizar mi investigación sobre el diseño gráfico psicodélico, las técnicas analógicas y digitales, y la relación entre arte y música. El resultado es una pieza que rescata referencias de los años 60 y 70, reinterpretadas con un enfoque contemporáneo y propio.",
       "ficha": [
         {
           "campo": "Tipo",
-          "valor": "Capa de álbum"
+          "valor": "Capa de álbum",
+          "valor_en": "Album cover",
+          "valor_es": "Portada de álbum"
         },
         {
           "campo": "Ferramentas",
+          "campo_en": "Tools",
+          "campo_es": "Herramientas",
           "valor": "Adobe Photoshop, Adobe After Effects"
         }
       ],
@@ -438,7 +520,9 @@
             "assets/img/fotos/trabalhos/projeto-de-tcc/05-560x546.webp",
             "assets/img/fotos/trabalhos/projeto-de-tcc/06-560x560.webp"
           ],
-          "texto": "Parte dos processos analógicos feitos à mão usando mesa de luz, lápis, tinta acrílica e aquarela.\n\nEN- Part of the analog processes were done by hand using a light table, pencil, acrylic ink, and watercolor."
+          "texto": "Parte dos processos analógicos feitos à mão usando mesa de luz, lápis, tinta acrílica e aquarela.",
+          "texto_en": "Part of the analog processes were done by hand using a light table, pencil, acrylic ink, and watercolor.",
+          "texto_es": "Parte de los procesos analógicos, hechos a mano con mesa de luz, lápiz, tinta acrílica y acuarela."
         },
         {
           "imagens": [
@@ -448,14 +532,18 @@
         {
           "video": "https://www-ccv.adobe.io/v1/player/ccv/GPRUTF28HUB/embed?api_key=behance1&bgcolor=%23191919",
           "formato": "quadrado",
-          "texto": "Projeto de animação, motion design idealizado por mim e aplicado pelo meu amigo Nunes Noise (Felipe Nunes (@nunesnoise))\nEN- Animation project, motion design conceptualized by me and executed by my friend Nunes Noise ."
+          "texto": "Projeto de animação, motion design idealizado por mim e aplicado pelo meu amigo Nunes Noise (Felipe Nunes (@nunesnoise))",
+          "texto_en": "Animation project, motion design conceptualized by me and executed by my friend Nunes Noise.",
+          "texto_es": "Proyecto de animación, motion design ideado por mí y realizado por mi amigo Nunes Noise (Felipe Nunes (@nunesnoise))"
         },
         {
           "video": "https://cdn.knightlab.com/libs/juxtapose/latest/embed/index.html?uid=381fda04-dcfb-11ef-9397-d93975fe8866",
           "formato": "quadrado"
         },
         {
-          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens."
+          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens.",
+          "texto_en": "© Marco Surreal, 2024. All rights reserved. Reproduction, distribution or any use of the images is prohibited.",
+          "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes."
         }
       ]
     },
@@ -466,14 +554,20 @@
       "ano": "2022",
       "imagem": "assets/img/fotos/trabalhos/lampada-magica/capa.webp",
       "destaque": true,
-      "descricao": "Projeto de identidade visual para Lâmpada Mágica, banda de rock psicodélico, desenvolvido com o objetivo de criar uma estética visual que se conectasse diretamente com a essência sonora do gênero. A composição traz uma estética vibrante e imersiva, com um fundo dinâmico e pulsante que evoca a expansão da percepção.\n\nA lâmpada brilhando ao centro simboliza iluminação e viagem sensorial, enquanto as letras distorcidas reforçam a fluidez e o caráter lisérgico da proposta. As imagens foram aplicadas em redes sociais, adesivos e materiais gráficos, formando um universo visual que amplifica a conexão entre imagem e som de maneira intensa e envolvente.\n\nEN- LOGO: \"Magic Lamp\"\n\nVisual identity project for Lâmpada Mágica, a psychedelic rock band, designed to create a visual aesthetic that connects directly with the essence of the genre’s sound. The composition features a vibrant and immersive style, with a dynamic, pulsating background that evokes the expansion of perception.\n\nThe glowing lamp at the center symbolizes illumination and sensory exploration, while the distorted lettering reinforces fluidity and the lysergic character of the concept. The visuals were applied to social media, stickers, and graphic materials, forming a visual universe that intensifies the connection between image and sound in a striking and immersive way.",
+      "descricao": "Projeto de identidade visual para Lâmpada Mágica, banda de rock psicodélico, desenvolvido com o objetivo de criar uma estética visual que se conectasse diretamente com a essência sonora do gênero. A composição traz uma estética vibrante e imersiva, com um fundo dinâmico e pulsante que evoca a expansão da percepção.\n\nA lâmpada brilhando ao centro simboliza iluminação e viagem sensorial, enquanto as letras distorcidas reforçam a fluidez e o caráter lisérgico da proposta. As imagens foram aplicadas em redes sociais, adesivos e materiais gráficos, formando um universo visual que amplifica a conexão entre imagem e som de maneira intensa e envolvente.",
+      "descricao_en": "Visual identity project for Lâmpada Mágica, a psychedelic rock band, designed to create a visual aesthetic that connects directly with the essence of the genre’s sound. The composition features a vibrant and immersive style, with a dynamic, pulsating background that evokes the expansion of perception.\n\nThe glowing lamp at the center symbolizes illumination and sensory exploration, while the distorted lettering reinforces fluidity and the lysergic character of the concept. The visuals were applied to social media, stickers, and graphic materials, forming a visual universe that intensifies the connection between image and sound in a striking and immersive way.",
+      "descricao_es": "Proyecto de identidad visual para Lâmpada Mágica, banda de rock psicodélico, desarrollado con el objetivo de crear una estética visual que se conectara directamente con la esencia sonora del género. La composición trae una estética vibrante e inmersiva, con un fondo dinámico y pulsante que evoca la expansión de la percepción.\n\nLa lámpara que brilla en el centro simboliza iluminación y viaje sensorial, mientras que las letras distorsionadas refuerzan la fluidez y el carácter lisérgico de la propuesta. Las imágenes se aplicaron en redes sociales, stickers y materiales gráficos, formando un universo visual que amplifica la conexión entre imagen y sonido de manera intensa y envolvente.",
       "ficha": [
         {
           "campo": "Tipo",
-          "valor": "Logo"
+          "valor": "Logo",
+          "valor_en": "Logo",
+          "valor_es": "Logo"
         },
         {
           "campo": "Ferramentas",
+          "campo_en": "Tools",
+          "campo_es": "Herramientas",
           "valor": "Adobe Photoshop"
         }
       ],
@@ -514,10 +608,14 @@
             "assets/img/fotos/trabalhos/lampada-magica/15-560x560.webp",
             "assets/img/fotos/trabalhos/lampada-magica/16-560x560.webp"
           ],
-          "texto": "Arte alternativa para \"Lâmpada Mágica\" feita posteriormente, para adesivos e midias sociais.\nEN - Alternative artwork for \"Lâmpada Mágica\" created later for stickers and social media."
+          "texto": "Arte alternativa para \"Lâmpada Mágica\" feita posteriormente, para adesivos e midias sociais.",
+          "texto_en": "Alternative artwork for \"Lâmpada Mágica\" created later for stickers and social media.",
+          "texto_es": "Arte alternativo para \"Lâmpada Mágica\", hecho después, para stickers y redes sociales."
         },
         {
-          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens."
+          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens.",
+          "texto_en": "© Marco Surreal, 2024. All rights reserved. Reproduction, distribution or any use of the images is prohibited.",
+          "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes."
         }
       ]
     },
