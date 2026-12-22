@@ -1,6 +1,70 @@
 {
   "trabalhos": [
     {
+      "id": "disperso-e-fanatico",
+      "titulo": "Disperso e Fanático",
+      "categoria": "design",
+      "ano": "2024",
+      "imagem": "assets/img/fotos/trabalhos/disperso-e-fanatico/capa.webp",
+      "destaque": true,
+      "descricao": "Disperso e Fanático é um EP de rock psicodélico para o qual desenvolvi a capa. A ideia dos tons quentes veio do Pedro, que queria algo intenso, e segui nessa direção, explorando principalmente o vermelho. A composição combina fotografia e ilustração, com elementos gráficos que trazem uma estética lisérgica. O lettering foi desenhado à mão, inspirado na tipografia psicodélica. Os detalhes gráficos e as distorções criam uma atmosfera imersiva, acompanhando o tom do disco e sua energia psicodélica.",
+      "ficha": [
+        {
+          "campo": "Tipo",
+          "valor": "Capa de álbum",
+          "valor_en": "Album cover",
+          "valor_es": "Portada de álbum"
+        },
+        {
+          "campo": "Ferramentas",
+          "campo_en": "Tools",
+          "campo_es": "Herramientas",
+          "valor": "Adobe Photoshop, Procreate"
+        }
+      ],
+      "behance": "https://www.behance.net/gallery/219763405/Capa-Disperso-e-Fanatico",
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/01-560x560.webp",
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/02-560x560.webp",
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/03-560x560.webp",
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/04-560x560.webp"
+          ]
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/05-560x560.webp",
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/06-560x248.webp",
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/07-560x560.webp",
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/08-480x258.webp"
+          ],
+          "texto": "Processo de criação, rascunhos, estudos e experimentos. O Pedro me enviou a foto, tive que expandir ela um pouco com IA e usei de base para a capa.",
+          "texto_en": "Creation process, sketches, studies, and experiments. Pedro sent me the photo, and I had to expand it a bit with AI, using it as the base for the cover.",
+          "texto_es": "Proceso de creación, bocetos, estudios y experimentos. Pedro me envió la foto, tuve que ampliarla un poco con IA y la usé como base para la portada."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/disperso-e-fanatico/09-1400x1400.webp"
+          ],
+          "texto": "Capa original.",
+          "texto_en": "Original cover.",
+          "texto_es": "Portada original."
+        },
+        {
+          "video": "https://cdn.knightlab.com/libs/juxtapose/latest/embed/index.html?uid=c79613a2-f131-11ef-9397-d93975fe8866",
+          "formato": "quadrado"
+        },
+        {
+          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens.",
+          "texto_en": "© Marco Surreal, 2024. All rights reserved. Reproduction, distribution or any use of the images is prohibited.",
+          "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes."
+        }
+      ],
+      "descricao_en": "Disperso e Fanático is a psychedelic rock EP for which I developed the cover. The idea of warm tones came from Pedro, who wanted something intense, and I followed that direction, mainly exploring red. The composition combines photography and illustration, with graphic elements that bring a psychedelic aesthetic. The lettering was hand-drawn, inspired by the psychedelic typography of the 60s. The graphic details and distortions create an immersive atmosphere, following the tone of the album and its psychedelic energy.",
+      "descricao_es": "Disperso e Fanático es un EP de rock psicodélico para el que desarrollé la portada. La idea de los tonos cálidos vino de Pedro, que quería algo intenso, y seguí en esa dirección, explorando principalmente el rojo. La composición combina fotografía e ilustración, con elementos gráficos que aportan una estética lisérgica. El lettering fue dibujado a mano, inspirado en la tipografía psicodélica. Los detalles gráficos y las distorsiones crean una atmósfera inmersiva, que acompaña el tono del disco y su energía psicodélica."
+    },
+    {
       "id": "jardim-eletrico",
       "titulo": "Festival Jardim Elétrico",
       "categoria": "design",
@@ -75,6 +139,66 @@
           "texto": "Animação desenvolvida para post em reels e stories.",
           "texto_en": "Animation developed for posts on Reels and Stories.",
           "texto_es": "Animación desarrollada para publicaciones en reels y stories."
+        },
+        {
+          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens.",
+          "texto_en": "© Marco Surreal, 2024. All rights reserved. Reproduction, distribution or any use of the images is prohibited.",
+          "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes."
+        }
+      ]
+    },
+    {
+      "id": "minha-mae-mandou",
+      "titulo": "Minha Mãe Mandou Eu Parar de Fazer Música Triste",
+      "categoria": "design",
+      "ano": "2019",
+      "imagem": "assets/img/fotos/trabalhos/minha-mae-mandou/capa.webp",
+      "destaque": true,
+      "descricao": "A capa desse álbum nasceu de um processo de fotomontagem, onde explorei colagem digital e manipulação fotográfica para traduzir visualmente o universo sonoro do Ítalo. Todas as imagens presentes na composição foram capturadas por mim, permitindo uma construção artística autêntica e alinhada à estética do álbum.\n\nA proposta foi criar algo surreal, uma imagem que carregasse a essência melancólica e ao mesmo tempo irônica do título. Pintei o Ítalo como uma caveira, coloquei um boné e inseri elementos visuais que reforçam essa atmosfera. O resultado é uma fusão entre o real e o imaginário, um retrato que não apenas ilustra o álbum, mas dialoga diretamente com sua sonoridade.\n\nEsse processo foi uma experimentação de camadas, texturas e significados. A fotomontagem, além de técnica, foi um meio de construir um conceito, de traduzir graficamente as emoções que permeiam as faixas do álbum. Tudo isso se reflete na imagem final, tornando a capa uma extensão da música.\n\nEssa é literalmente a primeira capa de álbum que fiz na vida, foi uma experiência muito especial para mim.",
+      "descricao_en": "The cover of this album was born from a photomontage process, where I explored digital collage and photo manipulation to visually translate Ítalo’s sonic universe. All the images in the composition were captured by me, allowing for an authentic artistic creation aligned with the album's aesthetic.\n\nThe idea was to create something surreal, an image that carried the melancholic yet ironic essence of the title. I painted Ítalo as a skull, added a cap, and inserted visual elements that reinforce this atmosphere. The result is a fusion of the real and the imaginary, a portrait that not only illustrates the album but also directly engages with its sound.\n\nThis process was an experimentation of layers, textures, and meanings. The photomontage, beyond being a technique, was a way to build a concept, to graphically translate the emotions that permeate the tracks of the album. All of this is reflected in the final image, making the cover an extension of the music.\n\nThis is literally the first album cover I’ve ever made, and it was a very special experience for me.",
+      "descricao_es": "La portada de este álbum nació de un proceso de fotomontaje, en el que exploré el collage digital y la manipulación fotográfica para traducir visualmente el universo sonoro de Ítalo. Todas las imágenes de la composición fueron capturadas por mí, lo que permitió una construcción artística auténtica y alineada con la estética del álbum.\n\nLa propuesta era crear algo surreal, una imagen que cargara la esencia melancólica y, al mismo tiempo, irónica del título. Pinté a Ítalo como una calavera, le puse una gorra e inserté elementos visuales que refuerzan esa atmósfera. El resultado es una fusión entre lo real y lo imaginario, un retrato que no solo ilustra el álbum, sino que dialoga directamente con su sonoridad.\n\nEse proceso fue una experimentación de capas, texturas y significados. El fotomontaje, además de técnica, fue un medio para construir un concepto, para traducir gráficamente las emociones que atraviesan las canciones del álbum. Todo eso se refleja en la imagen final, convirtiendo la portada en una extensión de la música.\n\nEsta es literalmente la primera portada de álbum que hice en mi vida, y fue una experiencia muy especial para mí.",
+      "ficha": [
+        {
+          "campo": "Tipo",
+          "valor": "Capa de álbum",
+          "valor_en": "Album cover",
+          "valor_es": "Portada de álbum"
+        },
+        {
+          "campo": "Ferramentas",
+          "campo_en": "Tools",
+          "campo_es": "Herramientas",
+          "valor": "Adobe Photoshop"
+        }
+      ],
+      "behance": "https://www.behance.net/gallery/217957259/Capa-Minha-Mae-Mandou-Eu-Parar-de-Fazer-musica-Triste",
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/minha-mae-mandou/01-560x420.webp",
+            "assets/img/fotos/trabalhos/minha-mae-mandou/02-560x560.webp",
+            "assets/img/fotos/trabalhos/minha-mae-mandou/03-560x560.webp",
+            "assets/img/fotos/trabalhos/minha-mae-mandou/04-560x560.webp",
+            "assets/img/fotos/trabalhos/minha-mae-mandou/05-560x560.webp",
+            "assets/img/fotos/trabalhos/minha-mae-mandou/06-560x560.webp",
+            "assets/img/fotos/trabalhos/minha-mae-mandou/07-560x560.webp",
+            "assets/img/fotos/trabalhos/minha-mae-mandou/08-480x262.webp"
+          ],
+          "texto": "Processo da criação da capa, todas as fotos foram tiradas por mim, a do Ítalo, o fundo era a vista do quarto doele, também tirei foto do gato, fui ilustrando e adicionando elementos ao cenário.",
+          "texto_en": "Process of creating the cover: all the photos were taken by me. Ítalo’s photo, the background—which was the view from his room—and even the cat’s photo were all captured by me. I then illustrated and added elements to the scene.",
+          "texto_es": "Proceso de creación de la portada: todas las fotos las tomé yo, la de Ítalo, el fondo (la vista desde su cuarto) y también la del gato; después fui ilustrando y agregando elementos a la escena."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/minha-mae-mandou/09-1400x1400.webp"
+          ],
+          "texto": "Capa original. Álbum disponível para escutar nas plataformas digitais.",
+          "texto_en": "Original cover. Album available for streaming on digital platforms.",
+          "texto_es": "Portada original. Álbum disponible para escuchar en las plataformas digitales."
+        },
+        {
+          "video": "https://cdn.knightlab.com/libs/juxtapose/latest/embed/index.html?uid=27bdddb6-ddc1-11ef-9397-d93975fe8866",
+          "formato": "quadrado"
         },
         {
           "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens.",
@@ -166,66 +290,6 @@
           "texto": "Arte feita para representar portal da ilustração ao fundo.",
           "texto_en": "Artwork created to represent the portal in the background illustration.",
           "texto_es": "Arte hecho para representar el portal de la ilustración del fondo."
-        },
-        {
-          "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens.",
-          "texto_en": "© Marco Surreal, 2024. All rights reserved. Reproduction, distribution or any use of the images is prohibited.",
-          "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes."
-        }
-      ]
-    },
-    {
-      "id": "minha-mae-mandou",
-      "titulo": "Minha Mãe Mandou Eu Parar de Fazer Música Triste",
-      "categoria": "design",
-      "ano": "2019",
-      "imagem": "assets/img/fotos/trabalhos/minha-mae-mandou/capa.webp",
-      "destaque": true,
-      "descricao": "A capa desse álbum nasceu de um processo de fotomontagem, onde explorei colagem digital e manipulação fotográfica para traduzir visualmente o universo sonoro do Ítalo. Todas as imagens presentes na composição foram capturadas por mim, permitindo uma construção artística autêntica e alinhada à estética do álbum.\n\nA proposta foi criar algo surreal, uma imagem que carregasse a essência melancólica e ao mesmo tempo irônica do título. Pintei o Ítalo como uma caveira, coloquei um boné e inseri elementos visuais que reforçam essa atmosfera. O resultado é uma fusão entre o real e o imaginário, um retrato que não apenas ilustra o álbum, mas dialoga diretamente com sua sonoridade.\n\nEsse processo foi uma experimentação de camadas, texturas e significados. A fotomontagem, além de técnica, foi um meio de construir um conceito, de traduzir graficamente as emoções que permeiam as faixas do álbum. Tudo isso se reflete na imagem final, tornando a capa uma extensão da música.\n\nEssa é literalmente a primeira capa de álbum que fiz na vida, foi uma experiência muito especial para mim.",
-      "descricao_en": "The cover of this album was born from a photomontage process, where I explored digital collage and photo manipulation to visually translate Ítalo’s sonic universe. All the images in the composition were captured by me, allowing for an authentic artistic creation aligned with the album's aesthetic.\n\nThe idea was to create something surreal, an image that carried the melancholic yet ironic essence of the title. I painted Ítalo as a skull, added a cap, and inserted visual elements that reinforce this atmosphere. The result is a fusion of the real and the imaginary, a portrait that not only illustrates the album but also directly engages with its sound.\n\nThis process was an experimentation of layers, textures, and meanings. The photomontage, beyond being a technique, was a way to build a concept, to graphically translate the emotions that permeate the tracks of the album. All of this is reflected in the final image, making the cover an extension of the music.\n\nThis is literally the first album cover I’ve ever made, and it was a very special experience for me.",
-      "descricao_es": "La portada de este álbum nació de un proceso de fotomontaje, en el que exploré el collage digital y la manipulación fotográfica para traducir visualmente el universo sonoro de Ítalo. Todas las imágenes de la composición fueron capturadas por mí, lo que permitió una construcción artística auténtica y alineada con la estética del álbum.\n\nLa propuesta era crear algo surreal, una imagen que cargara la esencia melancólica y, al mismo tiempo, irónica del título. Pinté a Ítalo como una calavera, le puse una gorra e inserté elementos visuales que refuerzan esa atmósfera. El resultado es una fusión entre lo real y lo imaginario, un retrato que no solo ilustra el álbum, sino que dialoga directamente con su sonoridad.\n\nEse proceso fue una experimentación de capas, texturas y significados. El fotomontaje, además de técnica, fue un medio para construir un concepto, para traducir gráficamente las emociones que atraviesan las canciones del álbum. Todo eso se refleja en la imagen final, convirtiendo la portada en una extensión de la música.\n\nEsta es literalmente la primera portada de álbum que hice en mi vida, y fue una experiencia muy especial para mí.",
-      "ficha": [
-        {
-          "campo": "Tipo",
-          "valor": "Capa de álbum",
-          "valor_en": "Album cover",
-          "valor_es": "Portada de álbum"
-        },
-        {
-          "campo": "Ferramentas",
-          "campo_en": "Tools",
-          "campo_es": "Herramientas",
-          "valor": "Adobe Photoshop"
-        }
-      ],
-      "behance": "https://www.behance.net/gallery/217957259/Capa-Minha-Mae-Mandou-Eu-Parar-de-Fazer-musica-Triste",
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/minha-mae-mandou/01-560x420.webp",
-            "assets/img/fotos/trabalhos/minha-mae-mandou/02-560x560.webp",
-            "assets/img/fotos/trabalhos/minha-mae-mandou/03-560x560.webp",
-            "assets/img/fotos/trabalhos/minha-mae-mandou/04-560x560.webp",
-            "assets/img/fotos/trabalhos/minha-mae-mandou/05-560x560.webp",
-            "assets/img/fotos/trabalhos/minha-mae-mandou/06-560x560.webp",
-            "assets/img/fotos/trabalhos/minha-mae-mandou/07-560x560.webp",
-            "assets/img/fotos/trabalhos/minha-mae-mandou/08-480x262.webp"
-          ],
-          "texto": "Processo da criação da capa, todas as fotos foram tiradas por mim, a do Ítalo, o fundo era a vista do quarto doele, também tirei foto do gato, fui ilustrando e adicionando elementos ao cenário.",
-          "texto_en": "Process of creating the cover: all the photos were taken by me. Ítalo’s photo, the background—which was the view from his room—and even the cat’s photo were all captured by me. I then illustrated and added elements to the scene.",
-          "texto_es": "Proceso de creación de la portada: todas las fotos las tomé yo, la de Ítalo, el fondo (la vista desde su cuarto) y también la del gato; después fui ilustrando y agregando elementos a la escena."
-        },
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/minha-mae-mandou/09-1400x1400.webp"
-          ],
-          "texto": "Capa original. Álbum disponível para escutar nas plataformas digitais.",
-          "texto_en": "Original cover. Album available for streaming on digital platforms.",
-          "texto_es": "Portada original. Álbum disponible para escuchar en las plataformas digitales."
-        },
-        {
-          "video": "https://cdn.knightlab.com/libs/juxtapose/latest/embed/index.html?uid=27bdddb6-ddc1-11ef-9397-d93975fe8866",
-          "formato": "quadrado"
         },
         {
           "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens.",
@@ -620,59 +684,65 @@
       ]
     },
     {
-      "id": "disperso-e-fanatico",
-      "titulo": "Disperso e Fanático",
+      "id": "circuitos",
+      "titulo": "Circuitos",
       "categoria": "design",
-      "ano": "2024",
-      "imagem": "assets/img/fotos/trabalhos/disperso-e-fanatico/capa.webp",
+      "ano": "2021",
+      "imagem": "assets/img/fotos/trabalhos/circuitos/capa.webp",
       "destaque": true,
-      "descricao": "Disperso e Fanático é um EP de rock psicodélico para o qual desenvolvi a capa. A ideia dos tons quentes veio do Pedro, que queria algo intenso, e segui nessa direção, explorando principalmente o vermelho. A composição combina fotografia e ilustração, com elementos gráficos que trazem uma estética lisérgica. O lettering foi desenhado à mão, inspirado na tipografia psicodélica. Os detalhes gráficos e as distorções criam uma atmosfera imersiva, acompanhando o tom do disco e sua energia psicodélica.",
+      "descricao": "Essa capa foi desenvolvida a partir da minha interpretação da música. O Ítalo me enviou o som sem nenhuma ideia para a capa, então mergulhei na faixa para criar algo que conversasse com ela. O conceito surgiu enquanto eu explorava as sensações que a música despertava, transformando essas percepções em uma composição visual. Usei modelos 3D criados no Adobe Dimension e finalizei a arte no Adobe Photoshop, buscando traduzir a energia do single de forma autêntica e intuitiva.",
       "ficha": [
         {
           "campo": "Tipo",
-          "valor": "Capa de álbum",
-          "valor_en": "Album cover",
-          "valor_es": "Portada de álbum"
+          "valor": "Capa de single",
+          "valor_en": "Single cover",
+          "valor_es": "Portada de single"
         },
         {
           "campo": "Ferramentas",
           "campo_en": "Tools",
           "campo_es": "Herramientas",
-          "valor": "Adobe Photoshop, Procreate"
+          "valor": "Adobe Photoshop, Adobe Dimension"
         }
       ],
-      "behance": "https://www.behance.net/gallery/219763405/Capa-Disperso-e-Fanatico",
+      "behance": "https://www.behance.net/gallery/218219599/Capa-Circuitos-Italo",
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/disperso-e-fanatico/01-560x560.webp",
-            "assets/img/fotos/trabalhos/disperso-e-fanatico/02-560x560.webp",
-            "assets/img/fotos/trabalhos/disperso-e-fanatico/03-560x560.webp",
-            "assets/img/fotos/trabalhos/disperso-e-fanatico/04-560x560.webp"
+            "assets/img/fotos/trabalhos/circuitos/01-1330x430.webp"
           ]
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/disperso-e-fanatico/05-560x560.webp",
-            "assets/img/fotos/trabalhos/disperso-e-fanatico/06-560x248.webp",
-            "assets/img/fotos/trabalhos/disperso-e-fanatico/07-560x560.webp",
-            "assets/img/fotos/trabalhos/disperso-e-fanatico/08-480x258.webp"
+            "assets/img/fotos/trabalhos/circuitos/02-560x560.webp",
+            "assets/img/fotos/trabalhos/circuitos/03-560x560.webp",
+            "assets/img/fotos/trabalhos/circuitos/04-560x560.webp",
+            "assets/img/fotos/trabalhos/circuitos/05-480x268.webp"
           ],
-          "texto": "Processo de criação, rascunhos, estudos e experimentos. O Pedro me enviou a foto, tive que expandir ela um pouco com IA e usei de base para a capa.",
-          "texto_en": "Creation process, sketches, studies, and experiments. Pedro sent me the photo, and I had to expand it a bit with AI, using it as the base for the cover.",
-          "texto_es": "Proceso de creación, bocetos, estudios y experimentos. Pedro me envió la foto, tuve que ampliarla un poco con IA y la usé como base para la portada."
+          "texto": "Um pouco do processo de criação da capa.",
+          "texto_en": "A bit of the album cover creation process.",
+          "texto_es": "Un poco del proceso de creación de la portada."
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/disperso-e-fanatico/09-1400x1400.webp"
+            "assets/img/fotos/trabalhos/circuitos/06-518x2010.webp",
+            "assets/img/fotos/trabalhos/circuitos/07-560x866.webp",
+            "assets/img/fotos/trabalhos/circuitos/08-518x2010.webp",
+            "assets/img/fotos/trabalhos/circuitos/09-560x866.webp",
+            "assets/img/fotos/trabalhos/circuitos/10-560x335.webp",
+            "assets/img/fotos/trabalhos/circuitos/11-560x338.webp"
           ],
-          "texto": "Capa original.",
-          "texto_en": "Original cover.",
-          "texto_es": "Portada original."
+          "texto": "Objetos 3D que criei para a capa.",
+          "texto_en": "3D Objects I Created for the Cover.",
+          "texto_es": "Objetos 3D que creé para la portada."
         },
         {
-          "video": "https://cdn.knightlab.com/libs/juxtapose/latest/embed/index.html?uid=c79613a2-f131-11ef-9397-d93975fe8866",
-          "formato": "quadrado"
+          "imagens": [
+            "assets/img/fotos/trabalhos/circuitos/12-1400x1400.webp"
+          ],
+          "texto": "Capa original. Álbum disponível para escutar nas plataformas digitais.",
+          "texto_en": "Original cover. Album available for streaming on digital platforms.",
+          "texto_es": "Portada original. Álbum disponible para escuchar en las plataformas digitales."
         },
         {
           "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens.",
@@ -680,8 +750,8 @@
           "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes."
         }
       ],
-      "descricao_en": "Disperso e Fanático is a psychedelic rock EP for which I developed the cover. The idea of warm tones came from Pedro, who wanted something intense, and I followed that direction, mainly exploring red. The composition combines photography and illustration, with graphic elements that bring a psychedelic aesthetic. The lettering was hand-drawn, inspired by the psychedelic typography of the 60s. The graphic details and distortions create an immersive atmosphere, following the tone of the album and its psychedelic energy.",
-      "descricao_es": "Disperso e Fanático es un EP de rock psicodélico para el que desarrollé la portada. La idea de los tonos cálidos vino de Pedro, que quería algo intenso, y seguí en esa dirección, explorando principalmente el rojo. La composición combina fotografía e ilustración, con elementos gráficos que aportan una estética lisérgica. El lettering fue dibujado a mano, inspirado en la tipografía psicodélica. Los detalles gráficos y las distorsiones crean una atmósfera inmersiva, que acompaña el tono del disco y su energía psicodélica."
+      "descricao_en": "This cover was developed based on my interpretation of the song. Ítalo sent me the track without any ideas for the cover, so I immersed myself in the music to create something that resonated with it. The concept emerged as I explored the sensations the song evoked, transforming those perceptions into a visual composition. I used 3D models created in Adobe Dimension and finalized the artwork in Adobe Photoshop, aiming to translate the single’s energy in an authentic and intuitive way.",
+      "descricao_es": "Esta portada fue desarrollada a partir de mi interpretación de la música. Ítalo me envió la canción sin ninguna idea para la portada, así que me sumergí en el tema para crear algo que dialogara con él. El concepto surgió mientras exploraba las sensaciones que la música despertaba, transformando esas percepciones en una composición visual. Usé modelos 3D creados en Adobe Dimension y terminé el arte en Adobe Photoshop, buscando traducir la energía del single de forma auténtica e intuitiva."
     },
     {
       "id": "t01",
@@ -689,7 +759,7 @@
       "categoria": "tatuagem",
       "ano": "",
       "imagem": "",
-      "destaque": true,
+      "destaque": false,
       "descricao": "[A PREENCHER]",
       "ficha": [
         {
@@ -714,7 +784,7 @@
       "categoria": "ceramica",
       "ano": "",
       "imagem": "",
-      "destaque": true,
+      "destaque": false,
       "descricao": "[A PREENCHER]",
       "ficha": [],
       "produtoId": "p-vaso-olho-do-sol"
