@@ -19,6 +19,9 @@
  *   preco vazio = "Preço a definir" (sem botão de compra); estoque = máximo na sacola;
  *   disponibilidade "disponivel" | "esgotado" | "sob-encomenda".
  * - trabalhos: categoria "tatuagem" | "design" | "ceramica"; produtoId liga o trabalho a um produto.
+ *   blocos (lista): a página do trabalho (trabalho/?id=), como no Behance. Cada bloco é uma linha com
+ *   imagens (fotos lado a lado), video (link) + formato ("horizontal" | "vertical" | "quadrado") e/ou texto.
+ *   behance: link do projeto no Behance (botão no fim da página).
  * - flashes: estado "disponivel" | "reservado" | "tatuado";
  *   tamanho "folha" (a arte ocupa a folha inteira) | "pequena" (até 3 pequenas seguidas dividem a mesma folha)
  *   | "pagina" (folha montada: a imagem já é a página inteira, com papel e várias artes).
@@ -83,6 +86,12 @@
       t.ficha = pares(t.ficha);
       t.imagem = foto(t.imagem);
       if (!texto(t.produtoId)) delete t.produtoId;
+      t.behance = texto(t.behance);
+      // página do projeto: cada bloco é uma linha (fotos lado a lado, vídeo e/ou texto); blocos vazios saem
+      t.blocos = lista(t.blocos).filter(Boolean).map(function (b) {
+        return { imagens: lista(b.imagens).map(foto).filter(Boolean), video: texto(b.video),
+                 formato: b.formato === 'vertical' || b.formato === 'quadrado' ? b.formato : 'horizontal', texto: texto(b.texto) };
+      }).filter(function (b) { return b.imagens.length || b.video || b.texto; });
       return t;
     });
     idsUnicos(trabalhos, 't', function () { return ''; });

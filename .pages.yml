@@ -114,6 +114,26 @@ content:
               - { name: valor, label: Valor, type: string }
           - { name: destaque, label: Mostrar na página inicial, type: boolean, default: true, description: "Só os 3 primeiros marcados aparecem na inicial." }
           - { name: produtoId, label: Código do produto à venda, type: string, description: "Opcional. Se a peça está na loja, cole o código do produto." }
+          - { name: behance, label: Link do Behance, type: string, description: "Opcional. Mostra o botão \"Ver no Behance\" no fim da página do trabalho." }
+          - name: blocos
+            label: Página do projeto
+            type: object
+            description: "Opcional. Com blocos, o trabalho ganha uma página própria, como no Behance (o card leva até ela). Cada bloco é uma linha da página: fotos lado a lado, um vídeo e/ou um texto embaixo."
+            list:
+              collapsible: { collapsed: true, summary: "{texto}" }
+            fields:
+              - { name: imagens, label: Fotos lado a lado, type: image, list: true, description: "1 foto ocupa a linha inteira; 2 ou mais ficam lado a lado, com a mesma altura." }
+              - { name: video, label: Vídeo (link), type: string, description: "Opcional. Link do YouTube, do Vimeo ou do vídeo do Behance." }
+              - name: formato
+                label: Formato do vídeo
+                type: select
+                default: horizontal
+                options:
+                  values:
+                    - { name: horizontal, label: Deitado (16:9) }
+                    - { name: vertical, label: Em pé (9:16) }
+                    - { name: quadrado, label: Quadrado }
+              - { name: texto, label: Texto, type: text, description: "Aparece embaixo das fotos ou do vídeo. Uma linha em branco separa os parágrafos." }
           - { name: id, label: Código (não mexa), type: string, description: "Deixe vazio num trabalho novo." }
 
   # ------------------------------------------------------------ flashes

@@ -513,16 +513,15 @@
   /* ---------- [03] Trabalhos selecionados ---------- */
   var CATEGORIAS = { tatuagem: 'Tatuagem', design: 'Design', ceramica: 'Cerâmica' };
   var works = {};
-  var grid = $('#portfolio-grid');
-  if (grid) {
-  // Página de trabalhos: todos. Página inicial: os de destaque, até o limite (data-limite).
-  var selected = (DATA.trabalhos || []).filter(function (t) { return PAGINA === 'trabalhos' || t.destaque; })
-    .slice(0, parseInt(grid.getAttribute('data-limite'), 10) || Infinity);
-  grid.innerHTML = selected.map(function (p) {
+  function linkTrabalho(id) { return RAIZ + 'trabalho/?id=' + encodeURIComponent(id); }
+  /** Card de trabalho (página de trabalhos, inicial e "outros trabalhos" na página do projeto).
+      Com blocos, o card leva à página do projeto; sem blocos, abre a janela de detalhes como antes. */
+  function workCard(p) {
     works[p.id] = p;
+    var pagina = p.blocos && p.blocos.length;
     var m = media(p.imagem, p.titulo);
     var strip = '';
-    for (var i = 0; i < 6; i++) strip += '<span>VER DETALHES ✦</span>';
+    for (var i = 0; i < 6; i++) strip += '<span>' + (pagina ? 'VER PROJETO' : 'VER DETALHES') + ' ✦</span>';
     return '' +
       '<article class="card" data-cat="' + esc(p.categoria) + '" data-reveal>' +
         '<div class="card-item">' +
@@ -531,12 +530,20 @@
           '</div></div></div>' +
           '<div class="card-info">' +
             '<div class="card-title-wrap"><h3 class="card-title">' + esc(p.titulo) + '</h3></div>' +
-            '<span class="card-meta">' + esc(CATEGORIAS[p.categoria] || p.categoria) + (p.ano ? ' · ' + esc(p.ano) : '') + '</span>' +
+            '<span class="card-meta">' + esc((p.ficha || {}).Tipo || CATEGORIAS[p.categoria] || p.categoria) + (p.ano ? ' · ' + esc(p.ano) : '') + '</span>' +
           '</div>' +
         '</div>' +
-        '<button class="card-open" data-id="' + esc(p.id) + '" aria-label="Ver detalhes: ' + esc(p.titulo) + '"></button>' +
+        (pagina
+          ? '<a class="card-open" href="' + esc(linkTrabalho(p.id)) + '" aria-label="Ver o projeto: ' + esc(p.titulo) + '"></a>'
+          : '<button class="card-open" data-id="' + esc(p.id) + '" aria-label="Ver detalhes: ' + esc(p.titulo) + '"></button>') +
       '</article>';
-  }).join('');
+  }
+  var grid = $('#portfolio-grid');
+  if (grid) {
+  // Página de trabalhos: todos. Página inicial: os de destaque, até o limite (data-limite).
+  var selected = (DATA.trabalhos || []).filter(function (t) { return PAGINA === 'trabalhos' || t.destaque; })
+    .slice(0, parseInt(grid.getAttribute('data-limite'), 10) || Infinity);
+  grid.innerHTML = selected.map(workCard).join('');
 
   $$('.portfolio .filter').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -556,7 +563,7 @@
   });
 
   grid.addEventListener('click', function (e) {
-    var btn = e.target.closest('.card-open');
+    var btn = e.target.closest('button.card-open'); // os cards com página própria são links
     if (!btn) return;
     var p = works[btn.getAttribute('data-id')];
     var prod = p.produtoId && products[p.produtoId];
@@ -567,6 +574,110 @@
       spec: Object.assign({ 'Ano': p.ano }, p.ficha || {}), actions: actions
     });
   });
+  }
+
+  /* ---------- Página do trabalho (trabalho/?id=...): o projeto inteiro, como no Behance ----------
+     Fundo verde-limão (#EDFFBD, o dos projetos dele no Behance), título, descrição e os blocos em ordem.
+     Cada bloco é uma linha: fotos lado a lado com a mesma altura, um vídeo ou outro conteúdo incorporado, e/ou texto. */
+  /** Texto do painel em parágrafos: linha em branco separa parágrafos; quebra simples vira <br>. */
+  function paragrafos(t) {
+    return String(t || '').split(/\n\s*\n/).map(function (par) {
+      par = par.trim();
+      return par ? '<p>' + esc(par).replace(/\n/g, '<br>') + '</p>' : '';
+    }).join('');
+  }
+  /** Medida da foto pelo nome do arquivo ("…-1400x2154.webp"): a linha já nasce com as proporções certas.
+      Foto sem medida no nome (enviada pelo painel) ajusta a linha quando carrega. */
+  function medidas(src) {
+    var m = /-(\d+)x(\d+)\.\w+$/.exec(src || '');
+    return m ? { w: +m[1], h: +m[2] } : null;
+  }
+  /** Link de vídeo para incorporar: YouTube e Vimeo viram o player deles; os outros (Behance, comparador) ficam como estão. */
+  function embedUrl(u) {
+    var m = /(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{6,})/.exec(u);
+    if (m) return 'https://www.youtube.com/embed/' + m[1];
+    m = /vimeo\.com\/(?:video\/)?(\d+)/.exec(u);
+    return m ? 'https://player.vimeo.com/video/' + m[1] : u;
+  }
+  /** Proporção (largura / altura) da foto; sem medida no nome, 4:5 até ela carregar. */
+  function proporcao(src) { var d = medidas(src); return d ? d.w / d.h : 0.8; }
+  /** Uma foto da linha: a largura vem da proporção (flex-grow); --r guarda a proporção para o celular. */
+  function fotoHtml(src, primeiro, titulo) {
+    var d = medidas(src), r = proporcao(src);
+    return '<figure class="wp-foto" style="flex-grow:' + (r * 100).toFixed(2) + ';--r:' + r.toFixed(4) + '">' +
+      '<img src="' + esc(caminho(src)) + '" alt="' + esc(titulo) + '"' +
+      (d ? ' width="' + d.w + '" height="' + d.h + '"' : ' class="wp-sem-medida"') +
+      (primeiro ? '' : ' loading="lazy"') + ' decoding="async" /></figure>';
+  }
+  /** Linha de fotos. Com mais de 4, as fotos vão em sublinhas de até 4 (divididas por igual): no computador
+      continuam numa linha só (.wp-sub some); no celular cada sublinha vira uma linha, e todas as fotos ficam com
+      a mesma altura, a que faz a sublinha mais larga caber (--wp-soma = soma das proporções dela, --wp-vaos = espaços). */
+  function linhaHtml(imgs, primeiro, titulo) {
+    function fotos(lista) { return lista.map(function (s) { return fotoHtml(s, primeiro, titulo); }).join(''); }
+    if (imgs.length <= 4) return '<div class="wp-linha">' + fotos(imgs) + '</div>';
+    var n = Math.ceil(imgs.length / 4), base = Math.floor(imgs.length / n), sobra = imgs.length % n;
+    var partes = [], ini = 0, soma = 0, vaos = 0;
+    for (var k = 0; k < n; k++) {
+      var parte = imgs.slice(ini, ini += base + (k < sobra ? 1 : 0));
+      var s = parte.reduce(function (t, src) { return t + proporcao(src); }, 0);
+      if (s > soma) { soma = s; vaos = parte.length - 1; }
+      partes.push(parte);
+    }
+    return '<div class="wp-linha wp-linha--muitas" style="--wp-soma:' + soma.toFixed(4) + ';--wp-vaos:' + vaos + '">' +
+      partes.map(function (p) { return '<div class="wp-sub">' + fotos(p) + '</div>'; }).join('') + '</div>';
+  }
+  function blocoHtml(b, primeiro, titulo) {
+    var h = '';
+    if (b.imagens.length) h += linhaHtml(b.imagens, primeiro, titulo);
+    if (/^https:\/\//.test(b.video)) {
+      h += '<div class="wp-video wp-video--' + b.formato + '"><iframe src="' + esc(embedUrl(b.video)) + '" title="' + esc(titulo) + '" loading="lazy"' +
+        ' allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    }
+    if (b.texto) h += '<div class="wp-texto">' + paragrafos(b.texto) + '</div>';
+    return '<div class="wp-bloco' + (b.imagens.length || b.video ? '' : ' wp-bloco--texto') + '">' + h + '</div>';
+  }
+  var workPage = $('#work-page');
+  if (workPage) {
+    var wid = new URLSearchParams(window.location.search).get('id');
+    var wk = (DATA.trabalhos || []).filter(function (t) { return t.id === wid; })[0];
+    if (!wk) {
+      workPage.innerHTML = '<div class="pp-missing"><h1 class="section-title">Trabalho não encontrado</h1>' +
+        '<p class="section-lead">Esse trabalho não está mais no site ou o link está incompleto.</p>' +
+        '<a class="btn btn--primary" href="' + RAIZ + 'trabalhos/">Ver os trabalhos</a></div>';
+    } else {
+      document.title = wk.titulo + ' · Trabalhos · Marco Surreal';
+      var ficha = wk.ficha || {};
+      var meta = [ficha.Tipo || CATEGORIAS[wk.categoria] || wk.categoria, wk.ano].filter(Boolean).join(' · ');
+      var campos = Object.keys(ficha).filter(function (k) { return k !== 'Tipo' && ficha[k]; });
+      workPage.innerHTML =
+        '<a class="pp-back mono-small" href="' + RAIZ + 'trabalhos/"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Voltar para os trabalhos</a>' +
+        '<article class="wp-canvas">' +
+          '<header class="wp-head">' +
+            '<p class="wp-meta mono-small">' + esc(meta) + '</p>' +
+            '<h1 class="wp-title">' + esc(wk.titulo) + '</h1>' +
+            (wk.descricao ? '<div class="wp-desc">' + paragrafos(wk.descricao) + '</div>' : '') +
+            (campos.length ? '<dl class="wp-ficha">' + campos.map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(ficha[k]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+          '</header>' +
+          (wk.blocos || []).map(function (b, i) { return blocoHtml(b, i < 2, wk.titulo); }).join('') +
+          (/^https:\/\//.test(wk.behance) ? '<footer class="wp-fim"><a class="btn" href="' + esc(wk.behance) + '" target="_blank" rel="noopener">Ver no Behance</a></footer>' : '') +
+        '</article>';
+      $$('img.wp-sem-medida', workPage).forEach(function (im) {
+        function ajusta() {
+          if (!im.naturalWidth) return;
+          im.classList.remove('wp-sem-medida');
+          im.parentNode.style.flexGrow = (im.naturalWidth / im.naturalHeight * 100).toFixed(2);
+          im.parentNode.style.setProperty('--r', (im.naturalWidth / im.naturalHeight).toFixed(4));
+        }
+        if (im.complete) ajusta(); else im.addEventListener('load', ajusta, { once: true });
+      });
+      // outros trabalhos com página (da mesma categoria primeiro)
+      var outrosT = (DATA.trabalhos || []).filter(function (t) { return t.id !== wk.id && t.blocos && t.blocos.length; })
+        .sort(function (a, b) { return (b.categoria === wk.categoria) - (a.categoria === wk.categoria); }).slice(0, 3);
+      if (outrosT.length) {
+        workPage.insertAdjacentHTML('beforeend', '<div class="pp-related wp-related"><h2 class="section-title">Outros trabalhos</h2>' +
+          '<div class="portfolio-grid">' + outrosT.map(workCard).join('') + '</div></div>');
+      }
+    }
   }
 
   /* ---------- [04] Flash Book ---------- */
@@ -985,7 +1096,7 @@
   /* ---------- Entrada dos elementos + linhas ---------- */
   $$('[data-tilt]').forEach(bindTilt);
   drifts = $$('.drift');
-  if (grid) $$('.card', grid).forEach(bindCard);
+  $$('.portfolio-grid .card').forEach(bindCard);
   var targets = $$('[data-reveal], .lines');
   if ('IntersectionObserver' in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {

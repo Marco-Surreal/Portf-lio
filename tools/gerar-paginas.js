@@ -25,7 +25,9 @@ const PAGINAS = [
   { nome: 'flashes', saida: 'flashes/index.html', rodapeClaro: true, titulo: 'Flash book · Marco Surreal',
     descricao: 'Flash book do Marco Surreal: desenhos autorais para tatuagem.' },
   { nome: 'produto', saida: 'produto/index.html', rodapeClaro: true, titulo: 'Produto · Loja · Marco Surreal',
-    descricao: 'Produto da loja do Marco Surreal.' }
+    descricao: 'Produto da loja do Marco Surreal.' },
+  { nome: 'trabalho', saida: 'trabalho/index.html', titulo: 'Trabalho · Marco Surreal',
+    descricao: 'Projeto do Marco Surreal: design gráfico, ilustração e tatuagem.' }
 ];
 
 for (const p of PAGINAS) {

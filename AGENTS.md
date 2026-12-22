@@ -16,7 +16,7 @@ Leia este arquivo inteiro antes de mudar qualquer coisa. Ele resume o projeto, a
 - Estrutura de pastas e como preencher o conteúdo: veja o [README](README.md).
 
 ## Como trabalhar no código
-- **Páginas:** a fonte fica em `tools/paginas/` (`layout.html` + `inicio`, `loja`, `produto`, `trabalhos`, `flashes`). Depois de editar, rode `node tools/gerar-paginas.js`. **Nunca edite os `.html` gerados** (`index.html`, `loja/index.html` etc.): a próxima geração apaga a mudança.
+- **Páginas:** a fonte fica em `tools/paginas/` (`layout.html` + `inicio`, `loja`, `produto`, `trabalhos`, `trabalho`, `flashes`). Depois de editar, rode `node tools/gerar-paginas.js`. **Nunca edite os `.html` gerados** (`index.html`, `loja/index.html` etc.): a próxima geração apaga a mudança.
   - Marcadores do layout: `{{RAIZ}}`, `{{INICIO}}`, `{{PAGINA}}`, `{{RODAPE}}`. O `body` recebe `data-pagina` e `data-raiz`.
   - `rodapeClaro` no gerador liga o rodapé claro (`footer--claro`) em loja, produto e flashes.
 - **Conteúdo:** fica em `conteudo/*.json` (textos-e-contatos, produtos, trabalhos, flashes). O Marco edita esses arquivos sozinho pelo painel **Pages CMS** (app.pagescms.org), configurado em `.pages.yml`. Guia dele: [docs/como-editar-o-site.md](docs/como-editar-o-site.md).
@@ -24,7 +24,7 @@ Leia este arquivo inteiro antes de mudar qualquer coisa. Ele resume o projeto, a
   - **Campo novo no conteúdo precisa ir também para `.pages.yml`**, senão o Pages CMS apaga o campo ao salvar. Não ponha no painel campo que o site não usa.
   - Fotos enviadas pelo painel vão para `assets/img/fotos/`.
   - Por causa do `fetch`, o site precisa de servidor (GitHub Pages ou `npx serve .`); `file://` não carrega o conteúdo.
-- **`main.js`:** cada parte só roda se o elemento existir na página (o mesmo arquivo serve todas as páginas). Funções auxiliares: `caminho()`, `linkProduto()`, `productCard()`, `flashPage()`.
+- **`main.js`:** cada parte só roda se o elemento existir na página (o mesmo arquivo serve todas as páginas). Funções auxiliares: `caminho()`, `linkProduto()`, `productCard()`, `linkTrabalho()`, `workCard()`, `flashPage()`.
 - **Celular:** é o mesmo site, com blocos `@media` no `style.css` (640px, 700px, 860px, 960px). **Mudança só para celular vai só dentro dos `@media`**, para não alterar o computador.
 - **Faixas ornamentais:** geradas por `node tools/gerar-ornamentos.js`. Detalhes e versões rejeitadas em [docs/faixas-ornamentais.md](docs/faixas-ornamentais.md).
 - **Fontes e logo:** [docs/fontes-e-logo.md](docs/fontes-e-logo.md).
@@ -47,7 +47,7 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
 - No momento ele está pensando **só na estrutura**. Textos e imagens ele vê depois.
 
 ## Decisões já tomadas
-- **Páginas ("meio-termo"):** inicial com amostras (3 produtos, 3 trabalhos, flash book fechado que abre `flashes/?abrir=1`, contato) + páginas `loja/`, `produto/?id=`, `trabalhos/`, `flashes/`.
+- **Páginas ("meio-termo"):** inicial com amostras (3 produtos, 3 trabalhos, flash book fechado que abre `flashes/?abrir=1`, contato) + páginas `loja/`, `produto/?id=`, `trabalhos/`, `trabalho/?id=`, `flashes/`.
 - **Menu:** Sobre | Loja | Trabalhos | Flashes | Contato. ("Agendar" virou "Contato".)
 - **Cores:** loja, produto e flashes têm seção escura (verde `--bg-forest`), faixa clara e rodapé claro. Na página de flashes o livro é 8% menor.
 - **Flashes:** estados DISPONÍVEL / RESERVADO / TATUADO e botão "Tenho interesse", que leva ao contato com o flash escrito na mensagem.
@@ -66,6 +66,12 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
   - Papel velho com o tratamento do carrossel (Edge Stain, Texture multiplicar, Highlight tela 20%) já está na imagem da folha. **Sem sombra nas folhas** (ele achou tosca).
   - Virada de 0,6 s (ele quer passar rápido). As folhas longe da dupla aberta não são desenhadas e as imagens são baixadas em segundo plano (`fbPerto` e `fbFila` em `main.js`).
   - Os tamanhos "folha" (uma arte) e "pequena" (até 3 por folha) continuam funcionando para flashes soltos.
+- **Trabalhos com página própria (`trabalho/?id=`), como no Behance:** os 7 projetos de design do Behance dele (Festival Jardim Elétrico, Medicinas do Tempo, Minha Mãe Mandou…, Imersões Gráficas, Marco Surreal, Projeto de TCC, Lâmpada Mágica) entraram com os textos dele e as imagens na ordem do Behance (`importa_behance.py`, pasta do agente, lê o projeto salvo do Behance).
+  - No conteúdo: `blocos` (cada bloco = uma linha: `imagens` lado a lado com a mesma altura, `video` + `formato` e/ou `texto`) e `behance` (botão "Ver no Behance"). O `Tipo` da ficha aparece no card no lugar da categoria. Card com blocos leva à página; sem blocos, abre a janela de detalhes como antes.
+  - Linha com mais de 4 fotos: o `main.js` divide em sublinhas de até 4 (`.wp-sub`). No computador elas somem (`display: contents`) e fica uma linha só; no celular cada sublinha vira uma linha e todas as fotos têm a mesma altura (`--r`, `--wp-soma`, `--wp-vaos`).
+  - Fotos importadas em `assets/img/fotos/trabalhos/<projeto>/NN-LARGURAxALTURA.webp`: a medida no nome deixa a página reservar o espaço certo antes de a foto carregar. Foto enviada pelo painel sem a medida no nome também funciona (a linha se ajusta quando ela carrega).
+  - Tela da página: verde-limão `#EDFFBD`, o fundo que ele usa em todos os projetos no Behance, sobre a textura de escamas do site. Vídeos do Behance (player da Adobe) e o comparador antes/depois (Juxtapose) entram como link no campo vídeo.
+  - Anos: só os que aparecem nos textos dele ou nas datas dos arquivos das pastas do projeto (`D:\AS PRODUÇÕES\TRABALHOS DESIGN`). O do Marco Surreal ficou vazio.
 - **Contato:** formulário **bem básico**, que ele pediu: nome, "E-mail ou WhatsApp" (um campo só) e mensagem. Sem "sobre o que é", sem campos extras. Envio pelo FormSubmit (`https://formsubmit.co/ajax/<e-mail ou código>`) direto para o e-mail dele. Ele **não faz cerâmica sob encomenda**: o contato é para tatuagem, design e ilustração.
 - **Loja (vendas de verdade, ainda não ligada ao site):** Nuvemshop (https://marcosurreal.lojavirtualnuvem.com.br, plano grátis, Nuvem Pago) faz pagamento, frete e pedidos. Produção sob demanda pela **YouDraw** (camisetas e quadros; ele quer pagar só quando vender). Adesivo: ver se a YouDraw faz; senão fica à parte. Frete: **frete grátis acima de um valor**, com parte do frete no preço; ele não quer enviar por conta própria nem ter estoque. A loja da Nuvemshop serve só de caixa: o visual dela está em `assets/css/nuvemshop.css` (importado no "CSS personalizado" do editor) e nas cores do layout, que também valem para a tela de pagamento. Plano futuro: ligar a sacola do site ao checkout pela Storefront API (precisa pedir a ativação à Nuvemshop; o ambiente do agente não acessa a Nuvemshop, então os testes são feitos pelo Marco no iPhone).
 - **Hospedagem:** continuar no GitHub Pages com domínio próprio (`.com.br`, R$ 40/ano no Registro.br). Blogspot não serve para este site.
@@ -86,7 +92,7 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
 - **Loja:** sem plataforma de pagamento conectada (`commerce.js`); "Finalizar compra" só avisa que é demonstração.
 - **Celular:** o próximo foco do Marco é ajustar a versão de celular.
 - Ideias sugeridas e ainda não respondidas: ordenar a loja, selo de esgotado, "Tenho interesse" em cada flash, carimbo de estado nas páginas do flash book, fotos reais.
-- Textos, fotos, nomes de produtos e flashes ainda são provisórios.
+- Textos, fotos, nomes de produtos e flashes ainda são provisórios. Os trabalhos de design já são reais; os de tatuagem e cerâmica ainda são exemplos (fora da página inicial).
 
 ## Documentos antigos (`docs/`)
 `manifesto_design_system.md`, `blueprint_template_alien.md` e `pesquisa_fundamentos_e_conceito.md` foram escritos no começo do projeto. Use só como referência de estética. **Quando eles discordarem deste arquivo, vale este arquivo.** Exemplos: a pesquisa usa a frase proibida "A agulha, o grid e o barro" e o blueprint fala em cerâmica sob encomenda e paleta antiga.
