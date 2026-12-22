@@ -33,13 +33,13 @@ material-do-marco/         Desenhos, fontes, logo e referências enviados pelo M
 
 ## Páginas
 
-- **Inicial:** apresentação, 3 produtos, 3 trabalhos, o flash book fechado (abre `flashes/` com o livro abrindo) e o contato.
+- **Inicial:** apresentação, 3 produtos, 9 trabalhos (grade 3 × 3; 8 no tablet e no celular), o flash book fechado (abre `flashes/` com o livro abrindo) e o contato.
 - **`loja/`:** todos os produtos, com filtros. `loja/?categoria=ceramica` já abre filtrada.
 - **`produto/?id=...`:** fotos, preço, detalhes, sacola e "Você também pode gostar".
 - **`trabalhos/`:** todos os trabalhos, com filtros.
 - **`flashes/`:** o flash book completo.
 
-O site existe em português (raiz), inglês (`en/`) e espanhol (`es/`); a troca fica no PT · EN · ES do topo. Topo, rodapé e sacola são iguais em todas as páginas. **Não edite os `.html` gerados:** edite `tools/paginas/` e rode `node tools/gerar-paginas.js`.
+O site existe em português (raiz), inglês (`en/`) e espanhol (`es/`); a troca fica no planeta do topo, à direita da sacola. O site sempre abre em português. Topo, rodapé e sacola são iguais em todas as páginas. **Não edite os `.html` gerados:** edite `tools/paginas/` e rode `node tools/gerar-paginas.js`.
 
 ## Como preencher (`conteudo/`, pelo painel)
 

@@ -6,7 +6,7 @@
  * Uso: node tools/gerar-paginas.js
  * Marcadores: {{RAIZ}} caminho até a raiz do site, para arquivos (assets/, conteudo/);
  *             {{INICIO}} caminho até a página inicial da mesma língua, para links entre páginas e âncoras (#topo, #contato);
- *             {{LANG}} e {{LINGUA}} a língua da página; {{LINGUAS}} os links PT · EN · ES do topo;
+ *             {{LANG}} e {{LINGUA}} a língua da página; {{LINGUAS}} o planeta do topo com a lista de línguas;
  *             {{ALTERNATES}} os endereços da mesma página nas outras línguas (para o Google).
  * Tradução: um texto em português é trocado quando é o texto inteiro de um elemento ou o valor inteiro de um atributo
  *           (ex.: >Loja< ou aria-label="Sacola"). Chave com marcação (com "<") troca o trecho exato.
@@ -62,11 +62,14 @@ function traduz(html, dic, usadas) {
     return '="' + dic[v] + '"';
   });
 }
-/** PT · EN · ES do topo: cada um leva para esta mesma página na sua língua (o main.js acrescenta ?id= e #seção). */
+const GLOBO = '<svg class="nav-lang__globo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></svg>';
+/** Planeta no fim do topo: abre a lista de línguas; cada uma leva para esta mesma página na sua língua
+    (o main.js acrescenta ?id= e #seção). É um <details>: abre e fecha mesmo sem JavaScript. */
 function linguasHtml(L, R, pastaPagina) {
-  return '<nav class="nav-langs" aria-label="Idioma">' + LINGUAS.map((M) =>
-    '<a href="' + (R + M.pasta + pastaPagina || './') + '" hreflang="' + M.lang + '" lang="' + M.lang + '" title="' + M.nome + '" aria-label="' + M.nome + '"' +
-    (M.cod === L.cod ? ' aria-current="true"' : '') + '>' + M.cod.toUpperCase() + '</a>').join('') + '</nav>';
+  return '<details class="nav-lang"><summary class="nav-lang__btn" aria-label="Idioma" title="Idioma">' + GLOBO + '</summary>' +
+    '<ul class="nav-lang__menu">' + LINGUAS.map((M) =>
+      '<li><a href="' + (R + M.pasta + pastaPagina || './') + '" hreflang="' + M.lang + '" lang="' + M.lang + '"' +
+      (M.cod === L.cod ? ' aria-current="true"' : '') + '>' + M.nome + '</a></li>').join('') + '</ul></details>';
 }
 function alternatesHtml(pastaPagina) {
   return LINGUAS.map((M) => '<link rel="alternate" hreflang="' + M.lang + '" href="' + SITE + M.pasta + pastaPagina + '" />')

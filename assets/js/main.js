@@ -122,11 +122,17 @@
   $$('.nav-links a[data-pagina]').forEach(function (a) {
     if (a.getAttribute('data-pagina') === PAGINA) a.setAttribute('aria-current', 'page');
   });
-  // PT · EN · ES: leva para a mesma página na outra língua, com o mesmo ?id= e a mesma #seção
-  var langLinks = $$('.nav-langs a').map(function (a) { return { a: a, base: a.getAttribute('href') }; });
+  // Línguas (o planeta do topo): leva para a mesma página na outra língua, com o mesmo ?id= e a mesma #seção
+  var langLinks = $$('.nav-lang a').map(function (a) { return { a: a, base: a.getAttribute('href') }; });
   function linguaLinks() { langLinks.forEach(function (l) { l.a.setAttribute('href', l.base + window.location.search + window.location.hash); }); }
   linguaLinks();
   window.addEventListener('hashchange', linguaLinks);
+  // a lista de línguas fecha ao clicar fora dela ou com Esc
+  var langMenu = $('.nav-lang');
+  if (langMenu) {
+    document.addEventListener('click', function (e) { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && langMenu.open) { langMenu.open = false; $('summary', langMenu).focus(); } });
+  }
   // Links de âncora (#topo, #contato) na própria página: marca o da seção visível.
   var navLinks = $$('.nav-links a[href^="#"]').filter(function (a) { return $(a.getAttribute('href')); });
   var navTargets = navLinks.map(function (a) { return $(a.getAttribute('href')); });

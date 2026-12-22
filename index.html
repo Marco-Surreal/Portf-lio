@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=4e6ade17" />
+  <link rel="stylesheet" href="assets/css/style.css?v=2fabe481" />
 </head>
 <body data-pagina="inicio" data-raiz="" data-inicio="" data-lingua="pt">
   <div class="paper-grain" aria-hidden="true"></div>
@@ -35,9 +35,9 @@
       <a href="flashes/" data-pagina="flashes">Flashes</a>
       <a href="#contato">Contato</a>
     </nav>
-    <!-- PT · EN · ES: a mesma página nas outras línguas (montado pelo gerador) -->
-    <nav class="nav-langs" aria-label="Idioma"><a href="./" hreflang="pt-BR" lang="pt-BR" title="Português" aria-label="Português" aria-current="true">PT</a><a href="en/" hreflang="en" lang="en" title="English" aria-label="English">EN</a><a href="es/" hreflang="es" lang="es" title="Español" aria-label="Español">ES</a></nav>
     <button class="nav-btn nav-btn--bag" id="bag-toggle" aria-controls="cart-drawer">Sacola [<span id="bag-count">0</span>]</button>
+    <!-- Línguas: o planeta no fim do topo abre a lista; cada uma leva para esta mesma página (montado pelo gerador) -->
+    <details class="nav-lang"><summary class="nav-lang__btn" aria-label="Idioma" title="Idioma"><svg class="nav-lang__globo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></svg></summary><ul class="nav-lang__menu"><li><a href="./" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português</a></li><li><a href="en/" hreflang="en" lang="en">English</a></li><li><a href="es/" hreflang="es" lang="es">Español</a></li></ul></details>
   </header>
 
   <main id="conteudo">
@@ -110,7 +110,8 @@
       <div class="section-intro">
         <h2 class="section-title" id="trabalhos-title">Trabalhos seleciona<span class="kern-d">d</span>os</h2>
       </div>
-      <div class="portfolio-grid" id="portfolio-grid" data-limite="8"></div>
+      <!-- grade de 9 trabalhos (3 x 3): os 9 primeiros marcados "Mostrar na página inicial" -->
+      <div class="portfolio-grid" id="portfolio-grid" data-limite="9"></div>
       <div class="section-more"><a class="btn" href="trabalhos/">Ver todos os trabalhos</a></div>
     </section>
 
@@ -226,6 +227,6 @@
 
   <script src="assets/js/data.js?v=2d4cf98d"></script>
   <script src="assets/js/commerce.js?v=b17e0587"></script>
-  <script src="assets/js/main.js?v=53fb5ac8"></script>
+  <script src="assets/js/main.js?v=bc9f4684"></script>
 </body>
 </html>
