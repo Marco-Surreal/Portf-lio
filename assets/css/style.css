@@ -528,8 +528,12 @@ a.btn { display: inline-block; text-decoration: none; }
 /* contracapa: a arte tribal de olhos do Marco (flash-044), só o preto da arte, em dourado como o título */
 .fb-cover__emblema { width: 60%; aspect-ratio: 897 / 900; background: url("../img/flashbook/contracapa.webp") center / contain no-repeat;
   filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35)); }
-.fb-cover__arroba { margin: -0.4rem 0 0; font-family: var(--f-ui), var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; color: rgba(236, 232, 212, 0.75); }
-.fb-cover--back .fb-cover__name { font-size: 0.95rem; }
+.fb-cover__arroba { margin: 0.3rem 0 0; font-family: var(--f-ui), var(--font-mono); font-size: 0.85rem; letter-spacing: 0.16em; color: rgba(236, 232, 212, 0.75); }
+/* nome da contracapa na fonte do título (SURREALES), dourado como o FLASH BOOK e da largura da arte */
+.fb-cover--back .fb-cover__name { font-family: var(--f-titulo), var(--font-display-alt); font-weight: 400; font-synthesis: none;
+  font-size: calc(var(--pw) * 0.07); letter-spacing: 0.01em; line-height: 1.1;
+  background: linear-gradient(180deg, #f6d68a 10%, #E2A025 55%, #b9791a 90%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35)); }
 /* ---------- Capa dura do flash book ----------
    Por baixo das folhas há duas placas de capa (couro vermelho com filete dourado), um pouco maiores que as folhas:
    é a moldura do livro aberto. Fechado, a grossura aparece como camadas de folhas e a contracapa por trás (sem inclinar). */
