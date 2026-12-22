@@ -625,7 +625,7 @@
       "categoria": "tatuagem",
       "ano": "",
       "imagem": "",
-      "destaque": false,
+      "destaque": true,
       "descricao": "[A PREENCHER]",
       "ficha": [
         {
@@ -650,7 +650,7 @@
       "categoria": "ceramica",
       "ano": "",
       "imagem": "",
-      "destaque": false,
+      "destaque": true,
       "descricao": "[A PREENCHER]",
       "ficha": [],
       "produtoId": "p-vaso-olho-do-sol"

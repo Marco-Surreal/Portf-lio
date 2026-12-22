@@ -154,14 +154,27 @@ body.nav-dark .nav-links a.is-shop { color: var(--accent-ochre); }
 .nav-btn--bag:hover { background: var(--ink-sumi); color: var(--bg-cotton); }
 .nav-btn--bag.bump { animation: bump 0.4s var(--ease-out); }
 @keyframes bump { 50% { transform: scale(1.12); } }
-/* Línguas (PT · EN · ES): discretas, ao lado da sacola. A atual fica sublinhada; as outras, mais apagadas */
-.nav-langs { display: flex; align-items: center; gap: 0.35rem; }
-.nav-langs a {
-  font-family: var(--f-ui), var(--font-mono); font-synthesis: none; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
-  text-decoration: none; padding: 0.35rem 0.15rem; opacity: 0.45; transition: opacity 0.25s;
+/* Línguas: um planeta no fim do topo, à direita da sacola. Clicar abre a lista (Português, English, Español); a atual fica sublinhada */
+.nav-lang { position: relative; flex: none; }
+.nav-lang__btn {
+  display: grid; place-items: center; width: 2.1rem; height: 2.1rem; cursor: pointer; list-style: none;
+  opacity: 0.8; transition: opacity 0.25s;
 }
-.nav-langs a:hover, .nav-langs a:focus-visible { opacity: 1; }
-.nav-langs a[aria-current] { opacity: 1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; }
+.nav-lang__btn::-webkit-details-marker { display: none; }
+.nav-lang__btn:hover, .nav-lang__btn:focus-visible, .nav-lang[open] .nav-lang__btn { opacity: 1; }
+.nav-lang__globo { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.nav-lang__menu {
+  position: absolute; right: 0; top: calc(100% + 0.55rem); z-index: 120; min-width: 8.5rem; margin: 0; padding: 0.35rem 0; list-style: none;
+  background: var(--bg-cotton); color: var(--ink-sumi); border: var(--border);
+}
+.nav-lang__menu a {
+  display: block; padding: 0.5rem 1rem; text-decoration: none; white-space: nowrap;
+  font-family: var(--f-ui), var(--font-mono); font-synthesis: none; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.nav-lang__menu a:hover { background: var(--bg-cream); }
+.nav-lang__menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; }
+body.nav-dark .nav-lang__menu { background: var(--bg-forest); color: #ECE8D4; border-color: #ECE8D4; }
+body.nav-dark .nav-lang__menu a:hover { background: rgba(236, 232, 212, 0.1); }
 
 /* A barra do topo acompanha a seção que está passando por baixo dela */
 body.nav-dark .navbar { background: var(--bg-forest); color: #ECE8D4; }
@@ -177,9 +190,6 @@ body.nav-dark .nav-btn--bag { border-color: #ECE8D4; }
     overflow-x: auto; scrollbar-width: none; gap: 1.4rem;
   }
   .nav-links::-webkit-scrollbar { display: none; }
-  /* no celular as línguas ficam na linha de cima, coladas na sacola */
-  .nav-langs { margin-left: auto; }
-  .nav-langs + .nav-btn--bag { margin-left: 0; }
 }
 
 .social a { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.18em; text-decoration: none; }
@@ -741,6 +751,8 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: 4px 4px 0
   transition: transform 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
 }
 .tilt.is-hover { transition: transform 0.15s linear, box-shadow 0.4s var(--ease-out); box-shadow: 10px 14px 0 var(--shadow-ink); }
+/* as 4 imagens do topo da inicial: sombra mais leve (a cheia ficava forte demais), mas ainda dá para ver */
+.hero .tilt.is-hover { box-shadow: 9px 12px 0 rgba(18, 17, 16, 0.4); }
 .tilt > .ph, .tilt > img { height: 100%; }
 /* .glass = só o brilho, sem inclinar (usado nos cards, que já giram inteiros) */
 .glass { --mx: 50%; --my: 50%; isolation: isolate; }
@@ -956,10 +968,15 @@ a.product-media { display: block; color: inherit; }
   .nav-logo { font-size: 1.1rem; }
 }
 
-/* No computador a inicial mostra só 3 de cada; os demais (data-limite) aparecem só no celular */
+/* No computador a inicial mostra 3 produtos e 9 trabalhos (grade 3 x 3); os outros produtos (data-limite) aparecem só no celular */
 @media (min-width: 641px) {
   #shop-grid.vitrine--linha .product:nth-child(n+4),
-  body[data-pagina="inicio"] .portfolio-grid .card:nth-child(n+4) { display: none; }
+  body[data-pagina="inicio"] .portfolio-grid .card:nth-child(n+10) { display: none; }
+}
+
+/* tablet e celular (2 colunas): 8 trabalhos na inicial, sem sobrar um sozinho no fim */
+@media (max-width: 960px) {
+  body[data-pagina="inicio"] .portfolio-grid .card:nth-child(9) { display: none; }
 }
 
 /* ---------- Movimento reduzido ---------- */

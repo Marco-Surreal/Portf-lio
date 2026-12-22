@@ -33,7 +33,7 @@ Dica: use JPG ou WebP com até uns 1600 px de largura. Fotos muito grandes deixa
 
 ## Campos que valem saber
 - **Preço vazio:** aparece "Preço a definir" e o botão de compra some.
-- **Mostrar na página inicial:** os 3 primeiros marcados vão para a inicial.
+- **Mostrar na página inicial:** vão para a inicial os 3 primeiros produtos e os 9 primeiros trabalhos marcados (os trabalhos numa grade 3 × 3; no celular, os 8 primeiros, 4 por tela).
 - **Exemplo (selo DEMO):** desmarque quando o produto for real.
 - **Estado do flash:** Disponível, Reservado ou Tatuado.
 - **Tamanho na folha (flash):** "Folha inteira" ocupa a página toda. "Pequena" divide a página: até 3 pequenas seguidas na lista ficam juntas na mesma folha.
@@ -50,7 +50,7 @@ Um trabalho com **Página do projeto** preenchida ganha uma página própria, e 
 4. A **Foto** do trabalho é a capa do card (aparece quadrada). O **Tipo** na Ficha (ex.: Identidade visual) aparece no card no lugar da categoria.
 
 ## Inglês e espanhol
-O site tem três versões: português (o endereço de sempre), inglês (`/en/`) e espanhol (`/es/`). Quem visita troca no **PT · EN · ES** do topo, ao lado da sacola.
+O site tem três versões: português (o endereço de sempre), inglês (`/en/`) e espanhol (`/es/`). Quem visita troca no **planeta** do topo, à direita da sacola. O site sempre abre em português.
 - No painel, cada texto tem logo abaixo um campo **em inglês** e outro **em espanhol**.
 - Campo vazio mostra o texto em português.
 - Mudou o texto em português? Mude também os outros dois, ou apague, para aparecer o português.

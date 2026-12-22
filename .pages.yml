@@ -135,7 +135,7 @@ content:
               - { name: valor_en, label: Valor em inglês, type: string }
               - { name: campo_es, label: Campo em espanhol, type: string }
               - { name: valor_es, label: Valor em espanhol, type: string }
-          - { name: destaque, label: Mostrar na página inicial, type: boolean, default: true, description: "Só os 3 primeiros marcados aparecem na inicial." }
+          - { name: destaque, label: Mostrar na página inicial, type: boolean, default: true, description: "Os 9 primeiros marcados aparecem na inicial (grade 3 x 3; no celular, os 8 primeiros)." }
           - { name: produtoId, label: Código do produto à venda, type: string, description: "Opcional. Se a peça está na loja, cole o código do produto." }
           - { name: behance, label: Link do Behance, type: string, description: "Opcional. Mostra o botão \"Ver no Behance\" no fim da página do trabalho." }
           - name: blocos
