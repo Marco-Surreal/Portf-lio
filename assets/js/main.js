@@ -602,7 +602,7 @@
     fbSolo = fbMQ.matches;
     fbFaixa = [null]; // números dos flashes em cada página (a capa não tem)
     var cover = '<div class="fb-cover"><span class="fb-cover__frame"></span><p class="fb-cover__name">Marco Surreal</p><p class="fb-cover__title">Flash<br>Book</p><span class="fb-cover__hint">Abrir ✦</span></div>';
-    var back = '<div class="fb-cover fb-cover--back' + (fbSolo ? ' fb-cover--fim' : '') + '"><span class="fb-cover__frame"></span><span class="fb-cover__emblema" aria-hidden="true"></span><p class="fb-cover__name">Marco Surreal</p><p class="fb-cover__arroba">@marcosurreal</p></div>';
+    var back = '<div class="fb-cover fb-cover--back' + (fbSolo ? ' fb-cover--fim' : '') + '"><span class="fb-cover__frame"></span><span class="fb-cover__emblema" aria-hidden="true"></span><p class="fb-cover__name">Marco Surreal</p></div>';
     var blank = '<div class="fb-blank"></div>';
     pages.push(cover);
     for (var i = 0; i < list.length;) {
