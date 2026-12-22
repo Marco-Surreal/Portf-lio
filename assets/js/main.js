@@ -575,8 +575,9 @@
   /* Flash book em formato de livro: capa, folhas que viram pela lombada e contracapa.
      Cada página mostra uma arte inteira e o nome dela embaixo, e só isso.
      Flashes com tamanho "pequena" seguidos dividem a mesma página, até 3 por página.
-     O livro abre em duas páginas, no computador e no celular (frente da folha = direita, verso = esquerda da dupla seguinte).
-     Clique na página da direita para avançar e na da esquerda para voltar; setas, teclado e arrastar também. */
+     No computador o livro abre em duas páginas (frente da folha = direita, verso = esquerda da dupla seguinte);
+     no celular aparece uma página por vez, sempre à direita da lombada.
+     Clique na metade direita para avançar e na esquerda para voltar; setas, teclado, arrastar e segurar também. */
   function flashPage(f) {
     flashes[f.id] = f;
     // a imagem só é baixada quando a folha chega perto (ver fbPerto): o livro abre rápido
@@ -592,12 +593,16 @@
   }
   var fbook = $('#flash-grid');
   if (fbook) {
-  var fbSheets = [], fbAt = 0, fbMax = 0, fbFaixa = [];
+  var fbSheets = [], fbAt = 0, fbMax = 0, fbFaixa = [], fbSolo = false;
+  /* Celular: uma página por vez, sempre do lado direito da lombada. Cada folha mostra uma página só
+     (o verso é papel em branco) e, ao virar, some pela lombada: dá para ver todas as páginas sem cortar nenhuma. */
+  var fbMQ = window.matchMedia('(max-width: 700px)');
   function buildBook() {
     var list = DATA.flashes || [], pages = [];
+    fbSolo = fbMQ.matches;
     fbFaixa = [null]; // números dos flashes em cada página (a capa não tem)
     var cover = '<div class="fb-cover"><span class="fb-cover__frame"></span><p class="fb-cover__name">Marco Surreal</p><p class="fb-cover__title">Flash<br>Book</p><span class="fb-cover__hint">Abrir ✦</span></div>';
-    var back = '<div class="fb-cover fb-cover--back"><span class="fb-cover__frame"></span><p class="fb-cover__name">Marco Surreal</p></div>';
+    var back = '<div class="fb-cover fb-cover--back' + (fbSolo ? ' fb-cover--fim' : '') + '"><span class="fb-cover__frame"></span><span class="fb-cover__emblema" aria-hidden="true"></span><p class="fb-cover__name">Marco Surreal</p><p class="fb-cover__arroba">@marcosurreal</p></div>';
     var blank = '<div class="fb-blank"></div>';
     pages.push(cover);
     for (var i = 0; i < list.length;) {
@@ -610,14 +615,26 @@
       fbFaixa.push([i + 1, i + grupo.length]);
       i += grupo.length;
     }
-    if (pages.length % 2 === 0) pages.push(blank);
-    pages.push(back);
-    var html = '', n = pages.length / 2;
-    for (var sIdx = 0; sIdx < n; sIdx++) {
-      var tipoFolha = sIdx === 0 ? ' fb-leaf--capa' : (sIdx === n - 1 ? ' fb-leaf--contra' : '');
-      html += '<div class="fb-leaf' + tipoFolha + '" style="z-index:' + (n - sIdx) + '">' +
-        '<div class="fb-page fb-page--front">' + pages[2 * sIdx] + '</div>' +
-        '<div class="fb-page fb-page--back">' + pages[2 * sIdx + 1] + '</div></div>';
+    var html = '', n;
+    if (fbSolo) {
+      pages.push(back);
+      n = pages.length;
+      for (var s = 0; s < n; s++) {
+        var tipo = s === 0 ? ' fb-leaf--capa' : (s === n - 1 ? ' fb-leaf--capa fb-leaf--fim' : '');
+        html += '<div class="fb-leaf' + tipo + '" style="z-index:' + (n - s) + '">' +
+          '<div class="fb-page fb-page--front">' + pages[s] + '</div>' +
+          '<div class="fb-page fb-page--back">' + blank + '</div></div>';
+      }
+    } else {
+      if (pages.length % 2 === 0) pages.push(blank);
+      pages.push(back);
+      n = pages.length / 2;
+      for (var sIdx = 0; sIdx < n; sIdx++) {
+        var tipoFolha = sIdx === 0 ? ' fb-leaf--capa' : (sIdx === n - 1 ? ' fb-leaf--contra' : '');
+        html += '<div class="fb-leaf' + tipoFolha + '" style="z-index:' + (n - sIdx) + '">' +
+          '<div class="fb-page fb-page--front">' + pages[2 * sIdx] + '</div>' +
+          '<div class="fb-page fb-page--back">' + pages[2 * sIdx + 1] + '</div></div>';
+      }
     }
     // capa dura por baixo das folhas (a moldura do livro aberto)
     var capaDura = '<div class="fb-board fb-board--esq" aria-hidden="true"></div><div class="fb-board fb-board--dir" aria-hidden="true"></div>';
@@ -626,11 +643,12 @@
       var p2 = dupla ? (d > 0 ? '<path d="M7 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/>' : '<path d="M13 1 8 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/>') : '';
       return '<button class="shop-arrow' + (dupla ? ' fb-pula' : '') + '" id="' + id + '" aria-label="' + rot + '"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="' + p + '" fill="none" stroke="currentColor" stroke-width="1.6"/>' + p2 + '</svg></button>';
     };
+    fbook.classList.toggle('fb--solo', fbSolo);
     fbook.innerHTML = '<div class="fb-stage" tabindex="0" aria-label="Flash book: use as setas para folhear"><div class="fb-book is-closed" id="fb-book">' + capaDura + html + '</div></div>' +
       '<div class="fb-nav">' + seta('fb-prev3', 'Voltar 3 folhas', -1, true) + seta('fb-prev', 'Página anterior', -1) +
       '<span class="mono-small" id="fb-label"></span>' + seta('fb-next', 'Próxima página', 1) + seta('fb-next3', 'Avançar 3 folhas', 1, true) + '</div>';
     fbSheets = $$('.fb-leaf', fbook);
-    fbMax = fbSheets.length;
+    fbMax = fbSolo ? fbSheets.length - 1 : fbSheets.length;
     fbAt = 0;
     fbShow(true);
     // depois de segurar (várias folhas passando), soltar não vira mais uma
@@ -646,27 +664,32 @@
     var mudam = fbSheets.filter(function (sh, i) { return (i < fbAt) !== sh.classList.contains('is-flipped'); });
     var indo = mudam.length && !mudam[0].classList.contains('is-flipped');
     if (!indo) mudam.reverse();
+    var perto = fbSolo ? 3 : 4;
     fbSheets.forEach(function (sh, i) {
       var flip = i < fbAt;
       if (flip !== sh.classList.contains('is-flipped')) {
         var atraso = instant || reduceMotion ? 0 : mudam.indexOf(sh) * 110;
         sh.style.transitionDelay = atraso + 'ms';
         // a folha que está virando fica por cima das outras durante o giro (a mais recente por cima)
-        sh.style.zIndex = 100 + mudam.indexOf(sh);
+        sh.style.zIndex = 100 + (sh._ordem = (fbShow._seq = (fbShow._seq || 0) + 1));
         if (!instant && !reduceMotion) sh.classList.add('is-virando');
         clearTimeout(sh._t); sh._t = setTimeout(function () { sh.style.zIndex = sh.classList.contains('is-flipped') ? i + 1 : n - i; sh.style.transitionDelay = ''; sh.classList.remove('is-virando'); }, instant || reduceMotion ? 0 : 600 + atraso);
-      } else sh.style.zIndex = flip ? i + 1 : n - i;
+      } else if (!sh.classList.contains('is-virando')) sh.style.zIndex = flip ? i + 1 : n - i;
       sh.classList.toggle('is-flipped', flip);
-      fbPerto(sh, i >= fbAt - 4 && i <= fbAt + 3);
+      fbPerto(sh, i >= fbAt - perto && i <= fbAt + 3);
     });
     book.classList.toggle('is-closed', fbAt === 0);
-    book.classList.toggle('is-end', fbAt === n);
+    book.classList.toggle('is-end', !fbSolo && fbAt === n);
+    book.classList.toggle('is-fim', fbSolo && fbAt === fbMax);
     $('#fb-prev').disabled = $('#fb-prev3').disabled = fbAt === 0;
     $('#fb-next').disabled = $('#fb-next3').disabled = fbAt === fbMax;
     var label;
     if (fbAt === 0) label = 'Capa';
     else if (fbAt === fbMax) label = 'Contracapa';
-    else {
+    else if (fbSolo) {
+      var pg = fbFaixa[fbAt];
+      label = (pg[0] === pg[1] ? pg[0] : pg[0] + '–' + pg[1]) + ' de ' + total;
+    } else {
       // páginas da dupla aberta: 2·fbAt − 1 (esquerda) e 2·fbAt (direita)
       var esq = fbFaixa[2 * fbAt - 1], dir = fbFaixa[2 * fbAt] || esq;
       var a = esq[0], b = dir[1];
@@ -696,7 +719,25 @@
     if (im.complete) seg(); else { im.addEventListener('load', seg, { once: true }); im.addEventListener('error', seg, { once: true }); }
   }
   function fbGo(d) { var t = Math.max(0, Math.min(fbMax, fbAt + d)); if (t !== fbAt) { fbAt = t; fbShow(); fbFila(); } }
+  /* Para que lado vai o clique: decide pela posição do clique, não pela folha embaixo do dedo.
+     Assim, clicar várias vezes rápido (até durante a animação) sempre continua virando para o mesmo lado,
+     em vez de pegar a folha que ainda está no ar e desfazer a virada. */
+  function fbLado(x) {
+    if (fbAt === 0) return 1;
+    if (fbAt === fbMax) return -1;
+    var r = $('.fb-stage', fbook).getBoundingClientRect();
+    if (fbSolo) return x < r.left + r.width * 0.22 ? -1 : 1; // celular: borda esquerda volta, o resto avança
+    return x < r.left + r.width / 2 ? -1 : 1;
+  }
   buildBook();
+  // girou o celular ou mudou o tamanho da janela: monta o livro do outro jeito, na mesma página
+  fbMQ.addEventListener('change', function () {
+    var pagina = fbSolo ? fbAt : Math.max(0, 2 * fbAt - 1);
+    var era = fbAt === fbMax;
+    buildBook();
+    fbAt = era ? fbMax : Math.min(fbMax, fbSolo ? pagina : Math.ceil(pagina / 2));
+    fbShow(true); fbFila();
+  });
   if (document.readyState === 'complete') setTimeout(fbFila, 600);
   else window.addEventListener('load', function () { setTimeout(fbFila, 600); }, { once: true });
   // Vindo do livro fechado da página inicial (?abrir=1): o livro já abre sozinho na primeira dupla
@@ -705,9 +746,11 @@
     if (fbook._swiped) { fbook._swiped = false; return; }
     if (fbook._segurou) { fbook._segurou = false; return; }
     if (e.target.closest('[data-flash], .fb-nav, .btn')) return;
-    var pg = e.target.closest('.fb-page'); if (!pg) return;
-    fbGo(pg.classList.contains('fb-page--front') ? 1 : -1);
+    if (!e.target.closest('.fb-stage')) return;
+    fbGo(fbLado(e.clientX));
   });
+  // dois cliques rápidos não selecionam nada nem dão zoom
+  fbook.addEventListener('dblclick', function (e) { if (e.target.closest('.fb-stage')) e.preventDefault(); });
   fbook.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight') { fbGo(1); e.preventDefault(); }
     if (e.key === 'ArrowLeft') { fbGo(-1); e.preventDefault(); }
@@ -718,9 +761,9 @@
   fbook.addEventListener('pointerdown', function (e) {
     fbX = e.clientX;
     fbook._segurou = false;
-    var d = 0, bt = e.target.closest('.fb-nav button'), pg = e.target.closest('.fb-page');
+    var d = 0, bt = e.target.closest('.fb-nav button');
     if (bt) d = /prev/.test(bt.id) ? -1 : 1;
-    else if (pg) d = pg.classList.contains('fb-page--front') ? 1 : -1;
+    else if (e.target.closest('.fb-stage')) d = fbLado(e.clientX);
     if (!d) return;
     fbSolta();
     fbSegura = setTimeout(function repete() {
