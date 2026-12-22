@@ -17,8 +17,13 @@ Leia este arquivo inteiro antes de mudar qualquer coisa. Ele resume o projeto, a
 
 ## Como trabalhar no código
 - **Páginas:** a fonte fica em `tools/paginas/` (`layout.html` + `inicio`, `loja`, `produto`, `trabalhos`, `trabalho`, `flashes`). Depois de editar, rode `node tools/gerar-paginas.js`. **Nunca edite os `.html` gerados** (`index.html`, `loja/index.html` etc.): a próxima geração apaga a mudança.
-  - Marcadores do layout: `{{RAIZ}}`, `{{INICIO}}`, `{{PAGINA}}`, `{{RODAPE}}`. O `body` recebe `data-pagina` e `data-raiz`.
+  - Marcadores do layout: `{{RAIZ}}` (caminho até a raiz do site, para arquivos: `assets/`, `conteudo/`), `{{INICIO}}` (caminho até a inicial da mesma língua, para links entre páginas e `#topo`/`#contato`), `{{PAGINA}}`, `{{RODAPE}}`, `{{LANG}}`, `{{LINGUA}}`, `{{LINGUAS}}` (o PT · EN · ES) e `{{ALTERNATES}}` (hreflang). O `body` recebe `data-pagina`, `data-raiz`, `data-inicio` e `data-lingua`.
   - `rodapeClaro` no gerador liga o rodapé claro (`footer--claro`) em loja, produto e flashes.
+- **Línguas (PT, EN, ES):** o gerador monta cada página três vezes: português na raiz, inglês em `en/` e espanhol em `es/` (todas geradas; não edite). As pastas internas têm o mesmo nome nas três (`en/loja/`, `es/trabalho/?id=`).
+  - Textos fixos das páginas: `tools/paginas/traducoes.json` (chave = o texto em português, igual ao da página; troca texto inteiro de elemento ou valor inteiro de atributo; chave com `<` troca o trecho exato). O gerador avisa chave sem uso. **Texto novo numa página precisa de tradução lá.**
+  - Textos fixos do JS: `TEXTOS` e `t('texto em português')` no começo do `main.js`. **Texto novo no `main.js` vai com `t()` e com a tradução em `TEXTOS`.** Links entre páginas no JS usam `INICIO`; arquivos usam `RAIZ`/`caminho()`.
+  - Conteúdo: o campo `X_en` / `X_es` ao lado de `X` (ex.: `titulo_en`, `texto_es` nos blocos, `valor_en` na ficha) entra no lugar de `X` na língua da página (`traduzir()` no `data.js`); vazio = português. Cada campo traduzível está no `.pages.yml` como "em inglês" / "em espanhol". A linha "Tipo" da ficha vira `t.tipo` (achada pelo nome em português, antes da tradução).
+  - Preço sempre em real, no formato brasileiro. O assunto do e-mail do formulário ganha "(EN)" ou "(ES)" quando vem de outra língua.
 - **Conteúdo:** fica em `conteudo/*.json` (textos-e-contatos, produtos, trabalhos, flashes). O Marco edita esses arquivos sozinho pelo painel **Pages CMS** (app.pagescms.org), configurado em `.pages.yml`. Guia dele: [docs/como-editar-o-site.md](docs/como-editar-o-site.md).
   - `assets/js/data.js` busca os JSON e arruma o que o painel salva (preço vazio → `null`, código vazio → id gerado, `detalhes`/`ficha` de lista `{campo, valor}` para objeto, foto com `/` no começo). Entrega em `window.SITE_DADOS` (Promise); `main.js` roda dentro do `.then`.
   - **Campo novo no conteúdo precisa ir também para `.pages.yml`**, senão o Pages CMS apaga o campo ao salvar. Não ponha no painel campo que o site não usa.
@@ -33,7 +38,7 @@ Leia este arquivo inteiro antes de mudar qualquer coisa. Ele resume o projeto, a
 ```bash
 python3 -c "s=open('assets/css/style.css').read();print(s.count('{'),s.count('}'))"   # os dois números iguais
 node -e "new Function(require('fs').readFileSync('assets/js/main.js','utf8'))"        # sem erro
-node tools/gerar-paginas.js
+node tools/gerar-paginas.js                                                           # gera PT, en/ e es/; avisa tradução sem uso
 ```
 Teste no navegador (computador 1440px e celular 390px) antes de dizer que está pronto.
 
@@ -49,6 +54,7 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
 ## Decisões já tomadas
 - **Páginas ("meio-termo"):** inicial com amostras (3 produtos, 3 trabalhos, flash book fechado que abre `flashes/?abrir=1`, contato) + páginas `loja/`, `produto/?id=`, `trabalhos/`, `trabalho/?id=`, `flashes/`.
 - **Menu:** Sobre | Loja | Trabalhos | Flashes | Contato. ("Agendar" virou "Contato".)
+- **Línguas:** pedido do Marco: site em português, inglês e espanhol, com a troca "bem sutil" no topo: **PT · EN · ES** pequeno, ao lado da sacola (no celular, na linha de cima). Códigos de língua, sem bandeiras. Na versão PT, descrições e legendas dos projetos só em português; o inglês é o texto dele do Behance (sem o título repetido no começo) e o espanhol foi traduzido do português. Itens de exemplo (`[A PREENCHER]`) ficam sem tradução, para não sobrar tradução velha.
 - **Cores:** loja, produto e flashes têm seção escura (verde `--bg-forest`), faixa clara e rodapé claro. Na página de flashes o livro é 8% menor.
 - **Flashes:** estados DISPONÍVEL / RESERVADO / TATUADO e botão "Tenho interesse", que leva ao contato com o flash escrito na mensagem.
 - **Flash book:** **folhas montadas** (`assets/img/flashbook/folha-XX.jpg`, `tamanho: "pagina"`), com as 102 artes do carrossel "muitas arts 2026" (PSD do Marco), **3 ou 4 artes por folha** (28 folhas), **sempre o mesmo número nas duas páginas da dupla** (ele achou desequilibrado 4 de um lado e 2 do outro, ou as panteras sozinhas numa folha) e **o mínimo de espaço vazio** (ele marcou os buracos e não quer).

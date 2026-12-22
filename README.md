@@ -12,7 +12,8 @@ Site-portfólio e loja de Marco Surreal: tatuagem, design gráfico, ilustração
 conteudo/                  CONTEÚDO EDITÁVEL (pelo painel): textos, contatos, produtos, trabalhos, flashes
 .pages.yml                 Configuração do painel Pages CMS
 index.html                 Página inicial (gerada)
-loja/ produto/ trabalhos/ flashes/   Páginas internas (geradas)
+loja/ produto/ trabalhos/ trabalho/ flashes/   Páginas internas (geradas)
+en/ es/                    O site em inglês e em espanhol (gerados, mesmas páginas)
 assets/
   css/style.css            Todo o visual (cores, tipografia, animações, celular)
   js/data.js               Carrega os arquivos de conteudo/ e arruma o que vem do painel
@@ -22,7 +23,7 @@ assets/
   img/                     Logo e faixas ornamentais (SVG)
   img/fotos/               Fotos enviadas pelo painel
 tools/
-  paginas/                 FONTE das páginas (layout + conteúdo de cada uma)
+  paginas/                 FONTE das páginas (layout + conteúdo de cada uma; traducoes.json = textos em inglês e espanhol)
   gerar-paginas.js         Monta os .html a partir de tools/paginas/
   gerar-ornamentos.js      Monta as faixas ornamentais
   faixa-*/ fontes/ logo/   Scripts que vetorizaram os desenhos do Marco
@@ -38,7 +39,7 @@ material-do-marco/         Desenhos, fontes, logo e referências enviados pelo M
 - **`trabalhos/`:** todos os trabalhos, com filtros.
 - **`flashes/`:** o flash book completo.
 
-Topo, rodapé e sacola são iguais em todas as páginas. **Não edite os `.html` gerados:** edite `tools/paginas/` e rode `node tools/gerar-paginas.js`.
+O site existe em português (raiz), inglês (`en/`) e espanhol (`es/`); a troca fica no PT · EN · ES do topo. Topo, rodapé e sacola são iguais em todas as páginas. **Não edite os `.html` gerados:** edite `tools/paginas/` e rode `node tools/gerar-paginas.js`.
 
 ## Como preencher (`conteudo/`, pelo painel)
 

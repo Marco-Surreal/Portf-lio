@@ -22,6 +22,9 @@
  *   blocos (lista): a página do trabalho (trabalho/?id=), como no Behance. Cada bloco é uma linha com
  *   imagens (fotos lado a lado), video (link) + formato ("horizontal" | "vertical" | "quadrado") e/ou texto.
  *   behance: link do projeto no Behance (botão no fim da página).
+ * - Inglês e espanhol: qualquer campo pode ter a versão "_en" (site em inglês, en/) e "_es" (espanhol, es/) ao lado,
+ *   ex.: titulo_en, descricao_es, texto_en dentro dos blocos. Vazio = aparece o português. Ver traduzir().
+ * - trabalhos: a linha "Tipo" da ficha (ex.: Identidade visual) vira t.tipo (card e topo da página do trabalho).
  * - flashes: estado "disponivel" | "reservado" | "tatuado";
  *   tamanho "folha" (a arte ocupa a folha inteira) | "pequena" (até 3 pequenas seguidas dividem a mesma folha)
  *   | "pagina" (folha montada: a imagem já é a página inteira, com papel e várias artes).
@@ -29,6 +32,7 @@
 (function () {
   'use strict';
   var RAIZ = document.body.getAttribute('data-raiz') || '';
+  var LINGUA = document.body.getAttribute('data-lingua') || 'pt';
   var ARQUIVOS = ['textos-e-contatos', 'produtos', 'trabalhos', 'flashes'];
 
   function buscar(nome) {
@@ -41,6 +45,20 @@
   function texto(v) { return v == null ? '' : String(v).trim(); }
   function numeroOuNulo(v) { return v === '' || v == null || isNaN(Number(v)) ? null : Number(v); }
   function lista(v) { return Array.isArray(v) ? v : (v ? [v] : []); }
+  /** Versão da língua da página: no site em inglês, "titulo_en" (se preenchido) entra no lugar de "titulo"; no espanhol, "titulo_es".
+      Vale para qualquer campo, também dentro de listas (ficha, detalhes, blocos). Vazio = fica o português. Os campos _en e _es saem. */
+  function traduzir(v) {
+    if (Array.isArray(v)) return v.map(traduzir);
+    if (!v || typeof v !== 'object') return v;
+    var o = {};
+    Object.keys(v).forEach(function (k) { if (!/_(en|es)$/.test(k)) o[k] = traduzir(v[k]); });
+    Object.keys(v).forEach(function (k) {
+      var m = /^(.+)_(en|es)$/.exec(k), tr = v[k];
+      if (!m || m[2] !== LINGUA) return;
+      if (Array.isArray(tr) ? tr.some(function (x) { return texto(x); }) : texto(tr)) o[m[1]] = traduzir(tr);
+    });
+    return o;
+  }
   /** Foto salva pelo painel. "/assets/..." vira "assets/..." porque o site fica em /Portf-lio/, não na raiz do domínio. */
   function foto(v) { return texto(v).replace(/^\/(?=assets\/)/, ''); }
   /** [{campo, valor}] do painel → { campo: valor } que o site usa. Linhas vazias saem. */
@@ -68,6 +86,12 @@
   }
 
   window.SITE_DADOS = Promise.all(ARQUIVOS.map(buscar)).then(function (r) {
+    // o que depende do texto em português fica marcado antes da tradução: a linha "Tipo" da ficha e o selo de peça única
+    lista((r[2] || {}).trabalhos).forEach(function (t) {
+      if (t && Array.isArray(t.ficha)) t.ficha.forEach(function (l) { if (l && typeof l === 'object') l.chave = texto(l.campo); });
+    });
+    lista((r[1] || {}).produtos).forEach(function (p) { if (p && typeof p === 'object') p.unica = /única/i.test(texto(p.edicao)); });
+    r = r.map(traduzir);
     var config = r[0] || {};
     config.bio = lista(config.bio).map(texto).filter(Boolean);
 
@@ -83,7 +107,12 @@
     idsUnicos(produtos, 'p', function (p) { return p.nome; });
 
     var trabalhos = lista(r[2].trabalhos).filter(Boolean).map(function (t) {
-      t.ficha = pares(t.ficha);
+      // a linha "Tipo" da ficha (ex.: Identidade visual) vira t.tipo: aparece no card e no topo da página, não na lista da ficha
+      var linhas = Array.isArray(t.ficha) ? t.ficha : [];
+      var linhaTipo = linhas.filter(function (l) { return l && (l.chave || texto(l.campo)) === 'Tipo'; })[0];
+      t.tipo = linhaTipo ? texto(linhaTipo.valor) : texto((t.ficha || {}).Tipo);
+      t.ficha = pares(Array.isArray(t.ficha) ? linhas.filter(function (l) { return l !== linhaTipo; }) : t.ficha);
+      delete t.ficha.Tipo;
       t.imagem = foto(t.imagem);
       if (!texto(t.produtoId)) delete t.produtoId;
       t.behance = texto(t.behance);
