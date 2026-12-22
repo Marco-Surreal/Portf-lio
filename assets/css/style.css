@@ -514,15 +514,18 @@ a.btn { display: inline-block; text-decoration: none; }
 .fb-leaf.is-flipped .fb-page--front, .fb-leaf:not(.is-flipped) .fb-page--back { pointer-events: none; }
 /* capa e contracapa */
 .fb-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center;
-  background: radial-gradient(120% 90% at 50% 30%, #c4553b, #8f3523); color: #ECE8D4; }
-.fb-cover__frame { position: absolute; inset: 1.1rem; border: 2px solid var(--accent-ochre); border-radius: 4px; pointer-events: none; }
-.fb-cover__frame::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(226, 160, 37, 0.55); border-radius: 2px; }
+  background: radial-gradient(120% 90% at 50% 30%, #b5402c, #7e2618); color: #ECE8D4; }
+/* moldura dourada ornamental (tribal, barroca, art nouveau, com um olho em cima e um sol embaixo) */
+.fb-cover__frame { position: absolute; inset: 1.1rem; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20270%20400%22%20preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%220%22%20y1=%220%22%20x2=%2270%22%20y2=%2290%22%20spreadMethod=%22reflect%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23fbe7a6%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%23e2a025%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%2394581a%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22i%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%220%22%20y1=%220%22%20x2=%22120%22%20y2=%22160%22%20spreadMethod=%22reflect%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e2a025%22/%3E%3Cstop%20offset=%22.35%22%20stop-color=%22%23e3708c%22/%3E%3Cstop%20offset=%22.7%22%20stop-color=%22%234fb3a6%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e2a025%22/%3E%3C/linearGradient%3E%3Cfilter%20id=%22s%22%20x=%22-5%25%22%20y=%22-5%25%22%20width=%22110%25%22%20height=%22110%25%22%3E%3CfeDropShadow%20dx=%220%22%20dy=%221%22%20stdDeviation=%22.7%22%20flood-color=%22%23000%22%20flood-opacity=%22.5%22/%3E%3C/filter%3E%3C/defs%3E%3Cg%20fill=%22none%22%20stroke=%22url(%23g)%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20filter=%22url(%23s)%22%3E%3Cpath%20d=%22M30%2012H240A18%2018%200%200%200%20258%2030V370A18%2018%200%200%200%20240%20388H30A18%2018%200%200%200%2012%20370V30A18%2018%200%200%200%2030%2012Z%22%20stroke-width=%222.4%22/%3E%3Cpath%20d=%22M37%2021H233A13%2013%200%200%200%20246%2034V366A13%2013%200%200%200%20233%20379H37A13%2013%200%200%200%2024%20366V34A13%2013%200%200%200%2037%2021Z%22%20stroke=%22url(%23i)%22%20stroke-width=%221%22%20opacity=%22.9%22/%3E%3Cg%20id=%22m%22%3E%3Cg%20id=%22c%22%3E%3Cpath%20d=%22M22%2096C22%2060%2034%2042%2052%2033C66%2026%2080%2025%2094%2021%22/%3E%3Cpath%20d=%22M94%2021C106%2017%20114%2026%20108%2034C103%2040%2094%2036%2097%2030%22/%3E%3Cpath%20d=%22M22%2096C18%20108%2027%20116%2035%20110C41%20105%2037%2096%2031%2099%22/%3E%3Cpath%20d=%22M44%2062C39%2052%2046%2044%2056%2047%22%20stroke-width=%221.2%22/%3E%3Cpath%20d=%22M31%2031C44%2031%2053%2040%2053%2053C46%2044%2040%2040%2031%2031Z%22%20fill=%22url(%23g)%22%20stroke=%22none%22/%3E%3Cpath%20d=%22M26%2018L33%2025L26%2032L19%2025Z%22%20fill=%22url(%23g)%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2263%22%20cy=%2231%22%20r=%222.2%22%20fill=%22url(%23g)%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2231%22%20cy=%2263%22%20r=%222.2%22%20fill=%22url(%23g)%22%20stroke=%22none%22/%3E%3C/g%3E%3Cuse%20href=%22%23c%22%20transform=%22translate(0%20400)%20scale(1%20-1)%22/%3E%3Cpath%20d=%22M12%20168C29%20182%2029%20218%2012%20232C21%20216%2021%20184%2012%20168Z%22%20fill=%22url(%23g)%22%20stroke=%22none%22/%3E%3Cpath%20d=%22M14%20186C21%20194%2021%20206%2014%20214%22%20stroke=%22%235e1c11%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M31%2099C17%20122%2027%20146%2015%20166%22/%3E%3Cpath%20d=%22M31%20301C17%20278%2027%20254%2015%20234%22/%3E%3Ccircle%20cx=%2224%22%20cy=%22200%22%20r=%222%22%20fill=%22url(%23g)%22%20stroke=%22none%22/%3E%3Cpath%20d=%22M113%2012C103%2012%2099%2018%2094%2021%22/%3E%3Cpath%20d=%22M126%20388C112%20388%20102%20381%2094%20379%22/%3E%3C/g%3E%3Cuse%20href=%22%23m%22%20transform=%22translate(270%200)%20scale(-1%201)%22/%3E%3Cpath%20d=%22M113%2012Q135%20-5%20157%2012Q135%2029%20113%2012Z%22%20fill=%22%235e1c11%22%20stroke=%22url(%23g)%22%20stroke-width=%221.6%22/%3E%3Ccircle%20cx=%22135%22%20cy=%2212%22%20r=%225.6%22%20fill=%22url(%23i)%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%22135%22%20cy=%2212%22%20r=%222.2%22%20fill=%22%231d0905%22%20stroke=%22none%22/%3E%3Cpath%20d=%22M125.3%20385.4L116.6%20383.1%22%20stroke-width=%221.3%22/%3E%3Cpath%20d=%22M126.3%20383.0L122.0%20380.5%22%20stroke-width=%221.3%22/%3E%3Cpath%20d=%22M127.9%20380.9L121.6%20374.6%22%20stroke-width=%221.3%22/%3E%3Cpath%20d=%22M130.0%20379.3L127.5%20375.0%22%20stroke-width=%221.3%22/%3E%3Cpath%20d=%22M132.4%20378.3L130.1%20369.6%22%20stroke-width=%221.3%22/%3E%3Cpath%20d=%22M135.0%20378.0L135.0%20373.0%22%20stroke-width=%221.3%22/%3E%3Cpath%20d=%22M137.6%20378.3L139.9%20369.6%22%20stroke-width=%221.3%22/%3E%3Cpath%20d=%22M140.0%20379.3L142.5%20375.0%22%20stroke-width=%221.3%22/%3E%3Cpath%20d=%22M142.1%20380.9L148.4%20374.6%22%20stroke-width=%221.3%22/%3E%3Cpath%20d=%22M143.7%20383.0L148.0%20380.5%22%20stroke-width=%221.3%22/%3E%3Cpath%20d=%22M144.7%20385.4L153.4%20383.1%22%20stroke-width=%221.3%22/%3E%3Ccircle%20cx=%22135%22%20cy=%22388%22%20r=%227%22%20fill=%22%235e1c11%22%20stroke=%22url(%23g)%22%20stroke-width=%221.6%22/%3E%3Ccircle%20cx=%22135%22%20cy=%22388%22%20r=%223%22%20fill=%22url(%23i)%22%20stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .fb-cover__name { margin: 0; font-family: var(--f-ui), var(--font-mono); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-ochre); }
 .fb-cover__title { margin: 0; font-family: var(--f-titulo), var(--font-display-alt); text-transform: uppercase; font-size: calc(var(--pw) * 0.24); line-height: 0.9; letter-spacing: -0.02em; }
 .fb-cover__hint { font-family: var(--f-ui), var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8; animation: fb-hint 2.4s ease-in-out infinite; }
 @keyframes fb-hint { 50% { opacity: 0.35; } }
-.fb-cover--back { background: radial-gradient(120% 90% at 50% 70%, #c4553b, #8f3523); }
+.fb-cover--back { background: radial-gradient(120% 90% at 50% 70%, #b5402c, #7e2618); }
 .fb-page--front:has(.fb-cover) { background: none; }
+.fb-cover__emblema { width: 42%; aspect-ratio: 1; background: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%220%22%20y1=%220%22%20x2=%2240%22%20y2=%2260%22%20spreadMethod=%22reflect%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23fbe7a6%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%23e2a025%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%2394581a%22/%3E%3C/linearGradient%3E%3CradialGradient%20id=%22i%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%234fb3a6%22/%3E%3Cstop%20offset=%22.55%22%20stop-color=%22%23e3708c%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e2a025%22/%3E%3C/radialGradient%3E%3Cfilter%20id=%22s%22%3E%3CfeDropShadow%20dx=%220%22%20dy=%221%22%20stdDeviation=%22.7%22%20flood-color=%22%23000%22%20flood-opacity=%22.5%22/%3E%3C/filter%3E%3C/defs%3E%3Cg%20fill=%22none%22%20stroke=%22url(%23g)%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20filter=%22url(%23s)%22%3E%3Cpath%20d=%22M90.0%2060.0Q100.4%2074.7%20116.0%2060.0%22/%3E%3Cpath%20d=%22M87.7%2071.5Q88.0%2085.7%20102.5%2077.6%22/%3E%3Cpath%20d=%22M81.2%2081.2Q78.1%2099.0%2099.6%2099.6%22/%3E%3Cpath%20d=%22M71.5%2087.7Q61.6%2098.0%2077.6%20102.5%22/%3E%3Cpath%20d=%22M60.0%2090.0Q45.3%20100.4%2060.0%20116.0%22/%3E%3Cpath%20d=%22M48.5%2087.7Q34.3%2088.0%2042.4%20102.5%22/%3E%3Cpath%20d=%22M38.8%2081.2Q21.0%2078.1%2020.4%2099.6%22/%3E%3Cpath%20d=%22M32.3%2071.5Q22.0%2061.6%2017.5%2077.6%22/%3E%3Cpath%20d=%22M30.0%2060.0Q19.6%2045.3%204.0%2060.0%22/%3E%3Cpath%20d=%22M32.3%2048.5Q32.0%2034.3%2017.5%2042.4%22/%3E%3Cpath%20d=%22M38.8%2038.8Q41.9%2021.0%2020.4%2020.4%22/%3E%3Cpath%20d=%22M48.5%2032.3Q58.4%2022.0%2042.4%2017.5%22/%3E%3Cpath%20d=%22M60.0%2030.0Q74.7%2019.6%2060.0%204.0%22/%3E%3Cpath%20d=%22M71.5%2032.3Q85.7%2032.0%2077.6%2017.5%22/%3E%3Cpath%20d=%22M81.2%2038.8Q99.0%2041.9%2099.6%2020.4%22/%3E%3Cpath%20d=%22M87.7%2048.5Q98.0%2058.4%20102.5%2042.4%22/%3E%3Ccircle%20cx=%2260%22%20cy=%2260%22%20r=%2227%22/%3E%3Ccircle%20cx=%2260%22%20cy=%2260%22%20r=%2222%22%20stroke-width=%221%22%20stroke=%22url(%23i)%22/%3E%3Cpath%20d=%22M38%2060Q60%2040%2082%2060Q60%2080%2038%2060Z%22%20fill=%22%235e1c11%22/%3E%3Ccircle%20cx=%2260%22%20cy=%2260%22%20r=%228%22%20fill=%22url(%23i)%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2260%22%20cy=%2260%22%20r=%223.2%22%20fill=%22%231d0905%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2262.5%22%20cy=%2257.5%22%20r=%221.3%22%20fill=%22%23fff%22%20stroke=%22none%22%20opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.fb-cover__arroba { margin: -0.4rem 0 0; font-family: var(--f-ui), var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; color: rgba(236, 232, 212, 0.75); }
+.fb-cover--back .fb-cover__name { font-size: 0.95rem; }
 /* ---------- Capa dura do flash book ----------
    Por baixo das folhas há duas placas de capa (couro vermelho com filete dourado), um pouco maiores que as folhas:
    é a moldura do livro aberto. Fechado, a grossura aparece como camadas de folhas e a contracapa por trás (sem inclinar). */
@@ -530,7 +533,7 @@ a.btn { display: inline-block; text-decoration: none; }
 /* espaço em cima e embaixo para a capa (maior que as folhas) e as camadas de folhas não encostarem no texto e nas setas */
 .fb-stage { margin: calc(var(--capa-borda) + 2px) 0 calc(var(--capa-borda) + 18px); }
 .fb-board { position: absolute; top: calc(var(--capa-borda) * -1); bottom: calc(var(--capa-borda) * -1); width: calc(50% + var(--capa-borda));
-  background: radial-gradient(130% 90% at 50% 40%, #b44a32, #7c2c1d); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+  background: radial-gradient(130% 90% at 50% 40%, #a53a27, #661c12); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
   transform: translateZ(-2px); transition: opacity 0.3s 0.25s; pointer-events: none; }
 .fb-board--esq { left: calc(var(--capa-borda) * -1); border-radius: 8px 0 0 8px; }
 .fb-board--dir { left: 50%; border-radius: 0 8px 8px 0; }
@@ -543,8 +546,8 @@ a.btn { display: inline-block; text-decoration: none; }
 .fb-leaf--contra .fb-page--back { inset: calc(var(--capa-borda) * -1) 0 calc(var(--capa-borda) * -1) calc(var(--capa-borda) * -1); border-radius: 8px 0 0 8px; }
 /* livro fechado: as folhas aparecendo em camadas na lateral e embaixo, e a contracapa por trás */
 .fb-book.is-closed .fb-leaf--capa .fb-page--front, .fb-closed__cover {
-  box-shadow: 2px 2px 0 #7a2a1b, 3px 3px 0 #efe9d3, 4px 4px 0 #cfc6a6, 5px 5px 0 #efe9d3, 6px 6px 0 #cfc6a6, 7px 7px 0 #efe9d3, 8px 8px 0 #cfc6a6,
-    9px 9px 0 #efe9d3, 10px 10px 0 #c9bf9c, 13px 13px 0 #8f3523, 14px 14px 0 #6d2517, 18px 26px 34px rgba(0, 0, 0, 0.38); }
+  box-shadow: 2px 2px 0 #6c2015, 3px 3px 0 #efe9d3, 4px 4px 0 #cfc6a6, 5px 5px 0 #efe9d3, 6px 6px 0 #cfc6a6, 7px 7px 0 #efe9d3, 8px 8px 0 #cfc6a6,
+    9px 9px 0 #efe9d3, 10px 10px 0 #c9bf9c, 13px 13px 0 #7e2618, 14px 14px 0 #5c1a10, 18px 26px 34px rgba(0, 0, 0, 0.38); }
 /* cada folha com um contorno fino, para não sumir uma em cima da outra (papel claro sobre papel claro) */
 .fb-full::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(80, 52, 24, 0.28); border-radius: inherit; }
 /* a folha que está virando ganha uma sombra leve, só enquanto vira */
@@ -553,16 +556,13 @@ a.btn { display: inline-block; text-decoration: none; }
 .fb-page--back .fb-full::before { background: linear-gradient(270deg, rgba(40, 24, 10, 0.16), rgba(40, 24, 10, 0) 45%); }
 .fb-leaf.is-virando .fb-full::before { opacity: 1; }
 /* capa: couro com textura, dobradiça perto da lombada e título dourado */
-.fb-cover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 30%, #c4553b, #7f2d1e); }
-.fb-cover--back { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 70%, #c4553b, #7f2d1e); }
+.fb-cover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 30%, #b5402c, #6c1f14); }
+.fb-cover--back { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 70%, #b5402c, #6c1f14); }
 .fb-cover::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 9%; pointer-events: none;
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.08) 80%, rgba(255, 255, 255, 0.08) 86%, rgba(0, 0, 0, 0.18) 90%, rgba(0, 0, 0, 0) 100%); }
 .fb-cover--back::before { left: auto; right: 0; transform: scaleX(-1); }
 .fb-cover__frame { inset: 1.1rem 1.1rem 1.1rem calc(9% + 0.7rem); }
 .fb-cover--back .fb-cover__frame { inset: 1.1rem calc(9% + 0.7rem) 1.1rem 1.1rem; }
-.fb-cover__frame::before { content: ""; position: absolute; inset: -5px; pointer-events: none;
-  background: radial-gradient(circle at 5px 5px, #E2A025 0 4px, transparent 5px), radial-gradient(circle at calc(100% - 5px) 5px, #E2A025 0 4px, transparent 5px),
-    radial-gradient(circle at 5px calc(100% - 5px), #E2A025 0 4px, transparent 5px), radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), #E2A025 0 4px, transparent 5px); }
 .fb-cover__title { padding-left: 6%; background: linear-gradient(180deg, #f6d68a 10%, #E2A025 55%, #b9791a 90%); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35)); }
 .fb-cover__name, .fb-cover__hint { padding-left: 6%; }
@@ -593,18 +593,26 @@ body[data-pagina="flashes"] .flashbook { --pw: calc(min(46vw, 564px, calc((100vh
 .fb-nav { display: flex; align-items: center; gap: 1.25rem; }
 .fb-nav .mono-small { min-width: 9rem; text-align: center; margin: 0; }
 @media (max-width: 700px) {
-  /* celular: a página da direita fica grande (o mesmo tamanho de antes) e a da esquerda aparece cortada
-     no canto da tela, para dar a ideia de livro aberto; a folha que vira passa por cima dela */
+  /* celular: uma página por vez, grande, sempre à direita da lombada (ver .fb--solo) */
   .fbook { --pw: min(84vw, 420px); }
   body[data-pagina="flashes"] .fbook { --pw: calc(min(84vw, 420px) * 0.92); }
-  .fb-stage { align-self: flex-end; } /* lombada perto da esquerda: o livro passa da tela pela esquerda */
-  /* fechado: a capa no centro da tela; no fim: a contracapa no centro */
-  .fb-book.is-closed { transform: translateX(calc((var(--pw) - 100vw) / 2 + var(--pad))); }
   .fbook { --capa-borda: 9px; }
   .fb-nav { gap: 0.55rem; }
   .fb-nav .mono-small { min-width: 6.5rem; }
-  .fb-book.is-end { transform: translateX(calc((3 * var(--pw) - 100vw) / 2 + var(--pad))); }
-  .fb-cover__frame { inset: 0.8rem; }
+  .fb-cover__frame { inset: 0.8rem 0.8rem 0.8rem calc(9% + 0.5rem); }
+  .fb-cover--back .fb-cover__frame { inset: 0.8rem calc(9% + 0.5rem) 0.8rem 0.8rem; }
+  /* uma página por vez: o livro fica com a lombada na borda esquerda da página; a folha que vira some pela lombada */
+  .fbook.fb--solo .fb-stage { width: var(--pw); clip-path: inset(-60px -60px -60px 0); }
+  .fbook.fb--solo .fb-book, .fbook.fb--solo .fb-book.is-closed { width: 200%; margin-left: -100%; transform: none; }
+  .fbook.fb--solo .fb-board--esq { display: none; }
+  .fbook.fb--solo .fb-leaf--fim .fb-page--front { box-shadow: none; }
+  .fbook.fb--solo .fb-book.is-fim .fb-leaf--fim .fb-page--front {
+    box-shadow: 2px 2px 0 #6c2015, 3px 3px 0 #efe9d3, 4px 4px 0 #cfc6a6, 5px 5px 0 #efe9d3, 6px 6px 0 #cfc6a6, 7px 7px 0 #efe9d3, 8px 8px 0 #cfc6a6,
+      9px 9px 0 #efe9d3, 10px 10px 0 #c9bf9c, 13px 13px 0 #7e2618, 14px 14px 0 #5c1a10, 18px 26px 34px rgba(0, 0, 0, 0.38); }
+  /* contracapa vista como página da direita: a dobradiça fica do lado da lombada */
+  .fb-cover--fim::before { left: 0; right: auto; transform: none; }
+  .fb-cover--fim .fb-cover__frame { inset: 0.8rem 0.8rem 0.8rem calc(9% + 0.5rem); }
+  .fb-cover--fim .fb-cover__name, .fb-cover--fim .fb-cover__arroba, .fb-cover--fim .fb-cover__emblema { margin-left: 6%; }
 }
 @media (prefers-reduced-motion: reduce) { .fb-book, .fb-leaf { transition: none; } .fb-cover__hint { animation: none; } }
 
