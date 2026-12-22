@@ -1,20 +1,6 @@
 {
   "flashes": [
     {
-      "id": "F01",
-      "nome": "Folha 01",
-      "estado": "disponivel",
-      "tamanho": "pagina",
-      "imagem": "assets/img/flashbook/folha-01.jpg"
-    },
-    {
-      "id": "F02",
-      "nome": "Folha 02",
-      "estado": "disponivel",
-      "tamanho": "pagina",
-      "imagem": "assets/img/flashbook/folha-02.jpg"
-    },
-    {
       "id": "F03",
       "nome": "Folha 03",
       "estado": "disponivel",
@@ -27,6 +13,20 @@
       "estado": "disponivel",
       "tamanho": "pagina",
       "imagem": "assets/img/flashbook/folha-04.jpg"
+    },
+    {
+      "id": "F01",
+      "nome": "Folha 01",
+      "estado": "disponivel",
+      "tamanho": "pagina",
+      "imagem": "assets/img/flashbook/folha-01.jpg"
+    },
+    {
+      "id": "F02",
+      "nome": "Folha 02",
+      "estado": "disponivel",
+      "tamanho": "pagina",
+      "imagem": "assets/img/flashbook/folha-02.jpg"
     },
     {
       "id": "F05",
