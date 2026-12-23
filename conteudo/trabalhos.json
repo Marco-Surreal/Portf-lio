@@ -849,8 +849,7 @@
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-exodo-verde/10-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-exodo-verde/11-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-exodo-verde/12-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/11-900x1200.webp"
           ],
           "texto": "Pronta.",
           "texto_en": "Finished.",
@@ -950,14 +949,13 @@
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/05-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/06-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/07-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/08-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/07-900x1200.webp"
           ]
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/09-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/10-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/08-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/09-900x1200.webp"
           ],
           "texto": "Pronto: o fechamento do braço.",
           "texto_en": "Finished: the full sleeve.",
@@ -965,8 +963,8 @@
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/11-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/12-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/10-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/11-900x1200.webp"
           ],
           "texto": "Setembro de 2025: cicatrizado.",
           "texto_en": "September 2025: healed.",
@@ -996,10 +994,12 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-figura-preta/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-figura-preta/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-figura-preta/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-figura-preta/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-figura-preta/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-figura-preta/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-figura-preta/04-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1025,10 +1025,12 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-o-louco/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-o-louco/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-o-louco/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-o-louco/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-o-louco/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-o-louco/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-o-louco/04-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1054,10 +1056,11 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/03-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1083,10 +1086,11 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/03-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1112,10 +1116,11 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-olho-tribal/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-olho-tribal/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-olho-tribal/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-olho-tribal/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-olho-tribal/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-olho-tribal/03-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1141,20 +1146,15 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-dragao-azul/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dragao-azul/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dragao-azul/03-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dragao-azul/04-900x1200.webp"
-          ]
-        },
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-dragao-azul/05-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dragao-azul/06-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-dragao-azul/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dragao-azul/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dragao-azul/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dragao-azul/04-960x1200.webp"
           ],
-          "texto": "Cicatrizada.",
-          "texto_en": "Healed.",
-          "texto_es": "Cicatrizada."
+          "carrossel": true,
+          "texto": "A última foto mostra a tatuagem cicatrizada.",
+          "texto_en": "The last photo shows the healed tattoo.",
+          "texto_es": "La última foto muestra el tatuaje cicatrizado."
         }
       ]
     },
@@ -1180,10 +1180,11 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-chamas/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-chamas/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-chamas/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-chamas/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-chamas/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-chamas/03-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1209,22 +1210,23 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-caveira-azul/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-azul/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-azul/03-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-azul/04-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-caveira-azul/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-azul/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-azul/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-azul/04-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
     {
-      "id": "tattoo-gueixa",
-      "titulo": "Gueixa",
-      "titulo_en": "Geisha",
-      "titulo_es": "Geisha",
+      "id": "tattoo-okame-e-hyottoko",
+      "titulo": "Okame e Hyottoko",
+      "titulo_en": "Okame and Hyottoko",
+      "titulo_es": "Okame y Hyottoko",
       "categoria": "tatuagem",
       "ano": "2024",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-gueixa/capa.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-okame-e-hyottoko/capa.webp",
       "destaque": false,
       "ficha": [
         {
@@ -1239,10 +1241,17 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-gueixa/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-gueixa/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-gueixa/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-okame-e-hyottoko/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-okame-e-hyottoko/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-okame-e-hyottoko/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-okame-e-hyottoko/04-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-okame-e-hyottoko/05-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-okame-e-hyottoko/06-960x1200.webp"
+          ],
+          "carrossel": true,
+          "texto": "Okame e Hyottoko, as duas máscaras clássicas da tatuagem oriental, feitas como um par. A última foto mostra o Hyottoko cicatrizado.",
+          "texto_en": "Okame and Hyottoko, the two classic masks of oriental tattooing, made as a pair. The last photo shows Hyottoko healed.",
+          "texto_es": "Okame y Hyottoko, las dos máscaras clásicas del tatuaje oriental, hechas como un par. La última foto muestra a Hyottoko cicatrizado."
         }
       ]
     },
@@ -1268,10 +1277,11 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/03-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1297,10 +1307,12 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-traco-fino/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-traco-fino/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-traco-fino/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-traco-fino/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-traco-fino/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-traco-fino/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-traco-fino/04-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1326,10 +1338,12 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-girassois/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-girassois/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-girassois/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-girassois/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-girassois/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-girassois/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-girassois/04-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1355,10 +1369,11 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-figura/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-figura/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-figura/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-figura/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-figura/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-figura/03-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1384,10 +1399,12 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-tempo/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-tempo/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-tempo/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-tempo/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tempo/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tempo/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tempo/04-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1413,48 +1430,12 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/03-900x1200.webp"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tattoo-rosto-de-bigode",
-      "titulo": "Rosto de Bigode",
-      "titulo_en": "Mustached Face",
-      "titulo_es": "Rostro con Bigote",
-      "categoria": "tatuagem",
-      "ano": "2023",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-rosto-de-bigode/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Perna",
-          "valor_en": "Leg",
-          "valor_es": "Pierna"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-rosto-de-bigode/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-rosto-de-bigode/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-rosto-de-bigode/03-900x1200.webp"
-          ]
-        },
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-rosto-de-bigode/04-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-rosto-de-bigode/05-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/04-960x1200.webp"
           ],
-          "texto": "Cicatrizada.",
-          "texto_en": "Healed.",
-          "texto_es": "Cicatrizada."
+          "carrossel": true
         }
       ]
     },
@@ -1480,10 +1461,12 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-oriental/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-oriental/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-oriental/03-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-oriental/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-oriental/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-oriental/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-oriental/04-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1509,11 +1492,11 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-coelho-777/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-coelho-777/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-coelho-777/03-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-coelho-777/04-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-coelho-777/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coelho-777/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coelho-777/03-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1539,22 +1522,22 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-sol/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-sol/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-sol/03-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-sol/04-900x1200.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-sol/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-sol/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-sol/03-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
     {
-      "id": "tattoo-lobo",
-      "titulo": "Lobo",
-      "titulo_en": "Wolf",
-      "titulo_es": "Lobo",
+      "id": "tattoo-lobo-blast-over",
+      "titulo": "Lobo Blast Over",
+      "titulo_en": "Blast Over Wolf",
+      "titulo_es": "Lobo Blast Over",
       "categoria": "tatuagem",
       "ano": "2023",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-lobo/capa.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/capa.webp",
       "destaque": false,
       "ficha": [
         {
@@ -1564,16 +1547,28 @@
           "valor": "Antebraço",
           "valor_en": "Forearm",
           "valor_es": "Antebrazo"
+        },
+        {
+          "campo": "Técnica",
+          "campo_en": "Technique",
+          "campo_es": "Técnica",
+          "valor": "Blast over",
+          "valor_en": "Blast over",
+          "valor_es": "Blast over"
         }
       ],
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-lobo/01-720x1280.webp",
-            "assets/img/fotos/trabalhos/tattoo-lobo/02-720x1280.webp",
-            "assets/img/fotos/trabalhos/tattoo-lobo/03-720x1280.webp",
-            "assets/img/fotos/trabalhos/tattoo-lobo/04-720x1280.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/04-960x1200.webp"
+          ],
+          "carrossel": true,
+          "texto": "Blast over: tatuagem nova feita por cima de uma antiga, sem esconder a antiga por completo.",
+          "texto_en": "Blast over: a new tattoo made on top of an old one, without fully hiding the old one.",
+          "texto_es": "Blast over: un tatuaje nuevo hecho encima de uno antiguo, sin esconder del todo el antiguo."
         }
       ]
     },
@@ -1599,9 +1594,11 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-mariposa/01-720x1280.webp",
-            "assets/img/fotos/trabalhos/tattoo-mariposa/02-720x1280.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-mariposa/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-mariposa/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-mariposa/03-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1627,17 +1624,12 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-arvore/01-720x1280.webp",
-            "assets/img/fotos/trabalhos/tattoo-arvore/02-720x1280.webp",
-            "assets/img/fotos/trabalhos/tattoo-arvore/03-720x1280.webp"
-          ]
-        },
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-arvore/04-1000x1000.webp",
-            "assets/img/fotos/trabalhos/tattoo-arvore/05-1000x1000.webp",
-            "assets/img/fotos/trabalhos/tattoo-arvore/06-1000x1000.webp"
-          ]
+            "assets/img/fotos/trabalhos/tattoo-arvore/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-arvore/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-arvore/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-arvore/04-960x1200.webp"
+          ],
+          "carrossel": true
         }
       ]
     },

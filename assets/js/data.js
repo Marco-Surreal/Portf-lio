@@ -119,7 +119,8 @@
       // página do projeto: cada bloco é uma linha (fotos lado a lado, vídeo e/ou texto); blocos vazios saem
       t.blocos = lista(t.blocos).filter(Boolean).map(function (b) {
         return { imagens: lista(b.imagens).map(foto).filter(Boolean), video: texto(b.video),
-                 formato: b.formato === 'vertical' || b.formato === 'quadrado' ? b.formato : 'horizontal', texto: texto(b.texto) };
+                 formato: b.formato === 'vertical' || b.formato === 'quadrado' ? b.formato : 'horizontal', texto: texto(b.texto),
+                 carrossel: b.carrossel === true };
       }).filter(function (b) { return b.imagens.length || b.video || b.texto; });
       return t;
     });
