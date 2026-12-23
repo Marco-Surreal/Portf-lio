@@ -88,3 +88,4 @@ As datas e os títulos vêm dos pull requests no GitHub.
 - O Lobo ganhou um texto curto explicando o que é blast over (atropelo). Okame e Hyottoko passou a ser de 2023/2024.
 
 ![Tatuagens de 2026](processo/30-tatuagens-2026.webp)
+- Depois o Marco tirou do site: Coelho 777, Dragão Azul, Figura e Sol (cicatrizadas), Chamas, Traço Fino, Figura, Sol e Mariposa.

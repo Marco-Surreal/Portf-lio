@@ -1048,40 +1048,6 @@
       ]
     },
     {
-      "id": "tattoo-figura-e-sol-cicatrizadas",
-      "titulo": "Figura e Sol, Cicatrizadas",
-      "titulo_en": "Figure and Sun, Healed",
-      "titulo_es": "Figura y Sol, Cicatrizadas",
-      "categoria": "tatuagem",
-      "ano": "2026",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-figura-e-sol-cicatrizadas/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Peito e perna",
-          "valor_en": "Chest and leg",
-          "valor_es": "Pecho y pierna"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-figura-e-sol-cicatrizadas/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-figura-e-sol-cicatrizadas/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-figura-e-sol-cicatrizadas/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-figura-e-sol-cicatrizadas/04-960x1200.webp"
-          ],
-          "carrossel": true,
-          "texto": "Duas tatuagens já cicatrizadas.",
-          "texto_en": "Two tattoos, already healed.",
-          "texto_es": "Dos tatuajes ya cicatrizados."
-        }
-      ]
-    },
-    {
       "id": "tattoo-caveira-em-chamas",
       "titulo": "Caveira em Chamas",
       "titulo_en": "Skull in Flames",
@@ -1446,70 +1412,6 @@
       ]
     },
     {
-      "id": "tattoo-dragao-azul",
-      "titulo": "Dragão Azul",
-      "titulo_en": "Blue Dragon",
-      "titulo_es": "Dragón Azul",
-      "categoria": "tatuagem",
-      "ano": "2025",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-dragao-azul/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Antebraço",
-          "valor_en": "Forearm",
-          "valor_es": "Antebrazo"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-dragao-azul/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dragao-azul/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dragao-azul/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dragao-azul/04-960x1200.webp"
-          ],
-          "carrossel": true,
-          "texto": "A última foto mostra a tatuagem cicatrizada.",
-          "texto_en": "The last photo shows the healed tattoo.",
-          "texto_es": "La última foto muestra el tatuaje cicatrizado."
-        }
-      ]
-    },
-    {
-      "id": "tattoo-chamas",
-      "titulo": "Chamas",
-      "titulo_en": "Flames",
-      "titulo_es": "Llamas",
-      "categoria": "tatuagem",
-      "ano": "2024",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-chamas/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Pescoço",
-          "valor_en": "Neck",
-          "valor_es": "Cuello"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-chamas/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-chamas/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-chamas/03-960x1200.webp"
-          ],
-          "carrossel": true
-        }
-      ]
-    },
-    {
       "id": "tattoo-caveira-azul",
       "titulo": "Caveira Azul em Chamas",
       "titulo_en": "Blue Skull in Flames",
@@ -1607,37 +1509,6 @@
       ]
     },
     {
-      "id": "tattoo-traco-fino",
-      "titulo": "Traço Fino",
-      "titulo_en": "Fine Line",
-      "titulo_es": "Línea Fina",
-      "categoria": "tatuagem",
-      "ano": "2024",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-traco-fino/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Braço",
-          "valor_en": "Arm",
-          "valor_es": "Brazo"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-traco-fino/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-traco-fino/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-traco-fino/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-traco-fino/04-960x1200.webp"
-          ],
-          "carrossel": true
-        }
-      ]
-    },
-    {
       "id": "tattoo-girassois",
       "titulo": "Girassóis",
       "titulo_en": "Sunflowers",
@@ -1663,36 +1534,6 @@
             "assets/img/fotos/trabalhos/tattoo-girassois/02-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-girassois/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-girassois/04-960x1200.webp"
-          ],
-          "carrossel": true
-        }
-      ]
-    },
-    {
-      "id": "tattoo-figura",
-      "titulo": "Figura",
-      "titulo_en": "Figure",
-      "titulo_es": "Figura",
-      "categoria": "tatuagem",
-      "ano": "2024",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-figura/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Peito",
-          "valor_en": "Chest",
-          "valor_es": "Pecho"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-figura/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-figura/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-figura/03-960x1200.webp"
           ],
           "carrossel": true
         }
@@ -1792,66 +1633,6 @@
       ]
     },
     {
-      "id": "tattoo-coelho-777",
-      "titulo": "Coelho 777",
-      "titulo_en": "Rabbit 777",
-      "titulo_es": "Conejo 777",
-      "categoria": "tatuagem",
-      "ano": "2023",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-coelho-777/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Braço",
-          "valor_en": "Arm",
-          "valor_es": "Brazo"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-coelho-777/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-coelho-777/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-coelho-777/03-960x1200.webp"
-          ],
-          "carrossel": true
-        }
-      ]
-    },
-    {
-      "id": "tattoo-sol",
-      "titulo": "Sol",
-      "titulo_en": "Sun",
-      "titulo_es": "Sol",
-      "categoria": "tatuagem",
-      "ano": "2023",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-sol/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Peito",
-          "valor_en": "Chest",
-          "valor_es": "Pecho"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-sol/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-sol/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-sol/03-960x1200.webp"
-          ],
-          "carrossel": true
-        }
-      ]
-    },
-    {
       "id": "tattoo-lobo-blast-over",
       "titulo": "Lobo Blast Over",
       "titulo_en": "Blast Over Wolf",
@@ -1890,36 +1671,6 @@
           "texto": "Blast over (ou atropelo): uma tatuagem nova feita por cima de uma antiga, sem esconder a antiga por completo. As duas ficam à mostra, uma sobre a outra, e viram um desenho só.",
           "texto_en": "Blast over: a new tattoo made on top of an old one, without fully hiding it. Both stay visible, one over the other, and become a single piece.",
           "texto_es": "Blast over: un tatuaje nuevo hecho encima de uno antiguo, sin esconderlo del todo. Los dos quedan a la vista, uno sobre el otro, y se vuelven una sola pieza."
-        }
-      ]
-    },
-    {
-      "id": "tattoo-mariposa",
-      "titulo": "Mariposa",
-      "titulo_en": "Moth",
-      "titulo_es": "Polilla",
-      "categoria": "tatuagem",
-      "ano": "2022",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-mariposa/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Joelho",
-          "valor_en": "Knee",
-          "valor_es": "Rodilla"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-mariposa/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-mariposa/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-mariposa/03-960x1200.webp"
-          ],
-          "carrossel": true
         }
       ]
     },
