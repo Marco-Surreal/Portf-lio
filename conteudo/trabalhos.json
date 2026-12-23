@@ -477,6 +477,45 @@
           ]
         },
         {
+          "texto": "O site e as fontes. Também fazem parte da identidade o meu site, este aqui, e as duas fontes criadas para ele a partir dos meus desenhos.",
+          "texto_en": "The website and the typefaces. My website, this one, and the two typefaces created for it from my drawings are also part of the identity.",
+          "texto_es": "El sitio y las tipografías. También forman parte de la identidad mi sitio web, este mismo, y las dos tipografías creadas para él a partir de mis dibujos."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/marco-surreal/44-1200x1200.webp",
+            "assets/img/fotos/trabalhos/marco-surreal/45-1200x1200.webp"
+          ],
+          "texto": "SURREALES, para os títulos: letras e números redesenhados por mim, limpa e sem desgaste.\nPRINTED BOY SURREAL, para menus e botões: traço grosso com desgaste de tinta, como um carimbo.",
+          "texto_en": "SURREALES, for titles: letters and numbers redrawn by me, clean and without wear.\nPRINTED BOY SURREAL, for menus and buttons: thick strokes with worn ink, like a stamp.",
+          "texto_es": "SURREALES, para los títulos: letras y números redibujados por mí, limpia y sin desgaste.\nPRINTED BOY SURREAL, para menús y botones: trazo grueso con tinta gastada, como un sello."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/marco-surreal/46-1200x794.webp",
+            "assets/img/fotos/trabalhos/marco-surreal/47-1200x794.webp"
+          ]
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/marco-surreal/48-1200x794.webp",
+            "assets/img/fotos/trabalhos/marco-surreal/49-1200x794.webp"
+          ],
+          "texto": "O site no computador: início, trabalhos, o flash book que dá para folhear na própria página inicial e a página de um projeto.",
+          "texto_en": "The website on desktop: home, works, the flash book you can flip through right on the home page, and a project page.",
+          "texto_es": "El sitio en la computadora: inicio, trabajos, el flash book que se puede hojear en la propia página de inicio y la página de un proyecto."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/marco-surreal/50-552x1157.webp",
+            "assets/img/fotos/trabalhos/marco-surreal/51-552x1157.webp",
+            "assets/img/fotos/trabalhos/marco-surreal/52-552x1157.webp"
+          ],
+          "texto": "E no celular.",
+          "texto_en": "And on mobile.",
+          "texto_es": "Y en el celular."
+        },
+        {
           "texto": "© Marco Surreal, 2024. Todos os direitos reservados. Proibida a reprodução, distribuição ou qualquer uso das imagens sem autorização prévia.",
           "texto_en": "© Marco Surreal, 2024. All rights reserved. Reproduction, distribution or any use of the images without prior authorization is prohibited.",
           "texto_es": "© Marco Surreal, 2024. Todos los derechos reservados. Prohibida la reproducción, distribución o cualquier uso de las imágenes sin autorización previa."
