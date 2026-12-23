@@ -40,6 +40,8 @@
       'Ver os trabalhos': 'See all work', 'Trabalhos': 'Work', 'Voltar para os trabalhos': 'Back to all work',
       'Ver no Behance': 'View on Behance', 'Outros trabalhos': 'More work',
       'carrossel': 'carousel', 'Foto anterior': 'Previous photo', 'Próxima foto': 'Next photo',
+      'VER FOTOS': 'VIEW PHOTOS', 'Ver as fotos': 'See the photos', 'Fechar': 'Close',
+      'Tatuagem anterior': 'Previous tattoo', 'Próxima tatuagem': 'Next tattoo', 'Ver o processo': 'See the process',
       'Abrir ✦': 'Open ✦', 'Flash book: use as setas para folhear': 'Flash book: use the arrow keys to flip through',
       'Voltar 3 folhas': 'Back 3 pages', 'Página anterior': 'Previous page', 'Próxima página': 'Next page', 'Avançar 3 folhas': 'Forward 3 pages',
       'Capa': 'Cover', 'Contracapa': 'Back cover', '{a} de {b}': '{a} of {b}',
@@ -75,6 +77,8 @@
       'Ver os trabalhos': 'Ver los trabajos', 'Trabalhos': 'Trabajos', 'Voltar para os trabalhos': 'Volver a los trabajos',
       'Ver no Behance': 'Ver en Behance', 'Outros trabalhos': 'Otros trabajos',
       'carrossel': 'carrusel', 'Próxima foto': 'Foto siguiente',
+      'Ver as fotos': 'Ver las fotos', 'Fechar': 'Cerrar',
+      'Tatuagem anterior': 'Tatuaje anterior', 'Próxima tatuagem': 'Tatuaje siguiente', 'Ver o processo': 'Ver el proceso',
       'Flash book: use as setas para folhear': 'Flash book: usa las flechas del teclado para hojear',
       'Voltar 3 folhas': 'Retroceder 3 hojas', 'Próxima página': 'Página siguiente', 'Avançar 3 folhas': 'Avanzar 3 hojas',
       'Capa': 'Portada', 'Contracapa': 'Contraportada',
@@ -614,9 +618,10 @@
   function workCard(p) {
     works[p.id] = p;
     var pagina = p.blocos && p.blocos.length;
+    var tattoo = ehTatuagem(p); // tatuagem abre o visor por cima da página, sem sair dela
     var m = media(p.imagem, p.titulo);
     var strip = '';
-    for (var i = 0; i < 6; i++) strip += '<span>' + t(pagina ? 'VER PROJETO' : 'VER DETALHES') + ' ✦</span>';
+    for (var i = 0; i < 6; i++) strip += '<span>' + t(tattoo ? 'VER FOTOS' : (pagina ? 'VER PROJETO' : 'VER DETALHES')) + ' ✦</span>';
     return '' +
       '<article class="card" data-cat="' + esc(p.categoria) + '" data-reveal>' +
         '<div class="card-item">' +
@@ -628,7 +633,9 @@
             '<span class="card-meta">' + esc(p.tipo || CATEGORIAS[p.categoria] || p.categoria) + (p.ano ? ' · ' + esc(p.ano) : '') + '</span>' +
           '</div>' +
         '</div>' +
-        (pagina
+        (tattoo
+          ? '<a class="card-open" href="' + esc(linkTrabalho(p.id)) + '" data-tatuagem="' + esc(p.id) + '" aria-haspopup="dialog" aria-label="' + esc(t('Ver as fotos') + ': ' + p.titulo) + '"></a>'
+          : pagina
           ? '<a class="card-open" href="' + esc(linkTrabalho(p.id)) + '" aria-label="' + esc(t('Ver o projeto') + ': ' + p.titulo) + '"></a>'
           : '<button class="card-open" data-id="' + esc(p.id) + '" aria-label="' + esc(t('Ver detalhes') + ': ' + p.titulo) + '"></button>') +
       '</article>';
@@ -767,8 +774,10 @@
       // a próxima foto já vem baixando, para não aparecer em branco
       var seg = fotos[i + 1] && $('img', fotos[i + 1]);
       if (seg) seg.loading = 'eager';
+      car.dispatchEvent(new CustomEvent('car:muda', { detail: i })); // o visor de tatuagem troca a legenda
     }
     atual = -1; marca();
+    car.passa = function (d) { vai(atual + d); }; // usado pelas setas do teclado no visor
     trilho.addEventListener('scroll', function () { window.requestAnimationFrame(marca); }, { passive: true });
     ant.addEventListener('click', function () { vai(atual - 1); });
     prox.addEventListener('click', function () { vai(atual + 1); });
@@ -783,14 +792,17 @@
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       arr = { x: e.clientX, s: trilho.scrollLeft, i: atual };
       trilho.classList.add('is-arrastando');
+      trilho.setPointerCapture(e.pointerId);
     });
-    window.addEventListener('pointermove', function (e) { if (arr) trilho.scrollLeft = arr.s - (e.clientX - arr.x); });
-    window.addEventListener('pointerup', function (e) {
+    trilho.addEventListener('pointermove', function (e) { if (arr) trilho.scrollLeft = arr.s - (e.clientX - arr.x); });
+    function solta(e) {
       if (!arr) return;
       var dx = e.clientX - arr.x, i = arr.i;
       trilho.classList.remove('is-arrastando'); arr = null;
       vai(Math.abs(dx) > 40 ? i + (dx < 0 ? 1 : -1) : i);
-    });
+    }
+    trilho.addEventListener('pointerup', solta);
+    trilho.addEventListener('pointercancel', solta);
   }
   function blocoHtml(b, primeiro, titulo) {
     var h = '';
@@ -851,6 +863,119 @@
       }
     }
   }
+
+  /* ---------- Visor de tatuagem: as fotos abrem grandes por cima da página, como um post do Instagram ----------
+     Pedido do Marco (rodada 29): entrar e sair da página de cada tatuagem cansava. O card da tatuagem abre o visor;
+     dentro dele o carrossel passa as fotos e as setas das laterais (no celular, os botões de baixo) passam para a
+     tatuagem anterior ou a próxima, sem fechar. Fecha no X, no Esc, clicando fora ou no "voltar" do celular.
+     O endereço ganha #tatuagem=<id> (dá para mandar o link). As que têm fotos do processo mostram todas as fotos,
+     com a legenda de cada etapa, e um link para as pranchetas. A página trabalho/?id= continua existindo. */
+  function ehTatuagem(p) { return !!p && p.categoria === 'tatuagem' && !!(p.blocos && p.blocos.length); }
+  var visor = null, visorLista = [], visorAt = -1, visorFoco = null, visorHist = false;
+  var X_SVG = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  function fotosDe(p) {
+    var r = [];
+    p.blocos.forEach(function (b) { b.imagens.forEach(function (s) { r.push({ src: s, texto: b.texto }); }); });
+    return r;
+  }
+  function montaVisor() {
+    visor = document.createElement('div');
+    visor.className = 'tv'; visor.hidden = true;
+    visor.setAttribute('role', 'dialog'); visor.setAttribute('aria-modal', 'true'); visor.setAttribute('aria-labelledby', 'tv-titulo');
+    visor.innerHTML = '<div class="tv-fundo" data-tv-fecha></div>' +
+      '<button type="button" class="tv-fechar" data-tv-fecha aria-label="' + esc(t('Fechar')) + '">' + X_SVG + '</button>' +
+      '<button type="button" class="tv-passa tv-passa--ant" aria-label="' + esc(t('Tatuagem anterior')) + '">' + SETA_ANT + '</button>' +
+      '<button type="button" class="tv-passa tv-passa--prox" aria-label="' + esc(t('Próxima tatuagem')) + '">' + SETA_PROX + '</button>' +
+      '<div class="tv-post"></div>';
+    document.body.appendChild(visor);
+    $$('[data-tv-fecha]', visor).forEach(function (el) { el.addEventListener('click', function () { fechaVisor(); }); });
+    $('.tv-passa--ant', visor).addEventListener('click', function () { mostraTattoo(visorAt - 1); });
+    $('.tv-passa--prox', visor).addEventListener('click', function () { mostraTattoo(visorAt + 1); });
+    visor.addEventListener('keydown', function (e) {
+      // setas do teclado passam as fotos de qualquer ponto do visor (o carrossel já trata quando ele tem o foco)
+      if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.classList.contains('wp-car__trilho')) {
+        var car = $('[data-car]', visor);
+        if (car && car.passa) { e.preventDefault(); car.passa(e.key === 'ArrowRight' ? 1 : -1); }
+        return;
+      }
+      if (e.key !== 'Tab') return; // o foco fica dentro do visor
+      var f = $$('button:not([hidden]), a[href], [tabindex="0"]', visor).filter(function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    });
+  }
+  function mostraTattoo(i) {
+    if (i < 0 || i >= visorLista.length) return;
+    visorAt = i;
+    var p = visorLista[i], fotos = fotosDe(p), post = $('.tv-post', visor);
+    var ficha = p.ficha || {}, campos = Object.keys(ficha).filter(function (k) { return ficha[k]; });
+    var meta = [p.tipo || CATEGORIAS[p.categoria] || p.categoria, p.ano].filter(Boolean).join(' · ');
+    post.innerHTML =
+      '<div class="tv-midia">' + carrosselHtml(fotos.map(function (f) { return f.src; }), true, p.titulo) + '</div>' +
+      '<div class="tv-info">' +
+        '<p class="wp-meta mono-small">' + esc(meta) + '</p>' +
+        '<h2 class="tv-titulo" id="tv-titulo">' + esc(p.titulo) + '</h2>' +
+        (campos.length ? '<dl class="wp-ficha tv-ficha">' + campos.map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(ficha[k]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+        '<div class="tv-texto"></div>' +
+        (p.blocos.length > 1 ? '<a class="tv-link mono-small" href="' + esc(linkTrabalho(p.id)) + '">' + esc(t('Ver o processo')) + '</a>' : '') +
+        '<p class="tv-conta mono-small">' + esc(t('{a} de {b}', { a: i + 1, b: visorLista.length })) + '</p>' +
+      '</div>';
+    post.scrollTop = 0;
+    var car = $('[data-car]', post), tx = $('.tv-texto', post);
+    car.addEventListener('car:muda', function (e) {
+      var s = (fotos[e.detail] || {}).texto;
+      tx.innerHTML = s ? paragrafos(s) : '';
+    });
+    ligaCarrossel(car);
+    $('.tv-passa--ant', visor).hidden = i === 0;
+    $('.tv-passa--prox', visor).hidden = i === visorLista.length - 1;
+    // a primeira foto da tatuagem seguinte já vem baixando
+    var seg = visorLista[i + 1];
+    if (seg) { var pre = new Image(); pre.src = caminho(seg.blocos[0].imagens[0]); }
+    if (visorHist) history.replaceState({ tv: p.id }, '', '#tatuagem=' + encodeURIComponent(p.id));
+    $('.wp-car__trilho', post).focus({ preventScroll: true });
+  }
+  /** hist: 'novo' = cria uma entrada no histórico (o "voltar" fecha); 'ja' = a entrada já existe; vazio = link direto. */
+  function abreVisor(id, hist) {
+    visorLista = (DATA.trabalhos || []).filter(ehTatuagem);
+    var i = -1;
+    for (var k = 0; k < visorLista.length; k++) if (visorLista[k].id === id) { i = k; break; }
+    if (i < 0) return false;
+    if (!visor) montaVisor();
+    if (visor.hidden) {
+      visorFoco = document.activeElement;
+      visor.hidden = false; lock(true);
+      visorHist = !!hist;
+      if (hist === 'novo') history.pushState({ tv: id }, '', '#tatuagem=' + encodeURIComponent(id));
+    }
+    mostraTattoo(i);
+    return true;
+  }
+  function fechaVisor(doHistorico) {
+    if (!visor || visor.hidden) return;
+    if (visorHist && !doHistorico) { history.back(); return; } // o popstate fecha
+    visor.hidden = true; lock(false);
+    $('.tv-post', visor).innerHTML = '';
+    if (!visorHist && /^#tatuagem=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    visorHist = false;
+    if (visorFoco && document.contains(visorFoco)) visorFoco.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-tatuagem]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return; // Ctrl+clique abre a página numa aba nova
+    if (abreVisor(a.getAttribute('data-tatuagem'), 'novo')) e.preventDefault();
+  });
+  window.addEventListener('popstate', function () {
+    var m = /^#tatuagem=(.+)$/.exec(location.hash);
+    if (m) abreVisor(decodeURIComponent(m[1]), 'ja');
+    else if (visor && !visor.hidden) fechaVisor(true);
+  });
+  (function () { // link direto: trabalhos/#tatuagem=<id>
+    var m = /^#tatuagem=(.+)$/.exec(location.hash);
+    if (m) abreVisor(decodeURIComponent(m[1]), false);
+  })();
 
   /* ---------- [04] Flash Book ---------- */
   var ESTADO = { disponivel: 'Disponível', reservado: 'Reservado', tatuado: 'Tatuado' };
@@ -1434,7 +1559,8 @@
   /* ---------- Esc fecha camadas ---------- */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (modal && !modal.hidden) closeModal();
+    if (visor && !visor.hidden) fechaVisor();
+    else if (modal && !modal.hidden) closeModal();
     else if (drawer.classList.contains('is-open')) setDrawer(false);
   });
 

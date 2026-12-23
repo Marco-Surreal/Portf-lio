@@ -72,3 +72,12 @@ As datas e os títulos vêm dos pull requests no GitHub.
 ![Trabalhos: capas centradas](processo/28-capas-centradas.webp)
 ![Carrossel no computador](processo/28-carrossel-computador.webp)
 ![Carrossel no celular](processo/28-carrossel-celular.webp)
+
+## 9. Visor de tatuagem e tratamento sutil (rodada 29)
+- O Marco achou cansativo entrar e sair da página de cada tatuagem. Agora o card abre as fotos grandes por cima da página, como um post do Instagram, e as setas das laterais passam para a tatuagem seguinte sem fechar.
+- O tratamento da rodada 28 ficou evidente demais (contraste, textura e luz altos). Foi refeito do jeito que ele edita para o Instagram: cada foto recebe só o que precisa, equilibrando as cores, um toque quente quando a foto está branca demais e, nas escuras, um pouco de luz. Várias fotos ficaram como vieram.
+- Nas pastas das fotos dele, as que estão no site ficaram soltas e o resto foi para a subpasta "fora do site".
+
+![Visor no computador](processo/29-visor-computador.webp)
+![Visor no celular](processo/29-visor-celular.webp)
+![Original e tratamento sutil](processo/29-original-e-sutil.webp)
