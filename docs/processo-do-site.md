@@ -81,3 +81,10 @@ As datas e os títulos vêm dos pull requests no GitHub.
 ![Visor no computador](processo/29-visor-computador.webp)
 ![Visor no celular](processo/29-visor-celular.webp)
 ![Original e tratamento sutil](processo/29-original-e-sutil.webp)
+
+## 10. Tatuagens de 2026 (rodada 30)
+- O celular do Marco foi copiado inteiro para o HD (D:\midias celulares\2026) e as fotos de tatuagem de 2026 foram separadas em uma pasta por tatuagem.
+- Ele escolheu dez para o site: Caveira em Chamas, Figura e Sol (cicatrizadas), Antebraço Colorido, Hannya, Dragão, Desenho Vermelho, Papagaio, Cão de Fu, Dreamer e Gato e Coelho Azul. Entraram no começo da lista das tatuagens, no mesmo carrossel e com o mesmo tratamento sutil da rodada 29.
+- O Lobo ganhou um texto curto explicando o que é blast over (atropelo). Okame e Hyottoko passou a ser de 2023/2024.
+
+![Tatuagens de 2026](processo/30-tatuagens-2026.webp)
