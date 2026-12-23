@@ -62,3 +62,13 @@ As datas e os títulos vêm dos pull requests no GitHub.
 ![Trabalhos: as tatuagens](processo/27-trabalhos-tatuagens.webp)
 ![Inicial: os botões embaixo do flash book](processo/27-inicial-botoes.webp)
 ![Celular: zoom na tela inteira](processo/27-celular-zoom-tela-inteira.webp)
+
+## 8. Tatuagens em carrossel (rodada 28)
+- O Marco não gostou do jeito Behance para tatuagem. Agora cada tatuagem tem um carrossel simples, como post do Instagram: uma foto por vez, passa com o dedo, com setas no computador e pontinhos embaixo. As pranchetas com data ficaram só nas que têm fotos do processo (Êxodo Verde, Coração Sagrado e Ondas, Mão e Espiral).
+- Cada foto foi olhada numa grade de 10% para centralizar a capa na tatuagem. Saíram fotos repetidas ou sem sentido, e cada carrossel alterna foto inteira, detalhe com zoom e outro ângulo.
+- Tratamento refeito, mais profissional e ainda só com ajustes globais: branco neutro, preto firme, brilho de pomada contido, um pouco de clareza e nitidez, vinheta leve.
+- Okame e Hyottoko, clássicos da tatuagem oriental, viraram um projeto só, com as duas na capa. O Lobo virou Lobo Blast Over.
+
+![Trabalhos: capas centradas](processo/28-capas-centradas.webp)
+![Carrossel no computador](processo/28-carrossel-computador.webp)
+![Carrossel no celular](processo/28-carrossel-celular.webp)

@@ -39,6 +39,7 @@
       'Esse trabalho não está mais no site ou o link está incompleto.': 'This project is no longer on the site, or the link is incomplete.',
       'Ver os trabalhos': 'See all work', 'Trabalhos': 'Work', 'Voltar para os trabalhos': 'Back to all work',
       'Ver no Behance': 'View on Behance', 'Outros trabalhos': 'More work',
+      'carrossel': 'carousel', 'Foto anterior': 'Previous photo', 'Próxima foto': 'Next photo',
       'Abrir ✦': 'Open ✦', 'Flash book: use as setas para folhear': 'Flash book: use the arrow keys to flip through',
       'Voltar 3 folhas': 'Back 3 pages', 'Página anterior': 'Previous page', 'Próxima página': 'Next page', 'Avançar 3 folhas': 'Forward 3 pages',
       'Capa': 'Cover', 'Contracapa': 'Back cover', '{a} de {b}': '{a} of {b}',
@@ -73,6 +74,7 @@
       'Esse trabalho não está mais no site ou o link está incompleto.': 'Este proyecto ya no está en el sitio o el enlace está incompleto.',
       'Ver os trabalhos': 'Ver los trabajos', 'Trabalhos': 'Trabajos', 'Voltar para os trabalhos': 'Volver a los trabajos',
       'Ver no Behance': 'Ver en Behance', 'Outros trabalhos': 'Otros trabajos',
+      'carrossel': 'carrusel', 'Próxima foto': 'Foto siguiente',
       'Flash book: use as setas para folhear': 'Flash book: usa las flechas del teclado para hojear',
       'Voltar 3 folhas': 'Retroceder 3 hojas', 'Próxima página': 'Página siguiente', 'Avançar 3 folhas': 'Avanzar 3 hojas',
       'Capa': 'Portada', 'Contracapa': 'Contraportada',
@@ -722,8 +724,81 @@
     return '<div class="wp-linha wp-linha--muitas" style="--wp-soma:' + soma.toFixed(4) + ';--wp-vaos:' + vaos + '">' +
       partes.map(function (p) { return '<div class="wp-sub">' + fotos(p) + '</div>'; }).join('') + '</div>';
   }
+  /** Carrossel (bloco com "carrossel" ligado): uma foto por vez, como um post do Instagram.
+      Passa deslizando o dedo (rolagem com encaixe, sem biblioteca), pelas setas, pelos pontos ou pelo teclado.
+      Só a primeira foto baixa de cara; as outras quando chegam perto. */
+  var SETA_ANT = '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  var SETA_PROX = '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  function carrosselHtml(imgs, primeiro, titulo) {
+    var n = imgs.length;
+    var fotos = imgs.map(function (s, i) {
+      var d = medidas(s);
+      return '<figure class="wp-car__foto">' +
+        '<img src="' + esc(caminho(s)) + '" alt="' + esc(titulo + ' (' + (i + 1) + '/' + n + ')') + '"' +
+        (d ? ' width="' + d.w + '" height="' + d.h + '"' : '') +
+        (primeiro && i === 0 ? '' : ' loading="lazy"') + ' decoding="async" draggable="false" /></figure>';
+    }).join('');
+    var pontos = imgs.map(function (s, i) {
+      return '<button type="button" class="wp-car__ponto' + (i ? '' : ' is-on') + '" aria-label="' + esc(t('Foto') + ' ' + (i + 1)) + '"' + (i ? '' : ' aria-current="true"') + '></button>';
+    }).join('');
+    return '<div class="wp-car" data-car>' +
+        '<div class="wp-car__trilho" tabindex="0" role="group" aria-roledescription="' + esc(t('carrossel')) + '" aria-label="' + esc(titulo) + '">' + fotos + '</div>' +
+        '<button type="button" class="wp-car__seta wp-car__seta--ant" aria-label="' + esc(t('Foto anterior')) + '" hidden>' + SETA_ANT + '</button>' +
+        '<button type="button" class="wp-car__seta wp-car__seta--prox" aria-label="' + esc(t('Próxima foto')) + '">' + SETA_PROX + '</button>' +
+        '<span class="wp-car__conta" aria-hidden="true">1/' + n + '</span>' +
+      '</div>' +
+      '<div class="wp-car__pontos">' + pontos + '</div>';
+  }
+  function ligaCarrossel(car) {
+    var trilho = $('.wp-car__trilho', car), fotos = $$('.wp-car__foto', car);
+    var ant = $('.wp-car__seta--ant', car), prox = $('.wp-car__seta--prox', car), conta = $('.wp-car__conta', car);
+    var pontos = $$('.wp-car__ponto', car.parentNode), atual = 0;
+    function vai(i) {
+      i = Math.max(0, Math.min(fotos.length - 1, i));
+      trilho.scrollTo({ left: i * trilho.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    function marca() {
+      var i = Math.round(trilho.scrollLeft / Math.max(1, trilho.clientWidth));
+      if (i === atual) return;
+      atual = i;
+      ant.hidden = i === 0; prox.hidden = i === fotos.length - 1;
+      conta.textContent = (i + 1) + '/' + fotos.length;
+      pontos.forEach(function (p, k) { p.classList.toggle('is-on', k === i); if (k === i) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current'); });
+      // a próxima foto já vem baixando, para não aparecer em branco
+      var seg = fotos[i + 1] && $('img', fotos[i + 1]);
+      if (seg) seg.loading = 'eager';
+    }
+    atual = -1; marca();
+    trilho.addEventListener('scroll', function () { window.requestAnimationFrame(marca); }, { passive: true });
+    ant.addEventListener('click', function () { vai(atual - 1); });
+    prox.addEventListener('click', function () { vai(atual + 1); });
+    pontos.forEach(function (p, k) { p.addEventListener('click', function () { vai(k); }); });
+    trilho.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); vai(atual + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); vai(atual - 1); }
+    });
+    // no computador também dá para arrastar com o mouse
+    var arr = null;
+    trilho.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      arr = { x: e.clientX, s: trilho.scrollLeft, i: atual };
+      trilho.classList.add('is-arrastando');
+    });
+    window.addEventListener('pointermove', function (e) { if (arr) trilho.scrollLeft = arr.s - (e.clientX - arr.x); });
+    window.addEventListener('pointerup', function (e) {
+      if (!arr) return;
+      var dx = e.clientX - arr.x, i = arr.i;
+      trilho.classList.remove('is-arrastando'); arr = null;
+      vai(Math.abs(dx) > 40 ? i + (dx < 0 ? 1 : -1) : i);
+    });
+  }
   function blocoHtml(b, primeiro, titulo) {
     var h = '';
+    if (b.carrossel && b.imagens.length > 1) {
+      h += carrosselHtml(b.imagens, primeiro, titulo);
+      if (b.texto) h += '<div class="wp-texto">' + paragrafos(b.texto) + '</div>';
+      return '<div class="wp-bloco wp-bloco--carrossel">' + h + '</div>';
+    }
     if (b.imagens.length) h += linhaHtml(b.imagens, primeiro, titulo);
     if (/^https:\/\//.test(b.video)) {
       h += '<div class="wp-video wp-video--' + b.formato + '"><iframe src="' + esc(embedUrl(b.video)) + '" title="' + esc(titulo) + '" loading="lazy"' +
@@ -757,6 +832,7 @@
           (wk.blocos || []).map(function (b, i) { return blocoHtml(b, i < 2, wk.titulo); }).join('') +
           (/^https:\/\//.test(wk.behance) ? '<footer class="wp-fim"><a class="btn" href="' + esc(wk.behance) + '" target="_blank" rel="noopener">' + t('Ver no Behance') + '</a></footer>' : '') +
         '</article>';
+      $$('[data-car]', workPage).forEach(ligaCarrossel);
       $$('img.wp-sem-medida', workPage).forEach(function (im) {
         function ajusta() {
           if (!im.naturalWidth) return;

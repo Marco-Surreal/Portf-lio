@@ -146,6 +146,7 @@ content:
               collapsible: { collapsed: true, summary: "{texto}" }
             fields:
               - { name: imagens, label: Fotos lado a lado, type: image, list: true, description: "1 foto ocupa a linha inteira; 2 ou mais ficam lado a lado, com a mesma altura." }
+              - { name: carrossel, label: Mostrar as fotos em carrossel, type: boolean, default: false, description: "Ligado: as fotos aparecem uma por vez e passam para o lado, como um post do Instagram." }
               - { name: video, label: Vídeo (link), type: string, description: "Opcional. Link do YouTube, do Vimeo ou do vídeo do Behance." }
               - name: formato
                 label: Formato do vídeo
