@@ -1,0 +1,54 @@
+# Processo do site: como a estrutura foi criada
+
+Registro da construção do site, para o Marco mostrar depois (por exemplo, no projeto de identidade Marco Surreal, quando o site estiver pronto).
+A cada rodada de ajustes entra uma etapa nova aqui, com 1 a 3 capturas em `docs/processo/` (WebP leves). Essas imagens não são carregadas pelo site.
+As datas e os títulos vêm dos pull requests no GitHub.
+
+## 1. Primeira versão (18 a 28/11/2026)
+- O Marco enviou desenhos, fontes, logo e referências (`material-do-marco/`).
+- Site completo com conteúdo provisório, pesquisa de fundamentos e conceito (PR #1).
+- Título "Trabalhos selecionados", painel Pages CMS para ele editar sozinho (PR #2 e #3).
+- Logo vetorizada a partir do desenho final, com ajustes no M (PR #4 e #5).
+
+## 2. Celular e loja (07/12/2026)
+- Celular: foto na logo, grades 2 × 2, fotos centralizadas, flash book aberto, trabalhos em 2 colunas (PR #6 a #8).
+- Visual da loja Nuvemshop igual ao do site e decisões de loja e hospedagem (PR #9 e #10).
+
+## 3. Flash book (21 e 22/12/2026)
+- As 101 artes do carrossel "muitas arts 2026" montadas em folhas de papel velho, uma dupla de cada vez (PR #11 a #13).
+- Capa dura em 3D, virar 3 folhas, segurar para folhear (PR #14 a #16).
+- Diagramação folha a folha com o Marco: folhas mais cheias, onças do mesmo tamanho, pares juntos (PR #17 a #25).
+- Moldura dourada D3 na capa, arte dele na contracapa, nome na SURREALES (PR #26 a #28).
+
+## 4. Trabalhos e línguas (22/12/2026)
+- Projetos de design do Behance com página própria, capas sem o fundo cinza (PR #29 e #30).
+- Site em português, inglês e espanhol; a troca virou um planeta discreto no topo (PR #31 e #32).
+- Grade 3 × 3 na inicial, capas sobre papel, Disperso e Fanático, Circuitos, ordem dos trabalhos (PR #32 a #36).
+
+![Planeta das línguas](processo/24-planeta-das-linguas.webp)
+![Trabalhos selecionados em 3 × 3](processo/24-trabalhos-3x3.webp)
+![Capas sobre papel velho](processo/24-capas-papel-velho.webp)
+![Página do projeto Disperso e Fanático](processo/24-pagina-disperso-e-fanatico.webp)
+![Página do projeto Circuitos](processo/24-pagina-circuitos.webp)
+
+## 5. Flash book na inicial e o site na identidade (22/12/2026, PR #37)
+- Antes: a inicial mostrava o livro fechado, e o celular mostrava uma página por vez.
+- O livro de verdade passou para a inicial, para folhear ali mesmo.
+- Foi testado um botão "Ver de perto" (tela cheia com zoom). O Marco não quis e ele saiu na etapa 6.
+- O projeto Marco Surreal ganhou as duas fontes (SURREALES e PRINTED BOY SURREAL) e telas do site.
+
+![Antes: livro fechado na inicial](processo/25-antes-livro-fechado-na-inicial.webp)
+![Antes: celular com uma página por vez](processo/25-antes-celular-uma-pagina.webp)
+![Ver de perto (retirado)](processo/25-ver-de-perto-retirado.webp)
+![As fontes no projeto Marco Surreal](processo/25-identidade-fontes.webp)
+
+## 6. Livro inteiro no celular, com zoom (rodada 26)
+- Saiu o "Ver de perto". Na inicial o livro ficou do tamanho da amostra antiga, um pouco maior, e o botão "Abrir o flash book" leva à página dos flashes, onde ele é maior.
+- Celular: a página cortada não parecia livro. Agora o livro aparece inteiro, aberto em duas páginas, e dá para aproximar ali mesmo: dois toques, pinça ou o botão da lupa. Com zoom, um dedo arrasta.
+  - Pesquisa antes de fazer: StPageFlip, turn.js, DearFlip, Publuu, Issuu e FlipHTML5. A maioria mostra uma página só no celular em pé; para manter a cara de livro, ficou a dupla inteira e o zoom com dois toques, pinça e botão visível (o padrão de revistas digitais como Pocketmags).
+- Trabalhos: a faixa "Ver projeto" dos cards passou de amarela para verde-escura (o amarelo lembrava etiqueta de liquidação).
+
+![Inicial: o livro menor, com o botão para a página dos flashes](processo/26-inicial-livro-menor.webp)
+![Celular: o livro inteiro aberto](processo/26-celular-livro-inteiro.webp)
+![Celular: zoom com dois toques](processo/26-celular-zoom.webp)
+![Faixa verde nos cards dos trabalhos](processo/26-faixa-verde-trabalhos.webp)
