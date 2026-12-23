@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=2fabe481" />
+  <link rel="stylesheet" href="assets/css/style.css?v=e5a59efb" />
 </head>
 <body data-pagina="inicio" data-raiz="" data-inicio="" data-lingua="pt">
   <div class="paper-grain" aria-hidden="true"></div>
@@ -117,18 +117,14 @@
 
     <div class="ornament-band ornament-band--dark" aria-hidden="true"><div class="ornament-track"></div></div>
 
-    <!-- [04] FLASHES: amostra; o flash book fica em flashes/ -->
-    <section class="flashbook flash-preview theme-dark seigaiha" id="flashes" aria-labelledby="flashes-title">
+    <!-- [04] FLASHES: o flash book inteiro, para folhear aqui mesmo (o mesmo livro da página flashes/).
+         Embaixo do livro, o botão "Ver de perto" abre as páginas em tela cheia, com zoom (main.js). -->
+    <section class="flashbook theme-dark seigaiha" id="flashes" aria-labelledby="flashes-title">
       <div class="fb-intro">
         <h2 class="sr-only" id="flashes-title">Flashes</h2>
         <p class="section-lead">Folheie o flash book e escolha o seu desenho: artes autorais criadas para a pele, esperando a próxima sessão para ganhar vida.</p>
       </div>
-      <!-- o flash book fechado: clicar abre a página dos flashes já com o livro abrindo -->
-      <a class="fb-closed" href="flashes/?abrir=1" aria-label="Abrir o flash book">
-        <!-- a grossura do livro (folhas em camadas e contracapa) é desenhada pela sombra da capa, no CSS -->
-        <span class="fb-closed__cover" aria-hidden="true"><span class="fb-cover"><span class="fb-cover__frame"></span><span class="fb-cover__name">Marco Surreal</span><span class="fb-cover__title">Flash<br>Book</span><span class="fb-cover__hint">Abrir ✦</span></span></span>
-      </a>
-      <div class="section-more section-more--center"><a class="btn btn--primary" href="flashes/?abrir=1">Abrir o flash book</a></div>
+      <div class="fbook" id="flash-grid"></div>
     </section>
 
     <div class="ornament-band ornament-band--terung" aria-hidden="true"><div class="ornament-track"></div></div>
@@ -227,6 +223,6 @@
 
   <script src="assets/js/data.js?v=2d4cf98d"></script>
   <script src="assets/js/commerce.js?v=b17e0587"></script>
-  <script src="assets/js/main.js?v=bc9f4684"></script>
+  <script src="assets/js/main.js?v=b8eb8894"></script>
 </body>
 </html>
