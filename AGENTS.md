@@ -33,6 +33,7 @@ Leia este arquivo inteiro antes de mudar qualquer coisa. Ele resume o projeto, a
 - **Celular:** é o mesmo site, com blocos `@media` no `style.css` (640px, 700px, 860px, 960px). **Mudança só para celular vai só dentro dos `@media`**, para não alterar o computador.
 - **Faixas ornamentais:** geradas por `node tools/gerar-ornamentos.js`. Detalhes e versões rejeitadas em [docs/faixas-ornamentais.md](docs/faixas-ornamentais.md).
 - **Fontes e logo:** [docs/fontes-e-logo.md](docs/fontes-e-logo.md).
+- **Processo:** pedido do Marco: registrar a criação do site para mostrar depois. A cada rodada, acrescente uma etapa em [docs/processo-do-site.md](docs/processo-do-site.md) com 1 a 3 capturas leves (WebP) em `docs/processo/`.
 
 ### Conferir antes de cada commit
 ```bash
@@ -57,7 +58,12 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
 - **Línguas:** pedido do Marco: site em português, inglês e espanhol, com a troca "bem sutil": um **ícone de planeta no fim do topo, à direita da sacola** (pedido dele), que abre a lista Português / English / Español. Sem bandeiras. O site sempre abre em português: as outras línguas são só opção (nada de redirecionar pela língua do navegador). Na versão PT, descrições e legendas dos projetos só em português; o inglês é o texto dele do Behance (sem o título repetido no começo) e o espanhol foi traduzido do português. Itens de exemplo (`[A PREENCHER]`) ficam sem tradução, para não sobrar tradução velha.
 - **Cores:** loja, produto e flashes têm seção escura (verde `--bg-forest`), faixa clara e rodapé claro. Na página de flashes o livro é 8% menor.
 - **Flashes:** estados DISPONÍVEL / RESERVADO / TATUADO e botão "Tenho interesse", que leva ao contato com o flash escrito na mensagem.
-- **Flash book na inicial e "Ver de perto":** pedido do Marco: no computador, folhear o livro na própria inicial. Na inicial as folhas só baixam quando o livro chega perto da tela (IntersectionObserver, `fbAtivo`), para o site continuar leve. Embaixo do livro, o botão **"Ver de perto"** (lupa) abre o livro em tela cheia: no computador a dupla aberta, clique ou rodinha aproxima 2,2× e a arte segue o mouse; no celular uma página por vez, dois toques ou pinça aproximam (até 4×), um dedo arrasta e deslizar vira a página. Esc, setas e o botão voltar do celular fecham/navegam. No celular (até 700px) a página ocupa a largura da tela e as setas "pular 3" somem.
+- **Flash book na inicial:** dá para folhear ali mesmo, com o livro do tamanho da amostra antiga, um pouco maior (`--pw` até 360px). Embaixo, o botão **"Abrir o flash book"** leva a `flashes/?abrir=1`, onde o livro é maior. As folhas da inicial só baixam quando o livro chega perto da tela (IntersectionObserver, `fbAtivo`).
+  - **Recusado:** o "Ver de perto" (tela cheia com zoom, rodada 25). Ele não quis; não volte com ele.
+- **Flash book no celular:** o livro aparece **inteiro, aberto em duas páginas**, na largura da tela. Ele achou a página cortada (uma por vez) "podre" e sem cara de livro; não volte para uma página por vez.
+  - Zoom só nas telas de toque, dentro da própria área do livro (`.fb-janela`): dois toques, pinça (até 3,5×) ou o botão da lupa; com zoom, um dedo arrasta. Sem zoom, um toque vira para o lado tocado e deslizar vira uma folha. Virar a folha volta o zoom.
+  - No computador não tem zoom: a experiência lá ele aprovou.
+- **Cards dos trabalhos:** a faixa "Ver projeto" é verde-escura (`--bg-forest`). O amarelo lembrava etiqueta de liquidação.
 - **Flash book:** **folhas montadas** (`assets/img/flashbook/folha-XX.jpg`, `tamanho: "pagina"`), com as 102 artes do carrossel "muitas arts 2026" (PSD do Marco), **3 ou 4 artes por folha** (28 folhas), **sempre o mesmo número nas duas páginas da dupla** (ele achou desequilibrado 4 de um lado e 2 do outro, ou as panteras sozinhas numa folha) e **o mínimo de espaço vazio** (ele marcou os buracos e não quer).
   - Ele **não quer grade**: as artes ficam encaixadas pelo contorno, levemente giradas, como no carrossel (script `fb_folhas6.py` na pasta de trabalho do agente, fora do repositório).
   - As **artes detalhadas que ele listou ficam grandes** (1 ou 2 grandes por folha); **as outras também não podem ficar pequenas** (ele reclamou quando diminuíram). As duas onças ficam em folhas diferentes.

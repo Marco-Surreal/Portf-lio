@@ -398,6 +398,8 @@ section:has(+ .ornament-band) { padding-bottom: 0.75rem; }
   opacity: 0; transition: opacity 0.6s var(--ease-expo);
 }
 .view-project .marquee-track { animation-duration: 10s; }
+/* nos cards dos trabalhos a faixa é verde-escura (o amarelo lembrava etiqueta de liquidação) */
+.card .view-project { background: var(--bg-forest); color: #ECE8D4; }
 .view-project span { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; white-space: nowrap; padding-right: 1rem; }
 .card:hover .view-project, .card:focus-within .view-project,
 .product:hover .view-project, .product:focus-within .view-project { opacity: 1; transition: opacity 1.4s var(--ease-expo); }
@@ -561,7 +563,7 @@ a.btn { display: inline-block; text-decoration: none; }
    é a moldura do livro aberto. Fechado, a grossura aparece como camadas de folhas e a contracapa por trás (sem inclinar). */
 .fbook { --capa-borda: 14px; }
 /* espaço em cima e embaixo para a capa (maior que as folhas) e as camadas de folhas não encostarem no texto e nas setas */
-.fb-stage { margin: calc(var(--capa-borda) + 2px) 0 calc(var(--capa-borda) + 18px); }
+.fb-janela { padding: calc(var(--capa-borda) + 2px) var(--capa-borda) calc(var(--capa-borda) + 18px); }
 .fb-board { position: absolute; top: calc(var(--capa-borda) * -1); bottom: calc(var(--capa-borda) * -1); width: calc(50% + var(--capa-borda));
   background: radial-gradient(130% 90% at 50% 40%, #a53a27, #661c12); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
   transform: translateZ(-2px); transition: opacity 0.3s 0.25s; pointer-events: none; }
@@ -620,73 +622,35 @@ a.btn { display: inline-block; text-decoration: none; }
 body[data-pagina="flashes"] .flashbook { --pw: calc(min(46vw, 564px, calc((100vh - 9rem) * 0.75)) * 0.92); }
 .fb-nav { display: flex; align-items: center; gap: 1.25rem; }
 .fb-nav .mono-small { min-width: 9rem; text-align: center; margin: 0; }
-/* botão "Ver de perto" (lupa) embaixo do livro */
-.fb-lupa-btn { display: inline-flex; align-items: center; gap: 0.6em; margin-top: 0.75rem; cursor: zoom-in; }
-.fb-lupa-ico { width: 1.2em; height: 1.2em; flex: none; }
-/* ---------- Ver de perto: as páginas em tela cheia, com zoom (main.js) ---------- */
-.fb-lupa { position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; background: #0f1a16; color: #ECE8D4;
-  --ink-sumi: #ECE8D4; --border: 1.5px solid #ECE8D4; opacity: 0; transition: opacity 0.25s; }
-.fb-lupa[hidden] { display: none; }
-.fb-lupa.is-aberta { opacity: 1; }
-.fb-lupa__topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem var(--pad); }
-.fb-lupa__num { margin: 0; }
-.fb-lupa__fechar { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: var(--border); background: none; color: inherit; cursor: pointer; transition: background 0.2s, color 0.2s; }
-.fb-lupa__fechar:hover { background: #ECE8D4; color: #121110; }
-.fb-lupa__fechar svg { width: 1.1rem; height: 1.1rem; }
-.fb-lupa__palco { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center;
-  touch-action: none; user-select: none; -webkit-user-select: none; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
-.fb-lupa.is-zoom .fb-lupa__palco { cursor: zoom-out; }
-.fb-lupa__folhas { --n: 1; display: flex; transform-origin: 0 0; will-change: transform; }
-/* a página cabe na tela inteira (na altura e na largura); no computador, a dupla aberta */
-.fb-lupa__pg { position: relative; flex: none; aspect-ratio: 3 / 4; overflow: hidden; color: #121110; --ink-sumi: #121110; --border: 1.5px solid #121110;
-  height: min(calc(100vh - 9.5rem), calc((100vw - 2 * var(--pad)) / var(--n) * 4 / 3));
-  background: #ECE8D4 url("../img/flashbook/papel.jpg") center / 100% 100% no-repeat; }
-@supports (height: 100dvh) { .fb-lupa__pg { height: min(calc(100dvh - 9.5rem), calc((100vw - 2 * var(--pad)) / var(--n) * 4 / 3)); } }
-.fb-lupa__pg:only-child { border-radius: 6px; }
-.fb-lupa__pg:first-child:not(:only-child) { border-radius: 6px 0 0 6px; }
-.fb-lupa__pg:last-child:not(:only-child) { border-radius: 0 6px 6px 0; }
-/* sombra da lombada no meio da dupla */
-.fb-lupa__pg:last-child:not(:only-child)::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5%; z-index: 2; pointer-events: none;
-  background: linear-gradient(90deg, rgba(60, 34, 14, 0.3), rgba(60, 34, 14, 0)); }
-.fb-lupa__pg img { -webkit-user-drag: none; pointer-events: none; }
-.fb-lupa__base { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 0.75rem var(--pad) 1rem; }
-.fb-lupa__dica { margin: 0; min-width: 13rem; text-align: center; opacity: 0.8; }
-.fb-lupa .shop-arrow:disabled { opacity: 0.3; cursor: default; }
-@media (max-width: 700px) {
-  .fb-lupa__topo { padding: 0.5rem var(--pad); }
-  .fb-lupa__base { gap: 0.75rem; padding-bottom: 0.9rem; }
-  .fb-lupa__dica { min-width: 0; flex: 1; font-size: 0.62rem; }
+/* página inicial: o livro do tamanho da amostra de antes (um pouco maior); o botão leva à página dos flashes, com o livro maior */
+body[data-pagina="inicio"] .flashbook { --pw: min(40vw, 360px, calc((100vh - 9rem) * 0.75)); }
+/* zoom (telas de toque): o livro cresce dentro da própria área; ver "Zoom" no main.js */
+.fb-stage { transform-origin: 0 0; }
+.fb-janela.is-zoom { overflow: hidden; touch-action: none; }
+.fb-janela.is-zoom .fb-stage { will-change: transform; }
+.fb-zoom-btn, .fb-dica { display: none; }
+.fb-zoom-ico { width: 1.25rem; height: 1.25rem; }
+.fb-zoom-btn.is-on .fb-zoom-mais { display: none; } /* com zoom, a lupa vira "−" */
+.fb-dica { margin: -0.4rem 0 0; opacity: 0.75; font-size: 0.62rem; }
+@media (hover: none) and (pointer: coarse) {
+  .fb-zoom-btn { display: grid; place-items: center; }
+  .fb-dica { display: block; }
 }
 @media (max-width: 700px) {
-  /* celular: uma página por vez, sempre à direita da lombada (ver .fb--solo).
-     A página ocupa a largura da tela (sobra só a borda da capa) e as setas de pular 3 somem: arrastar longe já pula 3. */
-  .fbook { --capa-borda: 9px; --pw: min(calc(100vw - 2 * var(--pad) - var(--capa-borda) - 4px), 440px); }
-  .flashbook { padding-top: 4rem; padding-bottom: 4rem; }
-  .flashbook .fbook { margin-top: 1.5rem; padding-bottom: 0.5rem; }
-  .fbook.fb--solo .fb-pula { display: none; }
-  .fbook.fb--solo .fb-nav { gap: 1rem; }
-  .fbook.fb--solo .fb-nav .shop-arrow { width: 3.25rem; height: 3.25rem; }
-  /* o livro no centro da tela, contando a borda da capa do lado direito */
-  .fbook.fb--solo .fb-stage { transform: translateX(calc(var(--capa-borda) / -2)); }
-  /* lombada: sombra na borda esquerda de cada página, como uma página presa no livro */
-  .fbook.fb--solo .fb-leaf:not(.fb-leaf--capa) .fb-page--front::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6%; z-index: 2; pointer-events: none;
-    background: linear-gradient(90deg, rgba(60, 34, 14, 0.38), rgba(60, 34, 14, 0)); }
-  .fb-nav { gap: 0.55rem; }
+  /* celular: o livro inteiro, aberto em duas páginas, na largura da tela (sobra só a borda da capa);
+     para ver os detalhes, zoom. As setas de pular 3 somem (segurar a seta já passa várias folhas). */
+  .flashbook { padding: 4rem 0.5rem; }
+  .fbook { --capa-borda: 9px; --pw: min(calc((100vw - 1rem - 2 * var(--capa-borda)) / 2), 330px); }
+  .fb-intro .section-lead { width: min(100%, calc(var(--pw) * 2), 30rem); }
+  .flashbook .fbook { margin-top: 1.5rem; padding-bottom: 0.5rem; gap: 1rem; }
+  .fb-pula { display: none; }
+  .fb-nav { gap: 0.75rem; }
+  .fb-nav .shop-arrow { width: 3rem; height: 3rem; }
   .fb-nav .mono-small { min-width: 6.5rem; }
-  .fb-cover__frame { inset: 0.3rem 0.3rem 0.3rem calc(9% + 0.25rem); }
-  .fb-cover--back .fb-cover__frame { inset: 0.3rem calc(9% + 0.25rem) 0.3rem 0.3rem; }
-  /* uma página por vez: o livro fica com a lombada na borda esquerda da página; a folha que vira some pela lombada */
-  .fbook.fb--solo .fb-stage { width: var(--pw); clip-path: inset(-60px -60px -60px 0); }
-  .fbook.fb--solo .fb-book, .fbook.fb--solo .fb-book.is-closed { width: 200%; margin-left: -100%; transform: none; }
-  .fbook.fb--solo .fb-board--esq { display: none; }
-  .fbook.fb--solo .fb-leaf--fim .fb-page--front { box-shadow: none; }
-  .fbook.fb--solo .fb-book.is-fim .fb-leaf--fim .fb-page--front {
-    box-shadow: 2px 2px 0 #6c2015, 3px 3px 0 #efe9d3, 4px 4px 0 #cfc6a6, 5px 5px 0 #efe9d3, 6px 6px 0 #cfc6a6, 7px 7px 0 #efe9d3, 8px 8px 0 #cfc6a6,
-      9px 9px 0 #efe9d3, 10px 10px 0 #c9bf9c, 13px 13px 0 #7e2618, 14px 14px 0 #5c1a10, 18px 26px 34px rgba(0, 0, 0, 0.38); }
-  /* contracapa vista como página da direita: a dobradiça fica do lado da lombada */
-  .fb-cover--fim::before { left: 0; right: auto; transform: none; }
-  .fb-cover--fim .fb-cover__frame { inset: 0.3rem 0.3rem 0.3rem calc(9% + 0.25rem); }
-  .fb-cover--fim { padding: 0 0 0 calc(9% - 0.05rem); }
+  .fb-cover__frame { inset: 0.25rem 0.25rem 0.25rem calc(9% + 0.2rem); }
+  .fb-cover--back .fb-cover__frame { inset: 0.25rem calc(9% + 0.2rem) 0.25rem 0.25rem; }
+  .fb-cover__name { font-size: 0.62rem; }
+  .fb-cover__hint { font-size: 0.55rem; }
 }
 @media (prefers-reduced-motion: reduce) { .fb-book, .fb-leaf { transition: none; } .fb-cover__hint { animation: none; } }
 

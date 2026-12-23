@@ -33,7 +33,7 @@ material-do-marco/         Desenhos, fontes, logo e referências enviados pelo M
 
 ## Páginas
 
-- **Inicial:** apresentação, 3 produtos, 9 trabalhos (grade 3 × 3; 8 no tablet e no celular), o flash book (dá para folhear ali; o botão "Ver de perto" abre em tela cheia com zoom) e o contato.
+- **Inicial:** apresentação, 3 produtos, 9 trabalhos (grade 3 × 3; 8 no tablet e no celular), o flash book (dá para folhear ali; o botão leva a `flashes/`, onde ele é maior) e o contato.
 - **`loja/`:** todos os produtos, com filtros. `loja/?categoria=ceramica` já abre filtrada.
 - **`produto/?id=...`:** fotos, preço, detalhes, sacola e "Você também pode gostar".
 - **`trabalhos/`:** todos os trabalhos, com filtros.
