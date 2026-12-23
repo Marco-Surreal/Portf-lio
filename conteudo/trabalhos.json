@@ -793,6 +793,327 @@
       "descricao_es": "Esta portada fue desarrollada a partir de mi interpretación de la música. Ítalo me envió la canción sin ninguna idea para la portada, así que me sumergí en el tema para crear algo que dialogara con él. El concepto surgió mientras exploraba las sensaciones que la música despertaba, transformando esas percepciones en una composición visual. Usé modelos 3D creados en Adobe Dimension y terminé el arte en Adobe Photoshop, buscando traducir la energía del single de forma auténtica e intuitiva."
     },
     {
+      "id": "tattoo-papagaio",
+      "titulo": "Papagaio",
+      "titulo_en": "Parrot",
+      "titulo_es": "Loro",
+      "categoria": "tatuagem",
+      "ano": "2026",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-papagaio/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Antebraço",
+          "valor_en": "Forearm",
+          "valor_es": "Antebrazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-papagaio/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-papagaio/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-papagaio/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-papagaio/04-960x1200.webp"
+          ],
+          "carrossel": true
+        }
+      ]
+    },
+    {
+      "id": "tattoo-desenho-vermelho",
+      "titulo": "Desenho Vermelho",
+      "titulo_en": "Red Drawing",
+      "titulo_es": "Dibujo Rojo",
+      "categoria": "tatuagem",
+      "ano": "2026",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Perna",
+          "valor_en": "Leg",
+          "valor_es": "Pierna"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/04-960x1200.webp"
+          ],
+          "carrossel": true
+        }
+      ]
+    },
+    {
+      "id": "tattoo-coelho-azul",
+      "titulo": "Coelho Azul",
+      "titulo_en": "Blue Rabbit",
+      "titulo_es": "Conejo Azul",
+      "categoria": "tatuagem",
+      "ano": "2026",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-coelho-azul/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Perna",
+          "valor_en": "Leg",
+          "valor_es": "Pierna"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-coelho-azul/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coelho-azul/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coelho-azul/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coelho-azul/04-960x1200.webp"
+          ],
+          "carrossel": true
+        }
+      ]
+    },
+    {
+      "id": "tattoo-dreamer-e-gato",
+      "titulo": "Dreamer e Gato",
+      "titulo_en": "Dreamer and Cat",
+      "titulo_es": "Dreamer y Gato",
+      "categoria": "tatuagem",
+      "ano": "2026",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-dreamer-e-gato/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Perna",
+          "valor_en": "Leg",
+          "valor_es": "Pierna"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-dreamer-e-gato/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dreamer-e-gato/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dreamer-e-gato/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dreamer-e-gato/04-960x1200.webp"
+          ],
+          "carrossel": true
+        }
+      ]
+    },
+    {
+      "id": "tattoo-cao-de-fu",
+      "titulo": "Cão de Fu",
+      "titulo_en": "Foo Dog",
+      "titulo_es": "Perro de Fu",
+      "categoria": "tatuagem",
+      "ano": "2026",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-cao-de-fu/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Coxa",
+          "valor_en": "Thigh",
+          "valor_es": "Muslo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/04-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/05-960x1200.webp"
+          ],
+          "carrossel": true,
+          "texto": "A última foto mostra o começo da sessão, com o decalque ainda na pele.",
+          "texto_en": "The last photo shows the start of the session, with the stencil still on the skin.",
+          "texto_es": "La última foto muestra el comienzo de la sesión, con el calco todavía en la piel."
+        }
+      ]
+    },
+    {
+      "id": "tattoo-dragao",
+      "titulo": "Dragão",
+      "titulo_en": "Dragon",
+      "titulo_es": "Dragón",
+      "categoria": "tatuagem",
+      "ano": "2026",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-dragao/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Antebraço",
+          "valor_en": "Forearm",
+          "valor_es": "Antebrazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-dragao/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dragao/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dragao/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dragao/04-960x1200.webp"
+          ],
+          "carrossel": true
+        }
+      ]
+    },
+    {
+      "id": "tattoo-hannya",
+      "titulo": "Hannya",
+      "titulo_en": "Hannya",
+      "titulo_es": "Hannya",
+      "categoria": "tatuagem",
+      "ano": "2026",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-hannya/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Panturrilha",
+          "valor_en": "Calf",
+          "valor_es": "Pantorrilla"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-hannya/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/04-960x1200.webp"
+          ],
+          "carrossel": true,
+          "texto": "A última foto mostra o traço, antes da cor.",
+          "texto_en": "The last photo shows the linework, before the color.",
+          "texto_es": "La última foto muestra el trazo, antes del color."
+        }
+      ]
+    },
+    {
+      "id": "tattoo-antebraco-colorido",
+      "titulo": "Antebraço Colorido",
+      "titulo_en": "Colorful Forearm",
+      "titulo_es": "Antebrazo Colorido",
+      "categoria": "tatuagem",
+      "ano": "2026",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-antebraco-colorido/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Antebraço",
+          "valor_en": "Forearm",
+          "valor_es": "Antebrazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-antebraco-colorido/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-antebraco-colorido/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-antebraco-colorido/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-antebraco-colorido/04-960x1200.webp"
+          ],
+          "carrossel": true
+        }
+      ]
+    },
+    {
+      "id": "tattoo-figura-e-sol-cicatrizadas",
+      "titulo": "Figura e Sol, Cicatrizadas",
+      "titulo_en": "Figure and Sun, Healed",
+      "titulo_es": "Figura y Sol, Cicatrizadas",
+      "categoria": "tatuagem",
+      "ano": "2026",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-figura-e-sol-cicatrizadas/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Peito e perna",
+          "valor_en": "Chest and leg",
+          "valor_es": "Pecho y pierna"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-figura-e-sol-cicatrizadas/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-figura-e-sol-cicatrizadas/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-figura-e-sol-cicatrizadas/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-figura-e-sol-cicatrizadas/04-960x1200.webp"
+          ],
+          "carrossel": true,
+          "texto": "Duas tatuagens já cicatrizadas.",
+          "texto_en": "Two tattoos, already healed.",
+          "texto_es": "Dos tatuajes ya cicatrizados."
+        }
+      ]
+    },
+    {
+      "id": "tattoo-caveira-em-chamas",
+      "titulo": "Caveira em Chamas",
+      "titulo_en": "Skull in Flames",
+      "titulo_es": "Calavera en Llamas",
+      "categoria": "tatuagem",
+      "ano": "2026",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Perna",
+          "valor_en": "Leg",
+          "valor_es": "Pierna"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/04-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/05-960x1200.webp"
+          ],
+          "carrossel": true
+        }
+      ]
+    },
+    {
       "id": "tattoo-exodo-verde",
       "titulo": "Êxodo Verde",
       "titulo_en": "Green Exodus",
@@ -1225,7 +1546,7 @@
       "titulo_en": "Okame and Hyottoko",
       "titulo_es": "Okame y Hyottoko",
       "categoria": "tatuagem",
-      "ano": "2024",
+      "ano": "2023/2024",
       "imagem": "assets/img/fotos/trabalhos/tattoo-okame-e-hyottoko/capa.webp",
       "destaque": false,
       "ficha": [
@@ -1566,9 +1887,9 @@
             "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/04-960x1200.webp"
           ],
           "carrossel": true,
-          "texto": "Blast over: tatuagem nova feita por cima de uma antiga, sem esconder a antiga por completo.",
-          "texto_en": "Blast over: a new tattoo made on top of an old one, without fully hiding the old one.",
-          "texto_es": "Blast over: un tatuaje nuevo hecho encima de uno antiguo, sin esconder del todo el antiguo."
+          "texto": "Blast over (ou atropelo): uma tatuagem nova feita por cima de uma antiga, sem esconder a antiga por completo. As duas ficam à mostra, uma sobre a outra, e viram um desenho só.",
+          "texto_en": "Blast over: a new tattoo made on top of an old one, without fully hiding it. Both stay visible, one over the other, and become a single piece.",
+          "texto_es": "Blast over: un tatuaje nuevo hecho encima de uno antiguo, sin esconderlo del todo. Los dos quedan a la vista, uno sobre el otro, y se vuelven una sola pieza."
         }
       ]
     },
