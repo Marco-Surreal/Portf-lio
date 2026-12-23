@@ -626,7 +626,16 @@ body[data-pagina="flashes"] .flashbook { --pw: calc(min(46vw, 564px, calc((100vh
 body[data-pagina="inicio"] .flashbook { --pw: min(40vw, 360px, calc((100vh - 9rem) * 0.75)); }
 /* zoom (telas de toque): o livro cresce dentro da própria área; ver "Zoom" no main.js */
 .fb-stage { transform-origin: 0 0; }
-.fb-janela.is-zoom { overflow: hidden; touch-action: none; }
+/* com zoom, a área do livro se estende pela tela abaixo do topo (recorte feito no main.js); setas e dica ficam por cima */
+.fb-janela { position: relative; }
+.fb-janela.is-zoom { z-index: 60; touch-action: none; }
+.fb-zoom-sobe { position: relative; z-index: 90; } /* a seção do livro com zoom: por cima das faixas e do rodapé, embaixo do topo do site */
+.fbook.is-zoom .fb-nav .mono-small, .fbook.is-zoom .fb-dica { pointer-events: none; } /* arrastar em cima deles mexe no livro */
+.fb-zoom-fundo { display: none; position: absolute; background: var(--bg-forest); pointer-events: auto; }
+.fb-janela.is-zoom .fb-zoom-fundo { display: block; }
+.fbook.is-zoom .fb-nav, .fbook.is-zoom .fb-dica { position: relative; z-index: 61; }
+.fbook.is-zoom .fb-nav .shop-arrow { background: rgba(22, 42, 36, 0.92); }
+.fbook.is-zoom .fb-nav .mono-small, .fbook.is-zoom .fb-dica { background: rgba(22, 42, 36, 0.88); padding: 0.35rem 0.6rem; border-radius: 4px; }
 .fb-janela.is-zoom .fb-stage { will-change: transform; }
 .fb-zoom-btn, .fb-dica { display: none; }
 .fb-zoom-ico { width: 1.25rem; height: 1.25rem; }
@@ -835,6 +844,7 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: 4px 4px 0
 /* "Ver tudo" no fim das amostras da página inicial */
 .section-more { display: flex; justify-content: flex-end; margin-top: 2.25rem; }
 .section-more--center { justify-content: center; }
+.section-more--duplo { gap: 1rem; flex-wrap: wrap; } /* dois botões lado a lado */
 .shop > .section-more .btn--primary { background: var(--accent-vermilion); color: #ECE8D4; border-color: #ECE8D4; }
 /* amostra da loja na inicial: uma linha só (no celular desliza para o lado) */
 .vitrine--linha { grid-template-rows: auto; }
