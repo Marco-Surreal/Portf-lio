@@ -839,7 +839,7 @@
       var p2 = dupla ? (d > 0 ? '<path d="M7 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/>' : '<path d="M13 1 8 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/>') : '';
       return '<button class="shop-arrow' + (dupla ? ' fb-pula' : '') + '" id="' + id + '" aria-label="' + rot + '"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="' + p + '" fill="none" stroke="currentColor" stroke-width="1.6"/>' + p2 + '</svg></button>';
     };
-    // .fb-janela: a área do livro; com zoom, o livro cresce dentro dela (o resto fica escondido)
+    // .fb-janela: a área do livro; com zoom, ela se estende pela tela (ver "Zoom")
     fbook.innerHTML = '<div class="fb-janela"><div class="fb-stage" tabindex="0" aria-label="' + esc(t('Flash book: use as setas para folhear')) + '"><div class="fb-book is-closed" id="fb-book">' + capaDura + html + '</div></div></div>' +
       '<div class="fb-nav">' + seta('fb-prev3', t('Voltar 3 folhas'), -1, true) + seta('fb-prev', t('Página anterior'), -1) +
       '<span class="mono-small" id="fb-label"></span>' + seta('fb-next', t('Próxima página'), 1) + seta('fb-next3', t('Avançar 3 folhas'), 1, true) +
@@ -986,16 +986,27 @@
   });
 
   /* ---------- Zoom (telas de toque) ----------
-     O livro cresce dentro da própria área (.fb-janela), sem abrir outra tela.
-     Dois toques aproximam ali (ou afastam); pinça aproxima e afasta; com zoom, um dedo arrasta a página.
-     Sem zoom: um toque vira a folha para o lado tocado e deslizar vira uma folha (segurar a seta passa várias).
-     O botão da lupa faz o mesmo que os dois toques, no meio do livro. */
+     Com zoom, o livro pode crescer na tela inteira abaixo do topo do site (pedido do Marco: até o topo e até o pé da tela),
+     sem abrir outra tela: a área do zoom (.fb-janela.is-zoom) é recortada nesse retângulo, com o fundo verde por trás.
+     Dois toques numa página: a página ocupa a largura da tela (ou afasta, se já está perto); pinça aproxima e afasta;
+     com zoom, um dedo arrasta. Sem zoom: um toque vira a folha para o lado tocado e deslizar vira uma folha.
+     O botão da lupa faz o mesmo que os dois toques, na página da esquerda. */
   function zJanela() { return $('.fb-janela', fbook); }
   function zStage() { return $('.fb-stage', fbook); }
+  var zNav = $('.navbar');
+  // a área do zoom: da base do topo do site até o pé da tela, de ponta a ponta
+  function zArea() {
+    var topo = zNav ? Math.max(0, zNav.getBoundingClientRect().bottom) : 0, w = document.documentElement.clientWidth;
+    return { left: 0, top: topo, right: w, bottom: window.innerHeight, width: w, height: window.innerHeight - topo };
+  }
   // medida do livro sem o zoom (o zoom cresce a partir do canto de cima, à esquerda)
-  function zBase() { var r = zStage().getBoundingClientRect(); return { l: r.left - Z.x, t: r.top - Z.y, w: r.width / Z.s, h: r.height / Z.s }; }
+  // (medida pela posição do livro dentro da .fb-janela, que não muda com o zoom nem no meio da animação)
+  function zBase() {
+    var j = zJanela(), st = zStage(), jr = j.getBoundingClientRect();
+    return { l: jr.left + j.clientLeft + st.offsetLeft, t: jr.top + j.clientTop + st.offsetTop, w: st.offsetWidth, h: st.offsetHeight };
+  }
   function zLimita() {
-    var b = zBase(), R = zJanela().getBoundingClientRect(), W = b.w * Z.s, H = b.h * Z.s;
+    var b = zBase(), R = zArea(), W = b.w * Z.s, H = b.h * Z.s;
     Z.x = W <= R.width ? R.left + (R.width - W) / 2 - b.l : Math.min(R.left - b.l, Math.max(R.right - W - b.l, Z.x));
     Z.y = H <= R.height ? R.top + (R.height - H) / 2 - b.t : Math.min(R.top - b.t, Math.max(R.bottom - H - b.t, Z.y));
   }
@@ -1003,26 +1014,67 @@
     var b = zBase(), cx = (px - b.l - Z.x) / Z.s, cy = (py - b.t - Z.y) / Z.s;
     Z.s = s2; Z.x = px - b.l - cx * s2; Z.y = py - b.t - cy * s2; zLimita();
   }
+  // a página tocada (x na tela) fica com a largura da tela, no meio da área
+  function zPagina(px) {
+    var b = zBase(), R = zArea(), book = $('#fb-book');
+    var s = Math.min(3.5, R.width / (b.w / 2));
+    var meio = book.classList.contains('is-closed') || book.classList.contains('is-end') ? b.w / 2
+      : ((px - b.l - Z.x) / Z.s < b.w / 2 ? b.w / 4 : 3 * b.w / 4);
+    Z.s = s; Z.x = R.left + R.width / 2 - b.l - meio * s; Z.y = R.top + R.height / 2 - b.t - (b.h / 2) * s; zLimita();
+  }
+  var zSai = null, zFundo = null, zSecao = fbook.closest('section');
+  // com zoom, as setas e a dica ficam presas no pé da tela, por cima do livro (sem mudar o lugar delas na página)
+  function zPrende(perto) {
+    var nav = $('.fb-nav', fbook), dica = $('#fb-dica'), dy = 0;
+    nav.style.transform = dica.style.transform = '';
+    if (perto) {
+      var fim = (dica.offsetHeight ? dica : nav).getBoundingClientRect().bottom;
+      dy = Math.round(window.innerHeight - 12 - fim);
+      nav.style.transform = dica.style.transform = 'translateY(' + dy + 'px)';
+    }
+  }
   function zAplica(anim) {
-    var st = zStage(), perto = Z.s > 1.01;
+    var st = zStage(), j = zJanela(), perto = Z.s > 1.01;
     if (!st) return;
     st.style.transition = anim && !reduceMotion ? 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
     st.style.transform = perto ? 'translate(' + Z.x + 'px,' + Z.y + 'px) scale(' + Z.s + ')' : '';
-    zJanela().classList.toggle('is-zoom', perto);
+    clearTimeout(zSai);
+    if (perto) {
+      // recorte = a área do zoom, medida a partir da caixa do livro (valor negativo = passa da caixa)
+      var R = zArea(), jr = j.getBoundingClientRect();
+      var ins = [R.top - jr.top, jr.right - R.right, jr.bottom - R.bottom, R.left - jr.left].map(function (v) { return Math.round(v) + 'px'; });
+      j.style.clipPath = 'inset(' + ins.join(' ') + ')';
+      if (!zFundo) { zFundo = document.createElement('div'); zFundo.className = 'fb-zoom-fundo'; zFundo.setAttribute('aria-hidden', 'true'); j.insertBefore(zFundo, st); }
+      zFundo.style.top = ins[0]; zFundo.style.right = ins[1]; zFundo.style.bottom = ins[2]; zFundo.style.left = ins[3];
+      j.classList.add('is-zoom'); fbook.classList.add('is-zoom');
+      if (zSecao) zSecao.classList.add('fb-zoom-sobe'); // a seção do livro fica por cima das faixas e do rodapé
+    } else {
+      // afastando: o recorte sai depois que o livro volta ao tamanho
+      var sai = function () {
+        if (Z.s > 1.01) return;
+        j.classList.remove('is-zoom'); fbook.classList.remove('is-zoom'); j.style.clipPath = '';
+        if (zSecao) zSecao.classList.remove('fb-zoom-sobe');
+        zPrende(false);
+      };
+      if (anim && !reduceMotion) zSai = setTimeout(sai, 320); else sai();
+    }
     var bt = $('#fb-zoom');
     bt.classList.toggle('is-on', perto);
     bt.setAttribute('aria-pressed', String(perto));
     bt.setAttribute('aria-label', t(perto ? 'Afastar' : 'Aproximar'));
     $('#fb-dica').textContent = t(perto ? 'Arraste para ver; dois toques para afastar' : 'Dois toques ou pinça para aproximar');
+    if (perto) zPrende(true);
   }
   function zZera(anim) { Z = { s: 1, x: 0, y: 0 }; zAplica(anim); }
-  var zPts = {}, zG = null, zAnt = 0, zTx = 0, zTy = 0, zTap = null;
+  var zPts = {}, zG = null, zAnt = 0, zTx = 0, zTy = 0, zTap = null, zQuadro = 0;
+  // durante o gesto, no máximo uma atualização por quadro da tela
+  function zAgenda() { if (!zQuadro) zQuadro = requestAnimationFrame(function () { zQuadro = 0; zLimita(); zAplica(false); }); }
   function zLista() { return Object.keys(zPts).map(function (k) { return zPts[k]; }); }
   function zMeio(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
   function zDist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y) || 1; }
   function zPinca() {
     var p = zLista(), m = zMeio(p[0], p[1]), b = zBase();
-    zG = { tipo: 'pinca', d0: zDist(p[0], p[1]), s0: Z.s, cx: (m.x - b.l - Z.x) / Z.s, cy: (m.y - b.t - Z.y) / Z.s };
+    zG = { tipo: 'pinca', d0: zDist(p[0], p[1]), s0: Z.s, cx: (m.x - b.l - Z.x) / Z.s, cy: (m.y - b.t - Z.y) / Z.s, b: b };
   }
   function zUm(p, depoisPinca) { zG = { tipo: 'um', x0: p.x, y0: p.y, zx: Z.x, zy: Z.y, s: Z.s, longe: !!depoisPinca }; }
   fbook.addEventListener('pointerdown', function (e) {
@@ -1036,12 +1088,12 @@
     zPts[e.pointerId] = { x: e.clientX, y: e.clientY };
     var p = zLista();
     if (zG && zG.tipo === 'pinca' && p.length >= 2) {
-      var m = zMeio(p[0], p[1]), b = zBase(), s2 = Math.min(3.5, Math.max(1, zG.s0 * zDist(p[0], p[1]) / zG.d0));
-      Z.s = s2; Z.x = m.x - b.l - zG.cx * s2; Z.y = m.y - b.t - zG.cy * s2; zLimita(); zAplica(false);
+      var m = zMeio(p[0], p[1]), b = zG.b, s2 = Math.min(3.5, Math.max(1, zG.s0 * zDist(p[0], p[1]) / zG.d0));
+      Z.s = s2; Z.x = m.x - b.l - zG.cx * s2; Z.y = m.y - b.t - zG.cy * s2; zAgenda();
     } else if (zG && zG.tipo === 'um') {
       var dx = e.clientX - zG.x0, dy = e.clientY - zG.y0;
       if (Math.abs(dx) > 8 || Math.abs(dy) > 8) zG.longe = true;
-      if (Z.s > 1.01) { Z.x = zG.zx + dx; Z.y = zG.zy + dy; zLimita(); zAplica(false); }
+      if (Z.s > 1.01) { Z.x = zG.zx + dx; Z.y = zG.zy + dy; zAgenda(); }
     }
   });
   function zSolta(e, cancelou) {
@@ -1064,7 +1116,7 @@
     var agora = Date.now(), x = e.clientX, y = e.clientY;
     if (agora - zAnt < 300 && Math.abs(x - zTx) < 30 && Math.abs(y - zTy) < 30) { // dois toques
       zAnt = 0; clearTimeout(zTap);
-      if (Z.s > 1.01) zZera(true); else { zEm(x, y, 2.5); zAplica(true); }
+      if (Z.s > 1.01) zZera(true); else { zPagina(x); zAplica(true); }
       return;
     }
     zAnt = agora; zTx = x; zTy = y;
@@ -1081,9 +1133,12 @@
   fbook.addEventListener('click', function (e) {
     if (!e.target.closest('#fb-zoom')) return;
     if (Z.s > 1.01) zZera(true);
-    else { var R = zJanela().getBoundingClientRect(); zEm(R.left + R.width / 2, R.top + R.height / 2, 2); zAplica(true); }
+    else { var b = zBase(); zPagina(b.l + b.w * 0.25); zAplica(true); }
   });
-  window.addEventListener('resize', function () { if (Z.s > 1.01) zZera(false); });
+  // a tela mudou de tamanho (barra do navegador, girou) ou a página rolou: o zoom se ajusta à área nova
+  function zAjusta() { if (Z.s > 1.01) { zLimita(); zAplica(false); } }
+  window.addEventListener('resize', zAjusta);
+  window.addEventListener('scroll', zAjusta, { passive: true });
   }
 
   /* ---------- [05] Contato ---------- */

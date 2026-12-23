@@ -793,29 +793,853 @@
       "descricao_es": "Esta portada fue desarrollada a partir de mi interpretación de la música. Ítalo me envió la canción sin ninguna idea para la portada, así que me sumergí en el tema para crear algo que dialogara con él. El concepto surgió mientras exploraba las sensaciones que la música despertaba, transformando esas percepciones en una composición visual. Usé modelos 3D creados en Adobe Dimension y terminé el arte en Adobe Photoshop, buscando traducir la energía del single de forma auténtica e intuitiva."
     },
     {
-      "id": "t01",
-      "titulo": "[Título do trabalho]",
+      "id": "tattoo-exodo-verde",
+      "titulo": "Êxodo Verde",
+      "titulo_en": "Green Exodus",
+      "titulo_es": "Éxodo Verde",
       "categoria": "tatuagem",
-      "ano": "",
-      "imagem": "",
+      "ano": "2024",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-exodo-verde/capa.webp",
       "destaque": false,
-      "descricao": "[A PREENCHER]",
       "ficha": [
         {
-          "campo": "Área",
-          "valor": "[—]"
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Perna",
+          "valor_en": "Leg",
+          "valor_es": "Pierna"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/02-900x1200.webp"
+          ],
+          "texto": "Junho de 2024: a primeira sessão, o traço.",
+          "texto_en": "June 2024: the first session, the linework.",
+          "texto_es": "Junio de 2024: la primera sesión, el trazo."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/03-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/04-900x1200.webp"
+          ],
+          "texto": "Outubro de 2024: o traço cicatrizado, antes da cor.",
+          "texto_en": "October 2024: the healed linework, before the color.",
+          "texto_es": "Octubre de 2024: el trazo cicatrizado, antes del color."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/05-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/06-900x1200.webp"
+          ],
+          "texto": "Durante a sessão de cor.",
+          "texto_en": "During the color session.",
+          "texto_es": "Durante la sesión de color."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/07-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/08-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/09-900x1200.webp"
+          ]
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/10-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/11-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/12-900x1200.webp"
+          ],
+          "texto": "Pronta.",
+          "texto_en": "Finished.",
+          "texto_es": "Terminada."
         }
       ]
     },
     {
-      "id": "t02",
-      "titulo": "[Título do trabalho]",
+      "id": "tattoo-coracao-sagrado",
+      "titulo": "Coração Sagrado",
+      "titulo_en": "Sacred Heart",
+      "titulo_es": "Sagrado Corazón",
       "categoria": "tatuagem",
-      "ano": "",
-      "imagem": "",
+      "ano": "2025",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/capa.webp",
       "destaque": false,
-      "descricao": "[A PREENCHER]",
-      "ficha": []
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Peito",
+          "valor_en": "Chest",
+          "valor_es": "Pecho"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/02-900x1200.webp"
+          ],
+          "texto": "Junho de 2024: antes e depois da primeira sessão.",
+          "texto_en": "June 2024: before and after the first session.",
+          "texto_es": "Junio de 2024: antes y después de la primera sesión."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/03-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/04-900x1200.webp"
+          ],
+          "texto": "Agosto de 2024: a segunda sessão, com a cor.",
+          "texto_en": "August 2024: the second session, with the color.",
+          "texto_es": "Agosto de 2024: la segunda sesión, con el color."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/05-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/06-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/07-900x1200.webp"
+          ],
+          "texto": "Pronta.",
+          "texto_en": "Finished.",
+          "texto_es": "Terminada."
+        }
+      ]
+    },
+    {
+      "id": "tattoo-ondas-mao-espiral",
+      "titulo": "Ondas, Mão e Espiral",
+      "titulo_en": "Waves, Hand and Spiral",
+      "titulo_es": "Olas, Mano y Espiral",
+      "categoria": "tatuagem",
+      "ano": "2025",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Braço",
+          "valor_en": "Arm",
+          "valor_es": "Brazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/02-900x1200.webp"
+          ],
+          "texto": "Setembro de 2024: mão e punho.",
+          "texto_en": "September 2024: hand and wrist.",
+          "texto_es": "Septiembre de 2024: mano y muñeca."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/03-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/04-900x1200.webp"
+          ],
+          "texto": "Dezembro de 2024: a espiral do cotovelo.",
+          "texto_en": "December 2024: the elbow spiral.",
+          "texto_es": "Diciembre de 2024: la espiral del codo."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/05-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/06-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/07-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/08-900x1200.webp"
+          ]
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/09-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/10-900x1200.webp"
+          ],
+          "texto": "Pronto: o fechamento do braço.",
+          "texto_en": "Finished: the full sleeve.",
+          "texto_es": "Terminado: el brazo completo."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/11-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/12-900x1200.webp"
+          ],
+          "texto": "Setembro de 2025: cicatrizado.",
+          "texto_en": "September 2025: healed.",
+          "texto_es": "Septiembre de 2025: cicatrizado."
+        }
+      ]
+    },
+    {
+      "id": "tattoo-figura-preta",
+      "titulo": "Figura Preta",
+      "titulo_en": "Black Figure",
+      "titulo_es": "Figura Negra",
+      "categoria": "tatuagem",
+      "ano": "2025",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-figura-preta/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Antebraço",
+          "valor_en": "Forearm",
+          "valor_es": "Antebrazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-figura-preta/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-figura-preta/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-figura-preta/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-o-louco",
+      "titulo": "O Louco",
+      "titulo_en": "The Fool",
+      "titulo_es": "El Loco",
+      "categoria": "tatuagem",
+      "ano": "2025",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-o-louco/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Abdômen",
+          "valor_en": "Abdomen",
+          "valor_es": "Abdomen"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-o-louco/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-o-louco/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-o-louco/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-tigre-em-chamas",
+      "titulo": "Tigre em Chamas",
+      "titulo_en": "Tiger in Flames",
+      "titulo_es": "Tigre en Llamas",
+      "categoria": "tatuagem",
+      "ano": "2025",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Antebraço",
+          "valor_en": "Forearm",
+          "valor_es": "Antebrazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-criatura-de-olhos",
+      "titulo": "Criatura de Olhos",
+      "titulo_en": "Creature of Eyes",
+      "titulo_es": "Criatura de Ojos",
+      "categoria": "tatuagem",
+      "ano": "2025",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Antebraço",
+          "valor_en": "Forearm",
+          "valor_es": "Antebrazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-olho-tribal",
+      "titulo": "Olho Tribal",
+      "titulo_en": "Tribal Eye",
+      "titulo_es": "Ojo Tribal",
+      "categoria": "tatuagem",
+      "ano": "2025",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-olho-tribal/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Peito",
+          "valor_en": "Chest",
+          "valor_es": "Pecho"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-olho-tribal/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-olho-tribal/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-olho-tribal/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-dragao-azul",
+      "titulo": "Dragão Azul",
+      "titulo_en": "Blue Dragon",
+      "titulo_es": "Dragón Azul",
+      "categoria": "tatuagem",
+      "ano": "2025",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-dragao-azul/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Antebraço",
+          "valor_en": "Forearm",
+          "valor_es": "Antebrazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-dragao-azul/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dragao-azul/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dragao-azul/03-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dragao-azul/04-900x1200.webp"
+          ]
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-dragao-azul/05-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dragao-azul/06-900x1200.webp"
+          ],
+          "texto": "Cicatrizada.",
+          "texto_en": "Healed.",
+          "texto_es": "Cicatrizada."
+        }
+      ]
+    },
+    {
+      "id": "tattoo-chamas",
+      "titulo": "Chamas",
+      "titulo_en": "Flames",
+      "titulo_es": "Llamas",
+      "categoria": "tatuagem",
+      "ano": "2024",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-chamas/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Pescoço",
+          "valor_en": "Neck",
+          "valor_es": "Cuello"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-chamas/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-chamas/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-chamas/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-caveira-azul",
+      "titulo": "Caveira Azul em Chamas",
+      "titulo_en": "Blue Skull in Flames",
+      "titulo_es": "Calavera Azul en Llamas",
+      "categoria": "tatuagem",
+      "ano": "2024",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-caveira-azul/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Antebraço",
+          "valor_en": "Forearm",
+          "valor_es": "Antebrazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-caveira-azul/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-azul/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-azul/03-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-azul/04-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-gueixa",
+      "titulo": "Gueixa",
+      "titulo_en": "Geisha",
+      "titulo_es": "Geisha",
+      "categoria": "tatuagem",
+      "ano": "2024",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-gueixa/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Perna",
+          "valor_en": "Leg",
+          "valor_es": "Pierna"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-gueixa/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-gueixa/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-gueixa/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-rosto-blackwork",
+      "titulo": "Rosto Blackwork",
+      "titulo_en": "Blackwork Face",
+      "titulo_es": "Rostro Blackwork",
+      "categoria": "tatuagem",
+      "ano": "2024",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Coxa",
+          "valor_en": "Thigh",
+          "valor_es": "Muslo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-traco-fino",
+      "titulo": "Traço Fino",
+      "titulo_en": "Fine Line",
+      "titulo_es": "Línea Fina",
+      "categoria": "tatuagem",
+      "ano": "2024",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-traco-fino/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Braço",
+          "valor_en": "Arm",
+          "valor_es": "Brazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-traco-fino/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-traco-fino/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-traco-fino/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-girassois",
+      "titulo": "Girassóis",
+      "titulo_en": "Sunflowers",
+      "titulo_es": "Girasoles",
+      "categoria": "tatuagem",
+      "ano": "2024",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-girassois/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Perna",
+          "valor_en": "Leg",
+          "valor_es": "Pierna"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-girassois/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-girassois/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-girassois/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-figura",
+      "titulo": "Figura",
+      "titulo_en": "Figure",
+      "titulo_es": "Figura",
+      "categoria": "tatuagem",
+      "ano": "2024",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-figura/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Peito",
+          "valor_en": "Chest",
+          "valor_es": "Pecho"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-figura/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-figura/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-figura/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-tempo",
+      "titulo": "Tempo",
+      "titulo_en": "Tempo",
+      "titulo_es": "Tempo",
+      "categoria": "tatuagem",
+      "ano": "2023",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-tempo/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Coxa",
+          "valor_en": "Thigh",
+          "valor_es": "Muslo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-tempo/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tempo/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tempo/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-prisao-do-corpo",
+      "titulo": "Prisão do Corpo",
+      "titulo_en": "Prison of the Body",
+      "titulo_es": "Prisión del Cuerpo",
+      "categoria": "tatuagem",
+      "ano": "2023",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Perna",
+          "valor_en": "Leg",
+          "valor_es": "Pierna"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-rosto-de-bigode",
+      "titulo": "Rosto de Bigode",
+      "titulo_en": "Mustached Face",
+      "titulo_es": "Rostro con Bigote",
+      "categoria": "tatuagem",
+      "ano": "2023",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-rosto-de-bigode/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Perna",
+          "valor_en": "Leg",
+          "valor_es": "Pierna"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-rosto-de-bigode/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-rosto-de-bigode/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-rosto-de-bigode/03-900x1200.webp"
+          ]
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-rosto-de-bigode/04-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-rosto-de-bigode/05-900x1200.webp"
+          ],
+          "texto": "Cicatrizada.",
+          "texto_en": "Healed.",
+          "texto_es": "Cicatrizada."
+        }
+      ]
+    },
+    {
+      "id": "tattoo-oriental",
+      "titulo": "Oriental",
+      "titulo_en": "Oriental",
+      "titulo_es": "Oriental",
+      "categoria": "tatuagem",
+      "ano": "2023",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-oriental/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Braço",
+          "valor_en": "Arm",
+          "valor_es": "Brazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-oriental/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-oriental/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-oriental/03-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-coelho-777",
+      "titulo": "Coelho 777",
+      "titulo_en": "Rabbit 777",
+      "titulo_es": "Conejo 777",
+      "categoria": "tatuagem",
+      "ano": "2023",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-coelho-777/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Braço",
+          "valor_en": "Arm",
+          "valor_es": "Brazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-coelho-777/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coelho-777/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coelho-777/03-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coelho-777/04-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-sol",
+      "titulo": "Sol",
+      "titulo_en": "Sun",
+      "titulo_es": "Sol",
+      "categoria": "tatuagem",
+      "ano": "2023",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-sol/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Peito",
+          "valor_en": "Chest",
+          "valor_es": "Pecho"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-sol/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-sol/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-sol/03-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-sol/04-900x1200.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-lobo",
+      "titulo": "Lobo",
+      "titulo_en": "Wolf",
+      "titulo_es": "Lobo",
+      "categoria": "tatuagem",
+      "ano": "2023",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-lobo/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Antebraço",
+          "valor_en": "Forearm",
+          "valor_es": "Antebrazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-lobo/01-720x1280.webp",
+            "assets/img/fotos/trabalhos/tattoo-lobo/02-720x1280.webp",
+            "assets/img/fotos/trabalhos/tattoo-lobo/03-720x1280.webp",
+            "assets/img/fotos/trabalhos/tattoo-lobo/04-720x1280.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-mariposa",
+      "titulo": "Mariposa",
+      "titulo_en": "Moth",
+      "titulo_es": "Polilla",
+      "categoria": "tatuagem",
+      "ano": "2022",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-mariposa/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Joelho",
+          "valor_en": "Knee",
+          "valor_es": "Rodilla"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-mariposa/01-720x1280.webp",
+            "assets/img/fotos/trabalhos/tattoo-mariposa/02-720x1280.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tattoo-arvore",
+      "titulo": "Árvore",
+      "titulo_en": "Tree",
+      "titulo_es": "Árbol",
+      "categoria": "tatuagem",
+      "ano": "2022",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-arvore/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Antebraço",
+          "valor_en": "Forearm",
+          "valor_es": "Antebrazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-arvore/01-720x1280.webp",
+            "assets/img/fotos/trabalhos/tattoo-arvore/02-720x1280.webp",
+            "assets/img/fotos/trabalhos/tattoo-arvore/03-720x1280.webp"
+          ]
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-arvore/04-1000x1000.webp",
+            "assets/img/fotos/trabalhos/tattoo-arvore/05-1000x1000.webp",
+            "assets/img/fotos/trabalhos/tattoo-arvore/06-1000x1000.webp"
+          ]
+        }
+      ]
     },
     {
       "id": "t05",

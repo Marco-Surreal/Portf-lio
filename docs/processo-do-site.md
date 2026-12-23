@@ -52,3 +52,13 @@ As datas e os títulos vêm dos pull requests no GitHub.
 ![Celular: o livro inteiro aberto](processo/26-celular-livro-inteiro.webp)
 ![Celular: zoom com dois toques](processo/26-celular-zoom.webp)
 ![Faixa verde nos cards dos trabalhos](processo/26-faixa-verde-trabalhos.webp)
+
+## 7. Tatuagens nos trabalhos e zoom na tela inteira (rodada 27)
+- Trabalhos: entraram 25 tatuagens, com as fotos que o Marco marcou como favoritas, até 5 ou 6 fotos da tatuagem pronta em cada uma. Nas que têm fotos do processo e da tatuagem cicatrizada, a página conta a história em blocos com data (Êxodo Verde, Coração Sagrado e Ondas, Mão e Espiral).
+  - Tratamento leve, como no Lightroom, só com ajustes globais (balanço de branco, exposição, menos reflexo e branco estourado), para as fotos ficarem parecidas entre si. Nenhuma IA mexe no desenho.
+- Inicial: embaixo do flash book, "Ver maior" leva à página dos flashes e "Quero um flash" leva ao contato.
+- Celular: com zoom, o livro ocupa a tela inteira abaixo do topo do site, e as setas ficam presas no pé da tela.
+
+![Trabalhos: as tatuagens](processo/27-trabalhos-tatuagens.webp)
+![Inicial: os botões embaixo do flash book](processo/27-inicial-botoes.webp)
+![Celular: zoom na tela inteira](processo/27-celular-zoom-tela-inteira.webp)
