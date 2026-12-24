@@ -839,19 +839,12 @@
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-kaidou/08-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-kaidou/09-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-kaidou/10-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-kaidou/ig1-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-kaidou/ig2-900x1200.webp"
           ],
           "texto": "Junho de 2025: cicatrizado.",
           "texto_en": "June 2025: healed.",
           "texto_es": "Junio de 2025: cicatrizado."
-        },
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-kaidou/11-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-kaidou/12-900x1200.webp"
-          ]
         }
       ]
     },
@@ -910,8 +903,7 @@
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/01-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/04-960x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/03-960x1200.webp"
           ],
           "carrossel": true
         }
@@ -1049,9 +1041,9 @@
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/05-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/06-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/07-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/ig1-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/ig4-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/ig6-900x1200.webp"
           ],
           "texto": "A Ganesha retocada.",
           "texto_en": "Ganesha, touched up.",
@@ -1151,10 +1143,10 @@
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/09-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/10-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/11-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/12-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/ig1-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/ig3-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/ig6-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/ig10-900x1200.webp"
           ],
           "texto": "Pronta.",
           "texto_en": "Finished.",
@@ -1218,8 +1210,9 @@
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-exodo-verde/10-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-exodo-verde/11-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/ig1-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/ig2-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/ig3-900x1200.webp"
           ],
           "texto": "Pronta.",
           "texto_en": "Finished.",
@@ -1270,9 +1263,9 @@
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/05-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/06-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/07-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/ig1-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/ig4-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/ig6-900x1200.webp"
           ],
           "texto": "Pronta.",
           "texto_en": "Finished.",
@@ -1418,8 +1411,7 @@
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-o-louco/01-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-o-louco/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-o-louco/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-o-louco/04-960x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-o-louco/03-960x1200.webp"
           ],
           "carrossel": true
         }
@@ -1614,6 +1606,37 @@
       ]
     },
     {
+      "id": "tattoo-totem-blackwork",
+      "titulo": "Totem Blackwork",
+      "titulo_en": "Blackwork Totem",
+      "titulo_es": "Tótem Blackwork",
+      "categoria": "tatuagem",
+      "ano": "2023",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-totem-blackwork/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Antebraço",
+          "valor_en": "Forearm",
+          "valor_es": "Antebrazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-totem-blackwork/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-totem-blackwork/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-totem-blackwork/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-totem-blackwork/04-960x1200.webp"
+          ],
+          "carrossel": true
+        }
+      ]
+    },
+    {
       "id": "tattoo-tempo",
       "titulo": "Tempo Lettering",
       "titulo_en": "Tempo Lettering",
@@ -1699,7 +1722,8 @@
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-coelho-777/01-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-coelho-777/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-coelho-777/03-960x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-coelho-777/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coelho-777/04-960x1200.webp"
           ],
           "carrossel": true
         }
