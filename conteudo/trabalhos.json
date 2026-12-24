@@ -1099,29 +1099,19 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-hannya/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-hannya/02-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-hannya/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/04-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/05-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/06-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/07-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/08-960x1200.webp"
           ],
-          "texto": "O decalque e o traço, antes da cor.",
-          "texto_en": "The stencil and the linework, before the color.",
-          "texto_es": "El calco y el trazo, antes del color."
-        },
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-hannya/03-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-hannya/04-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-hannya/05-900x1200.webp"
-          ]
-        },
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-hannya/06-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-hannya/07-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-hannya/08-900x1200.webp"
-          ],
-          "texto": "Pronta.",
-          "texto_en": "Finished.",
-          "texto_es": "Terminada."
+          "carrossel": true,
+          "texto": "As duas últimas fotos mostram o traço, antes da cor.",
+          "texto_en": "The last two photos show the linework, before the color.",
+          "texto_es": "Las dos últimas fotos muestran el trazo, antes del color."
         }
       ]
     },
