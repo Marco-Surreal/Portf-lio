@@ -886,13 +886,13 @@
       ]
     },
     {
-      "id": "tattoo-dreamer-e-gato",
-      "titulo": "Dreamer e Gato",
-      "titulo_en": "Dreamer and Cat",
-      "titulo_es": "Dreamer y Gato",
+      "id": "tattoo-dreamer",
+      "titulo": "Dreamer",
+      "titulo_en": "Dreamer",
+      "titulo_es": "Dreamer",
       "categoria": "tatuagem",
       "ano": "2026",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-dreamer-e-gato/capa.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-dreamer/capa.webp",
       "destaque": false,
       "ficha": [
         {
@@ -907,12 +907,16 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-dreamer-e-gato/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dreamer-e-gato/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dreamer-e-gato/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dreamer-e-gato/04-960x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-dreamer/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dreamer/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dreamer/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dreamer/04-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-dreamer/05-960x1200.webp"
           ],
-          "carrossel": true
+          "carrossel": true,
+          "texto": "As duas últimas fotos mostram o desenho e o decalque.",
+          "texto_en": "The last two photos show the drawing and the stencil.",
+          "texto_es": "Las dos últimas fotos muestran el dibujo y el calco."
         }
       ]
     },
@@ -938,16 +942,39 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/04-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/05-960x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/02-900x1200.webp"
           ],
-          "carrossel": true,
-          "texto": "A última foto mostra o começo da sessão, com o decalque ainda na pele.",
-          "texto_en": "The last photo shows the start of the session, with the stencil still on the skin.",
-          "texto_es": "La última foto muestra el comienzo de la sesión, con el calco todavía en la piel."
+          "texto": "O decalque na pele, antes de começar.",
+          "texto_en": "The stencil on the skin, before starting.",
+          "texto_es": "El calco en la piel, antes de empezar."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/03-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/04-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/05-900x1200.webp"
+          ],
+          "texto": "Durante a sessão.",
+          "texto_en": "During the session.",
+          "texto_es": "Durante la sesión."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/06-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/07-900x1200.webp"
+          ]
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/08-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/09-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/10-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/11-900x1200.webp"
+          ],
+          "texto": "Pronta.",
+          "texto_en": "Finished.",
+          "texto_es": "Terminada."
         }
       ]
     },
@@ -983,6 +1010,74 @@
       ]
     },
     {
+      "id": "tattoo-ganesha-e-shiva",
+      "titulo": "Ganesha e Shiva",
+      "titulo_en": "Ganesha and Shiva",
+      "titulo_es": "Ganesha y Shiva",
+      "categoria": "tatuagem",
+      "ano": "2026",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Antebraço",
+          "valor_en": "Forearm",
+          "valor_es": "Antebrazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/02-900x1200.webp"
+          ],
+          "texto": "Duas tatuagens antigas, antes do retoque.",
+          "texto_en": "Two old tattoos, before the touch-up.",
+          "texto_es": "Dos tatuajes antiguos, antes del retoque."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/03-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/04-900x1200.webp"
+          ],
+          "texto": "A Ganesha durante a sessão.",
+          "texto_en": "Ganesha during the session.",
+          "texto_es": "Ganesha durante la sesión."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/05-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/06-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/07-900x1200.webp"
+          ],
+          "texto": "A Ganesha retocada.",
+          "texto_en": "Ganesha, touched up.",
+          "texto_es": "Ganesha retocada."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/08-900x1200.webp"
+          ],
+          "texto": "Antes e depois.",
+          "texto_en": "Before and after.",
+          "texto_es": "Antes y después."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/09-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/10-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/11-900x1200.webp"
+          ],
+          "texto": "O Shiva, por enquanto só com o traço. Ele também faz parte do projeto.",
+          "texto_en": "Shiva, only the linework for now. It is also part of the project.",
+          "texto_es": "Shiva, por ahora solo con el trazo. También es parte del proyecto."
+        }
+      ]
+    },
+    {
       "id": "tattoo-hannya",
       "titulo": "Hannya",
       "titulo_en": "Hannya",
@@ -1004,15 +1099,29 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-hannya/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-hannya/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-hannya/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-hannya/04-960x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-hannya/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/02-900x1200.webp"
           ],
-          "carrossel": true,
-          "texto": "A última foto mostra o traço, antes da cor.",
-          "texto_en": "The last photo shows the linework, before the color.",
-          "texto_es": "La última foto muestra el trazo, antes del color."
+          "texto": "O decalque e o traço, antes da cor.",
+          "texto_en": "The stencil and the linework, before the color.",
+          "texto_es": "El calco y el trazo, antes del color."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-hannya/03-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/04-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/05-900x1200.webp"
+          ]
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-hannya/06-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/07-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-hannya/08-900x1200.webp"
+          ],
+          "texto": "Pronta.",
+          "texto_en": "Finished.",
+          "texto_es": "Terminada."
         }
       ]
     },
@@ -1069,13 +1178,37 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/04-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/05-960x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/01-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/02-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/03-900x1200.webp"
           ],
-          "carrossel": true
+          "texto": "Durante a sessão.",
+          "texto_en": "During the session.",
+          "texto_es": "Durante la sesión."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/04-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/05-900x1200.webp"
+          ]
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/06-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/07-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/08-900x1200.webp"
+          ]
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/09-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/10-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/11-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/12-900x1200.webp"
+          ],
+          "texto": "Pronta.",
+          "texto_en": "Finished.",
+          "texto_es": "Terminada."
         }
       ]
     },
