@@ -109,6 +109,9 @@ content:
           - { name: titulo, label: Título, type: string, required: true }
           - { name: titulo_en, label: Título em inglês, type: string, description: "Vazio = mostra o português." }
           - { name: titulo_es, label: Título em espanhol, type: string }
+          - { name: subtitulo, label: Subtítulo, type: string, description: "Opcional. Aparece pequeno embaixo do título. Ex.: Blast over." }
+          - { name: subtitulo_en, label: Subtítulo em inglês, type: string }
+          - { name: subtitulo_es, label: Subtítulo em espanhol, type: string }
           - name: categoria
             label: Categoria
             type: select
