@@ -1076,9 +1076,8 @@ a.product-media { display: block; color: inherit; }
 }
 
 /* Rodada 33: subtítulo pequeno embaixo do título (ex.: "Blast over") */
-.tv-sub { margin: -.2rem 0 .6rem; font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
-.wp-head .tv-sub { margin-top: -.6rem; }
-.card-sub { display: block; margin-top: -.2rem; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.tv-sub { display: inline-block; margin-left: .5em; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; vertical-align: middle; opacity: .75; white-space: nowrap; }
+.card-sub { font-family: inherit; font-size: .62em; letter-spacing: .1em; vertical-align: middle; opacity: .75; }
 
 /* Rodada 35: foto grande por cima do visor (clicar na foto aproxima) */
 .tv .wp-foto img, .tv .wp-car__foto img { cursor: zoom-in; }

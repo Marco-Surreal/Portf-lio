@@ -630,8 +630,7 @@
             '<div class="view-project" aria-hidden="true"><div class="marquee-track"><div class="marquee-group">' + strip + '</div><div class="marquee-group">' + strip + '</div><div class="marquee-group">' + strip + '</div></div></div>' +
           '</div></div></div>' +
           '<div class="card-info">' +
-            '<div class="card-title-wrap"><h3 class="card-title">' + esc(p.titulo) + '</h3></div>' +
-            (p.subtitulo ? '<span class="card-sub">' + esc(p.subtitulo) + '</span>' : '') +
+            '<div class="card-title-wrap"><h3 class="card-title">' + esc(p.titulo) + (p.subtitulo ? ' <span class="card-sub">(' + esc(p.subtitulo) + ')</span>' : '') + '</h3></div>' +
             '<span class="card-meta">' + esc(p.tipo || CATEGORIAS[p.categoria] || p.categoria) + (p.ano ? ' · ' + esc(p.ano) : '') + '</span>' +
           '</div>' +
         '</div>' +
@@ -938,8 +937,7 @@
         '<article class="wp-canvas tv-canvas">' +
           '<header class="wp-head">' +
             '<p class="wp-meta mono-small">' + esc(meta) + '</p>' +
-            '<h2 class="wp-title" id="tv-titulo">' + esc(p.titulo) + '</h2>' +
-            (p.subtitulo ? '<p class="tv-sub mono-small">' + esc(p.subtitulo) + '</p>' : '') +
+            '<h2 class="wp-title" id="tv-titulo">' + esc(p.titulo) + (p.subtitulo ? ' <span class="tv-sub mono-small">(' + esc(p.subtitulo) + ')</span>' : '') + '</h2>' +
             (p.descricao ? '<div class="wp-desc">' + paragrafos(p.descricao) + '</div>' : '') +
             (campos.length ? '<dl class="wp-ficha">' + campos.map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(ficha[k]) + '</dd></div>'; }).join('') + '</dl>' : '') +
           '</header>' +
@@ -969,8 +967,7 @@
       '<div class="tv-midia">' + carrosselHtml(fotos.map(function (f) { return f.src; }), true, p.titulo) + '</div>' +
       '<div class="tv-info">' +
         '<p class="wp-meta mono-small">' + esc(meta) + '</p>' +
-        '<h2 class="tv-titulo" id="tv-titulo">' + esc(p.titulo) + '</h2>' +
-            (p.subtitulo ? '<p class="tv-sub mono-small">' + esc(p.subtitulo) + '</p>' : '') +
+        '<h2 class="tv-titulo" id="tv-titulo">' + esc(p.titulo) + (p.subtitulo ? ' <span class="tv-sub mono-small">(' + esc(p.subtitulo) + ')</span>' : '') + '</h2>' +
         (campos.length ? '<dl class="wp-ficha tv-ficha">' + campos.map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(ficha[k]) + '</dd></div>'; }).join('') + '</dl>' : '') +
         '<div class="tv-texto"></div>' +
         '<p class="tv-conta mono-small">' + esc(t('{a} de {b}', { a: i + 1, b: visorLista.length })) + '</p>' +

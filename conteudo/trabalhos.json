@@ -794,9 +794,9 @@
     },
     {
       "id": "tattoo-papagaio",
-      "titulo": "Papagaio",
-      "titulo_en": "Parrot",
-      "titulo_es": "Loro",
+      "titulo": "Papagaio Tropical Psicodélico",
+      "titulo_en": "Psychedelic Tropical Parrot",
+      "titulo_es": "Loro Tropical Psicodélico",
       "categoria": "tatuagem",
       "ano": "2026",
       "imagem": "assets/img/fotos/trabalhos/tattoo-papagaio/capa.webp",
@@ -996,7 +996,8 @@
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/08-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/12-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/13-900x1200.webp"
           ],
           "texto": "Antes e depois.",
           "texto_en": "Before and after.",
