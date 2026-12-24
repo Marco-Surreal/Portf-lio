@@ -1545,36 +1545,6 @@
       ]
     },
     {
-      "id": "tattoo-rosto-blackwork",
-      "titulo": "Rosto Blackwork",
-      "titulo_en": "Blackwork Face",
-      "titulo_es": "Rostro Blackwork",
-      "categoria": "tatuagem",
-      "ano": "2024",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Coxa",
-          "valor_en": "Thigh",
-          "valor_es": "Muslo"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-rosto-blackwork/03-960x1200.webp"
-          ],
-          "carrossel": true
-        }
-      ]
-    },
-    {
       "id": "tattoo-girassois",
       "titulo": "Flores Yin Yang",
       "titulo_en": "Yin Yang Flowers",
