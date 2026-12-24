@@ -957,6 +957,12 @@ a.product-media { display: block; color: inherit; }
 .tv-passa--ant { left: 1.25rem; }
 .tv-passa--prox { right: 1.25rem; }
 .tv-passa[hidden] { display: none; }
+/* Rodada 31: tatuagem com processo abre como apresentação (estilo Behance) dentro do visor, rolando para baixo */
+.tv-post--projeto { display: block; width: min(1000px, calc(100vw - 11rem)); overflow-y: auto; overscroll-behavior: contain; outline: none; }
+.tv-post:focus { outline: none; }
+.tv-canvas { min-height: 100%; }
+.tv-canvas .wp-bloco--carrossel { max-width: 520px; }
+.tv-conta--projeto { margin: 2.5rem 0 0; padding: 0; text-align: center; }
 @media (max-width: 860px) {
   /* celular e tablet: o visor ocupa a tela inteira; a foto em cima e o texto embaixo, rolando */
   .tv { display: block; padding: 0; }
@@ -971,6 +977,8 @@ a.product-media { display: block; color: inherit; }
   .tv-passa { position: fixed; top: auto; bottom: 1rem; width: 2.75rem; height: 2.75rem; margin: 0; background: #121110; color: #EDFFBD; }
   .tv-passa--ant { left: 1rem; }
   .tv-passa--prox { right: 1rem; }
+  .tv-post--projeto { width: auto; }
+  .tv .tv-canvas { padding-bottom: 5.5rem; }
 }
 @media (max-width: 640px) {
   .wp-canvas { --wp-gap: 0.25rem; padding: 2rem 0.75rem 1.75rem; }

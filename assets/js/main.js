@@ -621,7 +621,8 @@
     var tattoo = ehTatuagem(p); // tatuagem abre o visor por cima da página, sem sair dela
     var m = media(p.imagem, p.titulo);
     var strip = '';
-    for (var i = 0; i < 6; i++) strip += '<span>' + t(tattoo ? 'VER FOTOS' : (pagina ? 'VER PROJETO' : 'VER DETALHES')) + ' ✦</span>';
+    var rotulo = tattoo ? (p.blocos.length > 1 ? 'VER PROJETO' : 'VER FOTOS') : (pagina ? 'VER PROJETO' : 'VER DETALHES');
+    for (var i = 0; i < 6; i++) strip += '<span>' + t(rotulo) + ' ✦</span>';
     return '' +
       '<article class="card" data-cat="' + esc(p.categoria) + '" data-reveal>' +
         '<div class="card-item">' +
@@ -886,7 +887,7 @@
       '<button type="button" class="tv-fechar" data-tv-fecha aria-label="' + esc(t('Fechar')) + '">' + X_SVG + '</button>' +
       '<button type="button" class="tv-passa tv-passa--ant" aria-label="' + esc(t('Tatuagem anterior')) + '">' + SETA_ANT + '</button>' +
       '<button type="button" class="tv-passa tv-passa--prox" aria-label="' + esc(t('Próxima tatuagem')) + '">' + SETA_PROX + '</button>' +
-      '<div class="tv-post"></div>';
+      '<div class="tv-post" tabindex="-1"></div>';
     document.body.appendChild(visor);
     $$('[data-tv-fecha]', visor).forEach(function (el) { el.addEventListener('click', function () { fechaVisor(); }); });
     $('.tv-passa--ant', visor).addEventListener('click', function () { mostraTattoo(visorAt - 1); });
@@ -894,6 +895,7 @@
     visor.addEventListener('keydown', function (e) {
       // setas do teclado passam as fotos de qualquer ponto do visor (o carrossel já trata quando ele tem o foco)
       if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.classList.contains('wp-car__trilho')) {
+        if ($('.tv-post--projeto', visor)) { e.preventDefault(); mostraTattoo(visorAt + (e.key === 'ArrowRight' ? 1 : -1)); return; }
         var car = $('[data-car]', visor);
         if (car && car.passa) { e.preventDefault(); car.passa(e.key === 'ArrowRight' ? 1 : -1); }
         return;
@@ -912,6 +914,41 @@
     var p = visorLista[i], fotos = fotosDe(p), post = $('.tv-post', visor);
     var ficha = p.ficha || {}, campos = Object.keys(ficha).filter(function (k) { return ficha[k]; });
     var meta = [p.tipo || CATEGORIAS[p.categoria] || p.categoria, p.ano].filter(Boolean).join(' · ');
+    // Rodada 31: tatuagem com processo (mais de um bloco) vira uma apresentação no estilo do Behance dentro do
+    // próprio visor: rola para baixo para ver as etapas, e as setas continuam passando para a próxima tatuagem.
+    var projeto = p.blocos.length > 1;
+    post.classList.toggle('tv-post--projeto', projeto);
+    if (projeto) {
+      post.innerHTML =
+        '<article class="wp-canvas tv-canvas">' +
+          '<header class="wp-head">' +
+            '<p class="wp-meta mono-small">' + esc(meta) + '</p>' +
+            '<h2 class="wp-title" id="tv-titulo">' + esc(p.titulo) + '</h2>' +
+            (p.descricao ? '<div class="wp-desc">' + paragrafos(p.descricao) + '</div>' : '') +
+            (campos.length ? '<dl class="wp-ficha">' + campos.map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(ficha[k]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+          '</header>' +
+          p.blocos.map(function (b, k) { return blocoHtml(b, k < 2, p.titulo); }).join('') +
+          '<p class="tv-conta tv-conta--projeto mono-small">' + esc(t('{a} de {b}', { a: i + 1, b: visorLista.length })) + '</p>' +
+        '</article>';
+      post.scrollTop = 0;
+      $$('[data-car]', post).forEach(ligaCarrossel);
+      $$('img.wp-sem-medida', post).forEach(function (im) {
+        function ajusta() {
+          if (!im.naturalWidth) return;
+          im.classList.remove('wp-sem-medida');
+          im.parentNode.style.flexGrow = (im.naturalWidth / im.naturalHeight * 100).toFixed(2);
+          im.parentNode.style.setProperty('--r', (im.naturalWidth / im.naturalHeight).toFixed(4));
+        }
+        if (im.complete) ajusta(); else im.addEventListener('load', ajusta, { once: true });
+      });
+      $('.tv-passa--ant', visor).hidden = i === 0;
+      $('.tv-passa--prox', visor).hidden = i === visorLista.length - 1;
+      var seg2 = visorLista[i + 1];
+      if (seg2) { var pre2 = new Image(); pre2.src = caminho(seg2.imagem || seg2.blocos[0].imagens[0]); }
+      if (visorHist) history.replaceState({ tv: p.id }, '', '#tatuagem=' + encodeURIComponent(p.id));
+      post.focus({ preventScroll: true }); // setas de cima/baixo e espaço rolam a apresentação
+      return;
+    }
     post.innerHTML =
       '<div class="tv-midia">' + carrosselHtml(fotos.map(function (f) { return f.src; }), true, p.titulo) + '</div>' +
       '<div class="tv-info">' +
@@ -919,7 +956,6 @@
         '<h2 class="tv-titulo" id="tv-titulo">' + esc(p.titulo) + '</h2>' +
         (campos.length ? '<dl class="wp-ficha tv-ficha">' + campos.map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(ficha[k]) + '</dd></div>'; }).join('') + '</dl>' : '') +
         '<div class="tv-texto"></div>' +
-        (p.blocos.length > 1 ? '<a class="tv-link mono-small" href="' + esc(linkTrabalho(p.id)) + '">' + esc(t('Ver o processo')) + '</a>' : '') +
         '<p class="tv-conta mono-small">' + esc(t('{a} de {b}', { a: i + 1, b: visorLista.length })) + '</p>' +
       '</div>';
     post.scrollTop = 0;
