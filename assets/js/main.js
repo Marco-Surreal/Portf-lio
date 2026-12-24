@@ -791,7 +791,7 @@
     var arr = null;
     trilho.addEventListener('pointerdown', function (e) {
       trilho._arrastou = false;
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.pointerType !== 'mouse' || e.button !== 0 || trilho.classList.contains('is-zoom')) return; // com a foto aproximada, o mouse passeia por ela
       arr = { x: e.clientX, s: trilho.scrollLeft, i: atual };
       trilho.classList.add('is-arrastando');
       trilho.setPointerCapture(e.pointerId);
@@ -867,6 +867,25 @@
     }
   }
 
+  /* Rodada 40: título do card que não cabe numa linha quebra em 2 (sem hífen). Aqui só contamos as linhas para o
+     wrap ter a altura certa e a cópia vermelha que sobe no hover ficar logo abaixo. Recalcula quando o card muda de largura. */
+  (function () {
+    if (!('ResizeObserver' in window)) return;
+    function conta(h) {
+      var w = h.parentNode, lh = parseFloat(getComputedStyle(h).lineHeight) || 1;
+      h.classList.remove('is-corta');
+      var n = Math.max(1, Math.round(h.scrollHeight / lh));
+      w.style.setProperty('--l', Math.min(n, 2));
+      h.classList.toggle('is-corta', n > 2);
+    }
+    var ro = new ResizeObserver(function (es) { es.forEach(function (e) { var h = $('.card-title', e.target); if (h) conta(h); }); });
+    function liga(raiz) { $$('.card-title-wrap', raiz).forEach(function (w) { if (!w._l) { w._l = 1; ro.observe(w.parentNode); } }); }
+    liga(document);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) liga(n.parentNode || n); }); }); })
+      .observe(document.body, { childList: true, subtree: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { $$('.card-title').forEach(conta); });
+  })();
+
   /* ---------- Visor de tatuagem: as fotos abrem grandes por cima da página, como um post do Instagram ----------
      Pedido do Marco (rodada 29): entrar e sair da página de cada tatuagem cansava. O card da tatuagem abre o visor;
      dentro dele o carrossel passa as fotos e as setas das laterais (no celular, os botões de baixo) passam para a
@@ -894,8 +913,11 @@
     $$('[data-tv-fecha]', visor).forEach(function (el) { el.addEventListener('click', function () { fechaVisor(); }); });
     $('.tv-passa--ant', visor).addEventListener('click', function () { mostraTattoo(visorAt - 1); });
     $('.tv-passa--prox', visor).addEventListener('click', function () { mostraTattoo(visorAt + 1); });
-    // Rodada 35: clicar numa foto (na apresentação do projeto ou no carrossel) abre a foto grande
+    // Rodada 35: clicar numa foto da apresentação do projeto abre a foto grande.
+    // Rodada 40: nas tatuagens só de fotos (carrossel tipo Instagram) não abre outra camada: a foto aproxima ali mesmo
+    // (pinça no celular; clique no computador). Isso fica em zoomNaFoto().
     visor.addEventListener('click', function (e) {
+      if (!e.target.closest('.tv-post--projeto')) return;
       var tr = e.target.closest('.wp-car__trilho'), im;
       if (tr) { // o carrossel prende o mouse ao arrastar, então o clique chega no trilho: abre a foto que está à vista
         if (tr._arrastou) return;
@@ -979,6 +1001,7 @@
       tx.innerHTML = s ? paragrafos(s) : '';
     });
     ligaCarrossel(car);
+    zoomNaFoto(car);
     $('.tv-passa--ant', visor).hidden = i === 0;
     $('.tv-passa--prox', visor).hidden = i === visorLista.length - 1;
     // a primeira foto da tatuagem seguinte já vem baixando
@@ -986,6 +1009,55 @@
     if (seg) { var pre = new Image(); pre.src = caminho(seg.blocos[0].imagens[0]); }
     if (visorHist) history.replaceState({ tv: p.id }, '', '#tatuagem=' + encodeURIComponent(p.id));
     $('.wp-car__trilho', post).focus({ preventScroll: true });
+  }
+  /** Zoom na própria foto do carrossel, como no Instagram: no celular, pinça com dois dedos (ao soltar, a foto volta);
+      no computador, clique aproxima 2,2x e a foto acompanha o mouse; outro clique (ou passar a foto) afasta. */
+  function zoomNaFoto(car) {
+    var trilho = $('.wp-car__trilho', car), pin = null, tipo = 'mouse';
+    function atualImg() { return $$('.wp-car__foto img', trilho)[Math.round(trilho.scrollLeft / Math.max(1, trilho.clientWidth))]; }
+    function afasta() {
+      $$('.wp-car__foto img.is-perto', trilho).forEach(function (im) { im.classList.remove('is-perto'); im.style.transformOrigin = ''; });
+      trilho.classList.remove('is-zoom');
+    }
+    function mira(im, e) {
+      var r = im.getBoundingClientRect();
+      im.style.transformOrigin = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)).toFixed(1) + '% ' +
+        Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100)).toFixed(1) + '%';
+    }
+    trilho.addEventListener('pointerdown', function (e) { tipo = e.pointerType; }, true);
+    trilho.addEventListener('click', function (e) {
+      if (tipo !== 'mouse' || trilho._arrastou) return;
+      var im = atualImg(); if (!im) return;
+      if (im.classList.contains('is-perto')) { afasta(); return; }
+      mira(im, e); im.classList.add('is-perto'); trilho.classList.add('is-zoom');
+    });
+    trilho.addEventListener('pointermove', function (e) { var im = $('img.is-perto', trilho); if (im && e.pointerType === 'mouse') mira(im, e); });
+    car.addEventListener('car:muda', afasta);
+    function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+    function meio(t) { return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 }; }
+    trilho.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 2) return;
+      var im = atualImg(); if (!im) return;
+      e.preventDefault();
+      var r = im.getBoundingClientRect(), m = meio(e.touches);
+      pin = { im: im, d: dist(e.touches), m: m };
+      im.style.transition = 'none';
+      im.style.transformOrigin = ((m.x - r.left) / r.width * 100).toFixed(1) + '% ' + ((m.y - r.top) / r.height * 100).toFixed(1) + '%';
+    }, { passive: false });
+    trilho.addEventListener('touchmove', function (e) {
+      if (!pin || e.touches.length !== 2) return;
+      e.preventDefault();
+      var s = Math.max(1, Math.min(4, dist(e.touches) / pin.d)), m = meio(e.touches);
+      pin.im.style.transform = 'translate(' + (m.x - pin.m.x).toFixed(1) + 'px,' + (m.y - pin.m.y).toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
+    }, { passive: false });
+    function solta(e) {
+      if (!pin || e.touches.length >= 2) return;
+      var im = pin.im; pin = null;
+      im.style.transition = reduceMotion ? 'none' : 'transform 0.25s ease';
+      im.style.transform = '';
+    }
+    trilho.addEventListener('touchend', solta);
+    trilho.addEventListener('touchcancel', solta);
   }
   /** hist: 'novo' = cria uma entrada no histórico (o "voltar" fecha); 'ja' = a entrada já existe; vazio = link direto. */
   function abreVisor(id, hist) {
