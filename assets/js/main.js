@@ -647,6 +647,9 @@
   var selected = (DATA.trabalhos || []).filter(function (t) { return PAGINA === 'trabalhos' || t.destaque; })
     .slice(0, parseInt(grid.getAttribute('data-limite'), 10) || Infinity);
   grid.innerHTML = selected.map(workCard).join('');
+  // Rodada 44: apresentação das tatuagens (painel: Textos e contatos). Aparece com o filtro Tatuagem marcado.
+  var tatIntro = $('#tat-intro');
+  if (tatIntro && CFG.apresentacao_tatuagem) tatIntro.innerHTML = paragrafos(CFG.apresentacao_tatuagem);
 
   $$('.portfolio .filter').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -662,8 +665,13 @@
         if (show) { shown++; card.classList.add('is-visible'); }
       });
       $('#portfolio-empty').hidden = shown > 0;
+      if (tatIntro) tatIntro.hidden = !(f === 'tatuagem' && CFG.apresentacao_tatuagem);
     });
   });
+  // trabalhos/?filtro=tatuagem já abre com o filtro marcado
+  var filtroURL = new URLSearchParams(window.location.search).get('filtro');
+  var filtroBtn = filtroURL && $('.portfolio .filter[data-filter="' + filtroURL.replace(/[^a-z]/g, '') + '"]');
+  if (filtroBtn) filtroBtn.click();
 
   grid.addEventListener('click', function (e) {
     var btn = e.target.closest('button.card-open'); // os cards com página própria são links
@@ -991,6 +999,7 @@
         '<p class="wp-meta mono-small">' + esc(meta) + '</p>' +
         '<h2 class="tv-titulo" id="tv-titulo">' + esc(p.titulo) + (p.subtitulo ? ' <span class="tv-sub mono-small">(' + esc(p.subtitulo) + ')</span>' : '') + '</h2>' +
         (campos.length ? '<dl class="wp-ficha tv-ficha">' + campos.map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(ficha[k]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+        (p.descricao ? '<div class="tv-desc">' + paragrafos(p.descricao) + '</div>' : '') + // rodada 44: o texto da tatuagem
         '<div class="tv-texto"></div>' +
         '<p class="tv-conta mono-small">' + esc(t('{a} de {b}', { a: i + 1, b: visorLista.length })) + '</p>' +
       '</div>';

@@ -22,6 +22,9 @@ content:
       - { name: bio, label: Bio (parágrafos menores), type: text, list: true, description: "Um parágrafo por item. Em telas baixas só o primeiro aparece." }
       - { name: bio_en, label: Bio em inglês, type: text, list: true, description: "Vazio = mostra o português." }
       - { name: bio_es, label: Bio em espanhol, type: text, list: true, description: "Vazio = mostra o português." }
+      - { name: apresentacao_tatuagem, label: "Apresentação das tatuagens", type: text, description: "Aparece na página de trabalhos quando o filtro Tatuagem está marcado. Uma linha em branco separa os parágrafos." }
+      - { name: apresentacao_tatuagem_en, label: Apresentação das tatuagens em inglês, type: text, description: "Vazio = mostra o português." }
+      - { name: apresentacao_tatuagem_es, label: Apresentação das tatuagens em espanhol, type: text, description: "Vazio = mostra o português." }
       - { name: email, label: E-mail, type: string, description: "As mensagens do formulário de contato chegam aqui." }
       - { name: formulario, label: Código do FormSubmit, type: string, description: "Opcional. Depois de ativar o FormSubmit, cole aqui o código que ele mandou por e-mail. Assim o e-mail não aparece no código do site." }
       - { name: whatsapp, label: WhatsApp, type: string, description: "Só números, com 55 e DDD. Ex.: 5562982869136. Vazio esconde o link." }
