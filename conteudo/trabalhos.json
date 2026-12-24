@@ -1269,6 +1269,15 @@
       "blocos": [
         {
           "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/12-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/13-900x1200.webp"
+          ],
+          "texto": "Julho de 2024: o começo, na mão.",
+          "texto_en": "July 2024: the start, on the hand.",
+          "texto_es": "Julio de 2024: el comienzo, en la mano."
+        },
+        {
+          "imagens": [
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/01-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/02-900x1200.webp"
           ],
@@ -1284,6 +1293,15 @@
           "texto": "Dezembro de 2024: a espiral do cotovelo.",
           "texto_en": "December 2024: the elbow spiral.",
           "texto_es": "Diciembre de 2024: la espiral del codo."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/14-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/15-900x1200.webp"
+          ],
+          "texto": "Março de 2025.",
+          "texto_en": "March 2025.",
+          "texto_es": "Marzo de 2025."
         },
         {
           "imagens": [
@@ -1406,9 +1424,9 @@
     },
     {
       "id": "tattoo-criatura-de-olhos",
-      "titulo": "Criatura de Olhos",
-      "titulo_en": "Creature of Eyes",
-      "titulo_es": "Criatura de Ojos",
+      "titulo": "Anjinho Bíblico Ofanim",
+      "titulo_en": "Biblical Angel (Ophanim)",
+      "titulo_es": "Angelito Bíblico Ofanim",
       "categoria": "tatuagem",
       "ano": "2025",
       "imagem": "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/capa.webp",
@@ -1563,9 +1581,9 @@
     },
     {
       "id": "tattoo-tempo",
-      "titulo": "Tempo",
-      "titulo_en": "Tempo",
-      "titulo_es": "Tempo",
+      "titulo": "Tempo Lettering",
+      "titulo_en": "Tempo Lettering",
+      "titulo_es": "Tempo Lettering",
       "categoria": "tatuagem",
       "ano": "2023",
       "imagem": "assets/img/fotos/trabalhos/tattoo-tempo/capa.webp",
