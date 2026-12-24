@@ -824,6 +824,40 @@
       ]
     },
     {
+      "id": "tattoo-tribal-borneo",
+      "titulo": "Tribal Bornéu",
+      "titulo_en": "Borneo Tribal",
+      "titulo_es": "Tribal Borneo",
+      "subtitulo": "Freehand",
+      "subtitulo_en": "Freehand",
+      "subtitulo_es": "Freehand",
+      "categoria": "tatuagem",
+      "ano": "2026",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-tribal-borneo/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Panturrilha",
+          "valor_en": "Calf",
+          "valor_es": "Pantorrilla"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-tribal-borneo/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tribal-borneo/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tribal-borneo/03-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tribal-borneo/04-960x1200.webp"
+          ],
+          "carrossel": true
+        }
+      ]
+    },
+    {
       "id": "tattoo-desenho-vermelho",
       "titulo": "Águas da Chapada",
       "titulo_en": "Waters of the Chapada",
@@ -1050,83 +1084,6 @@
           "texto": "As duas últimas fotos mostram o traço, antes da cor.",
           "texto_en": "The last two photos show the linework, before the color.",
           "texto_es": "Las dos últimas fotos muestran el trazo, antes del color."
-        }
-      ]
-    },
-    {
-      "id": "tattoo-antebraco-colorido",
-      "titulo": "Biorgânico",
-      "titulo_en": "Bio-Organic",
-      "titulo_es": "Bioorgánico",
-      "categoria": "tatuagem",
-      "ano": "2026",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-antebraco-colorido/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Antebraço",
-          "valor_en": "Forearm",
-          "valor_es": "Antebrazo"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-antebraco-colorido/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-antebraco-colorido/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-antebraco-colorido/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-antebraco-colorido/04-960x1200.webp"
-          ],
-          "carrossel": true
-        }
-      ]
-    },
-    {
-      "id": "tattoo-caveira-em-chamas",
-      "titulo": "Caveira em Chamas",
-      "titulo_en": "Skull in Flames",
-      "titulo_es": "Calavera en Llamas",
-      "categoria": "tatuagem",
-      "ano": "2026",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Perna",
-          "valor_en": "Leg",
-          "valor_es": "Pierna"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/04-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/05-900x1200.webp"
-          ]
-        },
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/06-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/07-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/08-900x1200.webp"
-          ]
-        },
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/09-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/10-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/11-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/12-900x1200.webp"
-          ],
-          "texto": "Pronta.",
-          "texto_en": "Finished.",
-          "texto_es": "Terminada."
         }
       ]
     },
@@ -1388,36 +1345,6 @@
             "assets/img/fotos/trabalhos/tattoo-o-louco/02-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-o-louco/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-o-louco/04-960x1200.webp"
-          ],
-          "carrossel": true
-        }
-      ]
-    },
-    {
-      "id": "tattoo-tigre-em-chamas",
-      "titulo": "Tigre em Chamas",
-      "titulo_en": "Tiger in Flames",
-      "titulo_es": "Tigre en Llamas",
-      "categoria": "tatuagem",
-      "ano": "2025",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Antebraço",
-          "valor_en": "Forearm",
-          "valor_es": "Antebrazo"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-tigre-em-chamas/03-960x1200.webp"
           ],
           "carrossel": true
         }
