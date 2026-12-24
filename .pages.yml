@@ -149,6 +149,9 @@ content:
               collapsible: { collapsed: true, summary: "{texto}" }
             fields:
               - { name: imagens, label: Fotos lado a lado, type: image, list: true, description: "1 foto ocupa a linha inteira; 2 ou mais ficam lado a lado, com a mesma altura." }
+              - { name: legendas, label: Legenda de cada foto, type: string, list: true, description: "Opcional. Uma legenda por foto, na mesma ordem das fotos (ex.: Pronta., Detalhe., Só o traço.). Aparece ao lado da foto no visor da tatuagem." }
+              - { name: legendas_en, label: Legendas em inglês, type: string, list: true, description: "Vazio = mostra o português." }
+              - { name: legendas_es, label: Legendas em espanhol, type: string, list: true }
               - { name: carrossel, label: Mostrar as fotos em carrossel, type: boolean, default: false, description: "Ligado: as fotos aparecem uma por vez e passam para o lado, como um post do Instagram." }
               - { name: video, label: Vídeo (link), type: string, description: "Opcional. Link do YouTube, do Vimeo ou do vídeo do Behance." }
               - name: formato
