@@ -834,10 +834,7 @@
             "assets/img/fotos/trabalhos/tattoo-kaidou/03-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-kaidou/04-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-kaidou/05-900x1200.webp"
-          ],
-          "texto": "Dezembro de 2024: pronto.",
-          "texto_en": "December 2024: finished.",
-          "texto_es": "Diciembre de 2024: terminado."
+          ]
         },
         {
           "imagens": [
@@ -860,9 +857,9 @@
             "assets/img/fotos/trabalhos/tattoo-kaidou/ig2-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-kaidou/11-900x1200.webp"
           ],
-          "texto": "Junho de 2025: cicatrizado.",
-          "texto_en": "June 2025: healed.",
-          "texto_es": "Junio de 2025: cicatrizado."
+          "texto": "2025: cicatrizado.",
+          "texto_en": "2025: healed.",
+          "texto_es": "2025: cicatrizado."
         }
       ]
     },
@@ -873,16 +870,16 @@
       "titulo_es": "Tribal Borneo",
       "categoria": "tatuagem",
       "ano": "2026",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-tribal-borneo/capa-tribal.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-tribal-borneo/capa-tribal-2.webp",
       "destaque": false,
       "ficha": [
         {
           "campo": "Local",
           "campo_en": "Placement",
           "campo_es": "Ubicación",
-          "valor": "Panturrilha",
-          "valor_en": "Calf",
-          "valor_es": "Pantorrilla"
+          "valor": "Canela",
+          "valor_en": "Shin",
+          "valor_es": "Espinilla"
         },
         {
           "campo": "Máquina",
@@ -903,25 +900,25 @@
             "assets/img/fotos/trabalhos/tattoo-tribal-borneo/04-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
+            "",
             "Detalhe do olho.",
-            "Pronta.",
-            "Pronta.",
-            "Pronta."
+            "",
+            "",
+            ""
           ],
           "legendas_en": [
-            "Finished.",
+            "",
             "Detail of the eye.",
-            "Finished.",
-            "Finished.",
-            "Finished."
+            "",
+            "",
+            ""
           ],
           "legendas_es": [
-            "Terminada.",
+            "",
             "Detalle del ojo.",
-            "Terminada.",
-            "Terminada.",
-            "Terminada."
+            "",
+            "",
+            ""
           ],
           "carrossel": true
         }
@@ -937,7 +934,7 @@
       "titulo_es": "Aguas de la Chapada",
       "categoria": "tatuagem",
       "ano": "2026",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/capa.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/capa-aguas.webp",
       "destaque": false,
       "ficha": [
         {
@@ -1031,23 +1028,23 @@
             "assets/img/fotos/trabalhos/tattoo-dreamer/05-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
-            "Pronta.",
-            "Pronta.",
+            "",
+            "",
+            "",
             "O desenho.",
             "O decalque."
           ],
           "legendas_en": [
-            "Finished.",
-            "Finished.",
-            "Finished.",
+            "",
+            "",
+            "",
             "The drawing.",
             "The stencil."
           ],
           "legendas_es": [
-            "Terminada.",
-            "Terminada.",
-            "Terminada.",
+            "",
+            "",
+            "",
             "El dibujo.",
             "El calco."
           ],
@@ -1121,10 +1118,7 @@
             "assets/img/fotos/trabalhos/tattoo-cao-de-fu/08-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-cao-de-fu/09-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-cao-de-fu/10-900x1200.webp"
-          ],
-          "texto": "Pronta.",
-          "texto_en": "Finished.",
-          "texto_es": "Terminada."
+          ]
         }
       ]
     },
@@ -1142,9 +1136,9 @@
           "campo": "Local",
           "campo_en": "Placement",
           "campo_es": "Ubicación",
-          "valor": "Antebraço",
-          "valor_en": "Forearm",
-          "valor_es": "Antebrazo"
+          "valor": "Braço",
+          "valor_en": "Arm",
+          "valor_es": "Brazo"
         },
         {
           "campo": "Máquina",
@@ -1256,32 +1250,32 @@
             "assets/img/fotos/trabalhos/tattoo-hannya/08-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
+            "",
             "Detalhe.",
             "Detalhe.",
-            "Pronta.",
+            "",
             "Detalhe.",
-            "Pronta.",
+            "",
             "O desenho e o traço, antes da cor.",
             "Só o traço, antes da cor."
           ],
           "legendas_en": [
-            "Finished.",
+            "",
             "Detail.",
             "Detail.",
-            "Finished.",
+            "",
             "Detail.",
-            "Finished.",
+            "",
             "The drawing and the linework, before the color.",
             "Linework only, before the color."
           ],
           "legendas_es": [
-            "Terminada.",
+            "",
             "Detalle.",
             "Detalle.",
-            "Terminada.",
+            "",
             "Detalle.",
-            "Terminada.",
+            "",
             "El dibujo y el trazo, antes del color.",
             "Solo el trazo, antes del color."
           ],
@@ -1336,10 +1330,7 @@
             "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/ig3-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/ig6-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/ig10-900x1200.webp"
-          ],
-          "texto": "Pronta.",
-          "texto_en": "Finished.",
-          "texto_es": "Terminada."
+          ]
         }
       ],
       "descricao": "Parte do desenho foi feita à mão livre (freehand), direto na pele, para encaixar exatamente no formato da perna.",
@@ -1360,9 +1351,9 @@
           "campo": "Local",
           "campo_en": "Placement",
           "campo_es": "Ubicación",
-          "valor": "Perna",
-          "valor_en": "Leg",
-          "valor_es": "Pierna"
+          "valor": "Canela",
+          "valor_en": "Shin",
+          "valor_es": "Espinilla"
         },
         {
           "campo": "Máquina",
@@ -1387,18 +1378,18 @@
             "assets/img/fotos/trabalhos/tattoo-exodo-verde/01-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-exodo-verde/02-900x1200.webp"
           ],
-          "texto": "Junho de 2024: a primeira sessão, o traço.",
-          "texto_en": "June 2024: the first session, the linework.",
-          "texto_es": "Junio de 2024: la primera sesión, el trazo."
+          "texto": "2024: a primeira sessão, o traço.",
+          "texto_en": "2024: the first session, the linework.",
+          "texto_es": "2024: la primera sesión, el trazo."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-exodo-verde/03-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-exodo-verde/04-900x1200.webp"
           ],
-          "texto": "Outubro de 2024: o traço cicatrizado, antes da cor.",
-          "texto_en": "October 2024: the healed linework, before the color.",
-          "texto_es": "Octubre de 2024: el trazo cicatrizado, antes del color."
+          "texto": "2024: o traço cicatrizado, antes da cor.",
+          "texto_en": "2024: the healed linework, before the color.",
+          "texto_es": "2024: el trazo cicatrizado, antes del color."
         },
         {
           "imagens": [
@@ -1420,10 +1411,7 @@
             "assets/img/fotos/trabalhos/tattoo-exodo-verde/ig1-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-exodo-verde/ig2-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-exodo-verde/ig3-900x1200.webp"
-          ],
-          "texto": "Pronta.",
-          "texto_en": "Finished.",
-          "texto_es": "Terminada."
+          ]
         }
       ]
     },
@@ -1463,18 +1451,18 @@
             "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/01-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/02-900x1200.webp"
           ],
-          "texto": "Junho de 2024: antes e depois da primeira sessão.",
-          "texto_en": "June 2024: before and after the first session.",
-          "texto_es": "Junio de 2024: antes y después de la primera sesión."
+          "texto": "2024: antes e depois da primeira sessão.",
+          "texto_en": "2024: before and after the first session.",
+          "texto_es": "2024: antes y después de la primera sesión."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/03-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/04-900x1200.webp"
           ],
-          "texto": "Agosto de 2024: a segunda sessão, com a cor.",
-          "texto_en": "August 2024: the second session, with the color.",
-          "texto_es": "Agosto de 2024: la segunda sesión, con el color."
+          "texto": "2024: a segunda sessão, com a cor.",
+          "texto_en": "2024: the second session, with the color.",
+          "texto_es": "2024: la segunda sesión, con el color."
         },
         {
           "imagens": [
@@ -1482,14 +1470,14 @@
             "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/ig4-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/ig6-900x1200.webp"
           ],
-          "texto": "Cicatrizada.",
-          "texto_en": "Healed.",
-          "texto_es": "Cicatrizado."
+          "texto": "Aqui só as cores estão cicatrizadas. As chamas pretas foram feitas nessa última sessão, e a foto é do mesmo dia.",
+          "texto_en": "Only the colors are healed here. The black flames were done in this last session, and the photo is from the same day.",
+          "texto_es": "Aquí solo los colores están cicatrizados. Las llamas negras se hicieron en esta última sesión, y la foto es del mismo día."
         }
       ],
-      "descricao": "Um blast over grande: a tatuagem nova foi feita por cima de uma antiga, sem escondê-la por completo. Algumas partes foram feitas à mão livre (freehand). Nas fotos finais, as cores já estão cicatrizadas.",
-      "descricao_en": "A big blast over: the new tattoo was made on top of an old one, without fully covering it. Some parts were done freehand. In the final photos the colors are already healed.",
-      "descricao_es": "Un blast over grande: el tatuaje nuevo se hizo encima de uno antiguo, sin taparlo por completo. Algunas partes se hicieron a mano alzada (freehand). En las fotos finales, los colores ya están cicatrizados."
+      "descricao": "Um blast over grande: a tatuagem nova foi feita por cima de uma antiga, sem escondê-la por completo. Algumas partes foram feitas à mão livre (freehand).",
+      "descricao_en": "A big blast over: the new tattoo was made on top of an old one, without fully covering it. Some parts were done freehand.",
+      "descricao_es": "Un blast over grande: el tatuaje nuevo se hizo encima de uno antiguo, sin taparlo por completo. Algunas partes se hicieron a mano alzada (freehand)."
     },
     {
       "id": "tattoo-ondas-mao-espiral",
@@ -1532,45 +1520,45 @@
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/12-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/13-900x1200.webp"
           ],
-          "texto": "Julho de 2024, primeira sessão: o começo, na mão.",
-          "texto_en": "July 2024, first session: the start, on the hand.",
-          "texto_es": "Julio de 2024, primera sesión: el comienzo, en la mano."
+          "texto": "2024, primeira sessão: o começo, na mão.",
+          "texto_en": "2024, first session: the start, on the hand.",
+          "texto_es": "2024, primera sesión: el comienzo, en la mano."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/01-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/02-900x1200.webp"
           ],
-          "texto": "Setembro de 2024, segunda sessão: mão e punho.",
-          "texto_en": "September 2024, second session: hand and wrist.",
-          "texto_es": "Septiembre de 2024, segunda sesión: mano y muñeca."
+          "texto": "2024, segunda sessão: mão e punho.",
+          "texto_en": "2024, second session: hand and wrist.",
+          "texto_es": "2024, segunda sesión: mano y muñeca."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/16-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/17-900x1200.webp"
           ],
-          "texto": "Outubro de 2024, terceira sessão.",
-          "texto_en": "October 2024, third session.",
-          "texto_es": "Octubre de 2024, tercera sesión."
+          "texto": "2024, terceira sessão.",
+          "texto_en": "2024, third session.",
+          "texto_es": "2024, tercera sesión."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/03-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/04-900x1200.webp"
           ],
-          "texto": "Dezembro de 2024, quarta sessão: a espiral do cotovelo.",
-          "texto_en": "December 2024, fourth session: the elbow spiral.",
-          "texto_es": "Diciembre de 2024, cuarta sesión: la espiral del codo."
+          "texto": "2024, quarta sessão: a espiral do cotovelo.",
+          "texto_en": "2024, fourth session: the elbow spiral.",
+          "texto_es": "2024, cuarta sesión: la espiral del codo."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/14-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/15-900x1200.webp"
           ],
-          "texto": "Março de 2025, quinta e última sessão.",
-          "texto_en": "March 2025, fifth and last session.",
-          "texto_es": "Marzo de 2025, quinta y última sesión."
+          "texto": "2025, quinta e última sessão.",
+          "texto_en": "2025, fifth and last session.",
+          "texto_es": "2025, quinta y última sesión."
         },
         {
           "imagens": [
@@ -1584,18 +1572,18 @@
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/08-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/09-900x1200.webp"
           ],
-          "texto": "Pronto: o fechamento do braço.",
-          "texto_en": "Finished: the full sleeve.",
-          "texto_es": "Terminado: el brazo completo."
+          "texto": "O fechamento do braço.",
+          "texto_en": "The full sleeve.",
+          "texto_es": "El brazo completo."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/10-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/11-900x1200.webp"
           ],
-          "texto": "Setembro de 2025: cicatrizado.",
-          "texto_en": "September 2025: healed.",
-          "texto_es": "Septiembre de 2025: cicatrizado."
+          "texto": "2025: cicatrizado.",
+          "texto_en": "2025: healed.",
+          "texto_es": "2025: cicatrizado."
         }
       ],
       "descricao": "Um fechamento feito em cinco sessões, do começo ao fim, todo à mão livre (freehand). Pensei o desenho para encaixar exatamente entre as tatuagens que já existiam no braço. As formas fluidas do suminagashi fecham duas espirais na região do cotovelo.",
@@ -1638,21 +1626,21 @@
             "assets/img/fotos/trabalhos/tattoo-figura-preta/04-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
+            "",
             "Detalhe.",
-            "Pronta.",
+            "",
             "Detalhe."
           ],
           "legendas_en": [
-            "Finished.",
+            "",
             "Detail.",
-            "Finished.",
+            "",
             "Detail."
           ],
           "legendas_es": [
-            "Terminada.",
+            "",
             "Detalle.",
-            "Terminada.",
+            "",
             "Detalle."
           ],
           "carrossel": true
@@ -1694,18 +1682,18 @@
             "assets/img/fotos/trabalhos/tattoo-o-louco/03-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
-            "Pronta.",
+            "",
+            "",
             "Detalhe."
           ],
           "legendas_en": [
-            "Finished.",
-            "Finished.",
+            "",
+            "",
             "Detail."
           ],
           "legendas_es": [
-            "Terminada.",
-            "Terminada.",
+            "",
+            "",
             "Detalle."
           ],
           "carrossel": true
@@ -1747,19 +1735,19 @@
             "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/03-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
+            "",
             "Detalhe.",
-            "Pronta."
+            ""
           ],
           "legendas_en": [
-            "Finished.",
+            "",
             "Detail.",
-            "Finished."
+            ""
           ],
           "legendas_es": [
-            "Terminada.",
+            "",
             "Detalle.",
-            "Terminada."
+            ""
           ],
           "carrossel": true
         }
@@ -1779,9 +1767,9 @@
           "campo": "Local",
           "campo_en": "Placement",
           "campo_es": "Ubicación",
-          "valor": "Peito",
-          "valor_en": "Chest",
-          "valor_es": "Pecho"
+          "valor": "Busto",
+          "valor_en": "Bust",
+          "valor_es": "Busto"
         },
         {
           "campo": "Máquina",
@@ -1808,19 +1796,19 @@
             "assets/img/fotos/trabalhos/tattoo-olho-tribal/03-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
+            "",
             "Detalhe.",
-            "Pronta."
+            ""
           ],
           "legendas_en": [
-            "Finished.",
+            "",
             "Detail.",
-            "Finished."
+            ""
           ],
           "legendas_es": [
-            "Terminada.",
+            "",
             "Detalle.",
-            "Terminada."
+            ""
           ],
           "carrossel": true
         }
@@ -1833,7 +1821,7 @@
       "titulo_es": "Elfo Cósmico",
       "categoria": "tatuagem",
       "ano": "2024",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-caveira-azul/capa-elfo.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-caveira-azul/capa-elfo-2.webp",
       "destaque": false,
       "ficha": [
         {
@@ -1862,22 +1850,22 @@
             "assets/img/fotos/trabalhos/tattoo-caveira-azul/04-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
+            "",
             "Detalhe.",
-            "Pronta.",
-            "Pronta."
+            "",
+            ""
           ],
           "legendas_en": [
-            "Finished.",
+            "",
             "Detail.",
-            "Finished.",
-            "Finished."
+            "",
+            ""
           ],
           "legendas_es": [
-            "Terminada.",
+            "",
             "Detalle.",
-            "Terminada.",
-            "Terminada."
+            "",
+            ""
           ],
           "carrossel": true
         }
@@ -1929,27 +1917,27 @@
             "assets/img/fotos/trabalhos/tattoo-okame-e-hyottoko/06-960x1200.webp"
           ],
           "legendas": [
-            "Okame, pronta.",
+            "Okame.",
             "Okame, detalhe.",
-            "Hyottoko, pronto.",
-            "Hyottoko, pronto.",
-            "Okame, pronta.",
+            "Hyottoko.",
+            "Hyottoko.",
+            "Okame.",
             "Hyottoko cicatrizado."
           ],
           "legendas_en": [
-            "Okame, finished.",
+            "Okame.",
             "Okame, detail.",
-            "Hyottoko, finished.",
-            "Hyottoko, finished.",
-            "Okame, finished.",
+            "Hyottoko.",
+            "Hyottoko.",
+            "Okame.",
             "Hyottoko, healed."
           ],
           "legendas_es": [
-            "Okame, terminada.",
+            "Okame.",
             "Okame, detalle.",
-            "Hyottoko, terminado.",
-            "Hyottoko, terminado.",
-            "Okame, terminada.",
+            "Hyottoko.",
+            "Hyottoko.",
+            "Okame.",
             "Hyottoko cicatrizado."
           ],
           "carrossel": true,
@@ -2003,22 +1991,22 @@
             "assets/img/fotos/trabalhos/tattoo-girassois/04-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
+            "",
             "Detalhe.",
             "Detalhe.",
-            "Pronta."
+            ""
           ],
           "legendas_en": [
-            "Finished.",
+            "",
             "Detail.",
             "Detail.",
-            "Finished."
+            ""
           ],
           "legendas_es": [
-            "Terminada.",
+            "",
             "Detalle.",
             "Detalle.",
-            "Terminada."
+            ""
           ],
           "carrossel": true
         }
@@ -2060,20 +2048,20 @@
             "assets/img/fotos/trabalhos/tattoo-totem-blackwork/04-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
-            "Pronta.",
+            "",
+            "",
             "Em outro dia.",
             "Em outro dia."
           ],
           "legendas_en": [
-            "Finished.",
-            "Finished.",
+            "",
+            "",
             "On another day.",
             "On another day."
           ],
           "legendas_es": [
-            "Terminada.",
-            "Terminada.",
+            "",
+            "",
             "Otro día.",
             "Otro día."
           ],
@@ -2095,9 +2083,9 @@
           "campo": "Local",
           "campo_en": "Placement",
           "campo_es": "Ubicación",
-          "valor": "Coxa",
-          "valor_en": "Thigh",
-          "valor_es": "Muslo"
+          "valor": "Parte de trás da coxa",
+          "valor_en": "Back of the thigh",
+          "valor_es": "Parte trasera del muslo"
         },
         {
           "campo": "Máquina",
@@ -2117,22 +2105,22 @@
             "assets/img/fotos/trabalhos/tattoo-tempo/04-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
+            "",
             "Detalhe.",
-            "Pronta.",
-            "Pronta."
+            "",
+            ""
           ],
           "legendas_en": [
-            "Finished.",
+            "",
             "Detail.",
-            "Finished.",
-            "Finished."
+            "",
+            ""
           ],
           "legendas_es": [
-            "Terminada.",
+            "",
             "Detalle.",
-            "Terminada.",
-            "Terminada."
+            "",
+            ""
           ],
           "carrossel": true
         }
@@ -2182,22 +2170,22 @@
             "assets/img/fotos/trabalhos/tattoo-oriental/04-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
+            "",
             "Detalhe.",
             "Detalhe.",
-            "Pronta."
+            ""
           ],
           "legendas_en": [
-            "Finished.",
+            "",
             "Detail.",
             "Detail.",
-            "Finished."
+            ""
           ],
           "legendas_es": [
-            "Terminada.",
+            "",
             "Detalle.",
             "Detalle.",
-            "Terminada."
+            ""
           ],
           "carrossel": true
         }
@@ -2210,7 +2198,7 @@
       "titulo_es": "Conejo 777",
       "categoria": "tatuagem",
       "ano": "2023",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-coelho-777/capa.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-coelho-777/capa-coelho.webp",
       "destaque": false,
       "ficha": [
         {
@@ -2239,22 +2227,22 @@
             "assets/img/fotos/trabalhos/tattoo-coelho-777/04-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
+            "",
             "Detalhe.",
-            "Pronta.",
-            "Pronta."
+            "",
+            ""
           ],
           "legendas_en": [
-            "Finished.",
+            "",
             "Detail.",
-            "Finished.",
-            "Finished."
+            "",
+            ""
           ],
           "legendas_es": [
-            "Terminada.",
+            "",
             "Detalle.",
-            "Terminada.",
-            "Terminada."
+            "",
+            ""
           ],
           "carrossel": true
         }
@@ -2277,9 +2265,9 @@
           "campo": "Local",
           "campo_en": "Placement",
           "campo_es": "Ubicación",
-          "valor": "Antebraço",
-          "valor_en": "Forearm",
-          "valor_es": "Antebrazo"
+          "valor": "Braço, perto da dobra",
+          "valor_en": "Arm, near the elbow crease",
+          "valor_es": "Brazo, cerca del pliegue del codo"
         },
         {
           "campo": "Técnica",
@@ -2315,22 +2303,22 @@
             "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/04-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
+            "",
             "Detalhe.",
-            "Pronta.",
-            "Pronta."
+            "",
+            ""
           ],
           "legendas_en": [
-            "Finished.",
+            "",
             "Detail.",
-            "Finished.",
-            "Finished."
+            "",
+            ""
           ],
           "legendas_es": [
-            "Terminada.",
+            "",
             "Detalle.",
-            "Terminada.",
-            "Terminada."
+            "",
+            ""
           ],
           "carrossel": true,
           "texto": "Blast over (ou atropelo): uma tatuagem nova feita por cima de uma antiga, sem esconder a antiga por completo. As duas ficam à mostra, uma sobre a outra, e viram um desenho só.",
@@ -2375,22 +2363,22 @@
             "assets/img/fotos/trabalhos/tattoo-arvore/04-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
+            "",
             "Detalhe.",
             "Detalhe.",
-            "Pronta."
+            ""
           ],
           "legendas_en": [
-            "Finished.",
+            "",
             "Detail.",
             "Detail.",
-            "Finished."
+            ""
           ],
           "legendas_es": [
-            "Terminada.",
+            "",
             "Detalle.",
             "Detalle.",
-            "Terminada."
+            ""
           ],
           "carrossel": true
         }

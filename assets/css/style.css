@@ -953,8 +953,10 @@ a.product-media { display: block; color: inherit; }
 /* rodada 44: texto da tatuagem no visor e apresentação das tatuagens na página de trabalhos */
 .tv-desc { font-family: var(--font-editorial); font-size: 1rem; line-height: 1.45; margin: 0 0 1.25rem; }
 .tv-desc p { margin: 0 0 0.6em; }
-.tat-intro { font-family: var(--font-editorial); font-size: clamp(1.02rem, 1.3vw, 1.15rem); line-height: 1.5; max-width: 64ch; margin: -0.5rem 0 2.5rem; }
-.tat-intro p { margin: 0 0 0.8em; }
+.tat-intro { font-family: var(--font-editorial); font-style: italic; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.45; margin: -0.75rem 0 2.5rem;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; padding: 1.25rem 0; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+.tat-intro p { margin: 0; }
+@media (max-width: 860px) { .tat-intro { grid-template-columns: 1fr; gap: 0.8em; } }
 .tat-intro[hidden] { display: none; }
 /* rodada 43: legenda da foto à vista (pronta, detalhe, só o traço...) */
 .tv-texto .tv-legenda { font-style: normal; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; margin: 0 0 0.9em; }
