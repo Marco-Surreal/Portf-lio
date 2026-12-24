@@ -654,6 +654,12 @@
   $$('.portfolio .filter').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var f = btn.getAttribute('data-filter'), shown = 0;
+      // Rodada 52: a aba escolhida fica no endereço (?filtro=tatuagem). Atualizar a página ou mandar o link mantém a aba.
+      if (PAGINA === 'trabalhos') {
+        var u = new URL(window.location.href);
+        if (f === 'todos') u.searchParams.delete('filtro'); else u.searchParams.set('filtro', f);
+        history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      }
       $$('.portfolio .filter').forEach(function (b) {
         var active = b === btn;
         b.classList.toggle('is-active', active);
