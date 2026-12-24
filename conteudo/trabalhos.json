@@ -921,8 +921,8 @@
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-cao-de-fu/03-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/04-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/05-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/12-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/06-900x1200.webp"
           ],
           "texto": "Durante a sessão.",
           "texto_en": "During the session.",
@@ -930,7 +930,7 @@
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/06-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/13-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-cao-de-fu/07-900x1200.webp"
           ]
         },
@@ -938,8 +938,7 @@
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-cao-de-fu/08-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-cao-de-fu/09-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/10-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/11-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-cao-de-fu/10-900x1200.webp"
           ],
           "texto": "Pronta.",
           "texto_en": "Finished.",
@@ -1106,16 +1105,6 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/01-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/02-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/03-900x1200.webp"
-          ],
-          "texto": "Durante a sessão.",
-          "texto_en": "During the session.",
-          "texto_es": "Durante la sesión."
-        },
-        {
-          "imagens": [
             "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/04-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-caveira-em-chamas/05-900x1200.webp"
           ]
@@ -1260,9 +1249,9 @@
     },
     {
       "id": "tattoo-ondas-mao-espiral",
-      "titulo": "Ondas, Mão e Espiral",
-      "titulo_en": "Waves, Hand and Spiral",
-      "titulo_es": "Olas, Mano y Espiral",
+      "titulo": "Fechamento Suminagashi Pontilhismo",
+      "titulo_en": "Suminagashi Dotwork Sleeve",
+      "titulo_es": "Cierre Suminagashi Puntillismo",
       "categoria": "tatuagem",
       "ano": "2025",
       "imagem": "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/capa.webp",
