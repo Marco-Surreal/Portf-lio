@@ -875,6 +875,24 @@
             "assets/img/fotos/trabalhos/tattoo-tribal-borneo/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-tribal-borneo/04-960x1200.webp"
           ],
+          "legendas": [
+            "Pronta.",
+            "Pronta.",
+            "Pronta.",
+            "Pronta."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Finished.",
+            "Finished.",
+            "Finished."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Terminada.",
+            "Terminada.",
+            "Terminada."
+          ],
           "carrossel": true
         }
       ]
@@ -904,6 +922,21 @@
             "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/01-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/02-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/03-960x1200.webp"
+          ],
+          "legendas": [
+            "Pronta.",
+            "Pronta.",
+            "Pronta."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Finished.",
+            "Finished."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Terminada.",
+            "Terminada."
           ],
           "carrossel": true
         }
@@ -937,10 +970,28 @@
             "assets/img/fotos/trabalhos/tattoo-dreamer/04-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-dreamer/05-960x1200.webp"
           ],
-          "carrossel": true,
-          "texto": "As duas últimas fotos mostram o desenho e o decalque.",
-          "texto_en": "The last two photos show the drawing and the stencil.",
-          "texto_es": "Las dos últimas fotos muestran el dibujo y el calco."
+          "legendas": [
+            "Pronta.",
+            "Pronta.",
+            "Pronta.",
+            "O desenho.",
+            "O decalque."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Finished.",
+            "Finished.",
+            "The drawing.",
+            "The stencil."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Terminada.",
+            "Terminada.",
+            "El dibujo.",
+            "El calco."
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1008,7 +1059,7 @@
       "titulo_es": "Ganesha y Shiva",
       "categoria": "tatuagem",
       "ano": "2026",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/capa-ganesha-shiva.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-ganesha-e-shiva/capa-ganesha-shiva-2.webp",
       "destaque": false,
       "ficha": [
         {
@@ -1101,10 +1152,37 @@
             "assets/img/fotos/trabalhos/tattoo-hannya/07-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-hannya/08-960x1200.webp"
           ],
-          "carrossel": true,
-          "texto": "As duas últimas fotos mostram o traço, antes da cor.",
-          "texto_en": "The last two photos show the linework, before the color.",
-          "texto_es": "Las dos últimas fotos muestran el trazo, antes del color."
+          "legendas": [
+            "Pronta.",
+            "Detalhe.",
+            "Detalhe.",
+            "Pronta.",
+            "Detalhe.",
+            "Pronta.",
+            "O desenho e o traço, antes da cor.",
+            "Só o traço, antes da cor."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Detail.",
+            "Detail.",
+            "Finished.",
+            "Detail.",
+            "Finished.",
+            "The drawing and the linework, before the color.",
+            "Linework only, before the color."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Detalle.",
+            "Detalle.",
+            "Terminada.",
+            "Detalle.",
+            "Terminada.",
+            "El dibujo y el trazo, antes del color.",
+            "Solo el trazo, antes del color."
+          ],
+          "carrossel": true
         }
       ]
     },
@@ -1383,6 +1461,24 @@
             "assets/img/fotos/trabalhos/tattoo-figura-preta/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-figura-preta/04-960x1200.webp"
           ],
+          "legendas": [
+            "Pronta.",
+            "Detalhe.",
+            "Pronta.",
+            "Detalhe."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Detail.",
+            "Finished.",
+            "Detail."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Detalle.",
+            "Terminada.",
+            "Detalle."
+          ],
           "carrossel": true
         }
       ]
@@ -1412,6 +1508,21 @@
             "assets/img/fotos/trabalhos/tattoo-o-louco/01-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-o-louco/02-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-o-louco/03-960x1200.webp"
+          ],
+          "legendas": [
+            "Pronta.",
+            "Pronta.",
+            "Detalhe."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Finished.",
+            "Detail."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Terminada.",
+            "Detalle."
           ],
           "carrossel": true
         }
@@ -1443,6 +1554,21 @@
             "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/02-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-criatura-de-olhos/03-960x1200.webp"
           ],
+          "legendas": [
+            "Pronta.",
+            "Detalhe.",
+            "Pronta."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Detail.",
+            "Finished."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Detalle.",
+            "Terminada."
+          ],
           "carrossel": true
         }
       ]
@@ -1473,15 +1599,30 @@
             "assets/img/fotos/trabalhos/tattoo-olho-tribal/02-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-olho-tribal/03-960x1200.webp"
           ],
+          "legendas": [
+            "Pronta.",
+            "Detalhe.",
+            "Pronta."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Detail.",
+            "Finished."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Detalle.",
+            "Terminada."
+          ],
           "carrossel": true
         }
       ]
     },
     {
       "id": "tattoo-caveira-azul",
-      "titulo": "Caveira Azul em Chamas",
-      "titulo_en": "Blue Skull in Flames",
-      "titulo_es": "Calavera Azul en Llamas",
+      "titulo": "Elfo Cósmico",
+      "titulo_en": "Cosmic Elf",
+      "titulo_es": "Elfo Cósmico",
       "categoria": "tatuagem",
       "ano": "2024",
       "imagem": "assets/img/fotos/trabalhos/tattoo-caveira-azul/capa.webp",
@@ -1503,6 +1644,24 @@
             "assets/img/fotos/trabalhos/tattoo-caveira-azul/02-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-caveira-azul/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-caveira-azul/04-960x1200.webp"
+          ],
+          "legendas": [
+            "Pronta.",
+            "Detalhe.",
+            "Pronta.",
+            "Pronta."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Detail.",
+            "Finished.",
+            "Finished."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Detalle.",
+            "Terminada.",
+            "Terminada."
           ],
           "carrossel": true
         }
@@ -1537,10 +1696,34 @@
             "assets/img/fotos/trabalhos/tattoo-okame-e-hyottoko/05-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-okame-e-hyottoko/06-960x1200.webp"
           ],
+          "legendas": [
+            "Okame, pronta.",
+            "Okame, detalhe.",
+            "Hyottoko, pronto.",
+            "Hyottoko, pronto.",
+            "Okame, pronta.",
+            "Hyottoko cicatrizado."
+          ],
+          "legendas_en": [
+            "Okame, finished.",
+            "Okame, detail.",
+            "Hyottoko, finished.",
+            "Hyottoko, finished.",
+            "Okame, finished.",
+            "Hyottoko, healed."
+          ],
+          "legendas_es": [
+            "Okame, terminada.",
+            "Okame, detalle.",
+            "Hyottoko, terminado.",
+            "Hyottoko, terminado.",
+            "Okame, terminada.",
+            "Hyottoko cicatrizado."
+          ],
           "carrossel": true,
-          "texto": "Okame e Hyottoko, as duas máscaras clássicas da tatuagem oriental, feitas como um par. A última foto mostra o Hyottoko cicatrizado.",
-          "texto_en": "Okame and Hyottoko, the two classic masks of oriental tattooing, made as a pair. The last photo shows Hyottoko healed.",
-          "texto_es": "Okame y Hyottoko, las dos máscaras clásicas del tatuaje oriental, hechas como un par. La última foto muestra a Hyottoko cicatrizado."
+          "texto": "Okame e Hyottoko, as duas máscaras clássicas da tatuagem oriental, feitas como um par.",
+          "texto_en": "Okame and Hyottoko, the two classic masks of oriental tattooing, made as a pair.",
+          "texto_es": "Okame y Hyottoko, las dos máscaras clásicas del tatuaje oriental, hechas como un par."
         }
       ]
     },
@@ -1571,18 +1754,36 @@
             "assets/img/fotos/trabalhos/tattoo-girassois/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-girassois/04-960x1200.webp"
           ],
+          "legendas": [
+            "Pronta.",
+            "Detalhe.",
+            "Detalhe.",
+            "Pronta."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Detail.",
+            "Detail.",
+            "Finished."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Detalle.",
+            "Detalle.",
+            "Terminada."
+          ],
           "carrossel": true
         }
       ]
     },
     {
       "id": "tattoo-totem-blackwork",
-      "titulo": "Totem Blackwork",
-      "titulo_en": "Blackwork Totem",
-      "titulo_es": "Tótem Blackwork",
+      "titulo": "Rosto Fragmentado",
+      "titulo_en": "Fragmented Face",
+      "titulo_es": "Rostro Fragmentado",
       "categoria": "tatuagem",
       "ano": "2023",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-totem-blackwork/capa.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-totem-blackwork/capa-rosto-fragmentado.webp",
       "destaque": false,
       "ficha": [
         {
@@ -1601,6 +1802,24 @@
             "assets/img/fotos/trabalhos/tattoo-totem-blackwork/02-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-totem-blackwork/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-totem-blackwork/04-960x1200.webp"
+          ],
+          "legendas": [
+            "Pronta.",
+            "Pronta.",
+            "Em outro dia.",
+            "Em outro dia."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Finished.",
+            "On another day.",
+            "On another day."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Terminada.",
+            "Otro día.",
+            "Otro día."
           ],
           "carrossel": true
         }
@@ -1633,6 +1852,24 @@
             "assets/img/fotos/trabalhos/tattoo-tempo/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-tempo/04-960x1200.webp"
           ],
+          "legendas": [
+            "Pronta.",
+            "Detalhe.",
+            "Pronta.",
+            "Pronta."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Detail.",
+            "Finished.",
+            "Finished."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Detalle.",
+            "Terminada.",
+            "Terminada."
+          ],
           "carrossel": true
         }
       ]
@@ -1664,6 +1901,24 @@
             "assets/img/fotos/trabalhos/tattoo-oriental/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-oriental/04-960x1200.webp"
           ],
+          "legendas": [
+            "Pronta.",
+            "Detalhe.",
+            "Detalhe.",
+            "Pronta."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Detail.",
+            "Detail.",
+            "Finished."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Detalle.",
+            "Detalle.",
+            "Terminada."
+          ],
           "carrossel": true
         }
       ]
@@ -1694,6 +1949,24 @@
             "assets/img/fotos/trabalhos/tattoo-coelho-777/02-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-coelho-777/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-coelho-777/04-960x1200.webp"
+          ],
+          "legendas": [
+            "Pronta.",
+            "Detalhe.",
+            "Pronta.",
+            "Pronta."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Detail.",
+            "Finished.",
+            "Finished."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Detalle.",
+            "Terminada.",
+            "Terminada."
           ],
           "carrossel": true
         }
@@ -1737,6 +2010,24 @@
             "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/04-960x1200.webp"
           ],
+          "legendas": [
+            "Pronta.",
+            "Detalhe.",
+            "Pronta.",
+            "Pronta."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Detail.",
+            "Finished.",
+            "Finished."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Detalle.",
+            "Terminada.",
+            "Terminada."
+          ],
           "carrossel": true,
           "texto": "Blast over (ou atropelo): uma tatuagem nova feita por cima de uma antiga, sem esconder a antiga por completo. As duas ficam à mostra, uma sobre a outra, e viram um desenho só.",
           "texto_en": "Blast over: a new tattoo made on top of an old one, without fully hiding it. Both stay visible, one over the other, and become a single piece.",
@@ -1770,6 +2061,24 @@
             "assets/img/fotos/trabalhos/tattoo-arvore/02-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-arvore/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-arvore/04-960x1200.webp"
+          ],
+          "legendas": [
+            "Pronta.",
+            "Detalhe.",
+            "Detalhe.",
+            "Pronta."
+          ],
+          "legendas_en": [
+            "Finished.",
+            "Detail.",
+            "Detail.",
+            "Finished."
+          ],
+          "legendas_es": [
+            "Terminada.",
+            "Detalle.",
+            "Detalle.",
+            "Terminada."
           ],
           "carrossel": true
         }

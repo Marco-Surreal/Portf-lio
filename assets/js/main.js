@@ -897,7 +897,7 @@
   var X_SVG = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
   function fotosDe(p) {
     var r = [];
-    p.blocos.forEach(function (b) { b.imagens.forEach(function (s) { r.push({ src: s, texto: b.texto }); }); });
+    p.blocos.forEach(function (b) { b.imagens.forEach(function (s, k) { r.push({ src: s, texto: b.texto, legenda: (b.legendas || [])[k] }); }); });
     return r;
   }
   function montaVisor() {
@@ -997,8 +997,9 @@
     post.scrollTop = 0;
     var car = $('[data-car]', post), tx = $('.tv-texto', post);
     car.addEventListener('car:muda', function (e) {
-      var s = (fotos[e.detail] || {}).texto;
-      tx.innerHTML = s ? paragrafos(s) : '';
+      // Rodada 43: a legenda da foto à vista (pronta, detalhe, só o traço...) e, embaixo, o texto da tatuagem
+      var f = fotos[e.detail] || {}, s = f.texto;
+      tx.innerHTML = (f.legenda ? '<p class="tv-legenda mono-small">' + esc(f.legenda) + '</p>' : '') + (s ? paragrafos(s) : '');
     });
     ligaCarrossel(car);
     zoomNaFoto(car);
