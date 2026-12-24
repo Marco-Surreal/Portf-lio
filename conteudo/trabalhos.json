@@ -825,9 +825,9 @@
     },
     {
       "id": "tattoo-desenho-vermelho",
-      "titulo": "Desenho Vermelho",
-      "titulo_en": "Red Drawing",
-      "titulo_es": "Dibujo Rojo",
+      "titulo": "Águas da Chapada",
+      "titulo_en": "Waters of the Chapada",
+      "titulo_es": "Aguas de la Chapada",
       "categoria": "tatuagem",
       "ano": "2026",
       "imagem": "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/capa.webp",
@@ -849,37 +849,6 @@
             "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/02-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/04-960x1200.webp"
-          ],
-          "carrossel": true
-        }
-      ]
-    },
-    {
-      "id": "tattoo-coelho-azul",
-      "titulo": "Coelho Azul",
-      "titulo_en": "Blue Rabbit",
-      "titulo_es": "Conejo Azul",
-      "categoria": "tatuagem",
-      "ano": "2026",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-coelho-azul/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Perna",
-          "valor_en": "Leg",
-          "valor_es": "Pierna"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-coelho-azul/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-coelho-azul/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-coelho-azul/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-coelho-azul/04-960x1200.webp"
           ],
           "carrossel": true
         }
@@ -922,9 +891,9 @@
     },
     {
       "id": "tattoo-cao-de-fu",
-      "titulo": "Cão de Fu",
-      "titulo_en": "Foo Dog",
-      "titulo_es": "Perro de Fu",
+      "titulo": "Shiza",
+      "titulo_en": "Shiza",
+      "titulo_es": "Shiza",
       "categoria": "tatuagem",
       "ano": "2026",
       "imagem": "assets/img/fotos/trabalhos/tattoo-cao-de-fu/capa.webp",
@@ -975,37 +944,6 @@
           "texto": "Pronta.",
           "texto_en": "Finished.",
           "texto_es": "Terminada."
-        }
-      ]
-    },
-    {
-      "id": "tattoo-dragao",
-      "titulo": "Dragão",
-      "titulo_en": "Dragon",
-      "titulo_es": "Dragón",
-      "categoria": "tatuagem",
-      "ano": "2026",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-dragao/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Antebraço",
-          "valor_en": "Forearm",
-          "valor_es": "Antebrazo"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-dragao/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dragao/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dragao/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-dragao/04-960x1200.webp"
-          ],
-          "carrossel": true
         }
       ]
     },
@@ -1079,9 +1017,9 @@
     },
     {
       "id": "tattoo-hannya",
-      "titulo": "Hannya",
-      "titulo_en": "Hannya",
-      "titulo_es": "Hannya",
+      "titulo": "Hannya Surreal",
+      "titulo_en": "Hannya Surreal",
+      "titulo_es": "Hannya Surreal",
       "categoria": "tatuagem",
       "ano": "2026",
       "imagem": "assets/img/fotos/trabalhos/tattoo-hannya/capa.webp",
@@ -1117,9 +1055,9 @@
     },
     {
       "id": "tattoo-antebraco-colorido",
-      "titulo": "Antebraço Colorido",
-      "titulo_en": "Colorful Forearm",
-      "titulo_es": "Antebrazo Colorido",
+      "titulo": "Biorgânico",
+      "titulo_en": "Bio-Organic",
+      "titulo_es": "Bioorgánico",
       "categoria": "tatuagem",
       "ano": "2026",
       "imagem": "assets/img/fotos/trabalhos/tattoo-antebraco-colorido/capa.webp",
@@ -1272,6 +1210,9 @@
       "titulo": "Coração Sagrado",
       "titulo_en": "Sacred Heart",
       "titulo_es": "Sagrado Corazón",
+      "subtitulo": "Blast over",
+      "subtitulo_en": "Blast over",
+      "subtitulo_es": "Blast over",
       "categoria": "tatuagem",
       "ano": "2025",
       "imagem": "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/capa.webp",
@@ -1384,9 +1325,9 @@
     },
     {
       "id": "tattoo-figura-preta",
-      "titulo": "Figura Preta",
-      "titulo_en": "Black Figure",
-      "titulo_es": "Figura Negra",
+      "titulo": "Deus Apolo",
+      "titulo_en": "Apollo",
+      "titulo_es": "Dios Apolo",
       "categoria": "tatuagem",
       "ano": "2025",
       "imagem": "assets/img/fotos/trabalhos/tattoo-figura-preta/capa.webp",
@@ -1535,37 +1476,6 @@
       ]
     },
     {
-      "id": "tattoo-caveira-azul",
-      "titulo": "Caveira Azul em Chamas",
-      "titulo_en": "Blue Skull in Flames",
-      "titulo_es": "Calavera Azul en Llamas",
-      "categoria": "tatuagem",
-      "ano": "2024",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-caveira-azul/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Antebraço",
-          "valor_en": "Forearm",
-          "valor_es": "Antebrazo"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-caveira-azul/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-azul/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-azul/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-caveira-azul/04-960x1200.webp"
-          ],
-          "carrossel": true
-        }
-      ]
-    },
-    {
       "id": "tattoo-okame-e-hyottoko",
       "titulo": "Okame e Hyottoko",
       "titulo_en": "Okame and Hyottoko",
@@ -1633,9 +1543,9 @@
     },
     {
       "id": "tattoo-girassois",
-      "titulo": "Girassóis",
-      "titulo_en": "Sunflowers",
-      "titulo_es": "Girasoles",
+      "titulo": "Flores Yin Yang",
+      "titulo_en": "Yin Yang Flowers",
+      "titulo_es": "Flores Yin Yang",
       "categoria": "tatuagem",
       "ano": "2024",
       "imagem": "assets/img/fotos/trabalhos/tattoo-girassois/capa.webp",
@@ -1694,41 +1604,10 @@
       ]
     },
     {
-      "id": "tattoo-prisao-do-corpo",
-      "titulo": "Prisão do Corpo",
-      "titulo_en": "Prison of the Body",
-      "titulo_es": "Prisión del Cuerpo",
-      "categoria": "tatuagem",
-      "ano": "2023",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/capa.webp",
-      "destaque": false,
-      "ficha": [
-        {
-          "campo": "Local",
-          "campo_en": "Placement",
-          "campo_es": "Ubicación",
-          "valor": "Perna",
-          "valor_en": "Leg",
-          "valor_es": "Pierna"
-        }
-      ],
-      "blocos": [
-        {
-          "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-prisao-do-corpo/04-960x1200.webp"
-          ],
-          "carrossel": true
-        }
-      ]
-    },
-    {
       "id": "tattoo-oriental",
-      "titulo": "Oriental",
-      "titulo_en": "Oriental",
-      "titulo_es": "Oriental",
+      "titulo": "Cachalote vs. Lula Gigante",
+      "titulo_en": "Sperm Whale vs. Giant Squid",
+      "titulo_es": "Cachalote vs. Calamar Gigante",
       "categoria": "tatuagem",
       "ano": "2023",
       "imagem": "assets/img/fotos/trabalhos/tattoo-oriental/capa.webp",
@@ -1756,10 +1635,43 @@
       ]
     },
     {
+      "id": "tattoo-coelho-777",
+      "titulo": "Coelho 777",
+      "titulo_en": "Rabbit 777",
+      "titulo_es": "Conejo 777",
+      "categoria": "tatuagem",
+      "ano": "2023",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-coelho-777/capa.webp",
+      "destaque": false,
+      "ficha": [
+        {
+          "campo": "Local",
+          "campo_en": "Placement",
+          "campo_es": "Ubicación",
+          "valor": "Braço",
+          "valor_en": "Arm",
+          "valor_es": "Brazo"
+        }
+      ],
+      "blocos": [
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-coelho-777/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coelho-777/02-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-coelho-777/03-960x1200.webp"
+          ],
+          "carrossel": true
+        }
+      ]
+    },
+    {
       "id": "tattoo-lobo-blast-over",
-      "titulo": "Lobo Blast Over",
-      "titulo_en": "Blast Over Wolf",
-      "titulo_es": "Lobo Blast Over",
+      "titulo": "Lobo Old School",
+      "titulo_en": "Old School Wolf",
+      "titulo_es": "Lobo Old School",
+      "subtitulo": "Blast over",
+      "subtitulo_en": "Blast over",
+      "subtitulo_es": "Blast over",
       "categoria": "tatuagem",
       "ano": "2023",
       "imagem": "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/capa.webp",

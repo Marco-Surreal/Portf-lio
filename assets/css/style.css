@@ -1074,3 +1074,7 @@ a.product-media { display: block; color: inherit; }
   [data-reveal] { opacity: 1; transform: none; }
   .lines { width: 100%; }
 }
+
+/* Rodada 33: subtítulo pequeno embaixo do título (ex.: "Blast over") */
+.tv-sub { margin: .35rem 0 0; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.card-sub { display: block; margin-top: .15rem; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
