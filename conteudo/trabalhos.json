@@ -794,12 +794,12 @@
     },
     {
       "id": "tattoo-kaidou",
-      "titulo": "Kaidou",
-      "titulo_en": "Kaidou",
-      "titulo_es": "Kaidou",
+      "titulo": "Kaidou Dragão",
+      "titulo_en": "Kaidou Dragon",
+      "titulo_es": "Kaidou Dragón",
       "categoria": "tatuagem",
       "ano": "2024",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-kaidou/capa.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-kaidou/capa-kaidou-dragao.webp",
       "destaque": false,
       "ficha": [
         {
@@ -809,6 +809,14 @@
           "valor": "Antebraço",
           "valor_en": "Forearm",
           "valor_es": "Antebrazo"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
         }
       ],
       "blocos": [
@@ -833,6 +841,15 @@
         },
         {
           "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-kaidou/12-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-kaidou/13-900x1200.webp"
+          ],
+          "texto": "De longe, para ver o encaixe no antebraço.",
+          "texto_en": "From farther away, to show how it fits the forearm.",
+          "texto_es": "De lejos, para ver cómo encaja en el antebrazo."
+        },
+        {
+          "imagens": [
             "assets/img/fotos/trabalhos/tattoo-kaidou/06-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-kaidou/07-900x1200.webp"
           ]
@@ -840,7 +857,8 @@
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-kaidou/ig1-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-kaidou/ig2-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-kaidou/ig2-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-kaidou/11-900x1200.webp"
           ],
           "texto": "Junho de 2025: cicatrizado.",
           "texto_en": "June 2025: healed.",
@@ -855,7 +873,7 @@
       "titulo_es": "Tribal Borneo",
       "categoria": "tatuagem",
       "ano": "2026",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-tribal-borneo/capa.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-tribal-borneo/capa-tribal.webp",
       "destaque": false,
       "ficha": [
         {
@@ -865,37 +883,52 @@
           "valor": "Panturrilha",
           "valor_en": "Calf",
           "valor_es": "Pantorrilla"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
         }
       ],
       "blocos": [
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-tribal-borneo/01-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-tribal-borneo/05-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-tribal-borneo/02-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-tribal-borneo/03-960x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-tribal-borneo/04-960x1200.webp"
           ],
           "legendas": [
             "Pronta.",
+            "Detalhe do olho.",
             "Pronta.",
             "Pronta.",
             "Pronta."
           ],
           "legendas_en": [
             "Finished.",
+            "Detail of the eye.",
             "Finished.",
             "Finished.",
             "Finished."
           ],
           "legendas_es": [
             "Terminada.",
+            "Detalle del ojo.",
             "Terminada.",
             "Terminada.",
             "Terminada."
           ],
           "carrossel": true
         }
-      ]
+      ],
+      "descricao": "Tribal no estilo de Bornéu, feito à mão livre (freehand), desenhando direto na pele. Depois acrescentei mais algumas pontas para completar o desenho.",
+      "descricao_en": "A Borneo-style tribal, done freehand, drawn straight onto the skin. Later I added a few more points to complete the design.",
+      "descricao_es": "Tribal al estilo de Borneo, hecho a mano alzada (freehand), dibujando directo sobre la piel. Después agregué algunas puntas más para completar el diseño."
     },
     {
       "id": "tattoo-desenho-vermelho",
@@ -914,6 +947,22 @@
           "valor": "Perna",
           "valor_en": "Leg",
           "valor_es": "Pierna"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
+        },
+        {
+          "campo": "Sessões",
+          "campo_en": "Sessions",
+          "campo_es": "Sesiones",
+          "valor": "2",
+          "valor_en": "2",
+          "valor_es": "2"
         }
       ],
       "blocos": [
@@ -924,23 +973,26 @@
             "assets/img/fotos/trabalhos/tattoo-desenho-vermelho/03-960x1200.webp"
           ],
           "legendas": [
-            "Pronta.",
-            "Pronta.",
-            "Pronta."
+            "Ainda cicatrizando.",
+            "Ainda cicatrizando.",
+            "Ainda cicatrizando."
           ],
           "legendas_en": [
-            "Finished.",
-            "Finished.",
-            "Finished."
+            "Still healing.",
+            "Still healing.",
+            "Still healing."
           ],
           "legendas_es": [
-            "Terminada.",
-            "Terminada.",
-            "Terminada."
+            "Todavía cicatrizando.",
+            "Todavía cicatrizando.",
+            "Todavía cicatrizando."
           ],
           "carrossel": true
         }
-      ]
+      ],
+      "descricao": "Uma arte no estilo da xilogravura, toda em vermelho, feita em duas sessões. Nas fotos, a tatuagem ainda está cicatrizando.",
+      "descricao_en": "A woodcut-style piece, all in red, done in two sessions. In these photos the tattoo is still healing.",
+      "descricao_es": "Una obra al estilo del grabado en madera, toda en rojo, hecha en dos sesiones. En las fotos, el tatuaje todavía está cicatrizando."
     },
     {
       "id": "tattoo-dreamer",
@@ -959,6 +1011,14 @@
           "valor": "Perna",
           "valor_en": "Leg",
           "valor_es": "Pierna"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
         }
       ],
       "blocos": [
@@ -1012,6 +1072,22 @@
           "valor": "Coxa",
           "valor_en": "Thigh",
           "valor_es": "Muslo"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
+        },
+        {
+          "campo": "Sessões",
+          "campo_en": "Sessions",
+          "campo_es": "Sesiones",
+          "valor": "1",
+          "valor_en": "1",
+          "valor_es": "1"
         }
       ],
       "blocos": [
@@ -1069,6 +1145,14 @@
           "valor": "Antebraço",
           "valor_en": "Forearm",
           "valor_es": "Antebrazo"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
         }
       ],
       "blocos": [
@@ -1119,7 +1203,10 @@
           "texto_en": "Shiva, only the linework for now. It is also part of the project.",
           "texto_es": "Shiva, por ahora solo con el trazo. También es parte del proyecto."
         }
-      ]
+      ],
+      "descricao": "Retoque e reforma de tatuagens feitas há cerca de 15 anos, que nunca tinham sido finalizadas. A Ganesha foi feita em uma sessão. O Shiva também faz parte do projeto.",
+      "descricao_en": "A touch-up and rework of tattoos made about 15 years ago that had never been finished. Ganesha was done in one session. Shiva is also part of the project.",
+      "descricao_es": "Retoque y reforma de tatuajes hechos hace unos 15 años que nunca se habían terminado. Ganesha se hizo en una sesión. Shiva también es parte del proyecto."
     },
     {
       "id": "tattoo-hannya",
@@ -1138,6 +1225,22 @@
           "valor": "Panturrilha",
           "valor_en": "Calf",
           "valor_es": "Pantorrilla"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
+        },
+        {
+          "campo": "Sessões",
+          "campo_en": "Sessions",
+          "campo_es": "Sesiones",
+          "valor": "1",
+          "valor_en": "1",
+          "valor_es": "1"
         }
       ],
       "blocos": [
@@ -1203,6 +1306,14 @@
           "valor": "Perna",
           "valor_en": "Leg",
           "valor_es": "Pierna"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
         }
       ],
       "blocos": [
@@ -1230,7 +1341,10 @@
           "texto_en": "Finished.",
           "texto_es": "Terminada."
         }
-      ]
+      ],
+      "descricao": "Parte do desenho foi feita à mão livre (freehand), direto na pele, para encaixar exatamente no formato da perna.",
+      "descricao_en": "Part of the design was done freehand, straight onto the skin, so it would fit the shape of the leg exactly.",
+      "descricao_es": "Parte del diseño se hizo a mano alzada (freehand), directo sobre la piel, para encajar exactamente en la forma de la pierna."
     },
     {
       "id": "tattoo-exodo-verde",
@@ -1249,6 +1363,22 @@
           "valor": "Perna",
           "valor_en": "Leg",
           "valor_es": "Pierna"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
+        },
+        {
+          "campo": "Sessões",
+          "campo_en": "Sessions",
+          "campo_es": "Sesiones",
+          "valor": "2",
+          "valor_en": "2",
+          "valor_es": "2"
         }
       ],
       "blocos": [
@@ -1272,16 +1402,15 @@
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-exodo-verde/05-900x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-exodo-verde/06-900x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/06-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-exodo-verde/07-900x1200.webp"
           ],
-          "texto": "Durante a sessão de cor.",
-          "texto_en": "During the color session.",
-          "texto_es": "Durante la sesión de color."
+          "texto": "A sessão de cor.",
+          "texto_en": "The color session.",
+          "texto_es": "La sesión de color."
         },
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-exodo-verde/07-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-exodo-verde/08-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-exodo-verde/09-900x1200.webp"
           ]
@@ -1318,6 +1447,14 @@
           "valor": "Peito",
           "valor_en": "Chest",
           "valor_es": "Pecho"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
         }
       ],
       "blocos": [
@@ -1345,11 +1482,14 @@
             "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/ig4-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-coracao-sagrado/ig6-900x1200.webp"
           ],
-          "texto": "Pronta.",
-          "texto_en": "Finished.",
-          "texto_es": "Terminada."
+          "texto": "Cicatrizada.",
+          "texto_en": "Healed.",
+          "texto_es": "Cicatrizado."
         }
-      ]
+      ],
+      "descricao": "Um blast over grande: a tatuagem nova foi feita por cima de uma antiga, sem escondê-la por completo. Algumas partes foram feitas à mão livre (freehand). Nas fotos finais, as cores já estão cicatrizadas.",
+      "descricao_en": "A big blast over: the new tattoo was made on top of an old one, without fully covering it. Some parts were done freehand. In the final photos the colors are already healed.",
+      "descricao_es": "Un blast over grande: el tatuaje nuevo se hizo encima de uno antiguo, sin taparlo por completo. Algunas partes se hicieron a mano alzada (freehand). En las fotos finales, los colores ya están cicatrizados."
     },
     {
       "id": "tattoo-ondas-mao-espiral",
@@ -1368,6 +1508,22 @@
           "valor": "Braço",
           "valor_en": "Arm",
           "valor_es": "Brazo"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
+        },
+        {
+          "campo": "Sessões",
+          "campo_en": "Sessions",
+          "campo_es": "Sesiones",
+          "valor": "5",
+          "valor_en": "5",
+          "valor_es": "5"
         }
       ],
       "blocos": [
@@ -1376,36 +1532,45 @@
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/12-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/13-900x1200.webp"
           ],
-          "texto": "Julho de 2024: o começo, na mão.",
-          "texto_en": "July 2024: the start, on the hand.",
-          "texto_es": "Julio de 2024: el comienzo, en la mano."
+          "texto": "Julho de 2024, primeira sessão: o começo, na mão.",
+          "texto_en": "July 2024, first session: the start, on the hand.",
+          "texto_es": "Julio de 2024, primera sesión: el comienzo, en la mano."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/01-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/02-900x1200.webp"
           ],
-          "texto": "Setembro de 2024: mão e punho.",
-          "texto_en": "September 2024: hand and wrist.",
-          "texto_es": "Septiembre de 2024: mano y muñeca."
+          "texto": "Setembro de 2024, segunda sessão: mão e punho.",
+          "texto_en": "September 2024, second session: hand and wrist.",
+          "texto_es": "Septiembre de 2024, segunda sesión: mano y muñeca."
+        },
+        {
+          "imagens": [
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/16-900x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/17-900x1200.webp"
+          ],
+          "texto": "Outubro de 2024, terceira sessão.",
+          "texto_en": "October 2024, third session.",
+          "texto_es": "Octubre de 2024, tercera sesión."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/03-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/04-900x1200.webp"
           ],
-          "texto": "Dezembro de 2024: a espiral do cotovelo.",
-          "texto_en": "December 2024: the elbow spiral.",
-          "texto_es": "Diciembre de 2024: la espiral del codo."
+          "texto": "Dezembro de 2024, quarta sessão: a espiral do cotovelo.",
+          "texto_en": "December 2024, fourth session: the elbow spiral.",
+          "texto_es": "Diciembre de 2024, cuarta sesión: la espiral del codo."
         },
         {
           "imagens": [
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/14-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-ondas-mao-espiral/15-900x1200.webp"
           ],
-          "texto": "Março de 2025.",
-          "texto_en": "March 2025.",
-          "texto_es": "Marzo de 2025."
+          "texto": "Março de 2025, quinta e última sessão.",
+          "texto_en": "March 2025, fifth and last session.",
+          "texto_es": "Marzo de 2025, quinta y última sesión."
         },
         {
           "imagens": [
@@ -1432,7 +1597,10 @@
           "texto_en": "September 2025: healed.",
           "texto_es": "Septiembre de 2025: cicatrizado."
         }
-      ]
+      ],
+      "descricao": "Um fechamento feito em cinco sessões, do começo ao fim, todo à mão livre (freehand). Pensei o desenho para encaixar exatamente entre as tatuagens que já existiam no braço. As formas fluidas do suminagashi fecham duas espirais na região do cotovelo.",
+      "descricao_en": "A full sleeve closure done in five sessions, from start to finish, all freehand. I designed it to fit exactly between the tattoos that were already on the arm. The fluid suminagashi shapes close into two spirals around the elbow.",
+      "descricao_es": "Un cierre de brazo hecho en cinco sesiones, de principio a fin, todo a mano alzada (freehand). Pensé el diseño para encajar exactamente entre los tatuajes que ya había en el brazo. Las formas fluidas del suminagashi cierran dos espirales en la zona del codo."
     },
     {
       "id": "tattoo-figura-preta",
@@ -1451,6 +1619,14 @@
           "valor": "Antebraço",
           "valor_en": "Forearm",
           "valor_es": "Antebrazo"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
         }
       ],
       "blocos": [
@@ -1500,6 +1676,14 @@
           "valor": "Abdômen",
           "valor_en": "Abdomen",
           "valor_es": "Abdomen"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
         }
       ],
       "blocos": [
@@ -1545,6 +1729,14 @@
           "valor": "Antebraço",
           "valor_en": "Forearm",
           "valor_es": "Antebrazo"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
         }
       ],
       "blocos": [
@@ -1590,6 +1782,22 @@
           "valor": "Peito",
           "valor_en": "Chest",
           "valor_es": "Pecho"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
+        },
+        {
+          "campo": "Sessões",
+          "campo_en": "Sessions",
+          "campo_es": "Sesiones",
+          "valor": "1",
+          "valor_en": "1",
+          "valor_es": "1"
         }
       ],
       "blocos": [
@@ -1625,7 +1833,7 @@
       "titulo_es": "Elfo Cósmico",
       "categoria": "tatuagem",
       "ano": "2024",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-caveira-azul/capa.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-caveira-azul/capa-elfo.webp",
       "destaque": false,
       "ficha": [
         {
@@ -1635,6 +1843,14 @@
           "valor": "Antebraço",
           "valor_en": "Forearm",
           "valor_es": "Antebrazo"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Pen (traço e pintura)",
+          "valor_en": "Pen machine (lining and shading)",
+          "valor_es": "Pen (trazo y relleno)"
         }
       ],
       "blocos": [
@@ -1669,9 +1885,9 @@
     },
     {
       "id": "tattoo-okame-e-hyottoko",
-      "titulo": "Okame e Hyottoko",
-      "titulo_en": "Okame and Hyottoko",
-      "titulo_es": "Okame y Hyottoko",
+      "titulo": "Hyottoko e Okame",
+      "titulo_en": "Hyottoko and Okame",
+      "titulo_es": "Hyottoko y Okame",
       "categoria": "tatuagem",
       "ano": "2023/2024",
       "imagem": "assets/img/fotos/trabalhos/tattoo-okame-e-hyottoko/capa.webp",
@@ -1684,6 +1900,22 @@
           "valor": "Perna",
           "valor_en": "Leg",
           "valor_es": "Pierna"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Bobinas (traço e pintura)",
+          "valor_en": "Coil machines (lining and shading)",
+          "valor_es": "Bobinas (trazo y relleno)"
+        },
+        {
+          "campo": "Sessões",
+          "campo_en": "Sessions",
+          "campo_es": "Sesiones",
+          "valor": "1 para cada máscara",
+          "valor_en": "1 per mask",
+          "valor_es": "1 por máscara"
         }
       ],
       "blocos": [
@@ -1721,9 +1953,9 @@
             "Hyottoko cicatrizado."
           ],
           "carrossel": true,
-          "texto": "Okame e Hyottoko, as duas máscaras clássicas da tatuagem oriental, feitas como um par.",
-          "texto_en": "Okame and Hyottoko, the two classic masks of oriental tattooing, made as a pair.",
-          "texto_es": "Okame y Hyottoko, las dos máscaras clásicas del tatuaje oriental, hechas como un par."
+          "texto": "Hyottoko e Okame, as duas máscaras clássicas da tatuagem oriental, feitas como um par.",
+          "texto_en": "Hyottoko and Okame, the two classic masks of oriental tattooing, made as a pair.",
+          "texto_es": "Hyottoko y Okame, las dos máscaras clásicas del tatuaje oriental, hechas como un par."
         }
       ]
     },
@@ -1744,6 +1976,22 @@
           "valor": "Perna",
           "valor_en": "Leg",
           "valor_es": "Pierna"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Bobinas (traço e pintura)",
+          "valor_en": "Coil machines (lining and shading)",
+          "valor_es": "Bobinas (trazo y relleno)"
+        },
+        {
+          "campo": "Sessões",
+          "campo_en": "Sessions",
+          "campo_es": "Sesiones",
+          "valor": "1",
+          "valor_en": "1",
+          "valor_es": "1"
         }
       ],
       "blocos": [
@@ -1793,6 +2041,14 @@
           "valor": "Antebraço",
           "valor_en": "Forearm",
           "valor_es": "Antebrazo"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Bobinas (traço e pintura)",
+          "valor_en": "Coil machines (lining and shading)",
+          "valor_es": "Bobinas (trazo y relleno)"
         }
       ],
       "blocos": [
@@ -1842,6 +2098,14 @@
           "valor": "Coxa",
           "valor_en": "Thigh",
           "valor_es": "Muslo"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Bobinas (traço e pintura)",
+          "valor_en": "Coil machines (lining and shading)",
+          "valor_es": "Bobinas (trazo y relleno)"
         }
       ],
       "blocos": [
@@ -1891,6 +2155,22 @@
           "valor": "Braço",
           "valor_en": "Arm",
           "valor_es": "Brazo"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Bobinas (traço e pintura)",
+          "valor_en": "Coil machines (lining and shading)",
+          "valor_es": "Bobinas (trazo y relleno)"
+        },
+        {
+          "campo": "Sessões",
+          "campo_en": "Sessions",
+          "campo_es": "Sesiones",
+          "valor": "2, longas",
+          "valor_en": "2, long ones",
+          "valor_es": "2, largas"
         }
       ],
       "blocos": [
@@ -1940,6 +2220,14 @@
           "valor": "Braço",
           "valor_en": "Arm",
           "valor_es": "Brazo"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Bobinas: uma no traço e outra na pintura",
+          "valor_en": "Coil machines: one for lining, one for shading",
+          "valor_es": "Bobinas: una para el trazo y otra para el relleno"
         }
       ],
       "blocos": [
@@ -2000,6 +2288,22 @@
           "valor": "Blast over",
           "valor_en": "Blast over",
           "valor_es": "Blast over"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Electra Pop no traço e bobina na pintura",
+          "valor_en": "Electra Pop for lining, coil machine for shading",
+          "valor_es": "Electra Pop para el trazo y bobina para el relleno"
+        },
+        {
+          "campo": "Sessões",
+          "campo_en": "Sessions",
+          "campo_es": "Sesiones",
+          "valor": "2",
+          "valor_en": "2",
+          "valor_es": "2"
         }
       ],
       "blocos": [
@@ -2052,6 +2356,14 @@
           "valor": "Antebraço",
           "valor_en": "Forearm",
           "valor_es": "Antebrazo"
+        },
+        {
+          "campo": "Máquina",
+          "campo_en": "Machine",
+          "campo_es": "Máquina",
+          "valor": "Electra Pop no traço e bobina na pintura",
+          "valor_en": "Electra Pop for lining, coil machine for shading",
+          "valor_es": "Electra Pop para el trazo y bobina para el relleno"
         }
       ],
       "blocos": [
