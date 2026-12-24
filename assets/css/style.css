@@ -1078,3 +1078,13 @@ a.product-media { display: block; color: inherit; }
 /* Rodada 33: subtítulo pequeno embaixo do título (ex.: "Blast over") */
 .tv-sub { margin: .35rem 0 0; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
 .card-sub { display: block; margin-top: .15rem; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+
+/* Rodada 35: foto grande por cima do visor (clicar na foto aproxima) */
+.tv .wp-foto img, .tv .wp-car__foto img { cursor: zoom-in; }
+.tv-zoom { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; overflow: hidden; background: rgba(18, 17, 16, 0.95); }
+.tv-zoom[hidden] { display: none; }
+.tv-zoom__img { max-width: 94vw; max-height: 94vh; width: auto; height: auto; cursor: zoom-in; user-select: none; transition: transform 0.25s ease; }
+.tv-zoom__img.is-perto { transform: scale(2.2); cursor: zoom-out; touch-action: none; }
+.tv-zoom__fechar { position: absolute; top: 1rem; right: 1rem; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: rgba(18, 17, 16, 0.6); color: #EDFFBD; cursor: pointer; }
+.tv-zoom__fechar svg { width: 1.3rem; height: 1.3rem; }
+@media (prefers-reduced-motion: reduce) { .tv-zoom__img { transition: none; } }

@@ -791,6 +791,7 @@
     // no computador também dá para arrastar com o mouse
     var arr = null;
     trilho.addEventListener('pointerdown', function (e) {
+      trilho._arrastou = false;
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       arr = { x: e.clientX, s: trilho.scrollLeft, i: atual };
       trilho.classList.add('is-arrastando');
@@ -800,6 +801,7 @@
     function solta(e) {
       if (!arr) return;
       var dx = e.clientX - arr.x, i = arr.i;
+      trilho._arrastou = Math.abs(dx) > 6; // arrastar não abre a foto grande
       trilho.classList.remove('is-arrastando'); arr = null;
       vai(Math.abs(dx) > 40 ? i + (dx < 0 ? 1 : -1) : i);
     }
@@ -893,7 +895,19 @@
     $$('[data-tv-fecha]', visor).forEach(function (el) { el.addEventListener('click', function () { fechaVisor(); }); });
     $('.tv-passa--ant', visor).addEventListener('click', function () { mostraTattoo(visorAt - 1); });
     $('.tv-passa--prox', visor).addEventListener('click', function () { mostraTattoo(visorAt + 1); });
+    // Rodada 35: clicar numa foto (na apresentação do projeto ou no carrossel) abre a foto grande
+    visor.addEventListener('click', function (e) {
+      var tr = e.target.closest('.wp-car__trilho'), im;
+      if (tr) { // o carrossel prende o mouse ao arrastar, então o clique chega no trilho: abre a foto que está à vista
+        if (tr._arrastou) return;
+        var fs = $$('.wp-car__foto img', tr);
+        im = fs[Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth))];
+      } else im = e.target.closest('.wp-foto img');
+      if (!im) return;
+      abreZoom(im.currentSrc || im.src, im.alt);
+    });
     visor.addEventListener('keydown', function (e) {
+      if (zoomCamada && !zoomCamada.hidden) { if (e.key !== 'Escape') e.preventDefault(); return; }
       // setas do teclado passam as fotos de qualquer ponto do visor (o carrossel já trata quando ele tem o foco)
       if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.classList.contains('wp-car__trilho')) {
         if ($('.tv-post--projeto', visor)) { e.preventDefault(); mostraTattoo(visorAt + (e.key === 'ArrowRight' ? 1 : -1)); return; }
@@ -992,8 +1006,43 @@
     mostraTattoo(i);
     return true;
   }
+  /* Foto grande: abre por cima do visor. Clicar (ou tocar) na foto aproxima 2,2x e o mouse/dedo passeia por ela;
+     clicar de novo afasta. Fecha no X, no Esc ou clicando fora da foto. */
+  var zoomCamada = null;
+  function abreZoom(src, alt) {
+    if (!zoomCamada) {
+      zoomCamada = document.createElement('div');
+      zoomCamada.className = 'tv-zoom'; zoomCamada.hidden = true;
+      zoomCamada.innerHTML = '<button type="button" class="tv-zoom__fechar" aria-label="' + esc(t('Fechar')) + '">' + X_SVG + '</button>' +
+        '<img class="tv-zoom__img" alt="" draggable="false" />';
+      visor.appendChild(zoomCamada);
+      var zi = $('.tv-zoom__img', zoomCamada);
+      var mira = function (e) {
+        var x = (e.clientX - zi.offsetLeft) / zi.offsetWidth * 100, y = (e.clientY - zi.offsetTop) / zi.offsetHeight * 100;
+        zi.style.transformOrigin = Math.max(0, Math.min(100, x)).toFixed(1) + '% ' + Math.max(0, Math.min(100, y)).toFixed(1) + '%';
+      };
+      zoomCamada.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (e.target !== zi) { fechaZoom(); return; }
+        mira(e); zi.classList.toggle('is-perto');
+      });
+      zoomCamada.addEventListener('pointermove', function (e) { if (zi.classList.contains('is-perto')) mira(e); });
+    }
+    var img = $('.tv-zoom__img', zoomCamada);
+    img.classList.remove('is-perto'); img.style.transformOrigin = '';
+    img.src = src; img.alt = alt || '';
+    zoomCamada.hidden = false;
+    $('.tv-zoom__fechar', zoomCamada).focus({ preventScroll: true });
+  }
+  function fechaZoom() {
+    if (!zoomCamada || zoomCamada.hidden) return false;
+    zoomCamada.hidden = true;
+    $('.tv-post', visor).focus({ preventScroll: true });
+    return true;
+  }
   function fechaVisor(doHistorico) {
     if (!visor || visor.hidden) return;
+    if (zoomCamada && !zoomCamada.hidden) { zoomCamada.hidden = true; if (!doHistorico) { $('.tv-post', visor).focus({ preventScroll: true }); return; } }
     if (visorHist && !doHistorico) { history.back(); return; } // o popstate fecha
     visor.hidden = true; lock(false);
     $('.tv-post', visor).innerHTML = '';
