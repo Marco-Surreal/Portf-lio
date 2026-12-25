@@ -1236,15 +1236,18 @@
     var mudam = fbSheets.filter(function (sh, i) { return (i < fbAt) !== sh.classList.contains('is-flipped'); });
     var indo = mudam.length && !mudam[0].classList.contains('is-flipped');
     if (!indo) mudam.reverse();
+    // rodada 53: capa e contracapa giram mais devagar (0,95 s). Se uma delas sai primeiro, as outras folhas esperam um pouco para não passar na frente.
+    var lenta = function (k) { return k === 0 || k === n - 1; };
+    var espera = mudam.length > 1 && lenta(fbSheets.indexOf(mudam[0])) ? 300 : 0;
     fbSheets.forEach(function (sh, i) {
       var flip = i < fbAt;
       if (flip !== sh.classList.contains('is-flipped')) {
-        var atraso = instant || reduceMotion ? 0 : mudam.indexOf(sh) * 110;
+        var atraso = instant || reduceMotion ? 0 : mudam.indexOf(sh) * 110 + (mudam.indexOf(sh) > 0 ? espera : 0);
         sh.style.transitionDelay = atraso + 'ms';
         // a folha que está virando fica por cima das outras durante o giro (a mais recente por cima)
         sh.style.zIndex = 100 + (sh._ordem = (fbShow._seq = (fbShow._seq || 0) + 1));
         if (!instant && !reduceMotion) sh.classList.add('is-virando');
-        clearTimeout(sh._t); sh._t = setTimeout(function () { sh.style.zIndex = sh.classList.contains('is-flipped') ? i + 1 : n - i; sh.style.transitionDelay = ''; sh.classList.remove('is-virando'); }, instant || reduceMotion ? 0 : 600 + atraso);
+        clearTimeout(sh._t); sh._t = setTimeout(function () { sh.style.zIndex = sh.classList.contains('is-flipped') ? i + 1 : n - i; sh.style.transitionDelay = ''; sh.classList.remove('is-virando'); }, instant || reduceMotion ? 0 : (lenta(i) ? 950 : 600) + atraso);
       } else if (!sh.classList.contains('is-virando')) sh.style.zIndex = flip ? i + 1 : n - i;
       sh.classList.toggle('is-flipped', flip);
       fbPerto(sh, i >= fbAt - 4 && i <= fbAt + 3);

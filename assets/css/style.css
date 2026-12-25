@@ -586,6 +586,18 @@ a.btn { display: inline-block; text-decoration: none; }
     9px 9px 0 #efe9d3, 10px 10px 0 #c9bf9c, 13px 13px 0 #7e2618, 14px 14px 0 #5c1a10, 18px 26px 34px rgba(0, 0, 0, 0.38); }
 /* cada folha com um contorno fino, para não sumir uma em cima da outra (papel claro sobre papel claro) */
 .fb-full::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(80, 52, 24, 0.28); border-radius: inherit; }
+/* rodada 53: abrir e fechar a capa como um livro de verdade (pedido do Marco: antes tudo se mexia junto).
+   - O livro desliza para o centro no mesmo tempo e no mesmo ritmo do giro da capa: a parte de baixo parece parada e só a capa gira.
+   - As camadas de folhas e a sombra do livro fechado ficam na placa de trás (não giram junto com a capa) e afinam aos poucos.
+   - A placa de couro do lado em que a capa deita só aparece quando a capa termina de deitar; a do lado que levanta some na hora. */
+.fbook { --fb-abre: 0.95s; --fb-ritmo: cubic-bezier(0.65, 0, 0.35, 1); }
+.fb-book { transition: transform var(--fb-abre) var(--fb-ritmo); }
+.fb-leaf--capa, .fb-leaf--contra { transition: transform var(--fb-abre) var(--fb-ritmo); }
+.fb-leaf--capa.is-longe, .fb-leaf--contra.is-longe { transition: transform var(--fb-abre) var(--fb-ritmo), visibility 0s var(--fb-abre); }
+.fb-book.is-closed .fb-leaf--capa .fb-page--front { box-shadow: none; }
+.fb-board { box-shadow: 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 18px 36px rgba(0, 0, 0, 0.35); transition: opacity 0.2s calc(var(--fb-abre) - 0.2s), box-shadow var(--fb-abre) var(--fb-ritmo); }
+.fb-book.is-closed .fb-board--dir { box-shadow: 2px 2px 0 #6c2015, 3px 3px 0 #efe9d3, 4px 4px 0 #cfc6a6, 5px 5px 0 #efe9d3, 6px 6px 0 #cfc6a6, 7px 7px 0 #efe9d3, 8px 8px 0 #cfc6a6, 9px 9px 0 #efe9d3, 10px 10px 0 #c9bf9c, 13px 13px 0 #7e2618, 14px 14px 0 #5c1a10, 18px 26px 34px rgba(0, 0, 0, 0.38); }
+.fb-book.is-closed .fb-board--esq, .fb-book.is-end .fb-board--dir { opacity: 0; transition: opacity 0.15s, box-shadow var(--fb-abre) var(--fb-ritmo); }
 /* a folha que vira não tem sombra: a sombra perto da lombada ficava no meio da dupla e parecia defeito (pedido do Marco) */
 /* capa: couro com textura, dobradiça perto da lombada e título dourado */
 .fb-cover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 30%, #b5402c, #6c1f14); }
