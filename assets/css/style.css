@@ -610,6 +610,11 @@ a.btn { display: inline-block; text-decoration: none; }
 /* a página colada fica um fio na frente do couro */
 .fb-leaf--capa .fb-page--back { transform: rotateY(180deg) translateZ(1px); }
 .fb-leaf--contra .fb-page--front { transform: translateZ(1px); }
+/* rodada 55: as camadas de folhas do livro fechado não encolhem mais devagar (ficava uma linha branca entrando para trás do livro).
+   Elas ficam no lugar e somem num instante quando a capa começa a abrir; ao fechar, aparecem só quando a capa termina de deitar. */
+.fb-board--dir { box-shadow: 2px 2px 0 rgba(108, 32, 21, 0), 3px 3px 0 rgba(239, 233, 211, 0), 4px 4px 0 rgba(207, 198, 166, 0), 5px 5px 0 rgba(239, 233, 211, 0), 6px 6px 0 rgba(207, 198, 166, 0), 7px 7px 0 rgba(239, 233, 211, 0), 8px 8px 0 rgba(207, 198, 166, 0), 9px 9px 0 rgba(239, 233, 211, 0), 10px 10px 0 rgba(201, 191, 156, 0), 13px 13px 0 rgba(126, 38, 24, 0), 14px 14px 0 rgba(92, 26, 16, 0), 0 18px 36px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.2s calc(var(--fb-abre) - 0.2s), box-shadow 0.18s ease-out; }
+.fb-book.is-closed .fb-board--dir { transition: opacity 0.2s calc(var(--fb-abre) - 0.2s), box-shadow 0.18s ease-in calc(var(--fb-abre) - 0.18s); }
 /* a folha que vira não tem sombra: a sombra perto da lombada ficava no meio da dupla e parecia defeito (pedido do Marco) */
 /* capa: couro com textura, dobradiça perto da lombada e título dourado */
 .fb-cover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 30%, #b5402c, #6c1f14); }
