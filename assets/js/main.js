@@ -244,6 +244,9 @@
   function updateNav() {
     var el = document.elementFromPoint(window.innerWidth / 2, navH + 2);
     document.body.classList.toggle('nav-dark', !!(el && el.closest(DARK)));
+    // rodada 59: em cima da capa (vídeo) a barra fica transparente, com as letras claras
+    document.body.classList.toggle('nav-capa', !!(el && el.closest('.capa')));
+    document.body.classList.add('nav-medida');
   }
 
   function render() {
@@ -348,6 +351,44 @@
   $$('[data-paras]').forEach(function (el) {
     (CFG[el.getAttribute('data-paras')] || []).forEach(function (t) { var p = document.createElement('p'); p.textContent = t; el.appendChild(p); });
   });
+
+  /* ---------- Capa (rodada 59): o que passa atrás do título da página inicial ----------
+     Com o "Vídeo da capa" preenchido no painel, entra o vídeo (sem som, em loop). Enquanto ele estiver vazio,
+     passam devagar, em duas fileiras, as capas dos trabalhos (tatuagem, design e cerâmica misturados). */
+  var capaFundo = $('#capa-fundo');
+  if (capaFundo) {
+    var mosaico = function () {
+      var cats = {}, ordem = [];
+      (DATA.trabalhos || []).forEach(function (tb) {
+        if (!tb.imagem || /^marco surreal$/i.test(tb.titulo || '')) return; // a identidade visual repetiria a logo da capa
+        var c = tb.categoria || 'outro';
+        if (!cats[c]) { cats[c] = []; ordem.push(c); }
+        cats[c].push(tb);
+      });
+      // uma de cada área por vez, para as fileiras não ficarem só com um tipo de trabalho
+      var fotos = [];
+      for (var k = 0; fotos.length < 12 && ordem.some(function (c) { return cats[c][k]; }); k++) {
+        ordem.forEach(function (c) { if (cats[c][k] && fotos.length < 12) fotos.push(cats[c][k]); });
+      }
+      if (!fotos.length) return;
+      var meio = Math.ceil(fotos.length / 2);
+      var fila = function (lista, volta) {
+        var imgs = lista.map(function (tb) { return '<img src="' + esc(caminho(tb.imagem)) + '" alt="" decoding="async">'; }).join('');
+        return '<div class="capa-fila' + (volta ? ' capa-fila--volta' : '') + '">' + imgs + imgs + '</div>'; // repetida: a volta emenda sem pulo
+      };
+      capaFundo.innerHTML = '<div class="capa-mosaico">' + fila(fotos.slice(0, meio)) + fila(fotos.slice(meio).length ? fotos.slice(meio) : fotos, true) + '</div>';
+    };
+    if (CFG.video_capa) {
+      var vid = document.createElement('video');
+      vid.muted = true; vid.loop = true; vid.autoplay = true; vid.playsInline = true;
+      vid.setAttribute('muted', ''); vid.setAttribute('playsinline', ''); vid.preload = 'auto';
+      vid.src = caminho(CFG.video_capa);
+      vid.addEventListener('error', mosaico); // vídeo que não abre: volta para as capas dos trabalhos
+      capaFundo.appendChild(vid);
+      var tocar = vid.play && vid.play();
+      if (tocar && tocar.catch) tocar.catch(function () {});
+    } else mosaico();
+  }
 
   function waLink(text) {
     return 'https://wa.me/' + CFG.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');

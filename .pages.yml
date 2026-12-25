@@ -22,6 +22,7 @@ content:
       - { name: bio, label: Bio (parágrafos menores), type: text, list: true, description: "Um parágrafo por item. Em telas baixas só o primeiro aparece." }
       - { name: bio_en, label: Bio em inglês, type: text, list: true, description: "Vazio = mostra o português." }
       - { name: bio_es, label: Bio em espanhol, type: text, list: true, description: "Vazio = mostra o português." }
+      - { name: video_capa, label: Vídeo da capa, type: file, description: "Vídeo que passa atrás do título, no topo da página inicial (MP4, curto, sem som, de preferência até 10 MB). Vazio = passam as capas dos trabalhos." }
       - { name: apresentacao_tatuagem, label: "Apresentação das tatuagens", type: text, description: "Aparece na página de trabalhos quando o filtro Tatuagem está marcado. Uma linha em branco separa os parágrafos." }
       - { name: apresentacao_tatuagem_en, label: Apresentação das tatuagens em inglês, type: text, description: "Vazio = mostra o português." }
       - { name: apresentacao_tatuagem_es, label: Apresentação das tatuagens em espanhol, type: text, description: "Vazio = mostra o português." }
