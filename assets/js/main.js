@@ -1202,7 +1202,9 @@
     var html = '', n = pages.length / 2;
     for (var sIdx = 0; sIdx < n; sIdx++) {
       var tipoFolha = sIdx === 0 ? ' fb-leaf--capa' : (sIdx === n - 1 ? ' fb-leaf--contra' : '');
-      html += '<div class="fb-leaf' + tipoFolha + '" style="z-index:' + (n - sIdx) + '">' +
+      // rodada 54: o lado de dentro da capa e da contracapa é couro (fb-forro), com a página colada por cima
+      var forro = sIdx === 0 ? '<div class="fb-forro fb-forro--esq" aria-hidden="true"></div>' : (sIdx === n - 1 ? '<div class="fb-forro fb-forro--dir" aria-hidden="true"></div>' : '');
+      html += '<div class="fb-leaf' + tipoFolha + '" style="z-index:' + (n - sIdx) + '">' + forro +
         '<div class="fb-page fb-page--front">' + pages[2 * sIdx] + '</div>' +
         '<div class="fb-page fb-page--back">' + pages[2 * sIdx + 1] + '</div></div>';
     }

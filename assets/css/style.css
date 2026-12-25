@@ -598,6 +598,18 @@ a.btn { display: inline-block; text-decoration: none; }
 .fb-board { box-shadow: 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 18px 36px rgba(0, 0, 0, 0.35); transition: opacity 0.2s calc(var(--fb-abre) - 0.2s), box-shadow var(--fb-abre) var(--fb-ritmo); }
 .fb-book.is-closed .fb-board--dir { box-shadow: 2px 2px 0 #6c2015, 3px 3px 0 #efe9d3, 4px 4px 0 #cfc6a6, 5px 5px 0 #efe9d3, 6px 6px 0 #cfc6a6, 7px 7px 0 #efe9d3, 8px 8px 0 #cfc6a6, 9px 9px 0 #efe9d3, 10px 10px 0 #c9bf9c, 13px 13px 0 #7e2618, 14px 14px 0 #5c1a10, 18px 26px 34px rgba(0, 0, 0, 0.38); }
 .fb-book.is-closed .fb-board--esq, .fb-book.is-end .fb-board--dir { opacity: 0; transition: opacity 0.15s, box-shadow var(--fb-abre) var(--fb-ritmo); }
+/* rodada 54: o lado de dentro da capa é couro vermelho do tamanho da placa, com a página colada por cima (como guarda de livro).
+   A capa fica vermelha do começo ao fim do giro e deita em cima da placa da esquerda. O mesmo vale para a contracapa. */
+.fb-forro { position: absolute; top: calc(var(--capa-borda) * -1); bottom: calc(var(--capa-borda) * -1); pointer-events: none;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; background: radial-gradient(130% 90% at 50% 40%, #a53a27, #661c12); }
+.fb-forro::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(226, 160, 37, 0.75); }
+.fb-forro--esq { left: 0; right: calc(var(--capa-borda) * -1); transform: rotateY(180deg); border-radius: 8px 0 0 8px; }
+.fb-forro--esq::after { right: 0; border-right: 0; border-radius: 6px 0 0 6px; }
+.fb-forro--dir { left: 0; right: calc(var(--capa-borda) * -1); border-radius: 0 8px 8px 0; }
+.fb-forro--dir::after { left: 0; border-left: 0; border-radius: 0 6px 6px 0; }
+/* a página colada fica um fio na frente do couro */
+.fb-leaf--capa .fb-page--back { transform: rotateY(180deg) translateZ(1px); }
+.fb-leaf--contra .fb-page--front { transform: translateZ(1px); }
 /* a folha que vira não tem sombra: a sombra perto da lombada ficava no meio da dupla e parecia defeito (pedido do Marco) */
 /* capa: couro com textura, dobradiça perto da lombada e título dourado */
 .fb-cover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 30%, #b5402c, #6c1f14); }
