@@ -1,44 +1,20 @@
-    <!-- [01] APRESENTAÇÃO (Hero + About) -->
-    <section class="hero seigaiha" id="topo" aria-labelledby="hero-title">
-      <!-- Linha de cima: foto ILUSTRAÇÃO à esquerda da logo; juntas têm a mesma largura do texto -->
-      <div class="hero-top">
-        <div class="hero-layer hero-layer--d" data-depth="1.6">
-          <div class="hero-enter"><div class="hero-float"><div class="tilt" data-tilt><div class="ph" data-label="ILUSTRAÇÃO"></div></div></div></div>
-        </div>
-        <h1 class="hero-title" id="hero-title">
-          <!-- Logo: a imagem inteira sobe do ponto de fuga do "túnel"; cópias da face das letras sobem atrás como eco -->
-          <span class="hero-logo is-echo" id="hero-logo" role="img" aria-label="Marco Surreal">
-            <img class="hero-logo__full" src="{{RAIZ}}assets/img/logo-marco-surreal.svg" alt="" width="2896" height="1581" />
-            <img class="hero-logo__echo" src="{{RAIZ}}assets/img/logo-marco-surreal-face.svg" alt="" width="2896" height="1581" />
-            <img class="hero-logo__echo" src="{{RAIZ}}assets/img/logo-marco-surreal-face.svg" alt="" width="2896" height="1581" />
-            <img class="hero-logo__echo" src="{{RAIZ}}assets/img/logo-marco-surreal-face.svg" alt="" width="2896" height="1581" />
-          </span>
-        </h1>
-      </div>
-
-      <div class="hero-meta">
-        <div class="block-line" aria-hidden="true"><span class="block-line__fill"></span></div>
-        <div class="hero-bio">
-          <p class="hero-intro" data-text="apresentacao"></p>
-          <div class="hero-more" data-paras="bio"></div>
-          <div class="hero-ctas">
-            <a href="{{INICIO}}loja/" class="btn btn--primary">Ver loja</a>
-            <a href="{{INICIO}}trabalhos/" class="btn">Explorar trabalhos</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Imagens sobrepostas: cada camada tem profundidade própria (data-depth) no mouse e no scroll -->
-      <div class="hero-image-holder" id="hero-image">
-        <div class="hero-layer hero-layer--main" data-depth="1">
-          <div class="hero-enter"><div class="hero-float"><div class="tilt" data-tilt><div class="ph ph--tall" data-label="TRABALHO AUTORAL"></div></div></div></div>
-        </div>
-        <div class="hero-layer hero-layer--b" data-depth="2.2">
-          <div class="hero-enter"><div class="hero-float"><div class="tilt" data-tilt><div class="ph" data-label="CERÂMICA"></div></div></div></div>
-        </div>
-        <div class="hero-layer hero-layer--c" data-depth="-1.5">
-          <div class="hero-enter"><div class="hero-float"><div class="tilt" data-tilt><div class="ph" data-label="ATELIÊ / RETRATO"></div></div></div></div>
-        </div>
+    <!-- [01] CAPA (rodada 59, a partir da referência que o Marco mandou): a tela inteira, com o título embaixo à esquerda
+         e um vídeo passando atrás. O vídeo vem do campo "Vídeo da capa" do painel (video_capa em conteudo/textos-e-contatos.json);
+         enquanto ele estiver vazio, passam devagar as capas dos trabalhos (main.js, "Capa"). -->
+    <section class="capa" id="topo" aria-labelledby="capa-titulo">
+      <div class="capa-fundo" id="capa-fundo" aria-hidden="true"></div>
+      <div class="capa-veu" aria-hidden="true"></div>
+      <div class="capa-conteudo">
+        <!-- Logo: a imagem inteira sobe do ponto de fuga do "túnel"; cópias da face das letras sobem atrás como eco -->
+        <span class="hero-logo capa-logo is-echo" id="hero-logo" role="img" aria-label="Marco Surreal">
+          <img class="hero-logo__full" src="{{RAIZ}}assets/img/logo-marco-surreal.svg" alt="" width="2896" height="1581" />
+          <img class="hero-logo__echo" src="{{RAIZ}}assets/img/logo-marco-surreal-face.svg" alt="" width="2896" height="1581" />
+          <img class="hero-logo__echo" src="{{RAIZ}}assets/img/logo-marco-surreal-face.svg" alt="" width="2896" height="1581" />
+          <img class="hero-logo__echo" src="{{RAIZ}}assets/img/logo-marco-surreal-face.svg" alt="" width="2896" height="1581" />
+        </span>
+        <h1 class="capa-titulo" id="capa-titulo"><span>Tatuador <em class="capa-e">&amp;</em></span> <span>artista multidisciplinar</span></h1>
+        <!-- texto curto que resume tudo e já leva para os trabalhos de cada área (filtro da página de trabalhos) -->
+        <p class="capa-lead"><span>Oi! Eu sou o Marco Surreal e trabalho com</span> <a class="pill" href="{{INICIO}}trabalhos/?filtro=tatuagem">Tatuagem</a><span>,</span> <a class="pill" href="{{INICIO}}trabalhos/?filtro=ceramica">Cerâmica</a> <span>e</span> <a class="pill" href="{{INICIO}}trabalhos/?filtro=design">Design</a><span>.</span></p>
       </div>
     </section>
 
@@ -87,40 +63,45 @@
 
     <div class="ornament-band ornament-band--terung" aria-hidden="true"><div class="ornament-track"></div></div>
 
-    <!-- [05] CONTATO: a mensagem vai direto para o e-mail (formsubmit.co; ver "formulario" em conteudo/textos-e-contatos.json) -->
-    <section class="contact seigaiha" id="contato" aria-labelledby="contato-title">
-      <div class="contact-grid">
-        <div>
+    <!-- [05] SOBRE E CONTATO (rodada 59): no fim da página, lado a lado. O texto vem do painel ("Apresentação" e "Bio").
+         A mensagem vai direto para o e-mail (formsubmit.co; ver "formulario" em conteudo/textos-e-contatos.json) -->
+    <section class="sobre seigaiha" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="sobre-grid">
+        <div class="sobre-texto">
+          <h2 class="section-title" id="sobre-titulo">Sobre</h2>
+          <p class="sobre-intro" data-text="apresentacao"></p>
+          <div class="sobre-mais" data-paras="bio"></div>
+        </div>
+        <div class="sobre-contato" id="contato">
           <h2 class="section-title" id="contato-title"><span class="kern-c">C</span>ontato</h2>
           <p class="section-lead">Orçamento de tatuagem, design ou ilustração, ou qualquer outra ideia: me escreva por aqui.</p>
+          <form class="contact-form" id="contact-form" novalidate>
+            <!-- campo invisível contra robôs (pessoas não veem nem preenchem) -->
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="field">
+              <label for="f-nome">Nome</label>
+              <input id="f-nome" name="nome" type="text" required autocomplete="name" />
+              <span class="field-error" id="e-nome"></span>
+            </div>
+            <div class="field">
+              <label for="f-contato">E-mail ou WhatsApp</label>
+              <input id="f-contato" name="contato" type="text" required autocomplete="email" />
+              <span class="field-error" id="e-contato"></span>
+            </div>
+            <div class="field field--full">
+              <label for="f-mensagem">Mensagem</label>
+              <textarea id="f-mensagem" name="mensagem" rows="4" required></textarea>
+              <span class="field-error" id="e-mensagem"></span>
+            </div>
+            <input type="hidden" name="flash" id="f-flash" />
+            <div class="field field--full form-actions">
+              <button type="submit" class="btn btn--primary" id="contact-submit">Enviar mensagem</button>
+              <p class="form-hint" id="contact-hint"></p>
+            </div>
+            <p class="form-status field--full" id="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
-        <form class="contact-form" id="contact-form" novalidate>
-          <!-- campo invisível contra robôs (pessoas não veem nem preenchem) -->
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <div class="field">
-            <label for="f-nome">Nome</label>
-            <input id="f-nome" name="nome" type="text" required autocomplete="name" />
-            <span class="field-error" id="e-nome"></span>
-          </div>
-          <div class="field">
-            <label for="f-contato">E-mail ou WhatsApp</label>
-            <input id="f-contato" name="contato" type="text" required autocomplete="email" />
-            <span class="field-error" id="e-contato"></span>
-          </div>
-          <div class="field field--full">
-            <label for="f-mensagem">Mensagem</label>
-            <textarea id="f-mensagem" name="mensagem" rows="4" required></textarea>
-            <span class="field-error" id="e-mensagem"></span>
-          </div>
-          <input type="hidden" name="flash" id="f-flash" />
-          <div class="field field--full form-actions">
-            <button type="submit" class="btn btn--primary" id="contact-submit">Enviar mensagem</button>
-            <p class="form-hint" id="contact-hint"></p>
-          </div>
-          <p class="form-status field--full" id="form-status" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </section>
 
     <div class="ornament-band ornament-band--dark ornament-band--reverse" aria-hidden="true"><div class="ornament-track"></div></div>
-  
