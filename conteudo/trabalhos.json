@@ -1339,9 +1339,9 @@
     },
     {
       "id": "tattoo-exodo-verde",
-      "titulo": "Êxodo Verde",
-      "titulo_en": "Green Exodus",
-      "titulo_es": "Éxodo Verde",
+      "titulo": "Êxodo Natural",
+      "titulo_en": "Natural Exodus",
+      "titulo_es": "Éxodo Natural",
       "categoria": "tatuagem",
       "ano": "2024",
       "imagem": "assets/img/fotos/trabalhos/tattoo-exodo-verde/capa.webp",
@@ -1755,9 +1755,9 @@
     },
     {
       "id": "tattoo-olho-tribal",
-      "titulo": "Olho Tribal",
-      "titulo_en": "Tribal Eye",
-      "titulo_es": "Ojo Tribal",
+      "titulo": "Serafim Tribal",
+      "titulo_en": "Tribal Seraph",
+      "titulo_es": "Serafín Tribal",
       "categoria": "tatuagem",
       "ano": "2025",
       "imagem": "assets/img/fotos/trabalhos/tattoo-olho-tribal/capa.webp",
@@ -1821,7 +1821,7 @@
       "titulo_es": "Elfo Cósmico",
       "categoria": "tatuagem",
       "ano": "2024",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-caveira-azul/capa-elfo-2.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-caveira-azul/capa-elfo-3.webp",
       "destaque": false,
       "ficha": [
         {
@@ -2258,7 +2258,7 @@
       "subtitulo_es": "Blast over",
       "categoria": "tatuagem",
       "ano": "2023",
-      "imagem": "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/capa.webp",
+      "imagem": "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/capa-lobo.webp",
       "destaque": false,
       "ficha": [
         {
@@ -2297,10 +2297,10 @@
       "blocos": [
         {
           "imagens": [
-            "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/01-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/02-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/03-960x1200.webp",
-            "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/04-960x1200.webp"
+            "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/01b-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/02b-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/03b-960x1200.webp",
+            "assets/img/fotos/trabalhos/tattoo-lobo-blast-over/04b-960x1200.webp"
           ],
           "legendas": [
             "",
