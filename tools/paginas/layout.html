@@ -21,17 +21,18 @@
   <div class="paper-grain" aria-hidden="true"></div>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- CABEÇALHO: igual em todas as páginas. Loja, Trabalhos e Flashes são páginas; Sobre e Contato ficam na inicial.
+  <!-- CABEÇALHO: igual em todas as páginas. Rodada 61: os links ficam à esquerda e o "Sobre" sozinho à direita, como na referência. Loja, Trabalhos e Flashes são páginas; Sobre e Contato ficam na inicial.
        Os links usam o marcador INICIO (páginas da mesma língua); os arquivos usam RAIZ (assets/) -->
   <header class="navbar">
-    <a href="{{INICIO}}#topo" class="nav-logo" aria-label="Marco Surreal, início">MARCO SURREAL</a>
     <nav class="nav-links" aria-label="Menu principal">
       <a href="{{INICIO}}#topo">Início</a>
       <a href="{{INICIO}}loja/" class="is-shop" data-pagina="loja">Loja</a>
       <a href="{{INICIO}}trabalhos/" data-pagina="trabalhos">Trabalhos</a>
       <a href="{{INICIO}}flashes/" data-pagina="flashes">Flashes</a>
-      <a href="{{INICIO}}#sobre">Sobre</a>
       <a href="{{INICIO}}#contato">Contato</a>
+    </nav>
+    <nav class="nav-links nav-links--dir" aria-label="Sobre">
+      <a href="{{INICIO}}#sobre">Sobre</a>
     </nav>
     <button class="nav-btn nav-btn--bag" id="bag-toggle" aria-controls="cart-drawer">Sacola [<span id="bag-count">0</span>]</button>
     <!-- Línguas: o planeta no fim do topo abre a lista; cada uma leva para esta mesma página (montado pelo gerador) -->

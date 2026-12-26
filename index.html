@@ -18,23 +18,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=1eb275bd" />
+  <link rel="stylesheet" href="assets/css/style.css?v=72f0e2bc" />
 </head>
 <body data-pagina="inicio" data-raiz="" data-inicio="" data-lingua="pt">
   <div class="paper-grain" aria-hidden="true"></div>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- CABEÇALHO: igual em todas as páginas. Loja, Trabalhos e Flashes são páginas; Sobre e Contato ficam na inicial.
+  <!-- CABEÇALHO: igual em todas as páginas. Rodada 61: os links ficam à esquerda e o "Sobre" sozinho à direita, como na referência. Loja, Trabalhos e Flashes são páginas; Sobre e Contato ficam na inicial.
        Os links usam o marcador INICIO (páginas da mesma língua); os arquivos usam RAIZ (assets/) -->
   <header class="navbar">
-    <a href="#topo" class="nav-logo" aria-label="Marco Surreal, início">MARCO SURREAL</a>
     <nav class="nav-links" aria-label="Menu principal">
       <a href="#topo">Início</a>
       <a href="loja/" class="is-shop" data-pagina="loja">Loja</a>
       <a href="trabalhos/" data-pagina="trabalhos">Trabalhos</a>
       <a href="flashes/" data-pagina="flashes">Flashes</a>
-      <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
+    </nav>
+    <nav class="nav-links nav-links--dir" aria-label="Sobre">
+      <a href="#sobre">Sobre</a>
     </nav>
     <button class="nav-btn nav-btn--bag" id="bag-toggle" aria-controls="cart-drawer">Sacola [<span id="bag-count">0</span>]</button>
     <!-- Línguas: o planeta no fim do topo abre a lista; cada uma leva para esta mesma página (montado pelo gerador) -->
@@ -59,7 +60,7 @@
         <!-- o & grande fica atrás do título, como na referência (desenho em ocre, na Cormorant itálica) -->
         <h1 class="capa-titulo" id="capa-titulo"><span>Tatuador <span class="capa-e" aria-hidden="true"><i>&amp;</i></span><span class="sr-only">e</span></span> <span>artista multidisciplinar</span></h1>
         <!-- duas linhas, como na referência: quem é e, embaixo, as áreas, que levam aos trabalhos de cada uma -->
-        <p class="capa-lead"><span class="capa-linha">oi! sou o marco surreal. o mesmo traço passa pela pele, pelo papel e pelo barro:</span> <span class="capa-linha"><span>veja meus trabalhos de</span> <a class="pill" href="trabalhos/?filtro=tatuagem">tatuagem</a><span>,</span> <a class="pill" href="trabalhos/?filtro=design">design</a> <span>e</span> <a class="pill" href="trabalhos/?filtro=ceramica">cerâmica</a><span>.</span></span></p>
+        <p class="capa-lead"><span class="capa-linha">tatuagem tradicional com psicodelia dos anos 60, surrealismo e op art.</span> <span class="capa-linha"><span>conheça meus trabalhos de</span> <a class="pill" href="trabalhos/?filtro=tatuagem">tatuagem</a><span>,</span> <a class="pill" href="trabalhos/?filtro=design">design</a> <span>e</span> <a class="pill" href="trabalhos/?filtro=ceramica">cerâmica</a><span>.</span></span></p>
       </div>
     </section>
 
@@ -108,8 +109,8 @@
 
     <div class="ornament-band ornament-band--terung" aria-hidden="true"><div class="ornament-track"></div></div>
 
-    <!-- [05] SOBRE (rodada 60): foto grande do Marco à esquerda e o texto à direita, com a lista de fatos embaixo
-         (painel, "Textos e contatos": Foto do Sobre, Apresentação, Bio e Fatos do Sobre). -->
+    <!-- [05] SOBRE (rodada 60): foto grande do Marco à esquerda e o texto à direita
+         (painel, "Textos e contatos": Foto do Sobre, Apresentação e Bio). -->
     <section class="sobre seigaiha" id="sobre" aria-labelledby="sobre-titulo">
       <div class="sobre-grid">
         <figure class="sobre-foto" id="sobre-foto"><div class="ph" data-label="FOTO DO MARCO"></div></figure>
@@ -117,7 +118,6 @@
           <h2 class="section-title" id="sobre-titulo">Sobre</h2>
           <p class="sobre-intro" data-text="apresentacao"></p>
           <div class="sobre-mais" data-paras="bio"></div>
-          <dl class="sobre-fatos" id="sobre-fatos"></dl>
         </div>
       </div>
     </section>
@@ -217,8 +217,8 @@
     </div>
   </aside>
 
-  <script src="assets/js/data.js?v=3b92e753"></script>
+  <script src="assets/js/data.js?v=0d37afd5"></script>
   <script src="assets/js/commerce.js?v=b17e0587"></script>
-  <script src="assets/js/main.js?v=8099bb32"></script>
+  <script src="assets/js/main.js?v=48baf729"></script>
 </body>
 </html>

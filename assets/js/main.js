@@ -352,16 +352,9 @@
     (CFG[el.getAttribute('data-paras')] || []).forEach(function (t) { var p = document.createElement('p'); p.textContent = t; el.appendChild(p); });
   });
 
-  /* ---------- Sobre (rodada 60): foto do Marco e lista de fatos, do painel ---------- */
+  /* ---------- Sobre (rodada 60): foto do Marco, do painel ---------- */
   var sobreFoto = $('#sobre-foto');
   if (sobreFoto && CFG.foto_sobre) sobreFoto.innerHTML = '<img src="' + esc(caminho(CFG.foto_sobre)) + '" alt="' + esc(t('Marco Surreal')) + '" loading="lazy" decoding="async">';
-  var sobreFatos = $('#sobre-fatos');
-  if (sobreFatos) {
-    sobreFatos.innerHTML = (CFG.sobre_fatos || []).map(function (f) {
-      return '<div class="sobre-fato"><dt>' + esc(f.titulo) + '</dt><dd>' + esc(f.texto) + '</dd></div>';
-    }).join('');
-    sobreFatos.hidden = !sobreFatos.innerHTML;
-  }
 
   /* ---------- Capa (rodada 59): o que passa atrás do título da página inicial ----------
      Com o "Vídeo da capa" preenchido no painel, entra o vídeo (sem som, em loop). Enquanto ele estiver vazio,
@@ -1791,6 +1784,12 @@
   $$('[data-tilt]').forEach(bindTilt);
   drifts = $$('.drift');
   $$('.portfolio-grid .card').forEach(bindCard);
+  // rodada 61: além dos cards e produtos, títulos, livro, Sobre e Contato também sobem ao aparecer, no mesmo ritmo da capa
+  $$('.section-intro, .section-more, .fb-intro, .fbook, .sobre-foto, .sobre-texto, .contact-grid > *, .page-first > .section-intro').forEach(function (el) { el.setAttribute('data-reveal', ''); });
+  $$('.portfolio-grid, .shop-grid').forEach(function (g) {
+    var cols = Math.max(1, Math.round(g.offsetWidth / (((g.firstElementChild || g).offsetWidth) || g.offsetWidth)));
+    $$('[data-reveal]', g).forEach(function (el, i) { el.style.setProperty('--rv', i % cols); });
+  });
   var targets = $$('[data-reveal], .lines');
   if ('IntersectionObserver' in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {

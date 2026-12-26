@@ -1,48 +1,22 @@
 {
   "nome": "Marco Surreal",
-  "apresentacao": "Tatuador, designer e artista multidisciplinar. Com base na tatuagem tradicional e forte influência da psicodelia dos anos 60, do surrealismo e da op art, trabalha com cores vibrantes, distorções visuais e a mistura entre referências clássicas e contemporâneas.",
-  "apresentacao_en": "Tattoo artist, designer and multidisciplinary artist. Grounded in traditional tattooing and strongly influenced by 1960s psychedelia, surrealism and op art, he works with vibrant colors, visual distortions and a mix of classic and contemporary references.",
-  "apresentacao_es": "Tatuador, diseñador y artista multidisciplinario. Con base en el tatuaje tradicional y una fuerte influencia de la psicodelia de los años 60, del surrealismo y del op art, trabaja con colores vibrantes, distorsiones visuales y la mezcla entre referencias clásicas y contemporáneas.",
+  "apresentacao": "Sou tatuador, designer gráfico, ilustrador e ceramista. Meu trabalho parte da tatuagem tradicional e leva junto a psicodelia dos anos 60, o surrealismo e a op art: cores vibrantes, distorções visuais e referências clássicas misturadas às contemporâneas.",
+  "apresentacao_en": "I am a tattoo artist, graphic designer, illustrator and ceramicist. My work starts from traditional tattooing and brings along 1960s psychedelia, surrealism and op art: vibrant colors, visual distortions and classic references mixed with contemporary ones.",
+  "apresentacao_es": "Soy tatuador, diseñador gráfico, ilustrador y ceramista. Mi trabajo parte del tatuaje tradicional y trae consigo la psicodelia de los años 60, el surrealismo y el op art: colores vibrantes, distorsiones visuales y referencias clásicas mezcladas con contemporáneas.",
   "bio": [
-    "No estúdio, cada projeto começa no desenho. Pode ser um flash pronto, uma peça criada a partir da ideia de quem chega, um estudo que vira cerâmica ou uma identidade visual. O mesmo traço passa da pele para o papel e para a peça.",
-    "Neste site estão a loja, uma seleção de trabalhos, o flash book com os desenhos disponíveis e o contato para agendar uma sessão ou encomendar um projeto."
+    "Cada projeto começa no desenho: um flash pronto, uma tatuagem criada a partir da sua ideia, uma ilustração ou uma identidade visual. Na cerâmica, faço cerâmica quente, queimada em alta temperatura.",
+    "Para orçar uma tatuagem, um projeto de design ou uma ilustração, é só me escrever pelo contato logo abaixo."
   ],
   "bio_en": [
-    "In the studio, every project starts with a drawing. It can be a ready-made flash, a piece created from the idea someone brings in, a study that becomes ceramics, or a visual identity. The same line moves from skin to paper and into the piece.",
-    "On this site you will find the shop, a selection of work, the flash book with the available designs and the contact form to book a session or commission a project."
+    "Every project starts with a drawing: a ready-made flash, a tattoo created from your idea, an illustration or a visual identity. In ceramics, I make high-fire ceramics, fired at high temperature.",
+    "For a quote on a tattoo, a design project or an illustration, just write to me through the contact form below."
   ],
   "bio_es": [
-    "En el estudio, cada proyecto empieza en el dibujo. Puede ser un flash listo, una pieza creada a partir de la idea de quien llega, un estudio que se convierte en cerámica o una identidad visual. El mismo trazo pasa de la piel al papel y a la pieza.",
-    "En este sitio están la tienda, una selección de trabajos, el flash book con los diseños disponibles y el contacto para agendar una sesión o encargar un proyecto."
+    "Cada proyecto empieza en el dibujo: un flash listo, un tatuaje creado a partir de tu idea, una ilustración o una identidad visual. En cerámica, hago cerámica de alta temperatura.",
+    "Para presupuestar un tatuaje, un proyecto de diseño o una ilustración, escríbeme por el contacto de abajo."
   ],
   "video_capa": "",
   "foto_sobre": "",
-  "sobre_fatos": [
-    {
-      "titulo": "Áreas",
-      "titulo_en": "Fields",
-      "titulo_es": "Áreas",
-      "texto": "Tatuagem, design gráfico, ilustração e cerâmica",
-      "texto_en": "Tattoo, graphic design, illustration and ceramics",
-      "texto_es": "Tatuaje, diseño gráfico, ilustración y cerámica"
-    },
-    {
-      "titulo": "Influências",
-      "titulo_en": "Influences",
-      "titulo_es": "Influencias",
-      "texto": "Tatuagem tradicional, psicodelia dos anos 60, surrealismo e op art",
-      "texto_en": "Traditional tattooing, 1960s psychedelia, surrealism and op art",
-      "texto_es": "Tatuaje tradicional, psicodelia de los años 60, surrealismo y op art"
-    },
-    {
-      "titulo": "Máquinas",
-      "titulo_en": "Machines",
-      "titulo_es": "Máquinas",
-      "texto": "Electra Pop no começo, bobinas desde 2022 e pen desde 2024",
-      "texto_en": "Electra Pop at first, coil machines since 2022 and a pen since 2024",
-      "texto_es": "Electra Pop al principio, bobinas desde 2022 y pen desde 2024"
-    }
-  ],
   "apresentacao_tatuagem": "",
   "apresentacao_tatuagem_en": "",
   "apresentacao_tatuagem_es": "",

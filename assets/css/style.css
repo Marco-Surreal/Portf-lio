@@ -1273,11 +1273,6 @@ body.nav-capa .nav-lang__menu a:hover { background: rgba(236, 232, 212, 0.1); }
 .sobre .section-title { margin: 0 0 calc(var(--u) * 3); }
 .sobre-intro { margin: 0 0 calc(var(--u) * 2.5); max-width: 40ch; }
 .sobre-mais p { margin: 0 0 calc(var(--u) * 2); max-width: 60ch; }
-.sobre-fatos { margin: calc(var(--u) * 4) 0 0; padding: 0; display: grid; gap: 0; border-top: 1.5px solid currentColor; max-width: 60ch; }
-.sobre-fatos[hidden] { display: none; }
-.sobre-fato { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: calc(var(--u) * 2); padding: calc(var(--u) * 1.5) 0; border-bottom: 1px solid rgba(18, 17, 16, 0.25); }
-.sobre-fato dt { font-family: var(--f-ui), var(--font-mono); font-synthesis: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.2em; }
-.sobre-fato dd { margin: 0; font-size: 0.98rem; line-height: 1.5; }
 
 /* ---------- Contato: espaço próprio, título e e-mail à esquerda, formulário à direita ---------- */
 .contact { padding: calc(var(--u) * 1.5) var(--pad); }
@@ -1297,7 +1292,63 @@ body.nav-capa .nav-lang__menu a:hover { background: rgba(236, 232, 212, 0.1); }
   .capa-titulo { font-size: clamp(1.6rem, 8vw, 2.3rem); }
   .capa-lead { font-size: 0.92rem; line-height: 1.95; }
   .capa-linha + .capa-linha { margin-top: 0.2rem; }
-  .sobre-fato { grid-template-columns: 1fr; gap: 0.2rem; }
   /* menu do celular com 6 links */
   .nav-links a { font-size: 0.66rem; letter-spacing: 0.03em; }
+}
+
+/* ==========================================================================
+   Rodada 61: topo como na referência, capa maior, espaços ainda menores e um ritmo só para as animações.
+   ========================================================================== */
+/* um ritmo para tudo que entra: a logo, a capa e o que sobe ao rolar (mesma curva e mesma duração) */
+:root { --ritmo: cubic-bezier(0.22, 0.61, 0.36, 1); --ritmo-t: 1s; --ritmo-y: 40px; }
+
+/* ---------- Topo: links à esquerda, "Sobre" à direita ---------- */
+.navbar .nav-links { margin-left: 0; }
+.navbar .nav-links--dir { margin-left: auto; }
+
+/* ---------- Capa ---------- */
+.capa .hero-logo.capa-logo { width: min(30vw, 430px, 38vh); margin-left: -0.2rem; margin-bottom: calc(var(--u) * 2.5); }
+.capa-titulo { font-size: clamp(2rem, 4.7vw, 4.6rem); }
+.capa-e { width: 1.45em; }
+.capa-e i { left: 0.05em; top: -0.32em; }
+.capa-lead { font-size: clamp(1.05rem, 1.75vw, 1.65rem); margin-top: calc(var(--u) * 2.5); }
+
+/* logo: entra suave, subindo e aparecendo, no mesmo ritmo do resto (sem o túnel e sem os ecos) */
+.is-loaded .hero-logo__full { animation: logo-sobe var(--ritmo-t) var(--ritmo) 0.1s both; }
+.hero-logo__echo { display: none; }
+@keyframes logo-sobe { from { opacity: 0; transform: translate3d(0, var(--ritmo-y), 0); } to { opacity: 1; transform: none; } }
+.capa-titulo, .capa-lead { transform: translate3d(0, var(--ritmo-y), 0); transition: opacity var(--ritmo-t) var(--ritmo) 0.25s, transform var(--ritmo-t) var(--ritmo) 0.25s; }
+.capa-lead { transition-delay: 0.4s; }
+
+/* ---------- Entrada ao rolar: tudo sobe 40px e aparece em 1s; na mesma linha, um logo depois do outro ---------- */
+[data-reveal] { opacity: 0; transform: translate3d(0, var(--ritmo-y), 0);
+  transition: opacity var(--ritmo-t) var(--ritmo) calc(var(--rv, 0) * 90ms), transform var(--ritmo-t) var(--ritmo) calc(var(--rv, 0) * 90ms); }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* ---------- Espaços verticais ainda menores ---------- */
+.section-intro { margin-bottom: calc(var(--u) * 2); }
+.section-more { margin-top: calc(var(--u) * 2); }
+.portfolio-grid, .shop-grid, .vitrine { row-gap: calc(var(--u) * 2); }
+.card-info { padding-top: var(--u); }
+.product-media { margin-bottom: var(--u); }
+.flashbook .fbook { margin-top: calc(var(--u) * 2); }
+.ornament-band + section { padding-top: var(--u); }
+section:has(+ .ornament-band) { padding-bottom: calc(var(--u) * 1.5); }
+.sobre .section-title, .contact .section-title { margin-bottom: calc(var(--u) * 2); }
+.sobre-intro { margin-bottom: calc(var(--u) * 2); }
+.sobre-mais p { margin-bottom: calc(var(--u) * 1.5); }
+.page-first { padding-top: calc(var(--nav-h) + var(--u) * 4); }
+
+@media (max-width: 860px) {
+  /* celular: "Sobre" na primeira linha, à esquerda da sacola; os outros links na segunda linha */
+  .navbar .nav-links--dir { order: 0; flex: none; flex-basis: auto; margin: 0 auto 0 0; padding: 0; overflow: visible; }
+}
+@media (max-width: 640px) {
+  .capa .hero-logo.capa-logo { width: min(66vw, 300px); margin-left: -0.1rem; }
+  .capa-titulo { font-size: clamp(1.8rem, 9vw, 2.6rem); }
+  .capa-lead { font-size: 1rem; }
+  .nav-links a { font-size: 0.72rem; letter-spacing: 0.05em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
