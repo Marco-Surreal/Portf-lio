@@ -1518,3 +1518,9 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
 .fb-board { transform: translateZ(-6px); }
 /* folhas escondidas embaixo da capa fechada (ou da contracapa, no fim) */
 .fb-leaf.is-coberta { visibility: hidden; }
+
+/* ==========================================================================
+   Rodada 67: texto da capa mais perto do título.
+   ========================================================================== */
+.capa-lead { margin-top: -0.4rem; }
+@media (max-width: 640px) { .capa-lead { margin-top: -0.25rem; } }
