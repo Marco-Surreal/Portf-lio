@@ -147,3 +147,4 @@ Desenhos, fontes, logo e referências que ele enviou. O site não usa estes arqu
 - **Rodada 69:** & num dourado mais escuro (o topo claro não agradou) com sombra leve. Página de trabalhos com a ordem sorteada a cada visita. Lupa do mouse no flash book vai até 200%.
 - **Rodada 70:** o Marco não gostou do & em degradê dourado (68 e 69): voltou ao ocre liso (`--accent-ochre`), com grão leve (SVG de ruído) e brilho suave. Não usar degradê dourado no &.
 - **Rodada 71:** & no verde-oliva da logo, um pouco mais claro (#82943f; o da logo é #5c6a31), com o grão e brilho verde suave.
+- **Rodada 72:** & mais claro, no tom do verde da logo: #99b34d, opacidade 1.
