@@ -1496,3 +1496,25 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
   body[data-pagina="inicio"] .portfolio-grid { column-gap: var(--vao); row-gap: 1.5rem; }
   body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--vao)) / var(--cols)); }
 }
+
+/* ==========================================================================
+   Rodada 66: capa mais junta (logo, título e texto), faixas escuras em creme e o flash book sem piscar ao fechar.
+   ========================================================================== */
+/* ---------- creme um pouco mais claro, para contrastar mais no verde-escuro ---------- */
+:root { --creme: #EDE3C6; }
+
+/* ---------- Capa: logo desce um pouco até o título e o texto sobe ---------- */
+.capa .hero-logo.capa-logo { margin-bottom: 0.35rem; }
+.capa-lead { margin-top: var(--u); }
+
+/* ---------- Flash book ----------
+   A capa fica um fio na frente das folhas da direita (e, aberta, um fio atrás das da esquerda); a contracapa, o contrário.
+   Assim ela nunca divide o mesmo plano com a página 1, e o celular não pisca a página por cima da capa.
+   As placas de couro vão um pouco mais para trás, para continuarem embaixo de tudo. */
+.fb-leaf { transform: rotateY(0deg) translateZ(var(--lz, 0px)); }
+.fb-leaf.is-flipped { transform: rotateY(-180deg) translateZ(var(--lz, 0px)); }
+.fb-leaf--capa { --lz: 2px; }
+.fb-leaf--contra { --lz: -2px; }
+.fb-board { transform: translateZ(-6px); }
+/* folhas escondidas embaixo da capa fechada (ou da contracapa, no fim) */
+.fb-leaf.is-coberta { visibility: hidden; }
