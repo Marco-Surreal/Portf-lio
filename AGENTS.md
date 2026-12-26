@@ -54,7 +54,7 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
 
 ## Decisões já tomadas
 - **Páginas ("meio-termo"):** inicial com amostras (3 produtos; 9 trabalhos em grade 3 × 3, 8 no tablet e no celular para não sobrar um sozinho; o flash book de verdade, que dá para folhear ali mesmo; contato) + páginas `loja/`, `produto/?id=`, `trabalhos/`, `trabalho/?id=`, `flashes/`.
-- **Menu (rodada 60):** Início | Loja | Trabalhos | Flashes | Sobre | Contato, na ordem da página inicial.
+- **Menu (rodada 61):** links à esquerda (Início | Loja | Trabalhos | Flashes | Contato) e "Sobre" sozinho à direita, como na referência. O nome MARCO SURREAL saiu da barra.
 - **Rodada 59 (referência do site da Nellie Lindnér, `material-do-marco/site referencia 2.html`):** a inicial abre com a capa na tela inteira (logo, título "Tatuador & artista multidisciplinar", texto curto com pílulas que levam a `trabalhos/?filtro=`), com vídeo atrás (campo "Vídeo da capa", `video_capa`; vazio = passam as capas dos trabalhos). Barra transparente em cima da capa. Margens menores e imagens mais juntas em todo o site. As 3 imagens do topo antigo saíram. As faixas continuam.
 - **Rodada 60:** título da capa menor, com o & grande em ocre atrás; texto da capa em duas linhas na PRINTED BOY, minúsculas. Sobre e Contato em seções separadas no fim da inicial: Sobre com foto grande à esquerda (`foto_sobre`) e lista de fatos (`sobre_fatos`); Contato embaixo. Trabalhos da inicial sorteados a cada visita, uma área de cada vez. Espaços com uma unidade só (`--u`). Princípios de diagramação usados: [docs/diagramacao.md](docs/diagramacao.md) (resumo de "Mastering Graphics", Jan V. White, em `material-do-marco/`).
 - **Línguas:** pedido do Marco: site em português, inglês e espanhol, com a troca "bem sutil": um **ícone de planeta no fim do topo, à direita da sacola** (pedido dele), que abre a lista Português / English / Español. Sem bandeiras. O site sempre abre em português: as outras línguas são só opção (nada de redirecionar pela língua do navegador). Na versão PT, descrições e legendas dos projetos só em português; o inglês é o texto dele do Behance (sem o título repetido no começo) e o espanhol foi traduzido do português. Itens de exemplo (`[A PREENCHER]`) ficam sem tradução, para não sobrar tradução velha.
@@ -135,3 +135,5 @@ Desenhos, fontes, logo e referências que ele enviou. O site não usa estes arqu
 - Para mudanças, crie uma branch, abra um pull request para a `main` e junte depois de testar.
 - Commits em português, descrevendo a mudança (ex.: "Contato: formulário simples (nome, e-mail ou WhatsApp, mensagem)").
 - Não force push, não apague histórico.
+
+- **Rodada 61:** Sobre sem lista de fatos (só o texto refinado, com a cerâmica quente). Animações com um ritmo só (--ritmo, 1 s, sobe 40px): logo, capa e tudo que entra ao rolar.
