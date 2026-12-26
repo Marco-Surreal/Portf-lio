@@ -1437,3 +1437,35 @@ body[data-pagina="inicio"] .flashbook { --pw: min(44vw, 430px, calc((100vh - 8re
 .navbar .nav-btn--bag { margin-left: auto; }
 .capa-lead { font-size: clamp(1rem, 1.5vw, 1.45rem); }
 @media (max-width: 640px) { .capa-lead { font-size: 0.95rem; } }
+
+/* ==========================================================================
+   Rodada 64: & atrás de "multidisciplinar", menu mais junto, "ver tudo" na ponta da linha do título,
+   trabalhos da inicial um pouco menores e mais espaçados, foto do Sobre maior.
+   ========================================================================== */
+/* & desce e fica atrás da segunda linha */
+.capa-e i { top: 0.18em; left: -0.2em; opacity: 0.85; }
+.capa-lead { margin-top: calc(var(--u) * 3); }
+
+/* menu: links mais próximos */
+.navbar .nav-links { gap: clamp(0.9rem, 1.4vw, 1.35rem); }
+
+/* título à esquerda e o "ver tudo" na outra ponta da mesma linha */
+.section-linha { justify-content: space-between; }
+
+/* trabalhos da inicial: fotos uns 7% menores, com mais ar entre elas */
+body[data-pagina="inicio"] .portfolio { padding-inline: calc(var(--pad) + 1.25rem); }
+body[data-pagina="inicio"] .portfolio-grid { column-gap: 1.75rem; row-gap: 1.75rem; }
+
+/* Sobre: foto uns 30% maior */
+.sobre-grid { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); gap: calc(var(--u) * 4) clamp(2rem, 4vw, 4.5rem); }
+.sobre-foto { max-width: 34rem; }
+
+@media (max-width: 960px) {
+  .sobre-grid { grid-template-columns: 1fr; }
+  .sobre-foto { max-width: 28rem; }
+}
+@media (max-width: 640px) {
+  body[data-pagina="inicio"] .portfolio { padding-inline: var(--pad); }
+  body[data-pagina="inicio"] .portfolio-grid { column-gap: var(--vao); row-gap: 1.5rem; }
+  .capa-e i { top: 0.1em; }
+}
