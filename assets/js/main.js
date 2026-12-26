@@ -356,6 +356,18 @@
   var sobreFoto = $('#sobre-foto');
   if (sobreFoto && CFG.foto_sobre) sobreFoto.innerHTML = '<img src="' + esc(caminho(CFG.foto_sobre)) + '" alt="' + esc(t('Marco Surreal')) + '" loading="lazy" decoding="async">';
 
+  // rodada 63: Instagram, e-mail e WhatsApp embaixo do texto do Sobre
+  var sobreCanais = $('#sobre-canais');
+  if (sobreCanais) {
+    sobreCanais.innerHTML = [
+      CFG.instagram && { href: CFG.instagram, label: 'Instagram', ext: true },
+      CFG.email && { href: 'mailto:' + CFG.email, label: CFG.email },
+      CFG.whatsapp && { href: waLink(''), label: 'WhatsApp', ext: true }
+    ].filter(Boolean).map(function (l) {
+      return '<a class="btn" href="' + esc(l.href) + '"' + (l.ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l.label) + '</a>';
+    }).join('');
+  }
+
   /* ---------- Capa (rodada 59): o que passa atrás do título da página inicial ----------
      Com o "Vídeo da capa" preenchido no painel, entra o vídeo (sem som, em loop). Enquanto ele estiver vazio,
      passam devagar, em duas fileiras, as capas dos trabalhos (tatuagem, design e cerâmica misturados). */
