@@ -46,7 +46,7 @@
       'Voltar 3 folhas': 'Back 3 pages', 'Página anterior': 'Previous page', 'Próxima página': 'Next page', 'Avançar 3 folhas': 'Forward 3 pages',
       'Capa': 'Cover', 'Contracapa': 'Back cover', '{a} de {b}': '{a} of {b}',
       'Aproximar': 'Zoom in', 'Afastar': 'Zoom out',
-      'Dois toques ou pinça para aproximar': 'Double tap or pinch to zoom in', 'Arraste para ver; dois toques para afastar': 'Drag to look around; double tap to zoom out',
+      'Dois toques ou pinça para aproximar': 'Double tap or pinch to zoom in', 'Role o mouse em cima do livro para aproximar': 'Scroll over the book to zoom in', 'Arraste para ver; dois toques para afastar': 'Drag to look around; double tap to zoom out',
       'Envio ainda não configurado.': 'Sending is not set up yet.',
       'Tenho interesse no flash {id} ({nome}).': "I'm interested in flash {id} ({nome}).",
       'Informe seu nome.': 'Please enter your name.', 'Informe seu e-mail ou WhatsApp.': 'Please enter your email or WhatsApp.',
@@ -83,7 +83,7 @@
       'Voltar 3 folhas': 'Retroceder 3 hojas', 'Próxima página': 'Página siguiente', 'Avançar 3 folhas': 'Avanzar 3 hojas',
       'Capa': 'Portada', 'Contracapa': 'Contraportada',
       'Aproximar': 'Acercar', 'Afastar': 'Alejar',
-      'Dois toques ou pinça para aproximar': 'Toca dos veces o pellizca para acercar', 'Arraste para ver; dois toques para afastar': 'Arrastra para mirar; toca dos veces para alejar',
+      'Dois toques ou pinça para aproximar': 'Toca dos veces o pellizca para acercar', 'Role o mouse em cima do livro para aproximar': 'Gira la rueda del ratón sobre el libro para acercar', 'Arraste para ver; dois toques para afastar': 'Arrastra para mirar; toca dos veces para alejar',
       'Envio ainda não configurado.': 'El envío todavía no está configurado.',
       'Tenho interesse no flash {id} ({nome}).': 'Me interesa el flash {id} ({nome}).',
       'Informe seu nome.': 'Escribe tu nombre.', 'Informe seu e-mail ou WhatsApp.': 'Escribe tu correo o WhatsApp.',
@@ -1238,7 +1238,7 @@
     flashes[f.id] = f;
     // a imagem só é baixada quando a folha chega perto (ver fbPerto): o livro abre rápido
     var img = f.imagem
-      ? '<img data-src="' + esc(caminho(f.imagem)) + '" alt="' + esc(f.nome) + '" decoding="async" />'
+      ? '<img data-src="' + esc(caminho(f.imagem)) + '" alt="' + esc(f.nome) + '" decoding="sync" />'
       : media('', f.id);
     // folha montada: a imagem já é a página inteira (papel e artes juntos), sem nome embaixo
     if (f.tamanho === 'pagina' && f.imagem) return '<div class="fb-full">' + img + '</div>';
@@ -1254,6 +1254,12 @@
   /* Na página inicial o livro só baixa as artes quando chega perto da tela (o site abre leve);
      na página dos flashes, já de cara. */
   var fbAtivo = PAGINA !== 'inicio' || !('IntersectionObserver' in window);
+  /* rodada 68: no celular, na página dos flashes, o livro mostra uma página por vez, do tamanho da tela
+     (a dupla inteira ficava pequena demais). Ele desliza para mostrar a página da esquerda ou a da direita. */
+  var fbUma = PAGINA === 'flashes' && window.matchMedia('(max-width: 640px)').matches;
+  var fbP = 0; // página à vista no modo de uma página: 0 = capa, 1 e 2 = primeira dupla, ...
+  // no computador, na página dos flashes: a roda do mouse aproxima até 150%, dentro do próprio livro
+  var fbLente = PAGINA === 'flashes' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   /* O livro aparece sempre inteiro, aberto em duas páginas, também no celular (a página cortada não parecia livro).
      Nas telas de toque dá para aproximar: dois toques, pinça ou o botão da lupa (ver "Zoom" mais abaixo). */
   function buildBook() {
@@ -1299,7 +1305,10 @@
       '<p class="mono-small fb-dica" id="fb-dica">' + esc(t('Dois toques ou pinça para aproximar')) + '</p>';
     fbSheets = $$('.fb-leaf', fbook);
     fbMax = fbSheets.length;
-    fbAt = 0;
+    fbAt = 0; fbP = 0;
+    fbook.classList.toggle('fbook--uma', fbUma);
+    fbook.classList.toggle('fbook--lente', fbLente);
+    if (fbLente) $('#fb-dica').textContent = t('Role o mouse em cima do livro para aproximar');
     fbShow(true);
     // depois de segurar (várias folhas passando), soltar não vira mais uma
     var aoClicar = function (d) { return function () { if (fbook._segurou) { fbook._segurou = false; return; } fbGo(d); }; };
@@ -1342,10 +1351,21 @@
     }
     book.classList.toggle('is-closed', fbAt === 0);
     book.classList.toggle('is-end', fbAt === n);
+    if (fbUma) {
+      var meio = fbAt > 0 && fbAt < n;
+      book.classList.toggle('is-ver-esq', meio && fbP % 2 === 1);
+      book.classList.toggle('is-ver-dir', meio && fbP % 2 === 0);
+      // só deslizando (sem virar a capa ou a contracapa), o livro anda no tempo da folha
+      book.style.transitionDuration = mudam.some(function (sh) { return lenta(fbSheets.indexOf(sh)); }) ? '' : '0.6s';
+    }
     $('#fb-prev').disabled = $('#fb-prev3').disabled = fbAt === 0;
     $('#fb-next').disabled = $('#fb-next3').disabled = fbAt === fbMax;
     var label;
-    if (fbAt === 0) label = t('Capa');
+    if (fbUma && fbAt > 0 && fbAt < fbMax) {
+      var fx = fbFaixa[fbP] || fbFaixa[fbP - 1];
+      label = fx ? t('{a} de {b}', { a: fx[0] === fx[1] ? fx[0] : fx[0] + '–' + fx[1], b: total }) : '';
+    }
+    else if (fbAt === 0) label = t('Capa');
     else if (fbAt === fbMax) label = t('Contracapa');
     else {
       // páginas da dupla aberta: 2·fbAt − 1 (esquerda) e 2·fbAt (direita)
@@ -1362,7 +1382,11 @@
     if (!perto || !fbAtivo) return;
     $$('img[data-src]', sh).forEach(fbBaixa);
   }
-  function fbBaixa(im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }
+  function fbBaixa(im) {
+    im.src = im.getAttribute('data-src'); im.removeAttribute('data-src');
+    // rodada 68: decodifica já (antes de a folha aparecer), para a arte não surgir atrasada no meio da virada
+    if (im.decode) im.decode().catch(function () {});
+  }
   /* Em segundo plano, baixa as próximas folhas (até 8 à frente da dupla aberta), uma por vez,
      para dar para folhear rápido sem esperar imagem aparecer e sem gastar dados com o livro todo de uma vez. */
   var fbBaixando = false;
@@ -1377,9 +1401,17 @@
     if (im.complete) seg(); else { im.addEventListener('load', seg, { once: true }); im.addEventListener('error', seg, { once: true }); }
   }
   function fbGo(d) {
-    var t = Math.max(0, Math.min(fbMax, fbAt + d));
-    if (t === fbAt) return;
-    if (Z.s > 1.01) { Z = { s: 1, x: 0, y: 0 }; zAplica(true); } // virar a folha volta o zoom
+    var t;
+    if (fbUma) {
+      // uma página por vez: avança página a página (as setas duplas pulam 3 folhas = 6 páginas)
+      var p2 = Math.max(0, Math.min(2 * fbMax - 1, fbP + (Math.abs(d) > 1 ? 2 * d : d)));
+      if (p2 === fbP) return;
+      fbP = p2; t = p2 === 0 ? 0 : (p2 % 2 ? (p2 + 1) / 2 : p2 / 2);
+    } else {
+      t = Math.max(0, Math.min(fbMax, fbAt + d));
+      if (t === fbAt) return;
+    }
+    if (Z.s > 1.01 && !Z.lente) { Z = { s: 1, x: 0, y: 0 }; zAplica(true); } // virar a folha volta o zoom (a lupa do mouse continua)
     fbAtivo = true; fbAt = t; fbShow(); fbFila();
   }
   /* Para que lado vai o clique: decide pela posição do clique, não pela folha embaixo do dedo.
@@ -1388,8 +1420,8 @@
   function fbLado(x) {
     if (fbAt === 0) return 1;
     if (fbAt === fbMax) return -1;
-    var r = $('.fb-stage', fbook).getBoundingClientRect();
-    return x < r.left + r.width / 2 ? -1 : 1;
+    var b = zBase();
+    return x < b.l + b.w / 2 ? -1 : 1;
   }
   var Z = { s: 1, x: 0, y: 0 };
   buildBook();
@@ -1403,7 +1435,15 @@
     fbIO.observe(fbook);
   }
   // Vindo da página inicial (?abrir=1): o livro já abre sozinho na primeira dupla
-  if (new URLSearchParams(window.location.search).get('abrir')) setTimeout(function () { fbGo(1); }, reduceMotion ? 0 : 650);
+  if (new URLSearchParams(window.location.search).get('abrir')) {
+    var fbPrimeiras = $$('img', fbSheets[0]).concat($$('img', fbSheets[1] || fbook));
+    var fbAbriu = false, fbAbre = function () { if (fbAbriu) return; fbAbriu = true; setTimeout(function () { fbGo(1); }, reduceMotion ? 0 : 350); };
+    Promise.all(fbPrimeiras.map(function (im) {
+      if (im.getAttribute('data-src')) fbBaixa(im);
+      return im.decode ? im.decode().catch(function () {}) : Promise.resolve();
+    })).then(fbAbre);
+    setTimeout(fbAbre, 2500); // internet lenta: abre assim mesmo
+  }
   // o toque no livro é tratado no "Zoom" (espera um instante para ver se é um toque duplo)
   var fbTipo = 'mouse';
   fbook.addEventListener('pointerdown', function (e) { fbTipo = e.pointerType; }, true);
@@ -1461,6 +1501,7 @@
   var zNav = $('.navbar');
   // a área do zoom: da base do topo do site até o pé da tela, de ponta a ponta
   function zArea() {
+    if (Z.lente) { var jr = zJanela().getBoundingClientRect(); return { left: jr.left, top: jr.top, right: jr.right, bottom: jr.bottom, width: jr.width, height: jr.height }; }
     var topo = zNav ? Math.max(0, zNav.getBoundingClientRect().bottom) : 0, w = document.documentElement.clientWidth;
     return { left: 0, top: topo, right: w, bottom: window.innerHeight, width: w, height: window.innerHeight - topo };
   }
@@ -1482,7 +1523,7 @@
   // a página tocada (x na tela) fica com a largura da tela, no meio da área
   function zPagina(px) {
     var b = zBase(), R = zArea(), book = $('#fb-book');
-    var s = Math.min(3.5, R.width / (b.w / 2));
+    var s = Math.min(3.5, fbUma ? 2.2 : R.width / (b.w / 2));
     var meio = book.classList.contains('is-closed') || book.classList.contains('is-end') ? b.w / 2
       : ((px - b.l - Z.x) / Z.s < b.w / 2 ? b.w / 4 : 3 * b.w / 4);
     Z.s = s; Z.x = R.left + R.width / 2 - b.l - meio * s; Z.y = R.top + R.height / 2 - b.t - (b.h / 2) * s; zLimita();
@@ -1527,6 +1568,7 @@
     bt.classList.toggle('is-on', perto);
     bt.setAttribute('aria-pressed', String(perto));
     bt.setAttribute('aria-label', t(perto ? 'Afastar' : 'Aproximar'));
+    if (fbLente) return; // computador: a dica da roda do mouse fica, e as setas não saem do lugar
     $('#fb-dica').textContent = t(perto ? 'Arraste para ver; dois toques para afastar' : 'Dois toques ou pinça para aproximar');
     if (perto) zPrende(true);
   }
@@ -1604,6 +1646,30 @@
   function zAjusta() { if (Z.s > 1.01) { zLimita(); zAplica(false); } }
   window.addEventListener('resize', zAjusta);
   window.addEventListener('scroll', zAjusta, { passive: true });
+  /* rodada 68: lupa do computador (só na página dos flashes). Rolar para cima em cima do livro aproxima até 150%,
+     rolar para baixo afasta; o livro aumentado fica dentro do espaço dele e acompanha o mouse.
+     Sem zoom, rolar para baixo rola a página normalmente; no máximo, rolar para cima também. */
+  if (fbLente) {
+    var zSegue = function (px, py) {
+      var b = zBase();
+      Z.x = -Math.min(1, Math.max(0, (px - b.l) / b.w)) * b.w * (Z.s - 1);
+      Z.y = -Math.min(1, Math.max(0, (py - b.t) / b.h)) * b.h * (Z.s - 1);
+    };
+    fbook.addEventListener('wheel', function (e) {
+      if (!e.target.closest('.fb-janela') || e.ctrlKey || (Z.s > 1.01 && !Z.lente)) return;
+      var s2 = Math.min(1.5, Math.max(1, Z.s * Math.exp(-e.deltaY * 0.0022)));
+      if (s2 < 1.03) s2 = 1;
+      if (Math.abs(s2 - Z.s) < 0.001) return;
+      e.preventDefault();
+      if (s2 === 1) { zZera(true); return; }
+      Z.s = s2; Z.lente = true; zSegue(e.clientX, e.clientY); zLimita(); zAplica(true);
+    }, { passive: false });
+    fbook.addEventListener('mousemove', function (e) {
+      if (!Z.lente || Z.s <= 1.01) return;
+      zSegue(e.clientX, e.clientY); zAgenda();
+    });
+    zJanela().addEventListener('mouseleave', function () { if (Z.lente) zZera(true); });
+  }
   }
 
   /* ---------- [05] Contato ---------- */

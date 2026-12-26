@@ -1524,3 +1524,33 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
    ========================================================================== */
 .capa-lead { margin-top: -0.4rem; }
 @media (max-width: 640px) { .capa-lead { margin-top: -0.25rem; } }
+
+/* ==========================================================================
+   Rodada 68: & dourado (como o título do flash book) e 10% maior; flash book com uma página por vez no celular
+   (página dos flashes) e lupa com a roda do mouse no computador.
+   ========================================================================== */
+/* ---------- & dourado ---------- */
+.capa-e i {
+  font-size: 2.86em; /* 2,6em + 10% */
+  background: linear-gradient(180deg, #f6d68a 12%, #E2A025 55%, #b9791a 92%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  opacity: 1; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+  padding: 0 0.08em; /* o itálico passa um pouco da caixa: sem isso a ponta do gradiente corta */
+}
+
+/* ---------- Flash book: lupa do computador (página dos flashes) ---------- */
+.fbook--lente .fb-dica { display: block; }
+.fbook--lente .fb-janela.is-zoom .fb-stage { cursor: zoom-out; }
+
+/* ---------- Flash book: uma página por vez no celular (página dos flashes) ----------
+   A página tem a largura da tela; o livro inteiro fica atrás e desliza para mostrar a página da esquerda ou a da direita. */
+.fbook.fbook--uma { --pw: min(calc(100vw - 2 * var(--pad) - 2 * var(--capa-borda) - 1.5rem), calc((100svh - 13rem) * 0.75), 460px); }
+.fbook--uma .fb-janela { overflow: hidden; width: calc(var(--pw) + 2 * var(--capa-borda) + 1.5rem); padding-left: 0; padding-right: 0; }
+.fbook--uma .fb-stage { margin-left: calc((2 * var(--capa-borda) + 1.5rem - var(--pw)) / 2); }
+.fbook--uma .fb-book.is-ver-dir { transform: translateX(-25%); }
+.fbook--uma .fb-book.is-ver-esq { transform: translateX(25%); }
+.fbook--uma .fb-janela.is-zoom { overflow: visible; }
+.fbook--uma .fb-art__name { font-size: clamp(1rem, calc(var(--pw) * 0.05), 1.3rem); }
+/* o espaço do gradiente empurrava o & para a direita: volta ao lugar de antes */
+.capa-e i { left: -0.22em; }
+
