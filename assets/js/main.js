@@ -352,6 +352,17 @@
     (CFG[el.getAttribute('data-paras')] || []).forEach(function (t) { var p = document.createElement('p'); p.textContent = t; el.appendChild(p); });
   });
 
+  /* ---------- Sobre (rodada 60): foto do Marco e lista de fatos, do painel ---------- */
+  var sobreFoto = $('#sobre-foto');
+  if (sobreFoto && CFG.foto_sobre) sobreFoto.innerHTML = '<img src="' + esc(caminho(CFG.foto_sobre)) + '" alt="' + esc(t('Marco Surreal')) + '" loading="lazy" decoding="async">';
+  var sobreFatos = $('#sobre-fatos');
+  if (sobreFatos) {
+    sobreFatos.innerHTML = (CFG.sobre_fatos || []).map(function (f) {
+      return '<div class="sobre-fato"><dt>' + esc(f.titulo) + '</dt><dd>' + esc(f.texto) + '</dd></div>';
+    }).join('');
+    sobreFatos.hidden = !sobreFatos.innerHTML;
+  }
+
   /* ---------- Capa (rodada 59): o que passa atrás do título da página inicial ----------
      Com o "Vídeo da capa" preenchido no painel, entra o vídeo (sem som, em loop). Enquanto ele estiver vazio,
      passam devagar, em duas fileiras, as capas dos trabalhos (tatuagem, design e cerâmica misturados). */
@@ -687,6 +698,25 @@
   // Página de trabalhos: todos. Página inicial: os de destaque, até o limite (data-limite).
   var selected = (DATA.trabalhos || []).filter(function (t) { return PAGINA === 'trabalhos' || t.destaque; })
     .slice(0, parseInt(grid.getAttribute('data-limite'), 10) || Infinity);
+  // Rodada 60: na página inicial os trabalhos são sorteados a cada visita (todos os que têm foto, não só os de destaque),
+  // uma área de cada vez (tatuagem, design, cerâmica...), para a grade não ficar só com um tipo. Sorteio simples, sem custo.
+  if (PAGINA !== 'trabalhos') {
+    var mistura = function (l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = l[i]; l[i] = l[j]; l[j] = x; } return l; };
+    var porArea = {}, areas = [];
+    (DATA.trabalhos || []).forEach(function (tb) {
+      if (!tb.imagem) return;
+      var c = tb.categoria || 'outro';
+      if (!porArea[c]) { porArea[c] = []; areas.push(c); }
+      porArea[c].push(tb);
+    });
+    areas = mistura(areas);
+    areas.forEach(function (c) { porArea[c] = mistura(porArea[c]); });
+    var lim = parseInt(grid.getAttribute('data-limite'), 10) || 9, sorteio = [];
+    for (var k = 0; sorteio.length < lim && areas.some(function (c) { return porArea[c][k]; }); k++) {
+      areas.forEach(function (c) { if (porArea[c][k] && sorteio.length < lim) sorteio.push(porArea[c][k]); });
+    }
+    if (sorteio.length) selected = sorteio;
+  }
   grid.innerHTML = selected.map(workCard).join('');
   // Rodada 44: apresentação das tatuagens (painel: Textos e contatos). Aparece com o filtro Tatuagem marcado.
   var tatIntro = $('#tat-intro');

@@ -1173,7 +1173,7 @@ a.product-media { display: block; color: inherit; }
   margin: 0; font-family: var(--f-titulo), var(--font-display-alt); font-weight: 400; font-synthesis: none; text-transform: uppercase;
   font-size: clamp(2.3rem, 6.6vw, 6.5rem); line-height: 1; letter-spacing: -0.02em;
 }
-.capa-titulo span { display: block; }
+.capa-titulo > span { display: block; }
 /* o & da SURREALES parece um S: o & vem na Cormorant itálica, em ocre, como a assinatura da referência */
 .capa-e { font-family: var(--font-editorial); font-style: italic; font-weight: 600; text-transform: none; color: var(--accent-ochre); font-size: 1.05em; line-height: 0; }
 .capa-lead {
@@ -1230,4 +1230,74 @@ body.nav-capa .nav-lang__menu a:hover { background: rgba(236, 232, 212, 0.1); }
 @media (prefers-reduced-motion: reduce) {
   .capa-fila { animation: none !important; }
   .capa-titulo, .capa-lead { opacity: 1 !important; transform: none !important; }
+}
+
+/* ==========================================================================
+   Rodada 60: refinamento da diagramação (pedido do Marco + princípios de "Mastering Graphics", Jan V. White;
+   resumo em docs/diagramacao.md). Uma unidade de espaço (--u) e só múltiplos dela; o que pertence junto fica mais perto.
+   ========================================================================== */
+:root { --u: 0.5rem; }
+
+/* ---------- Espaço vertical: igual em todas as seções ---------- */
+.section-intro { margin-bottom: calc(var(--u) * 3); }
+.section-more { margin-top: calc(var(--u) * 3); }
+.portfolio-grid, .shop-grid { row-gap: calc(var(--u) * 2.5); }
+.vitrine { row-gap: calc(var(--u) * 2.5); }
+.card-info { padding-top: calc(var(--u) * 1.25); }
+.flashbook .fbook { margin-top: calc(var(--u) * 3); }
+.page-first { padding-top: calc(var(--nav-h) + var(--u) * 5); }
+
+/* ---------- Capa: título menor, & grande atrás, texto em duas linhas na PRINTED BOY ---------- */
+.capa .hero-logo.capa-logo { margin-left: clamp(0.5rem, 2.5vw, 2.75rem); margin-bottom: calc(var(--u) * 2); }
+.capa-titulo { position: relative; isolation: isolate; font-size: clamp(1.7rem, 3.7vw, 3.6rem); line-height: 1.08; letter-spacing: 0; }
+.capa-e { position: relative; display: inline-block; width: 1.25em; height: 1em; vertical-align: top; }
+.capa-e i {
+  position: absolute; z-index: -1; left: -0.3em; top: -0.5em; pointer-events: none; opacity: 0.92;
+  font-family: var(--font-editorial); font-style: italic; font-weight: 600; font-size: 2.9em; line-height: 1;
+  color: var(--accent-ochre); text-transform: none;
+}
+.capa-lead {
+  margin: calc(var(--u) * 3) 0 0; max-width: none;
+  font-family: var(--f-ui), var(--font-mono); font-synthesis: none; font-style: normal; font-weight: 400;
+  text-transform: lowercase; letter-spacing: 0.03em; font-size: clamp(0.95rem, 1.45vw, 1.35rem); line-height: 1.9;
+}
+.capa-linha { display: block; }
+.pill { height: 1.6em; padding: 0 0.6em 0.05em; }
+@media (min-width: 961px) { .capa-linha { white-space: nowrap; } }
+
+/* ---------- Sobre: foto grande à esquerda, texto e fatos à direita ---------- */
+.sobre { padding: calc(var(--u) * 1.5) var(--pad); }
+.sobre-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: calc(var(--u) * 4) clamp(2rem, 4vw, 4rem); align-items: start; }
+.sobre-foto { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
+.sobre-foto img, .sobre-foto .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sobre .section-title { margin: 0 0 calc(var(--u) * 3); }
+.sobre-intro { margin: 0 0 calc(var(--u) * 2.5); max-width: 40ch; }
+.sobre-mais p { margin: 0 0 calc(var(--u) * 2); max-width: 60ch; }
+.sobre-fatos { margin: calc(var(--u) * 4) 0 0; padding: 0; display: grid; gap: 0; border-top: 1.5px solid currentColor; max-width: 60ch; }
+.sobre-fatos[hidden] { display: none; }
+.sobre-fato { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: calc(var(--u) * 2); padding: calc(var(--u) * 1.5) 0; border-bottom: 1px solid rgba(18, 17, 16, 0.25); }
+.sobre-fato dt { font-family: var(--f-ui), var(--font-mono); font-synthesis: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.2em; }
+.sobre-fato dd { margin: 0; font-size: 0.98rem; line-height: 1.5; }
+
+/* ---------- Contato: espaço próprio, título e e-mail à esquerda, formulário à direita ---------- */
+.contact { padding: calc(var(--u) * 1.5) var(--pad); }
+.contact-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: calc(var(--u) * 4) clamp(2rem, 4vw, 4rem); }
+.contact .section-title { font-size: clamp(1.9rem, 3.4vw, 2.75rem); margin: 0 0 calc(var(--u) * 2); }
+.contact-grid .section-lead { margin: 0 0 calc(var(--u) * 3); }
+.contact-links { display: flex; flex-direction: column; gap: var(--u); }
+.contact-links a { font-family: var(--f-ui), var(--font-mono); font-synthesis: none; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+.contact-links a:hover { color: var(--accent-vermilion); }
+
+@media (max-width: 960px) {
+  .sobre-grid, .contact-grid { grid-template-columns: 1fr; }
+  .sobre-foto { max-width: 34rem; }
+}
+@media (max-width: 640px) {
+  .capa .hero-logo.capa-logo { margin-left: 0.25rem; }
+  .capa-titulo { font-size: clamp(1.6rem, 8vw, 2.3rem); }
+  .capa-lead { font-size: 0.92rem; line-height: 1.95; }
+  .capa-linha + .capa-linha { margin-top: 0.2rem; }
+  .sobre-fato { grid-template-columns: 1fr; gap: 0.2rem; }
+  /* menu do celular com 6 links */
+  .nav-links a { font-size: 0.66rem; letter-spacing: 0.03em; }
 }

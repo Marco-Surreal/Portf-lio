@@ -16,6 +16,33 @@
     "En este sitio están la tienda, una selección de trabajos, el flash book con los diseños disponibles y el contacto para agendar una sesión o encargar un proyecto."
   ],
   "video_capa": "",
+  "foto_sobre": "",
+  "sobre_fatos": [
+    {
+      "titulo": "Áreas",
+      "titulo_en": "Fields",
+      "titulo_es": "Áreas",
+      "texto": "Tatuagem, design gráfico, ilustração e cerâmica",
+      "texto_en": "Tattoo, graphic design, illustration and ceramics",
+      "texto_es": "Tatuaje, diseño gráfico, ilustración y cerámica"
+    },
+    {
+      "titulo": "Influências",
+      "titulo_en": "Influences",
+      "titulo_es": "Influencias",
+      "texto": "Tatuagem tradicional, psicodelia dos anos 60, surrealismo e op art",
+      "texto_en": "Traditional tattooing, 1960s psychedelia, surrealism and op art",
+      "texto_es": "Tatuaje tradicional, psicodelia de los años 60, surrealismo y op art"
+    },
+    {
+      "titulo": "Máquinas",
+      "titulo_en": "Machines",
+      "titulo_es": "Máquinas",
+      "texto": "Electra Pop no começo, bobinas desde 2022 e pen desde 2024",
+      "texto_en": "Electra Pop at first, coil machines since 2022 and a pen since 2024",
+      "texto_es": "Electra Pop al principio, bobinas desde 2022 y pen desde 2024"
+    }
+  ],
   "apresentacao_tatuagem": "",
   "apresentacao_tatuagem_en": "",
   "apresentacao_tatuagem_es": "",
