@@ -1576,3 +1576,12 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
   opacity: 0.9;
   filter: drop-shadow(0 0 10px rgba(226, 160, 37, 0.28));
 }
+
+/* ==========================================================================
+   Rodada 71: & no verde da logo (o verde-oliva mais claro do leque, #5c6a31, um pouco mais claro para aparecer no fundo escuro),
+   com o mesmo grão e um brilho suave verde.
+   ========================================================================== */
+.capa-e i {
+  background-color: #82943f;
+  filter: drop-shadow(0 0 10px rgba(130, 148, 63, 0.3));
+}
