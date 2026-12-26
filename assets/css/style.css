@@ -1563,3 +1563,16 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
   -webkit-background-clip: text; background-clip: text;
   filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
 }
+
+/* ==========================================================================
+   Rodada 70: o & volta para o ocre liso de antes (sem o degradê dourado), com um grão leve por cima
+   e um brilho suave em volta.
+   ========================================================================== */
+.capa-e i {
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='140'%20height='140'%3E%3Cfilter%20id='g'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%20.1%200%200%200%200%20.06%200%200%200%200%200%200%200%200%20.55%200'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 70px 70px repeat,
+    var(--accent-ochre);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 10px rgba(226, 160, 37, 0.28));
+}
