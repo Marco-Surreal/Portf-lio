@@ -1585,3 +1585,6 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
   background-color: #82943f;
   filter: drop-shadow(0 0 10px rgba(130, 148, 63, 0.3));
 }
+
+/* Rodada 72: & num verde mais claro, no mesmo tom do verde da logo (#5c6a31 clareado) */
+.capa-e i { background-color: #99b34d; opacity: 1; filter: drop-shadow(0 0 10px rgba(153, 179, 77, 0.3)); }
