@@ -1330,6 +1330,16 @@
       sh.classList.toggle('is-flipped', flip);
       fbPerto(sh, i >= fbAt - 4 && i <= fbAt + 3);
     });
+    /* rodada 66: com o livro fechado (ou no fim), as folhas que ficam embaixo da capa (ou da contracapa) somem
+       depois que ela termina de deitar. No celular, a página 1 ficava no mesmo plano da capa e piscava por cima dela. */
+    clearTimeout(fbShow._cobre);
+    fbSheets.forEach(function (sh) { sh.classList.remove('is-coberta'); });
+    if (fbAt === 0 || fbAt === n) {
+      fbShow._cobre = setTimeout(function () {
+        if (fbAt !== 0 && fbAt !== n) return;
+        fbSheets.forEach(function (sh, i) { if (i !== (fbAt === 0 ? 0 : n - 1)) sh.classList.add('is-coberta'); });
+      }, instant || reduceMotion ? 0 : 1700);
+    }
     book.classList.toggle('is-closed', fbAt === 0);
     book.classList.toggle('is-end', fbAt === n);
     $('#fb-prev').disabled = $('#fb-prev3').disabled = fbAt === 0;

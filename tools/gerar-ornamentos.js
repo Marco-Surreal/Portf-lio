@@ -302,6 +302,8 @@ function build(sequence, { ink, accent, paper, rev = false }) {
 }
 
 const INK = '#121110', COTTON = '#ECE8D4', VERMILION = '#D93829', OCHRE = '#E2A025', FOREST = '#162A24';
+// rodada 66: nas faixas escuras o claro é o mesmo creme dos textos (--creme), não o branco do papel
+const CREME = '#EDE3C6';
 
 // Composição (desenhos do Marco): cada pedra e cada fogo fica entre um S e o S espelhado, e a flor
 // separa os grupos. Todas as peças têm a mesma altura e o mesmo espaço entre si.
@@ -329,8 +331,8 @@ const files = {
   'ornamento-espiral.svg': build(sequencia, { ink: INK, accent: VERMILION, paper: COTTON }),
   'ornamento-terung.svg': build(sequenciaCreme, { ink: INK, accent: VERMILION, paper: COTTON }),
   'ornamento-terung-rev.svg': build(sequenciaCreme, { ink: INK, accent: VERMILION, paper: COTTON, rev: true }),
-  'ornamento-espiral-claro.svg': build(sequencia, { ink: COTTON, accent: OCHRE, paper: FOREST }),
-  'ornamento-espiral-claro-rev.svg': build(sequencia, { ink: COTTON, accent: OCHRE, paper: FOREST, rev: true })
+  'ornamento-espiral-claro.svg': build(sequencia, { ink: CREME, accent: OCHRE, paper: FOREST }),
+  'ornamento-espiral-claro-rev.svg': build(sequencia, { ink: CREME, accent: OCHRE, paper: FOREST, rev: true })
 };
 
 const outDir = path.join(__dirname, '..', 'assets', 'img');
