@@ -95,6 +95,10 @@
     var config = r[0] || {};
     config.bio = lista(config.bio).map(texto).filter(Boolean);
     config.video_capa = foto(config.video_capa); // rodada 59: vídeo atrás do título da página inicial (vazio = mosaico de trabalhos)
+    // rodada 60: foto grande do Sobre e a lista de fatos embaixo do texto (itens sem título ou sem texto saem)
+    config.foto_sobre = foto(config.foto_sobre);
+    config.sobre_fatos = lista(config.sobre_fatos).filter(function (f) { return f && texto(f.titulo) && texto(f.texto); })
+      .map(function (f) { return { titulo: texto(f.titulo), texto: texto(f.texto) }; });
 
     var produtos = lista(r[1].produtos).filter(Boolean).map(function (p) {
       p.preco = numeroOuNulo(p.preco);

@@ -12,9 +12,10 @@
           <img class="hero-logo__echo" src="{{RAIZ}}assets/img/logo-marco-surreal-face.svg" alt="" width="2896" height="1581" />
           <img class="hero-logo__echo" src="{{RAIZ}}assets/img/logo-marco-surreal-face.svg" alt="" width="2896" height="1581" />
         </span>
-        <h1 class="capa-titulo" id="capa-titulo"><span>Tatuador <em class="capa-e">&amp;</em></span> <span>artista multidisciplinar</span></h1>
-        <!-- texto curto que resume tudo e já leva para os trabalhos de cada área (filtro da página de trabalhos) -->
-        <p class="capa-lead"><span>Oi! Eu sou o Marco Surreal e trabalho com</span> <a class="pill" href="{{INICIO}}trabalhos/?filtro=tatuagem">Tatuagem</a><span>,</span> <a class="pill" href="{{INICIO}}trabalhos/?filtro=ceramica">Cerâmica</a> <span>e</span> <a class="pill" href="{{INICIO}}trabalhos/?filtro=design">Design</a><span>.</span></p>
+        <!-- o & grande fica atrás do título, como na referência (desenho em ocre, na Cormorant itálica) -->
+        <h1 class="capa-titulo" id="capa-titulo"><span>Tatuador <span class="capa-e" aria-hidden="true"><i>&amp;</i></span><span class="sr-only">e</span></span> <span>artista multidisciplinar</span></h1>
+        <!-- duas linhas, como na referência: quem é e, embaixo, as áreas, que levam aos trabalhos de cada uma -->
+        <p class="capa-lead"><span class="capa-linha">oi! sou o marco surreal. o mesmo traço passa pela pele, pelo papel e pelo barro:</span> <span class="capa-linha"><span>veja meus trabalhos de</span> <a class="pill" href="{{INICIO}}trabalhos/?filtro=tatuagem">tatuagem</a><span>,</span> <a class="pill" href="{{INICIO}}trabalhos/?filtro=design">design</a> <span>e</span> <a class="pill" href="{{INICIO}}trabalhos/?filtro=ceramica">cerâmica</a><span>.</span></span></p>
       </div>
     </section>
 
@@ -63,44 +64,55 @@
 
     <div class="ornament-band ornament-band--terung" aria-hidden="true"><div class="ornament-track"></div></div>
 
-    <!-- [05] SOBRE E CONTATO (rodada 59): no fim da página, lado a lado. O texto vem do painel ("Apresentação" e "Bio").
-         A mensagem vai direto para o e-mail (formsubmit.co; ver "formulario" em conteudo/textos-e-contatos.json) -->
+    <!-- [05] SOBRE (rodada 60): foto grande do Marco à esquerda e o texto à direita, com a lista de fatos embaixo
+         (painel, "Textos e contatos": Foto do Sobre, Apresentação, Bio e Fatos do Sobre). -->
     <section class="sobre seigaiha" id="sobre" aria-labelledby="sobre-titulo">
       <div class="sobre-grid">
+        <figure class="sobre-foto" id="sobre-foto"><div class="ph" data-label="FOTO DO MARCO"></div></figure>
         <div class="sobre-texto">
           <h2 class="section-title" id="sobre-titulo">Sobre</h2>
           <p class="sobre-intro" data-text="apresentacao"></p>
           <div class="sobre-mais" data-paras="bio"></div>
+          <dl class="sobre-fatos" id="sobre-fatos"></dl>
         </div>
-        <div class="sobre-contato" id="contato">
+      </div>
+    </section>
+
+    <div class="ornament-band ornament-band--terung ornament-band--reverse" aria-hidden="true"><div class="ornament-track"></div></div>
+
+    <!-- [06] CONTATO: a mensagem vai direto para o e-mail (formsubmit.co; ver "formulario" em conteudo/textos-e-contatos.json) -->
+    <section class="contact seigaiha" id="contato" aria-labelledby="contato-title">
+      <div class="contact-grid">
+        <div>
           <h2 class="section-title" id="contato-title"><span class="kern-c">C</span>ontato</h2>
           <p class="section-lead">Orçamento de tatuagem, design ou ilustração, ou qualquer outra ideia: me escreva por aqui.</p>
-          <form class="contact-form" id="contact-form" novalidate>
-            <!-- campo invisível contra robôs (pessoas não veem nem preenchem) -->
-            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <div class="field">
-              <label for="f-nome">Nome</label>
-              <input id="f-nome" name="nome" type="text" required autocomplete="name" />
-              <span class="field-error" id="e-nome"></span>
-            </div>
-            <div class="field">
-              <label for="f-contato">E-mail ou WhatsApp</label>
-              <input id="f-contato" name="contato" type="text" required autocomplete="email" />
-              <span class="field-error" id="e-contato"></span>
-            </div>
-            <div class="field field--full">
-              <label for="f-mensagem">Mensagem</label>
-              <textarea id="f-mensagem" name="mensagem" rows="4" required></textarea>
-              <span class="field-error" id="e-mensagem"></span>
-            </div>
-            <input type="hidden" name="flash" id="f-flash" />
-            <div class="field field--full form-actions">
-              <button type="submit" class="btn btn--primary" id="contact-submit">Enviar mensagem</button>
-              <p class="form-hint" id="contact-hint"></p>
-            </div>
-            <p class="form-status field--full" id="form-status" role="status" aria-live="polite"></p>
-          </form>
+          <div class="contact-links" data-contact-links></div>
         </div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <!-- campo invisível contra robôs (pessoas não veem nem preenchem) -->
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="field">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" type="text" required autocomplete="name" />
+            <span class="field-error" id="e-nome"></span>
+          </div>
+          <div class="field">
+            <label for="f-contato">E-mail ou WhatsApp</label>
+            <input id="f-contato" name="contato" type="text" required autocomplete="email" />
+            <span class="field-error" id="e-contato"></span>
+          </div>
+          <div class="field field--full">
+            <label for="f-mensagem">Mensagem</label>
+            <textarea id="f-mensagem" name="mensagem" rows="4" required></textarea>
+            <span class="field-error" id="e-mensagem"></span>
+          </div>
+          <input type="hidden" name="flash" id="f-flash" />
+          <div class="field field--full form-actions">
+            <button type="submit" class="btn btn--primary" id="contact-submit">Enviar mensagem</button>
+            <p class="form-hint" id="contact-hint"></p>
+          </div>
+          <p class="form-status field--full" id="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
