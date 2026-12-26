@@ -1352,3 +1352,51 @@ section:has(+ .ornament-band) { padding-bottom: calc(var(--u) * 1.5); }
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+/* ==========================================================================
+   Rodada 62: nome de volta no topo, capa ajustada, títulos com o "ver tudo" na mesma linha, flash book maior,
+   Sobre com foto menor, rodapé = Contato e animações mais suaves (como na referência).
+   ========================================================================== */
+:root { --ritmo-t: 1.3s; --ritmo-y: 32px; }
+[data-reveal] { transition-delay: calc(var(--rv, 0) * 120ms); }
+
+/* ---------- Topo ---------- */
+.so-celular { display: none !important; }
+.navbar .nav-links { margin-left: clamp(1rem, 2.5vw, 2.5rem); }
+.navbar .nav-links--dir { margin-left: auto; }
+@media (max-width: 860px) {
+  .navbar .nav-links { margin-left: calc(-1 * var(--pad)); }
+  .navbar .nav-links--dir { display: none; }
+  .so-celular { display: inline-block !important; }
+}
+
+/* ---------- Capa ---------- */
+.capa-e { width: 1.3em; }
+.capa-e i { left: -0.14em; }
+.capa-lead { text-transform: none; }
+
+/* ---------- Título com o "ver tudo" ao lado ---------- */
+.section-linha { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 1.5) calc(var(--u) * 3); }
+.section-linha .section-title { margin: 0; }
+.section-linha .btn { flex: none; }
+
+/* ---------- Flash book maior e mais junto dos botões ---------- */
+body[data-pagina="inicio"] .flashbook { --pw: min(44vw, 430px, calc((100vh - 8rem) * 0.75)); }
+.flashbook .fbook { padding-bottom: 0; gap: var(--u); }
+.flashbook .section-more { margin-top: calc(var(--u) * 2); }
+.fb-dica:empty { display: none; }
+
+/* ---------- Sobre: foto menor ---------- */
+.sobre-grid { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); }
+.sobre-foto { width: 100%; max-width: 20rem; }
+
+/* ---------- Rodapé = Contato ---------- */
+.footer-nota { margin: 0; font-size: 0.85rem; line-height: 1.4; opacity: 0.8; max-width: 22rem; }
+
+@media (max-width: 960px) {
+  .sobre-grid { grid-template-columns: 1fr; }
+  .sobre-foto { max-width: 16rem; }
+}
+@media (max-width: 700px) {
+  body[data-pagina="inicio"] .flashbook { --pw: min(calc((100vw - 1rem - 2 * var(--capa-borda)) / 2), 330px); }
+}

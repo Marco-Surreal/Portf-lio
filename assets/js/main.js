@@ -697,7 +697,7 @@
     var mistura = function (l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = l[i]; l[i] = l[j]; l[j] = x; } return l; };
     var porArea = {}, areas = [];
     (DATA.trabalhos || []).forEach(function (tb) {
-      if (!tb.imagem) return;
+      if (!tb.imagem || tb.categoria !== 'tatuagem') return; // rodada 62: por enquanto só tatuagens
       var c = tb.categoria || 'outro';
       if (!porArea[c]) { porArea[c] = []; areas.push(c); }
       porArea[c].push(tb);
@@ -1785,7 +1785,7 @@
   drifts = $$('.drift');
   $$('.portfolio-grid .card').forEach(bindCard);
   // rodada 61: além dos cards e produtos, títulos, livro, Sobre e Contato também sobem ao aparecer, no mesmo ritmo da capa
-  $$('.section-intro, .section-more, .fb-intro, .fbook, .sobre-foto, .sobre-texto, .contact-grid > *, .page-first > .section-intro').forEach(function (el) { el.setAttribute('data-reveal', ''); });
+  $$('.section-intro, .section-more, .fb-intro, .fbook, .sobre-foto, .sobre-texto, .contact-grid > *').forEach(function (el) { el.setAttribute('data-reveal', ''); });
   $$('.portfolio-grid, .shop-grid').forEach(function (g) {
     var cols = Math.max(1, Math.round(g.offsetWidth / (((g.firstElementChild || g).offsetWidth) || g.offsetWidth)));
     $$('[data-reveal]', g).forEach(function (el, i) { el.style.setProperty('--rv', i % cols); });
@@ -1798,7 +1798,7 @@
         en.target.classList.add('is-visible');
         io.unobserve(en.target);
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
     targets.forEach(function (t) { io.observe(t); });
   } else {
     targets.forEach(function (t) { t.classList.add('is-visible'); });

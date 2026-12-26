@@ -28,7 +28,6 @@ content:
       - { name: apresentacao_tatuagem_en, label: Apresentação das tatuagens em inglês, type: text, description: "Vazio = mostra o português." }
       - { name: apresentacao_tatuagem_es, label: Apresentação das tatuagens em espanhol, type: text, description: "Vazio = mostra o português." }
       - { name: email, label: E-mail, type: string, description: "As mensagens do formulário de contato chegam aqui." }
-      - { name: formulario, label: Código do FormSubmit, type: string, description: "Opcional. Depois de ativar o FormSubmit, cole aqui o código que ele mandou por e-mail. Assim o e-mail não aparece no código do site." }
       - { name: whatsapp, label: WhatsApp, type: string, description: "Só números, com 55 e DDD. Ex.: 5562982869136. Vazio esconde o link." }
       - { name: instagram, label: Instagram (link), type: string, description: "Link completo. Vazio esconde." }
       - { name: behance, label: Behance (link), type: string }
