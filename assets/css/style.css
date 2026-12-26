@@ -1554,3 +1554,12 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
 /* o espaço do gradiente empurrava o & para a direita: volta ao lugar de antes */
 .capa-e i { left: -0.22em; }
 
+
+/* ==========================================================================
+   Rodada 69: & num dourado mais escuro (o topo estava claro demais) e uma sombra leve atrás.
+   ========================================================================== */
+.capa-e i {
+  background: linear-gradient(180deg, #e3a83a 10%, #c98a1f 52%, #8c5a14 94%);
+  -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+}

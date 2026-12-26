@@ -705,8 +705,10 @@
     .slice(0, parseInt(grid.getAttribute('data-limite'), 10) || Infinity);
   // Rodada 60: na página inicial os trabalhos são sorteados a cada visita (todos os que têm foto, não só os de destaque),
   // uma área de cada vez (tatuagem, design, cerâmica...), para a grade não ficar só com um tipo. Sorteio simples, sem custo.
+  var mistura = function (l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = l[i]; l[i] = l[j]; l[j] = x; } return l; };
+  // rodada 69: na página de trabalhos a ordem também é sorteada a cada visita
+  if (PAGINA === 'trabalhos') selected = mistura(selected);
   if (PAGINA !== 'trabalhos') {
-    var mistura = function (l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = l[i]; l[i] = l[j]; l[j] = x; } return l; };
     var porArea = {}, areas = [];
     (DATA.trabalhos || []).forEach(function (tb) {
       if (!tb.imagem || tb.categoria !== 'tatuagem') return; // rodada 62: por enquanto só tatuagens
@@ -1646,7 +1648,7 @@
   function zAjusta() { if (Z.s > 1.01) { zLimita(); zAplica(false); } }
   window.addEventListener('resize', zAjusta);
   window.addEventListener('scroll', zAjusta, { passive: true });
-  /* rodada 68: lupa do computador (só na página dos flashes). Rolar para cima em cima do livro aproxima até 150%,
+  /* rodada 68: lupa do computador (só na página dos flashes). Rolar para cima em cima do livro aproxima até 200%,
      rolar para baixo afasta; o livro aumentado fica dentro do espaço dele e acompanha o mouse.
      Sem zoom, rolar para baixo rola a página normalmente; no máximo, rolar para cima também. */
   if (fbLente) {
@@ -1657,7 +1659,7 @@
     };
     fbook.addEventListener('wheel', function (e) {
       if (!e.target.closest('.fb-janela') || e.ctrlKey || (Z.s > 1.01 && !Z.lente)) return;
-      var s2 = Math.min(1.5, Math.max(1, Z.s * Math.exp(-e.deltaY * 0.0022)));
+      var s2 = Math.min(2, Math.max(1, Z.s * Math.exp(-e.deltaY * 0.0022))); // rodada 69: até 200%
       if (s2 < 1.03) s2 = 1;
       if (Math.abs(s2 - Z.s) < 0.001) return;
       e.preventDefault();
