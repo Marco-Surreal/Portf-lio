@@ -360,9 +360,9 @@
   var sobreCanais = $('#sobre-canais');
   if (sobreCanais) {
     sobreCanais.innerHTML = [
+      CFG.whatsapp && { href: waLink(''), label: 'WhatsApp', ext: true },
       CFG.instagram && { href: CFG.instagram, label: 'Instagram', ext: true },
-      CFG.email && { href: 'mailto:' + CFG.email, label: CFG.email },
-      CFG.whatsapp && { href: waLink(''), label: 'WhatsApp', ext: true }
+      CFG.email && { href: 'mailto:' + CFG.email, label: t('E-mail') }
     ].filter(Boolean).map(function (l) {
       return '<a class="btn" href="' + esc(l.href) + '"' + (l.ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l.label) + '</a>';
     }).join('');
