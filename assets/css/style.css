@@ -1469,3 +1469,30 @@ body[data-pagina="inicio"] .portfolio-grid { column-gap: 1.75rem; row-gap: 1.75r
   body[data-pagina="inicio"] .portfolio-grid { column-gap: var(--vao); row-gap: 1.5rem; }
   .capa-e i { top: 0.1em; }
 }
+
+/* ==========================================================================
+   Rodada 65: & sobe de volta (só encosta em "multidisciplinar"), título da capa 25% maior,
+   trabalhos com menos espaço (60% do que a rodada 64 pôs) e loja e trabalhos na mesma grade.
+   ========================================================================== */
+/* & ao lado de "Tatuador", com a ponta de baixo passando por trás de "multidisciplinar" */
+.capa-e i { top: -0.3em; left: -0.14em; opacity: 0.85; }
+
+/* título da capa 25% maior */
+.capa-titulo { font-size: clamp(2.1rem, 4.7vw, 4.5rem); }
+
+/* loja e trabalhos da inicial: mesma margem e mesmo vão, para as colunas ficarem alinhadas */
+body[data-pagina="inicio"] .shop,
+body[data-pagina="inicio"] .portfolio { padding-inline: calc(var(--pad) + 0.75rem); }
+body[data-pagina="inicio"] .shop-grid,
+body[data-pagina="inicio"] .portfolio-grid { column-gap: 1.3rem; row-gap: calc(var(--u) * 2); }
+body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--cols) - 1) * 1.3rem) / var(--cols)); }
+
+@media (max-width: 640px) {
+  .capa-titulo { font-size: clamp(1.5rem, 7.4vw, 2.2rem); }
+  .capa-e i { top: -0.3em; }
+  body[data-pagina="inicio"] .shop,
+  body[data-pagina="inicio"] .portfolio { padding-inline: var(--pad); }
+  body[data-pagina="inicio"] .shop-grid,
+  body[data-pagina="inicio"] .portfolio-grid { column-gap: var(--vao); row-gap: 1.5rem; }
+  body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--vao)) / var(--cols)); }
+}
