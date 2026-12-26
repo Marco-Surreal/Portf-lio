@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=72f0e2bc" />
+  <link rel="stylesheet" href="../../assets/css/style.css?v=075cd205" />
 </head>
 <body data-pagina="flashes" data-raiz="../../" data-inicio="../" data-lingua="es">
   <div class="paper-grain" aria-hidden="true"></div>
@@ -27,12 +27,14 @@
   <!-- CABEÇALHO: igual em todas as páginas. Rodada 61: os links ficam à esquerda e o "Sobre" sozinho à direita, como na referência. Loja, Trabalhos e Flashes são páginas; Sobre e Contato ficam na inicial.
        Os links usam o marcador INICIO (páginas da mesma língua); os arquivos usam RAIZ (assets/) -->
   <header class="navbar">
+    <a href="../#topo" class="nav-logo" aria-label="Marco Surreal, inicio">MARCO SURREAL</a>
     <nav class="nav-links" aria-label="Menú principal">
       <a href="../#topo">Inicio</a>
       <a href="../loja/" class="is-shop" data-pagina="loja">Tienda</a>
       <a href="../trabalhos/" data-pagina="trabalhos">Trabajos</a>
       <a href="../flashes/" data-pagina="flashes">Flashes</a>
       <a href="../#contato">Contacto</a>
+      <a href="../#sobre" class="so-celular">Sobre mí</a>
     </nav>
     <nav class="nav-links nav-links--dir" aria-label="Sobre mí">
       <a href="../#sobre">Sobre mí</a>
@@ -57,7 +59,8 @@
   </main>
 
   <!-- [06] RODAPÉ -->
-  <footer class="footer seigaiha footer--claro" id="rodape">
+  <!-- rodada 62: o rodapé também é o Contato (e-mail, WhatsApp e redes); o formulário saiu -->
+  <footer class="footer seigaiha footer--claro" id="contato">
     <div class="footer-grid">
       <div>
         <p class="footer-big">MARCO SURREAL</p>
@@ -69,6 +72,7 @@
       </div>
       <div class="footer-col footer-col--end">
         <p class="footer-label">Contacto</p>
+        <p class="footer-nota">Presupuesto de tatuaje, diseño o ilustración: escríbeme por aquí.</p>
         <div class="footer-links" data-contact-links></div>
       </div>
     </div>
@@ -112,6 +116,6 @@
 
   <script src="../../assets/js/data.js?v=0d37afd5"></script>
   <script src="../../assets/js/commerce.js?v=b17e0587"></script>
-  <script src="../../assets/js/main.js?v=48baf729"></script>
+  <script src="../../assets/js/main.js?v=34810568"></script>
 </body>
 </html>

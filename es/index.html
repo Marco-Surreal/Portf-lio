@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=72f0e2bc" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=075cd205" />
 </head>
 <body data-pagina="inicio" data-raiz="../" data-inicio="" data-lingua="es">
   <div class="paper-grain" aria-hidden="true"></div>
@@ -27,12 +27,14 @@
   <!-- CABEÇALHO: igual em todas as páginas. Rodada 61: os links ficam à esquerda e o "Sobre" sozinho à direita, como na referência. Loja, Trabalhos e Flashes são páginas; Sobre e Contato ficam na inicial.
        Os links usam o marcador INICIO (páginas da mesma língua); os arquivos usam RAIZ (assets/) -->
   <header class="navbar">
+    <a href="#topo" class="nav-logo" aria-label="Marco Surreal, inicio">MARCO SURREAL</a>
     <nav class="nav-links" aria-label="Menú principal">
       <a href="#topo">Inicio</a>
       <a href="loja/" class="is-shop" data-pagina="loja">Tienda</a>
       <a href="trabalhos/" data-pagina="trabalhos">Trabajos</a>
       <a href="flashes/" data-pagina="flashes">Flashes</a>
       <a href="#contato">Contacto</a>
+      <a href="#sobre" class="so-celular">Sobre mí</a>
     </nav>
     <nav class="nav-links nav-links--dir" aria-label="Sobre mí">
       <a href="#sobre">Sobre mí</a>
@@ -60,7 +62,7 @@
         <!-- o & grande fica atrás do título, como na referência (desenho em ocre, na Cormorant itálica) -->
         <h1 class="capa-titulo" id="capa-titulo"><span>Tatuador <span class="capa-e" aria-hidden="true"><i>&amp;</i></span><span class="sr-only">y</span></span> <span>artista multidisciplinario</span></h1>
         <!-- duas linhas, como na referência: quem é e, embaixo, as áreas, que levam aos trabalhos de cada uma -->
-        <p class="capa-lead"><span class="capa-linha">tatuaje tradicional con psicodelia de los años 60, surrealismo y op art.</span> <span class="capa-linha"><span>conoce mis trabajos de</span> <a class="pill" href="trabalhos/?filtro=tatuagem">tatuaje</a><span>,</span> <a class="pill" href="trabalhos/?filtro=design">diseño</a> <span>y</span> <a class="pill" href="trabalhos/?filtro=ceramica">cerámica</a><span>.</span></span></p>
+        <p class="capa-lead"><span class="capa-linha">Dibujos de trazo tradicional, con colores psicodélicos y distorsiones surreales,</span> <span class="capa-linha"><span>hechos en la piel, el papel y el barro:</span> <a class="pill" href="trabalhos/?filtro=tatuagem">tatuaje</a><span>,</span> <a class="pill" href="trabalhos/?filtro=design">diseño</a> <span>y</span> <a class="pill" href="trabalhos/?filtro=ceramica">cerámica</a><span>.</span></span></p>
       </div>
     </section>
 
@@ -69,7 +71,7 @@
     <!-- [02] LOJA: amostra; a loja completa fica em loja/ -->
     <section class="shop seigaiha" id="loja" aria-labelledby="loja-title">
       <div class="section-intro">
-        <h2 class="section-title" id="loja-title">Tienda</h2>
+        <div class="section-linha"><h2 class="section-title" id="loja-title">Tienda</h2><a class="btn btn--primary" href="loja/">Ver toda la tienda</a></div>
         <div class="section-tools">
           <div class="shop-nav" id="shop-nav" hidden>
             <button class="shop-arrow" id="shop-prev" aria-label="Productos anteriores"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -79,7 +81,6 @@
       </div>
       <!-- data-limite: quantos produtos de destaque o celular recebe (4 por tela, o resto desliza); no computador o CSS mostra só 3 -->
       <div class="shop-grid vitrine vitrine--linha" id="shop-grid" data-limite="8"></div>
-      <div class="section-more"><a class="btn btn--primary" href="loja/">Ver toda la tienda</a></div>
     </section>
 
     <div class="ornament-band ornament-band--terung ornament-band--reverse" aria-hidden="true"><div class="ornament-track"></div></div>
@@ -87,11 +88,10 @@
     <!-- [03] TRABALHOS: amostra; todos ficam em trabalhos/ -->
     <section class="portfolio seigaiha" id="trabalhos" aria-labelledby="trabalhos-title">
       <div class="section-intro">
-        <h2 class="section-title" id="trabalhos-title">Trabajos selecciona<span class="kern-d">d</span>os</h2>
+        <div class="section-linha"><h2 class="section-title" id="trabalhos-title">Trabajos selecciona<span class="kern-d">d</span>os</h2><a class="btn" href="trabalhos/">Ver todos los trabajos</a></div>
       </div>
-      <!-- grade de 9 trabalhos (3 x 3): os 9 primeiros marcados "Mostrar na página inicial" -->
+      <!-- grade de 9 tatuagens (3 x 3), sorteadas a cada visita (main.js) -->
       <div class="portfolio-grid" id="portfolio-grid" data-limite="9"></div>
-      <div class="section-more"><a class="btn" href="trabalhos/">Ver todos los trabajos</a></div>
     </section>
 
     <div class="ornament-band ornament-band--dark" aria-hidden="true"><div class="ornament-track"></div></div>
@@ -122,49 +122,12 @@
       </div>
     </section>
 
-    <div class="ornament-band ornament-band--terung ornament-band--reverse" aria-hidden="true"><div class="ornament-track"></div></div>
-
-    <!-- [06] CONTATO: a mensagem vai direto para o e-mail (formsubmit.co; ver "formulario" em conteudo/textos-e-contatos.json) -->
-    <section class="contact seigaiha" id="contato" aria-labelledby="contato-title">
-      <div class="contact-grid">
-        <div>
-          <h2 class="section-title" id="contato-title"><span class="kern-c">C</span>ontacto</h2>
-          <p class="section-lead">Presupuesto de tatuaje, diseño o ilustración, o cualquier otra idea: escríbeme por aquí.</p>
-          <div class="contact-links" data-contact-links></div>
-        </div>
-        <form class="contact-form" id="contact-form" novalidate>
-          <!-- campo invisível contra robôs (pessoas não veem nem preenchem) -->
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <div class="field">
-            <label for="f-nome">Nombre</label>
-            <input id="f-nome" name="nome" type="text" required autocomplete="name" />
-            <span class="field-error" id="e-nome"></span>
-          </div>
-          <div class="field">
-            <label for="f-contato">Correo o WhatsApp</label>
-            <input id="f-contato" name="contato" type="text" required autocomplete="email" />
-            <span class="field-error" id="e-contato"></span>
-          </div>
-          <div class="field field--full">
-            <label for="f-mensagem">Mensaje</label>
-            <textarea id="f-mensagem" name="mensagem" rows="4" required></textarea>
-            <span class="field-error" id="e-mensagem"></span>
-          </div>
-          <input type="hidden" name="flash" id="f-flash" />
-          <div class="field field--full form-actions">
-            <button type="submit" class="btn btn--primary" id="contact-submit">Enviar mensaje</button>
-            <p class="form-hint" id="contact-hint"></p>
-          </div>
-          <p class="form-status field--full" id="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
     <div class="ornament-band ornament-band--dark ornament-band--reverse" aria-hidden="true"><div class="ornament-track"></div></div>
   </main>
 
   <!-- [06] RODAPÉ -->
-  <footer class="footer seigaiha" id="rodape">
+  <!-- rodada 62: o rodapé também é o Contato (e-mail, WhatsApp e redes); o formulário saiu -->
+  <footer class="footer seigaiha" id="contato">
     <div class="footer-grid">
       <div>
         <p class="footer-big">MARCO SURREAL</p>
@@ -176,6 +139,7 @@
       </div>
       <div class="footer-col footer-col--end">
         <p class="footer-label">Contacto</p>
+        <p class="footer-nota">Presupuesto de tatuaje, diseño o ilustración: escríbeme por aquí.</p>
         <div class="footer-links" data-contact-links></div>
       </div>
     </div>
@@ -219,6 +183,6 @@
 
   <script src="../assets/js/data.js?v=0d37afd5"></script>
   <script src="../assets/js/commerce.js?v=b17e0587"></script>
-  <script src="../assets/js/main.js?v=48baf729"></script>
+  <script src="../assets/js/main.js?v=34810568"></script>
 </body>
 </html>
