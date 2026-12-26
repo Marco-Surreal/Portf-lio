@@ -1588,3 +1588,15 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
 
 /* Rodada 72: & num verde mais claro, no mesmo tom do verde da logo (#5c6a31 clareado) */
 .capa-e i { background-color: #99b34d; opacity: 1; filter: drop-shadow(0 0 10px rgba(153, 179, 77, 0.3)); }
+
+/* ==========================================================================
+   Rodada 73: & no amarelo das letras da logo (#f1c233), com um degradê bem sutil
+   (um pouco mais claro em cima e um pouco mais escuro embaixo), o grão leve e um brilho suave.
+   ========================================================================== */
+.capa-e i {
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='140'%20height='140'%3E%3Cfilter%20id='g'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%20.1%200%200%200%200%20.06%200%200%200%200%200%200%200%200%20.55%200'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 70px 70px repeat,
+    linear-gradient(180deg, #f4ca45 0%, #f1c233 50%, #dcab24 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(241, 194, 51, 0.25));
+}

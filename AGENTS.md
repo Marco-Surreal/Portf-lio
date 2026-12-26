@@ -148,3 +148,4 @@ Desenhos, fontes, logo e referências que ele enviou. O site não usa estes arqu
 - **Rodada 70:** o Marco não gostou do & em degradê dourado (68 e 69): voltou ao ocre liso (`--accent-ochre`), com grão leve (SVG de ruído) e brilho suave. Não usar degradê dourado no &.
 - **Rodada 71:** & no verde-oliva da logo, um pouco mais claro (#82943f; o da logo é #5c6a31), com o grão e brilho verde suave.
 - **Rodada 72:** & mais claro, no tom do verde da logo: #99b34d, opacidade 1.
+- **Rodada 73:** "cor do Marco Surreal" = o amarelo das letras da logo (#f1c233), não o verde. & nesse amarelo com degradê bem sutil (#f4ca45 → #f1c233 → #dcab24), grão leve e brilho suave.
