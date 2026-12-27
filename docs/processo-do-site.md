@@ -97,3 +97,11 @@ As datas e os títulos vêm dos pull requests no GitHub.
 
 ![Capa com o vídeo no computador](processo/74-capa-video-computador.webp)
 ![Capa com o vídeo no celular](processo/74-capa-video-celular.webp)
+
+## 12. Vídeo da capa mais escuro (rodada 75)
+- O Marco pediu o vídeo mais escuro, com um filtro verde-água (o verde do site puxado para o azul). A cor foi composta dentro do vídeo, como o véu da rodada 74.
+- Na montagem saíram o vídeo deitado na cachoeira e a máscara pintada por IA (entrou a máscara crua dentro do forno). O Shiza do meio virou um vídeo sem a luz estourada, o ritmo ficou um pouco mais lento e entraram quatro transições. O cristal e a caneca saíram de baixo da logo e do texto.
+- Com a imagem mais escura, os arquivos ficaram menores: 1,4 MB no computador e 0,9 MB no celular (AV1).
+
+![Capa com o vídeo verde-água no computador](processo/75-capa-video-computador.webp)
+![Capa com o vídeo verde-água no celular](processo/75-capa-video-celular.webp)

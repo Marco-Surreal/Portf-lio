@@ -1610,3 +1610,11 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
 .capa--video .capa-veu { display: none; }
 .capa-fundo video { opacity: 0; transition: opacity 0.8s ease; }
 .capa-fundo video.is-pronto { opacity: 1; }
+
+/* ==========================================================================
+   Rodada 75: cor nova do vídeo da capa (pedido do Marco: mais escuro, o verde do site puxado para um verde-água).
+   O vídeo traz um filtro verde-água e o véu em #0E2C2B (70% no topo, 50% a 34% da altura, 93% embaixo).
+   Antes do primeiro quadro tocar, a capa fica nessa mesma cor; sem vídeo, o véu das capas dos trabalhos usa a mesma cor e força.
+   ========================================================================== */
+.capa--video { background-color: #0E2C2B; }
+.capa-veu { background: linear-gradient(180deg, rgba(14, 44, 43, 0.70) 0%, rgba(14, 44, 43, 0.50) 34%, rgba(14, 44, 43, 0.93) 100%); }
