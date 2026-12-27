@@ -806,9 +806,9 @@
           "campo": "Local",
           "campo_en": "Placement",
           "campo_es": "Ubicación",
-          "valor": "Antebraço",
-          "valor_en": "Forearm",
-          "valor_es": "Antebrazo"
+          "valor": "Braço, parte de dentro",
+          "valor_en": "Arm, inner side",
+          "valor_es": "Brazo, parte interior"
         },
         {
           "campo": "Máquina",
@@ -841,9 +841,9 @@
             "assets/img/fotos/trabalhos/tattoo-kaidou/12-900x1200.webp",
             "assets/img/fotos/trabalhos/tattoo-kaidou/13-900x1200.webp"
           ],
-          "texto": "De longe, para ver o encaixe no antebraço.",
-          "texto_en": "From farther away, to show how it fits the forearm.",
-          "texto_es": "De lejos, para ver cómo encaja en el antebrazo."
+          "texto": "De longe, para ver o encaixe no braço.",
+          "texto_en": "From farther away, to show how it fits the arm.",
+          "texto_es": "De lejos, para ver cómo encaja en el brazo."
         },
         {
           "imagens": [
@@ -1604,9 +1604,9 @@
           "campo": "Local",
           "campo_en": "Placement",
           "campo_es": "Ubicación",
-          "valor": "Antebraço",
-          "valor_en": "Forearm",
-          "valor_es": "Antebrazo"
+          "valor": "Braço, parte de fora",
+          "valor_en": "Arm, outer side",
+          "valor_es": "Brazo, parte exterior"
         },
         {
           "campo": "Máquina",
