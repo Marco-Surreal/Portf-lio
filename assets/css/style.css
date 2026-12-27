@@ -1600,3 +1600,13 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
   opacity: 1;
   filter: drop-shadow(0 0 10px rgba(241, 194, 51, 0.25));
 }
+
+/* ==========================================================================
+   Rodada 74: vídeo da capa no site, leve e fluido (pedido do Marco), com o véu verde já composto no vídeo.
+   O vídeo traz o véu com a mesma conta do .capa-veu (verde #162A24: 66% no topo, 45% a 34% da altura, 92% embaixo),
+   então, com vídeo, o véu do CSS sai e o navegador não mistura mais uma camada em cima do vídeo a cada quadro.
+   Até o primeiro quadro tocar fica o verde da capa (a cor do véu); aí o vídeo entra com um fade.
+   ========================================================================== */
+.capa--video .capa-veu { display: none; }
+.capa-fundo video { opacity: 0; transition: opacity 0.8s ease; }
+.capa-fundo video.is-pronto { opacity: 1; }

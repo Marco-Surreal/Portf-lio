@@ -89,3 +89,11 @@ As datas e os títulos vêm dos pull requests no GitHub.
 
 ![Tatuagens de 2026](processo/30-tatuagens-2026.webp)
 - Depois o Marco tirou do site: Coelho 777, Dragão Azul, Figura e Sol (cicatrizadas), Chamas, Traço Fino, Figura, Sol e Mariposa.
+
+## 11. Vídeo da capa (rodada 74)
+- O vídeo da capa foi montado em sete rodadas com os vídeos do Marco: batoques, o Shiza do decalque à tatuagem pronta, o dragão, a cachoeira, as máscaras do barro ao forno, as cerâmicas e o gato com a telha.
+- Entrou no site atrás do título, em duas versões: deitada no computador e em pé no celular. O véu verde da capa, que o navegador misturava por cima, foi composto dentro do vídeo.
+- Para ficar leve e fluido, cada versão existe em AV1, HEVC e H.264, com a mesma qualidade. O site usa a mais leve que o aparelho toca no próprio chip (no computador, 2,2 MB em vez dos 29 MB da prévia) e para o vídeo quando a capa sai da tela.
+
+![Capa com o vídeo no computador](processo/74-capa-video-computador.webp)
+![Capa com o vídeo no celular](processo/74-capa-video-celular.webp)

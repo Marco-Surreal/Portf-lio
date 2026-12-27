@@ -95,6 +95,7 @@
     var config = r[0] || {};
     config.bio = lista(config.bio).map(texto).filter(Boolean);
     config.video_capa = foto(config.video_capa); // rodada 59: vídeo atrás do título da página inicial (vazio = mosaico de trabalhos)
+    config.video_capa_celular = foto(config.video_capa_celular); // rodada 74: o mesmo vídeo em pé, para telas em pé
     config.foto_sobre = foto(config.foto_sobre); // rodada 60: foto grande do Sobre
 
     var produtos = lista(r[1].produtos).filter(Boolean).map(function (p) {

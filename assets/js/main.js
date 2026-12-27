@@ -394,15 +394,74 @@
       };
       capaFundo.innerHTML = '<div class="capa-mosaico">' + fila(fotos.slice(0, meio)) + fila(fotos.slice(meio).length ? fotos.slice(meio) : fotos, true) + '</div>';
     };
-    if (CFG.video_capa) {
-      var vid = document.createElement('video');
-      vid.muted = true; vid.loop = true; vid.autoplay = true; vid.playsInline = true;
-      vid.setAttribute('muted', ''); vid.setAttribute('playsinline', ''); vid.preload = 'auto';
-      vid.src = caminho(CFG.video_capa);
-      vid.addEventListener('error', mosaico); // vídeo que não abre: volta para as capas dos trabalhos
+    /* Rodada 74: o vídeo feito para o site (pedido do Marco: o mais leve e fluido possível, com o véu já composto).
+       - Duas versões: "Vídeo da capa (computador)", deitado, para telas deitadas, e "Vídeo da capa (celular)", em pé,
+         para telas em pé. Girou a tela, troca de versão.
+       - Os vídeos preparados ficam em assets/video/ e cada um tem ao lado versões mais leves com o mesmo nome:
+         "-av1" e "-hevc". Entra a mais leve que o aparelho toca no próprio chip (mediaCapabilities: smooth e
+         powerEfficient); se nenhuma, o .mp4 do painel (H.264, que qualquer aparelho toca leve). Vídeo enviado pelo
+         painel (assets/img/fotos/) entra direto, sem procurar versões.
+       - O véu verde da capa já vem dentro do vídeo: com vídeo, o .capa-veu sai (classe capa--video).
+       - Entra com um fade quando começa a tocar; para quando a capa sai da tela e volta a tocar quando ela volta.
+       - Com "reduzir movimento" ligado, vídeo que não abre ou navegador que não deixa tocar sozinho (ex.: iPhone em
+         modo de pouca bateria), passam as capas dos trabalhos, como sem vídeo. */
+    var emPe = window.matchMedia('(orientation: portrait)');
+    var videoDaTela = function () {
+      var s = emPe.matches ? CFG.video_capa_celular || CFG.video_capa : CFG.video_capa || CFG.video_capa_celular;
+      return s ? caminho(s) : '';
+    };
+    var VERSOES = [ // da mais leve para a menos leve; o número é o nível do vídeo (em pé | deitado)
+      { fim: '-av1.mp4', codec: function (pe) { return 'av01.0.' + (pe ? '05' : '08') + 'M.08'; } },
+      { fim: '-hevc.mp4', codec: function (pe) { return 'hvc1.1.6.L' + (pe ? '93' : '120') + '.90'; } }
+    ];
+    var escolheVideo = function (pronto) {
+      var base = videoDaTela(), pe = emPe.matches, mc = navigator.mediaCapabilities;
+      if (!/(^|\/)assets\/video\/[^\/]+\.mp4$/.test(base) || !mc || !mc.decodingInfo) return pronto(base);
+      Promise.all(VERSOES.map(function (v) {
+        try {
+          return mc.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="' + v.codec(pe) + '"',
+            width: pe ? 720 : 1600, height: pe ? 1280 : 900, bitrate: 1000000, framerate: 30 } })
+            .then(function (r) { return r && r.supported && r.smooth && r.powerEfficient; }, function () { return false; });
+        } catch (e) { return false; }
+      })).then(function (ok) {
+        for (var i = 0; i < VERSOES.length; i++) if (ok[i]) return pronto(base.replace(/\.mp4$/, VERSOES[i].fim));
+        pronto(base);
+      }, function () { pronto(base); });
+    };
+    if (videoDaTela() && !reduceMotion) {
+      var capaEl = capaFundo.parentNode, vid = document.createElement('video'), vidFora = false;
+      vid.muted = true; vid.defaultMuted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto';
+      ['muted', 'playsinline', 'disablepictureinpicture', 'disableremoteplayback'].forEach(function (a) { vid.setAttribute(a, ''); });
+      var semVideo = function () {
+        if (!vid.parentNode) return;
+        vid.removeAttribute('src'); vid.load(); capaFundo.removeChild(vid);
+        capaEl.classList.remove('capa--video'); mosaico();
+      };
+      var tocar = function () {
+        if (vidFora || !vid.getAttribute('src')) return;
+        var p = vid.play();
+        if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') semVideo(); });
+      };
+      var poe = function (s) { vid.classList.remove('is-pronto'); vid.src = s; tocar(); };
+      vid.addEventListener('playing', function () { vid.classList.add('is-pronto'); });
+      vid.addEventListener('error', function () { // versão leve que não abriu tenta o .mp4 do painel; esse também não: capas dos trabalhos
+        if (!vid.parentNode) return;
+        if (vid.getAttribute('src') !== videoDaTela()) poe(videoDaTela()); else semVideo();
+      });
+      capaEl.classList.add('capa--video');
       capaFundo.appendChild(vid);
-      var tocar = vid.play && vid.play();
-      if (tocar && tocar.catch) tocar.catch(function () {});
+      escolheVideo(poe);
+      var trocaFormato = function () {
+        if (vid.parentNode) escolheVideo(function (s) { if (vid.getAttribute('src') !== s) poe(s); });
+      };
+      if (emPe.addEventListener) emPe.addEventListener('change', trocaFormato); else if (emPe.addListener) emPe.addListener(trocaFormato);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          vidFora = !es[es.length - 1].isIntersecting;
+          if (!vid.parentNode) return;
+          if (vidFora) vid.pause(); else tocar();
+        }).observe(capaEl);
+      }
     } else mosaico();
   }
 
