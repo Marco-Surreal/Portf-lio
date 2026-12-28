@@ -18,6 +18,9 @@ O painel muda textos, contatos, produtos, trabalhos e flashes, e envia fotos. N�
 2. Mude o texto.
 3. Clique em **Save** (Salvar). Em 1 a 2 minutos o site atualiza. Se não aparecer, recarregue a página do site.
 
+## Destacar palavras
+No **Sobre** (e em qualquer texto de **Textos e contatos**), a palavra entre dois asteriscos de cada lado fica destacada com o amarelo da logo. Exemplo: `sou **tatuador** e **ceramista**`. Faça o mesmo nos campos em inglês e em espanhol.
+
 ## Pôr uma foto
 1. Abra o item (ex.: um produto em **Loja**).
 2. No campo **Fotos** (ou **Foto** / **Desenho**), clique para enviar a imagem do computador ou do celular.

@@ -346,10 +346,12 @@
 
   /* ---------- Textos e links vindos de data.js ---------- */
   var CFG = DATA.config || {};
-  $$('[data-text]').forEach(function (el) { el.textContent = CFG[el.getAttribute('data-text')] || ''; });
-  // lista de parágrafos (ex.: bio da abertura)
+  // rodada 86: o que está entre **asteriscos** no painel fica em destaque (.kw), ex.: "sou **tatuador**"
+  function rico(el, txt) { el.innerHTML = esc(txt || '').replace(/\*\*(.+?)\*\*/g, '<strong class="kw">$1</strong>'); }
+  $$('[data-text]').forEach(function (el) { rico(el, CFG[el.getAttribute('data-text')]); });
+  // lista de parágrafos (ex.: bio do Sobre)
   $$('[data-paras]').forEach(function (el) {
-    (CFG[el.getAttribute('data-paras')] || []).forEach(function (t) { var p = document.createElement('p'); p.textContent = t; el.appendChild(p); });
+    (CFG[el.getAttribute('data-paras')] || []).forEach(function (t) { var p = document.createElement('p'); rico(p, t); el.appendChild(p); });
   });
 
   /* ---------- Sobre (rodada 60): foto do Marco, do painel ---------- */
@@ -360,13 +362,61 @@
   var sobreCanais = $('#sobre-canais');
   if (sobreCanais) {
     sobreCanais.innerHTML = [
-      CFG.whatsapp && { href: waLink(''), label: 'WhatsApp', ext: true },
-      CFG.instagram && { href: CFG.instagram, label: 'Instagram', ext: true },
-      CFG.email && { href: 'mailto:' + CFG.email, label: t('E-mail') }
+      // rodada 86: botões maiores, coloridos e com ícone (pedido do Marco: "mais chamativos")
+      CFG.whatsapp && { href: waLink(''), label: 'WhatsApp', ext: true, cls: 'whats',
+        ico: '<path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 7.8c-.4 0-.9.4-.9 1.2 0 2.6 3.1 5.9 5.9 5.9.8 0 1.2-.5 1.2-.9l-.3-1.1-1.6-.6-.8.9c-1-.4-2.1-1.5-2.5-2.5l.9-.8-.6-1.6z" fill="currentColor"/>' },
+      CFG.instagram && { href: CFG.instagram, label: 'Instagram', ext: true, cls: 'insta',
+        ico: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>' },
+      CFG.email && { href: 'mailto:' + CFG.email, label: t('E-mail'), cls: 'email',
+        ico: '<rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.6 6.4 8.4 6.6 8.4-6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' }
     ].filter(Boolean).map(function (l) {
-      return '<a class="btn" href="' + esc(l.href) + '"' + (l.ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l.label) + '</a>';
+      return '<a class="btn btn--canal btn--' + l.cls + '" href="' + esc(l.href) + '"' + (l.ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' + l.ico + '</svg><span>' + esc(l.label) + '</span></a>';
     }).join('');
   }
+
+  /* ---------- Rodada 86: link para uma seção (#topo, #sobre, #contato) cai no lugar certo ----------
+     O Marco clicava em Sobre e às vezes parava nos Trabalhos: a página ainda estava crescendo (fotos e grades chegando)
+     enquanto rolava, ou ele vinha de outra página (../#sobre) e o navegador pulava antes do conteúdo existir.
+     Agora o site rola até a seção e, por 4 s, se a página mudar de altura, acerta a posição. Para se a pessoa rolar. */
+  (function () {
+    var alvo = null, fim = 0, ultimoY = -1, parado = 0, timer = null;
+    var folga = function () { return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0; };
+    var solta = function () { alvo = null; clearInterval(timer); timer = null; };
+    ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { if (alvo) solta(); }, { passive: true }); });
+    var confere = function () {
+      if (!alvo || Date.now() > fim) { solta(); return; }
+      var y = window.scrollY;
+      parado = Math.abs(y - ultimoY) < 1 ? parado + 1 : 0; ultimoY = y;
+      if (parado < 2) return; // ainda rolando (rolagem suave)
+      var d = alvo.getBoundingClientRect().top - folga();
+      if (Math.abs(d) > 3) { window.scrollTo({ top: y + d, behavior: 'instant' }); parado = 0; }
+    };
+    var vaiPara = function (el, suave) {
+      alvo = el; fim = Date.now() + 4000; ultimoY = -1; parado = 0;
+      el.scrollIntoView({ behavior: suave && !reduceMotion ? 'smooth' : 'instant', block: 'start' });
+      clearInterval(timer); timer = setInterval(confere, 120);
+    };
+    var secao = function (hash) {
+      if (!/^#[a-z][\w-]*$/i.test(hash || '')) return null; // #tatuagem=... é do visor das tatuagens
+      var el = document.getElementById(hash.slice(1));
+      return el && /^(SECTION|FOOTER)$/.test(el.tagName) ? el : null;
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      var u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || u.pathname !== location.pathname || u.search !== location.search) return;
+      var el = secao(u.hash);
+      if (!el) return;
+      e.preventDefault();
+      if (location.hash !== u.hash) history.pushState(null, '', u.hash);
+      linguaLinks();
+      vaiPara(el, true);
+    });
+    var chegou = secao(location.hash);
+    if (chegou) vaiPara(chegou, false);
+  })();
 
   /* ---------- Capa (rodada 59): o que passa atrás do título da página inicial ----------
      Com o "Vídeo da capa" preenchido no painel, entra o vídeo (sem som, em loop). Enquanto ele estiver vazio,
