@@ -121,3 +121,12 @@ As datas e os títulos vêm dos pull requests no GitHub.
 
 ![Fim do vídeo no computador: o gato e os 3 cinzeiros no meio](processo/78-capa-video-computador.webp)
 ![Celular: o gato e os 3 cinzeiros acima da logo](processo/78-capa-video-celular.webp)
+
+## 15. Vídeo da capa, rodada 12 (rodada 81 do site)
+- No computador, o shiza pronto aparece em tela dividida: na esquerda bem de perto, na direita como antes. O take só do traço do dragão subiu no painel.
+- O fechamento de braço (suminagashi) agora mostra a mão com as ondas e o braço girando até a espiral. A grade das 4 cerâmicas ficou 1 segundo mais longa e o zoom do portal entra no centro da espiral.
+- No celular, ficaram 3 takes tatuando no começo, o fechamento novo e as peças sem a caneca, um pouco menos rápidas.
+- O pixelado que aparecia na máscara e no forno vinha da compressão. A compressão ficou mais leve e os arquivos, um pouco maiores: 2,0 MB no computador e 1,4 MB no celular (versão AV1).
+
+![Computador: a grade das 4 cerâmicas com o fechamento de braço novo](processo/81-capa-video-computador.webp)
+![Celular: o fechamento de braço novo](processo/81-capa-video-celular.webp)
