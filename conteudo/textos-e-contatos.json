@@ -1,27 +1,30 @@
 {
   "nome": "Marco Surreal",
-  "apresentacao": "Eu sou o Marco Surreal: **tatuador**, **designer gráfico**, **ilustrador** e **ceramista**.",
-  "apresentacao_en": "I'm Marco Surreal: **tattoo artist**, **graphic designer**, **illustrator** and **ceramicist**.",
-  "apresentacao_es": "Soy Marco Surreal: **tatuador**, **diseñador gráfico**, **ilustrador** y **ceramista**.",
+  "apresentacao": "Eu sou o Marco Surreal, de Goiânia: **tatuador**, **designer gráfico**, **ilustrador** e **ceramista**.",
+  "apresentacao_en": "I'm Marco Surreal, from Goiânia, Brazil: **tattoo artist**, **graphic designer**, **illustrator** and **ceramicist**.",
+  "apresentacao_es": "Soy Marco Surreal, de Goiânia, Brasil: **tatuador**, **diseñador gráfico**, **ilustrador** y **ceramista**.",
   "bio": [
-    "Meu traço parte da **tatuagem tradicional** e se mistura com a **psicodelia dos anos 60**, o surrealismo e a op art: linhas firmes, cores vibrantes e imagens que entortam um pouco a realidade.",
-    "Na pele, faço **flashes autorais** (estão no flash book aqui do site) e tatuagens criadas a partir da sua ideia, desenhadas para o corpo de quem vai usar.",
-    "No **design**, crio identidades visuais, cartazes e ilustrações, como a identidade do Festival Jardim Elétrico. Na **cerâmica**, modelo máscaras, tigelas e esculturas em cerâmica de alta temperatura, com a mesma linguagem dos desenhos.",
+    "**É proibido não sonhar.** A frase virou meu manifesto e guia tudo o que eu faço.",
+    "Tatuo desde 2020: já passei por três estúdios em Goiânia e tatuei **mais de 100 clientes**. Meu traço parte da **tatuagem tradicional** e se mistura com a **psicodelia dos anos 60**, o surrealismo e a op art: linhas firmes, cores vibrantes e imagens que entortam um pouco a realidade. Faço **flashes autorais** (estão no flash book aqui do site) e tatuagens criadas a partir da sua ideia.",
+    "Hoje tatuo de um jeito mais autônomo: meu estúdio cabe numa mochila. Equipamento, maca e apoio de braço vão comigo aonde eu for.",
+    "Sou formado em **design** pela PUC Goiás e crio identidades visuais, cartazes e ilustrações. Na **cerâmica**, entrei de cabeça em 2025, numa imersão no Kintao das Artes, em Alto Paraíso, na Chapada dos Veadeiros. Desde então modelo máscaras, tigelas e esculturas em cerâmica de alta temperatura.",
     "Para orçar uma tattoo, um projeto de design ou uma ilustração, é só me chamar:"
   ],
   "bio_en": [
-    "My line starts from **traditional tattooing** and blends with **1960s psychedelia**, surrealism and op art: bold lines, vibrant colors and images that bend reality a little.",
-    "On skin, I do **original flashes** (they're in the flash book here on the site) and tattoos created from your idea, drawn for the body of whoever wears them.",
-    "In **design**, I create visual identities, posters and illustrations, like the identity for the Jardim Elétrico Festival. In **ceramics**, I shape masks, bowls and sculptures in high-fire ceramics, in the same language as my drawings.",
+    "**It is forbidden not to dream.** The phrase became my manifesto and guides everything I do.",
+    "I've been tattooing since 2020: I've worked in three studios in Goiânia and tattooed **more than 100 clients**. My line starts from **traditional tattooing** and blends with **1960s psychedelia**, surrealism and op art: bold lines, vibrant colors and images that bend reality a little. I do **original flashes** (they're in the flash book here on the site) and tattoos created from your idea.",
+    "Today I tattoo in a more independent way: my studio fits in a backpack. Equipment, table and arm rest go with me wherever I go.",
+    "I have a degree in **design** from PUC Goiás and create visual identities, posters and illustrations. I dove into **ceramics** in 2025, in an immersion at Kintao das Artes, in Alto Paraíso, in the Chapada dos Veadeiros. Since then I shape masks, bowls and sculptures in high-fire ceramics.",
     "For a quote on a tattoo, a design project or an illustration, just reach out:"
   ],
   "bio_es": [
-    "Mi trazo parte del **tatuaje tradicional** y se mezcla con la **psicodelia de los años 60**, el surrealismo y el op art: líneas firmes, colores vibrantes e imágenes que tuercen un poco la realidad.",
-    "En la piel, hago **flashes de autor** (están en el flash book de este sitio) y tatuajes creados a partir de tu idea, dibujados para el cuerpo de quien los va a llevar.",
-    "En **diseño**, creo identidades visuales, carteles e ilustraciones, como la identidad del Festival Jardim Elétrico. En **cerámica**, modelo máscaras, cuencos y esculturas en cerámica de alta temperatura, con el mismo lenguaje de mis dibujos.",
+    "**Está prohibido no soñar.** La frase se volvió mi manifiesto y guía todo lo que hago.",
+    "Tatúo desde 2020: pasé por tres estudios en Goiânia y tatué a **más de 100 clientes**. Mi trazo parte del **tatuaje tradicional** y se mezcla con la **psicodelia de los años 60**, el surrealismo y el op art: líneas firmes, colores vibrantes e imágenes que tuercen un poco la realidad. Hago **flashes de autor** (están en el flash book de este sitio) y tatuajes creados a partir de tu idea.",
+    "Hoy tatúo de una forma más autónoma: mi estudio cabe en una mochila. Equipo, camilla y apoyabrazos van conmigo a donde vaya.",
+    "Soy diseñador, formado en **diseño** por la PUC Goiás, y creo identidades visuales, carteles e ilustraciones. En la **cerámica** me metí de lleno en 2025, en una inmersión en el Kintao das Artes, en Alto Paraíso, en la Chapada dos Veadeiros. Desde entonces modelo máscaras, cuencos y esculturas en cerámica de alta temperatura.",
     "Para presupuestar un tattoo, un proyecto de diseño o una ilustración, escríbeme:"
   ],
-  "video_capa": "assets/video/capa-computador-10.mp4",
+  "video_capa": "assets/video/capa-computador-11.mp4",
   "video_capa_celular": "assets/video/capa-celular-5.mp4",
   "foto_sobre": "",
   "apresentacao_tatuagem": "",

@@ -150,3 +150,8 @@ As datas e os títulos vêm dos pull requests no GitHub.
 
 ![O Sobre novo no computador](processo/86-sobre-computador.webp)
 ![O Sobre novo no celular](processo/86-sobre-celular.webp)
+
+## 19. A história do Marco no Sobre (rodada 87)
+- O Sobre ganhou a história dele: de Goiânia, tatuando desde 2020, mais de 100 clientes, três estúdios e hoje um estúdio que cabe numa mochila; formado em design pela PUC Goiás; na cerâmica desde 2025, com a imersão no Kintao das Artes, em Alto Paraíso. E a frase dele: "É proibido não sonhar".
+- Na capa, "desenho" virou "ideia": "Tudo começa numa ideia. Depois ela vira tattoo, cerâmica ou design."
+- No vídeo do computador, o shiza voltou a ocupar a tela inteira.
