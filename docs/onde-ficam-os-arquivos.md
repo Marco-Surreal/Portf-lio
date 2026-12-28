@@ -7,10 +7,9 @@ O resto fica no computador do Marco, na pasta `D:\AS PRODUÇÕES\TRABALHOS DESIG
 |---|---|
 | `1 SITE` | `repo` (a cópia local deste repositório) e `ferramentas para publicar` (scripts de commit, PR e publicação) |
 | `2 IDENTIDADE` | `LOGO` (PSD, PNG, SVG), `TIPOGRAFIA` (SURREALES, PRINTED BOY SURREAL e as amostras), `ESTETICA` (referências, coleta estética, elementos orientais) |
-| `3 MIDIAS SITE SURREAL` | o projeto do vídeo da capa: cortes, prévias, fotos e vídeos de IA, projeto do editor e roteiros |
-| `4 VIDEO DA CAPA` | `edicao` (programas que montam o vídeo e o guia `LEIA-ME-VIDEO.md`) e `versoes do site` (o que foi para o site em cada rodada) |
-| `5 FLASH BOOK` | PSD do flash book, molduras e backups |
-| `6 PROCESSO` | capturas de tela por etapa, arquivos antigos, importações (Behance, Redbubble), rodadas e testes |
+| `3 VIDEO DA CAPA` | tudo do vídeo da capa: `previas`, `midias` (cortes, originais usados, fotos e vídeos de IA), `projeto do editor` e `_para a IA` (programas que montam o vídeo, versões enviadas ao site e o guia `LEIA-ME-VIDEO.md`) |
+| `4 FLASH BOOK` | PSD do flash book, molduras e backups |
+| `5 PROCESSO` | capturas de tela por etapa, arquivos antigos, importações (Behance, Redbubble), rodadas e testes |
 
 Mapa completo para humanos e IAs: `LEIA-ME.md` dentro dessa pasta.
 
@@ -22,4 +21,4 @@ Mapa completo para humanos e IAs: `LEIA-ME.md` dentro dessa pasta.
 
 ## Atalhos para as ferramentas da IA
 Os scripts guardam caminhos antigos em `C:\Users\Tonik\kiro-pranchetas`. Esses caminhos são atalhos (junções) para a pasta nova:
-`kiro-pranchetas\repo` -> `1 SITE\repo`; `kiro-pranchetas\fb\video` -> `4 VIDEO DA CAPA\edicao`; `kiro-pranchetas\fb\r74`, `r76`, `r77`, `r78` -> `4 VIDEO DA CAPA\versoes do site\...` (ou `6 PROCESSO`). Não apague os atalhos.
+`kiro-pranchetas\repo` -> `1 SITE\repo`; `kiro-pranchetas\fb\video` -> `3 VIDEO DA CAPA\_para a IA\edicao`; `kiro-pranchetas\fb\r74`, `r77`, `r78` -> `3 VIDEO DA CAPA\_para a IA\versoes do site\...`; `fb\r76` -> `5 PROCESSO`. Não apague os atalhos.
