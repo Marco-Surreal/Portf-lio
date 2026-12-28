@@ -141,3 +141,12 @@ As datas e os títulos vêm dos pull requests no GitHub.
 - Testamos um shiza de perto com outro vídeo (o IMG_3982), mas ele preferiu o de antes, e voltou.
 - Em alguns celulares (modo de pouca bateria, economia de dados) o navegador não deixa o vídeo tocar sozinho. Agora aparecem as capas dos trabalhos e o vídeo entra no primeiro toque na tela.
 - Tamanhos (AV1): 2,5 MB no computador e 1,4 MB no celular.
+
+## 18. Capa, Sobre e caça de bugs (rodada 86)
+- O vídeo do computador ficou com 33 segundos: a mesma montagem, mais rápida, terminando na grade de 3.
+- O texto da capa mudou, porque o antigo lembrava demais o site de referência: "Tudo começa num desenho. Depois ele vira tattoo, cerâmica ou design", com as três palavras levando aos trabalhos.
+- O Sobre ficou só com as fontes do site, com as palavras-chave marcadas no amarelo da logo e os botões de WhatsApp, Instagram e e-mail grandes e coloridos.
+- Corrigido o "Sobre" do menu que às vezes parava nos trabalhos. Testamos todas as páginas, nas três línguas, no computador e no celular.
+
+![O Sobre novo no computador](processo/86-sobre-computador.webp)
+![O Sobre novo no celular](processo/86-sobre-celular.webp)

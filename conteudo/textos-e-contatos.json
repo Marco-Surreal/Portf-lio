@@ -1,21 +1,27 @@
 {
   "nome": "Marco Surreal",
-  "apresentacao": "Sou tatuador, designer gráfico, ilustrador e ceramista. Meu trabalho parte da tatuagem tradicional e leva junto a psicodelia dos anos 60, o surrealismo e a op art: cores vibrantes, distorções visuais e referências clássicas misturadas às contemporâneas.",
-  "apresentacao_en": "I am a tattoo artist, graphic designer, illustrator and ceramicist. My work starts from traditional tattooing and brings along 1960s psychedelia, surrealism and op art: vibrant colors, visual distortions and classic references mixed with contemporary ones.",
-  "apresentacao_es": "Soy tatuador, diseñador gráfico, ilustrador y ceramista. Mi trabajo parte del tatuaje tradicional y trae consigo la psicodelia de los años 60, el surrealismo y el op art: colores vibrantes, distorsiones visuales y referencias clásicas mezcladas con contemporáneas.",
+  "apresentacao": "Eu sou o Marco Surreal: **tatuador**, **designer gráfico**, **ilustrador** e **ceramista**.",
+  "apresentacao_en": "I'm Marco Surreal: **tattoo artist**, **graphic designer**, **illustrator** and **ceramicist**.",
+  "apresentacao_es": "Soy Marco Surreal: **tatuador**, **diseñador gráfico**, **ilustrador** y **ceramista**.",
   "bio": [
-    "Cada projeto começa no desenho: um flash pronto, uma tatuagem criada a partir da sua ideia, uma ilustração ou uma identidade visual. Na cerâmica, faço cerâmica quente, queimada em alta temperatura.",
-    "Para orçar uma tatuagem, um projeto de design ou uma ilustração, é só me chamar:"
+    "Meu traço parte da **tatuagem tradicional** e se mistura com a **psicodelia dos anos 60**, o surrealismo e a op art: linhas firmes, cores vibrantes e imagens que entortam um pouco a realidade.",
+    "Na pele, faço **flashes autorais** (estão no flash book aqui do site) e tatuagens criadas a partir da sua ideia, desenhadas para o corpo de quem vai usar.",
+    "No **design**, crio identidades visuais, cartazes e ilustrações, como a identidade do Festival Jardim Elétrico. Na **cerâmica**, modelo máscaras, tigelas e esculturas em cerâmica de alta temperatura, com a mesma linguagem dos desenhos.",
+    "Para orçar uma tattoo, um projeto de design ou uma ilustração, é só me chamar:"
   ],
   "bio_en": [
-    "Every project starts with a drawing: a ready-made flash, a tattoo created from your idea, an illustration or a visual identity. In ceramics, I make high-fire ceramics, fired at high temperature.",
+    "My line starts from **traditional tattooing** and blends with **1960s psychedelia**, surrealism and op art: bold lines, vibrant colors and images that bend reality a little.",
+    "On skin, I do **original flashes** (they're in the flash book here on the site) and tattoos created from your idea, drawn for the body of whoever wears them.",
+    "In **design**, I create visual identities, posters and illustrations, like the identity for the Jardim Elétrico Festival. In **ceramics**, I shape masks, bowls and sculptures in high-fire ceramics, in the same language as my drawings.",
     "For a quote on a tattoo, a design project or an illustration, just reach out:"
   ],
   "bio_es": [
-    "Cada proyecto empieza en el dibujo: un flash listo, un tatuaje creado a partir de tu idea, una ilustración o una identidad visual. En cerámica, hago cerámica de alta temperatura.",
-    "Para presupuestar un tatuaje, un proyecto de diseño o una ilustración, escríbeme:"
+    "Mi trazo parte del **tatuaje tradicional** y se mezcla con la **psicodelia de los años 60**, el surrealismo y el op art: líneas firmes, colores vibrantes e imágenes que tuercen un poco la realidad.",
+    "En la piel, hago **flashes de autor** (están en el flash book de este sitio) y tatuajes creados a partir de tu idea, dibujados para el cuerpo de quien los va a llevar.",
+    "En **diseño**, creo identidades visuales, carteles e ilustraciones, como la identidad del Festival Jardim Elétrico. En **cerámica**, modelo máscaras, cuencos y esculturas en cerámica de alta temperatura, con el mismo lenguaje de mis dibujos.",
+    "Para presupuestar un tattoo, un proyecto de diseño o una ilustración, escríbeme:"
   ],
-  "video_capa": "assets/video/capa-computador-9.mp4",
+  "video_capa": "assets/video/capa-computador-10.mp4",
   "video_capa_celular": "assets/video/capa-celular-5.mp4",
   "foto_sobre": "",
   "apresentacao_tatuagem": "",

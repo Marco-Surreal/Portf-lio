@@ -13,7 +13,6 @@
     "Trabalho · Marco Surreal": "Project · Marco Surreal",
     "Projeto do Marco Surreal: design gráfico, ilustração e tatuagem.": "A project by Marco Surreal: graphic design, illustration and tattoo.",
     "Tatuagem, design gráfico, ilustração e cerâmica. Loja, trabalhos e flashes.": "Tattoo, graphic design, illustration and ceramics. Shop, work and flashes.",
-
     "Pular para o conteúdo": "Skip to content",
     "Marco Surreal, início": "Marco Surreal, home",
     "Menu principal": "Main menu",
@@ -32,7 +31,6 @@
     "Fechar sacola": "Close bag",
     "Loja em demonstração: ainda não é possível finalizar compras pelo site.": "Demo shop: purchases can't be completed on the site yet.",
     "Finalizar compra": "Checkout",
-
     "artista multidisciplinar": "multidisciplinary artist",
     "e": "and",
     "Início": "Home",
@@ -41,8 +39,6 @@
     "Tatuador": "Tattoo artist",
     "FOTO DO MARCO": "MARCO'S PHOTO",
     "Orçamento de tatuagem, design ou ilustração: me chama por aqui.": "A quote for a tattoo, design or illustration: reach me here.",
-    "Desenhos de base tradicional, cores psicodélicas e conceitos surreais,": "Drawings with a traditional base, psychedelic colors and surreal concepts,",
-    "aplicados a": "applied to",
     "Produtos anteriores": "Previous products",
     "Mais produtos": "More products",
     "Ver a loja toda": "See the whole shop",
@@ -55,7 +51,6 @@
     "E-mail ou WhatsApp": "Email or WhatsApp",
     "Mensagem": "Message",
     "Enviar mensagem": "Send message",
-
     "Filtrar produtos": "Filter products",
     "Nenhum produto nesta categoria.": "No products in this category.",
     "Produto": "Product",
@@ -67,7 +62,10 @@
     "Tatuagem": "Tattoo",
     "Cerâmica": "Ceramics",
     "Nenhum trabalho nesta categoria.": "No work in this category.",
-    "Trabalho": "Project"
+    "Trabalho": "Project",
+    "Tudo começa num desenho.": "It all starts with a drawing.",
+    "Depois ele vira": "Then it becomes",
+    "ou": "or"
   },
   "es": {
     "Marco Surreal — Artista multidisciplinar": "Marco Surreal — Artista multidisciplinario",
@@ -82,7 +80,6 @@
     "Trabalho · Marco Surreal": "Proyecto · Marco Surreal",
     "Projeto do Marco Surreal: design gráfico, ilustração e tatuagem.": "Proyecto de Marco Surreal: diseño gráfico, ilustración y tatuaje.",
     "Tatuagem, design gráfico, ilustração e cerâmica. Loja, trabalhos e flashes.": "Tatuaje, diseño gráfico, ilustración y cerámica. Tienda, trabajos y flashes.",
-
     "Pular para o conteúdo": "Saltar al contenido",
     "Marco Surreal, início": "Marco Surreal, inicio",
     "Menu principal": "Menú principal",
@@ -98,7 +95,6 @@
     "#SACOLA": "#BOLSA",
     "Fechar sacola": "Cerrar bolsa",
     "Loja em demonstração: ainda não é possível finalizar compras pelo site.": "Tienda de demostración: todavía no es posible finalizar compras en el sitio.",
-
     "artista multidisciplinar": "artista multidisciplinario",
     "e": "y",
     "Início": "Inicio",
@@ -107,7 +103,6 @@
     "cerâmica": "cerámica",
     "FOTO DO MARCO": "FOTO DE MARCO",
     "Orçamento de tatuagem, design ou ilustração: me chama por aqui.": "Presupuesto de tatuaje, diseño o ilustración: escríbeme por aquí.",
-    "Desenhos de base tradicional, cores psicodélicas e conceitos surreais,": "Dibujos de base tradicional, colores psicodélicos y conceptos surreales,",
     "Produtos anteriores": "Productos anteriores",
     "Mais produtos": "Más productos",
     "Ver a loja toda": "Ver toda la tienda",
@@ -120,7 +115,6 @@
     "E-mail ou WhatsApp": "Correo o WhatsApp",
     "Mensagem": "Mensaje",
     "Enviar mensagem": "Enviar mensaje",
-
     "Filtrar produtos": "Filtrar productos",
     "Nenhum produto nesta categoria.": "No hay productos en esta categoría.",
     "Produto": "Producto",
@@ -132,6 +126,9 @@
     "Design": "Diseño",
     "Cerâmica": "Cerámica",
     "Nenhum trabalho nesta categoria.": "No hay trabajos en esta categoría.",
-    "Trabalho": "Proyecto"
+    "Trabalho": "Proyecto",
+    "Tudo começa num desenho.": "Todo empieza con un dibujo.",
+    "Depois ele vira": "Después se convierte en",
+    "ou": "o"
   }
 }
