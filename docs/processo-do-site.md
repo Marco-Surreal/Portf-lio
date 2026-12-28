@@ -135,3 +135,9 @@ As datas e os títulos vêm dos pull requests no GitHub.
 - O Marco achou o vídeo acelerado, com muita informação. No computador, o mesmo vídeo passou de 30 para 38 segundos: cada take fica mais tempo na tela e as passagens continuam rápidas.
 - No celular, ficou o vídeo de 30 segundos.
 - Tamanho (AV1): 2,6 MB.
+
+## 17. O vídeo da capa fechado (rodadas 83 a 85)
+- O Marco pediu para o vídeo do computador terminar na grade de 3 (o cristal, o gato com os cinzeiros e ele sorrindo), sem o rosto dele crescendo no fim. O vídeo ficou com 37 segundos. No celular continua o de 30 segundos.
+- Testamos um shiza de perto com outro vídeo (o IMG_3982), mas ele preferiu o de antes, e voltou.
+- Em alguns celulares (modo de pouca bateria, economia de dados) o navegador não deixa o vídeo tocar sozinho. Agora aparecem as capas dos trabalhos e o vídeo entra no primeiro toque na tela.
+- Tamanhos (AV1): 2,5 MB no computador e 1,4 MB no celular.
