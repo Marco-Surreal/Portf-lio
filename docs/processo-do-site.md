@@ -105,3 +105,11 @@ As datas e os títulos vêm dos pull requests no GitHub.
 
 ![Capa com o vídeo verde-água no computador](processo/75-capa-video-computador.webp)
 ![Capa com o vídeo verde-água no celular](processo/75-capa-video-celular.webp)
+
+## 13. Vídeo da capa em movimento (rodada 77)
+- O Marco achou que o vídeo parecia uma apresentação de slides, "quadrado" e no mesmo ritmo. A montagem foi refeita quadro a quadro com os mesmos vídeos: a câmera anda o tempo todo, a velocidade muda dentro das cenas (o Shiza entra rápido e cai para câmera lenta), as passagens têm movimento e, no computador, as grades abrem e fecham com divisórias inclinadas.
+- Depois de ver as prévias, ele pediu ajustes: tirar a marca de tinta da bancada, trocar a tatuagem que não tinha a ver pela agulha no Kaidou, disfarçar as IAs, tirar o espelho da hannya e deixar as cerâmicas e a máscara fora de baixo da logo.
+- Tamanhos (AV1): 1,4 MB no computador e 1,0 MB no celular.
+
+![Capa com o vídeo novo no computador](processo/77-capa-video-computador.webp)
+![Capa com o vídeo novo no celular](processo/77-capa-video-celular.webp)
