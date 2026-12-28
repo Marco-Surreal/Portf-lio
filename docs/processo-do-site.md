@@ -130,3 +130,8 @@ As datas e os títulos vêm dos pull requests no GitHub.
 
 ![Computador: a grade das 4 cerâmicas com o fechamento de braço novo](processo/81-capa-video-computador.webp)
 ![Celular: o fechamento de braço novo](processo/81-capa-video-celular.webp)
+
+## 16. Vídeo do computador mais lento (rodada 82)
+- O Marco achou o vídeo acelerado, com muita informação. No computador, o mesmo vídeo passou de 30 para 38 segundos: cada take fica mais tempo na tela e as passagens continuam rápidas.
+- No celular, ficou o vídeo de 30 segundos.
+- Tamanho (AV1): 2,6 MB.
