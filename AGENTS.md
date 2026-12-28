@@ -108,6 +108,20 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
 - **Hospedagem:** continuar no GitHub Pages com domínio próprio (`.com.br`, R$ 40/ano no Registro.br). Blogspot não serve para este site.
 - **Fontes:** SURREALES (títulos, limpa) e PRINTED BOY SURREAL (menus e botões, com desgaste). Não troque sem ele pedir.
 
+## Vídeo da capa (estado atual: fechado e aprovado pelo Marco na rodada 85)
+Comece por aqui antes de mexer no vídeo. O histórico de cada versão está nas rodadas 74 a 85, no fim deste arquivo.
+- **Arquivos no site** (`assets/video/`, campos `video_capa` e `video_capa_celular` em `conteudo/textos-e-contatos.json`):
+  - Computador: `capa-computador-9.mp4` (+ `-av1` e `-hevc`), 1600×900, **37,0 s**. Tamanhos (AV1 / HEVC / H.264): 2,5 / 3,9 / 5,9 MB.
+  - Celular: `capa-celular-5.mp4` (+ `-av1` e `-hevc`), 720×1280, **30 s**. Tamanhos: 1,4 / 2,1 / 3,0 MB.
+  - Sem som, em loop com corte seco. A cor verde-água, o véu da capa e um grão leve já vêm dentro do vídeo.
+- **O que passa (computador):** tinta no batoque, grade batoques/decalque/IA, agulha no Kaidou, grade tatuando o shiza, o shiza pronto em 2 painéis (esquerda de perto, direita inteiro), o dragão em 3 painéis (pronto, cabeça e só o traço), as 4 cerâmicas (tigela, o fechamento de braço do IMG_4814, o portal com o zoom no centro da espiral, borneo), as máscaras (crua, forno e pintando, fogo, verde, hannya, chifre), as peças, a tigela marmorizada e o fim na **grade de 3** (cristal, gato com os 3 cinzeiros, ele sorrindo). **Termina na grade de 3**: o Marco não quer o rosto dele crescendo no fim.
+- **Celular:** a mesma história em tela cheia, com 3 takes tatuando no começo e o fim nele deitado olhando a cachoeira.
+- **Como foi feito** (pasta do agente, fora do GitHub; guia em `D:\AS PRODUÇÕES\TRABALHOS DESIGN\SITE SURREAL\3 VIDEO DA CAPA\_para a IA\edicao\LEIA-ME-VIDEO.md`): motor `motor9.py`; montagem `edicao12.py` (celular e base do computador); computador mais lento `edicao13.py`; o corte final em 37,0 s `versoes do site/r81/web15.py`, a partir do intermediário sem perda `versoes do site/r80/web13_pc.mkv`. Celular: intermediário `versoes do site/r79/web12_cel.mkv` e `r79/web12.py`. Compressão: AV1 CRF 36, HEVC 27, H.264 26 (com CRF mais alto aparecia um "craquelado" na máscara e no forno).
+- **Para um ajuste pequeno, não refaça o vídeo todo.** Cortar: recomprimir o intermediário (`web15.py`). Trocar um trecho: gravar só os quadros dele e emendar no intermediário (`edicao14.py pedaco` + `r81/emenda14.py`, ffv1 só de quadros-chave: a emenda é sem perda).
+- **Arquivo novo sempre com número novo** (o próximo do computador é `capa-computador-10`), para nenhum navegador usar a versão guardada; o antigo sai da pasta (fica no histórico do git).
+- **Recusados pelo Marco (não voltar):** câmera lenta com quadros inventados (entrega a IA), shiza visto de cima, o iPad no quadro, batoques marrons, a tinta Dynamic vermelha, a hannya espelhada, o efeito de fenda no fechamento de braço (pixelava), o shiza de perto do IMG_3982 (rodada 84: ele preferiu o de antes), o rosto crescendo no fim. Ele achou o vídeo de 30 s acelerado no computador; por isso lá ele tem 37 s.
+- **No aparelho:** `main.js` escolhe a versão mais leve que o chip toca (AV1, HEVC ou H.264). Se o navegador não deixa tocar sozinho (iPhone em modo de pouca bateria, economia de dados), passam as capas dos trabalhos e o vídeo entra no primeiro toque na tela (`esperaToque`, rodada 84). Com "reduzir movimento" ligado no aparelho, não há vídeo, de propósito.
+
 ## Contatos (já em `conteudo/textos-e-contatos.json`)
 - E-mail: omarcosurreal@gmail.com
 - WhatsApp: 62 98286-9136 (`5562982869136`)
@@ -120,7 +134,7 @@ Teste no navegador (computador 1440px e celular 390px) antes de dizer que está 
 - **Pedra das faixas:** ele ainda não escolheu entre a pedra antiga (`PEDRA_TESTE = true`, atual) e as pedras desenhadas por ele (`false`).
 - **FormSubmit:** precisa da ativação pelo e-mail que o FormSubmit manda na primeira mensagem. Depois, pôr o código no campo "Código do FormSubmit" (`formulario`) do painel.
 - **Publicação:** o GitHub Pages ainda publica a partir de `feat/site-e-pesquisa`. O Marco precisa trocar para `main` em Settings → Pages (o acesso da IA não tem permissão). Enquanto isso, o que ele salvar no painel (na `main`) não aparece no site.
-- **Loja:** sem plataforma de pagamento conectada (`commerce.js`); "Finalizar compra" só avisa que é demonstração. É a próxima etapa do Marco (o e-commerce), depois do vídeo da capa (rodada 77).
+- **Loja:** sem plataforma de pagamento conectada (`commerce.js`); "Finalizar compra" só avisa que é demonstração. É a próxima etapa do Marco (o e-commerce); o vídeo da capa está fechado (rodada 85).
 - **Celular:** o próximo foco do Marco é ajustar a versão de celular.
 - Ideias sugeridas e ainda não respondidas: ordenar a loja, selo de esgotado, "Tenho interesse" em cada flash, carimbo de estado nas páginas do flash book, fotos reais.
 - Textos, fotos, nomes de produtos e flashes ainda são provisórios. Os trabalhos de design e de tatuagem já são reais (os nomes das tatuagens são provisórios, criados pelo agente); os de cerâmica ainda são exemplos (fora da página inicial).
@@ -136,6 +150,9 @@ Desenhos, fontes, logo e referências que ele enviou. O site não usa estes arqu
 - Para mudanças, crie uma branch, abra um pull request para a `main` e junte depois de testar.
 - Commits em português, descrevendo a mudança (ex.: "Contato: formulário simples (nome, e-mail ou WhatsApp, mensagem)").
 - Não force push, não apague histórico.
+
+## Histórico das rodadas (61 em diante)
+O que mudou em cada rodada, em ordem. As decisões que valem hoje estão nas seções acima.
 
 - **Rodada 61:** Sobre sem lista de fatos (só o texto refinado, com a cerâmica quente). Animações com um ritmo só (--ritmo, 1 s, sobe 40px): logo, capa e tudo que entra ao rolar.
 - **Rodada 62:** o formulário de contato saiu (pedido do Marco). O rodapé é o Contato (`#contato`): e-mail, WhatsApp e redes. O código do formulário continua no main.js, mas só roda se o formulário existir. Trabalhos da inicial: só tatuagens, sorteadas. "Ver tudo" fica na mesma linha do título (Loja e Trabalhos).
@@ -161,3 +178,4 @@ Desenhos, fontes, logo e referências que ele enviou. O site não usa estes arqu
 - **Rodada 82:** o vídeo da capa do computador ficou mais lento, a pedido do Marco: o mesmo vídeo da rodada 81, com 38 s em vez de 30 (cada take fica mais tempo na tela; as transições continuam iguais). Os takes de 30 q/s que acabariam antes ganharam cortes mais longos do mesmo original (`1-cortes/*L_*-longo.mp4`), para não ficarem em câmera lenta. O celular continua com o vídeo de 30 s (`capa-celular-5`). Arquivo novo `capa-computador-6.mp4` (e os `-av1`/`-hevc`); os `capa-computador-5` saíram da pasta. Tamanhos (AV1 / HEVC / H.264): 2,6 / 4,1 / 6,1 MB. **Vídeo**: `fb/video/mestres13.py` e `mestres13b.py` (cortes longos), `fb/video/edicao13.py final` (estica a montagem da `edicao12.py`) e `fb/r80/web13.py`.
 - **Rodada 83:** o vídeo do computador perdeu os últimos 0,5 s (o Marco não quer o rosto dele tanto tempo no fim): 37,5 s. Não refez a montagem: só recomprimiu o mesmo intermediário (`fb/r80/web13_pc.mkv`) cortado em 37,5 s (`fb/r80/web13b.py`). Arquivo novo `capa-computador-7.mp4` (e os `-av1`/`-hevc`); os `capa-computador-6` saíram. O celular continua com o `capa-celular-5` (30 s). Tamanhos (AV1 / HEVC / H.264): 2,5 / 4,0 / 6,0 MB.
 - **Rodada 84:** dois detalhes no vídeo do computador, sem refazer o vídeo todo: no shiza (9 a 12 s), o painel da esquerda agora é o IMG_E3982 (4 a 6 s do original, em pé) com zoom nos cachos da juba; e o vídeo termina na grade de 3, antes do rosto do Marco crescer (37,0 s). Só os quadros do trecho do shiza foram gravados de novo (`fb/video/edicao14.py pedaco`) e emendados no intermediário sem perda da rodada 82 (`fb/r81/emenda14.py`). Arquivo novo `capa-computador-8.mp4` (e os `-av1`/`-hevc`); os `capa-computador-7` saíram. Tamanhos (AV1 / HEVC / H.264): 2,5 / 4,0 / 6,0 MB. Celular: quando o navegador não deixa o vídeo tocar sozinho (iPhone em modo de pouca bateria, economia de dados), passam as capas dos trabalhos e o vídeo entra no primeiro toque na tela (`main.js`, `esperaToque`). Com "reduzir movimento" ligado no aparelho continua sem vídeo, de propósito.
+- **Rodada 85:** o vídeo da capa ficou pronto. O Marco preferiu o shiza de antes: voltou o vídeo de 38 s da rodada 82 (sem o IMG_3982 da rodada 84), só cortado em 37,0 s para terminar na grade de 3 (`fb/r81/web15.py`, recomprime o intermediário `fb/r80/web13_pc.mkv`). Arquivo novo `capa-computador-9.mp4` (e os `-av1`/`-hevc`); os `capa-computador-8` saíram. O celular continua o `capa-celular-5` (30 s) e o vídeo no primeiro toque (rodada 84) fica. Tamanhos (AV1 / HEVC / H.264): 2,5 / 3,9 / 5,9 MB. Seção nova "Vídeo da capa (estado atual)" neste arquivo.
