@@ -403,8 +403,9 @@
          painel (assets/img/fotos/) entra direto, sem procurar versões.
        - O véu verde da capa já vem dentro do vídeo: com vídeo, o .capa-veu sai (classe capa--video).
        - Entra com um fade quando começa a tocar; para quando a capa sai da tela e volta a tocar quando ela volta.
-       - Com "reduzir movimento" ligado, vídeo que não abre ou navegador que não deixa tocar sozinho (ex.: iPhone em
-         modo de pouca bateria), passam as capas dos trabalhos, como sem vídeo. */
+       - Com "reduzir movimento" ligado ou vídeo que não abre, passam as capas dos trabalhos, como sem vídeo.
+       - Rodada 84: navegador que não deixa tocar sozinho (ex.: iPhone em modo de pouca bateria, economia de dados):
+         passam as capas dos trabalhos e o vídeo entra no primeiro toque na tela (tocar dentro de um toque é permitido). */
     var emPe = window.matchMedia('(orientation: portrait)');
     var videoDaTela = function () {
       var s = emPe.matches ? CFG.video_capa_celular || CFG.video_capa : CFG.video_capa || CFG.video_capa_celular;
@@ -432,15 +433,30 @@
       var capaEl = capaFundo.parentNode, vid = document.createElement('video'), vidFora = false;
       vid.muted = true; vid.defaultMuted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto';
       ['muted', 'playsinline', 'disablepictureinpicture', 'disableremoteplayback'].forEach(function (a) { vid.setAttribute(a, ''); });
-      var semVideo = function () {
+      var semVideo = function (bloqueado) {
         if (!vid.parentNode) return;
+        var era = vid.getAttribute('src');
         vid.removeAttribute('src'); vid.load(); capaFundo.removeChild(vid);
         capaEl.classList.remove('capa--video'); mosaico();
+        if (bloqueado && era) esperaToque(era);
+      };
+      var esperaToque = function (s) {
+        var EVS = ['touchend', 'click', 'keydown'];
+        var volta = function () {
+          EVS.forEach(function (ev) { document.removeEventListener(ev, volta, true); });
+          if (vid.parentNode) return;
+          capaFundo.innerHTML = ''; vid.classList.remove('is-pronto');
+          capaFundo.appendChild(vid); capaEl.classList.add('capa--video');
+          vid.src = s;
+          var p = vid.play();
+          if (p && p.then) p.then(function () { if (vidFora) vid.pause(); }, function () { semVideo(false); });
+        };
+        EVS.forEach(function (ev) { document.addEventListener(ev, volta, true); });
       };
       var tocar = function () {
         if (vidFora || !vid.getAttribute('src')) return;
         var p = vid.play();
-        if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') semVideo(); });
+        if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') semVideo(true); });
       };
       var poe = function (s) { vid.classList.remove('is-pronto'); vid.src = s; tocar(); };
       vid.addEventListener('playing', function () { vid.classList.add('is-pronto'); });
