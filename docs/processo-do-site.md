@@ -113,3 +113,11 @@ As datas e os títulos vêm dos pull requests no GitHub.
 
 ![Capa com o vídeo novo no computador](processo/77-capa-video-computador.webp)
 ![Capa com o vídeo novo no celular](processo/77-capa-video-celular.webp)
+
+## 14. Retoques finais no vídeo da capa (rodada 78)
+- O Marco pediu os gatos com foco nas cerâmicas: o gato preto com os 3 cinzeiros foi para o fim, no lugar do gato feito por IA, com os cinzeiros acima do título; o gato da IA foi para a grade das peças, do lado direito, onde a logo não tampa a telha.
+- No fechamento de braço, o take mostra o braço girando até a parte de dentro, centralizado. No dragão, o traço foi para a direita, longe da logo. No celular, o vídeo termina com ele olhando a cachoeira.
+- Tamanhos (AV1): 1,4 MB no computador e 1,0 MB no celular.
+
+![Fim do vídeo no computador: o gato e os 3 cinzeiros no meio](processo/78-capa-video-computador.webp)
+![Celular: o gato e os 3 cinzeiros acima da logo](processo/78-capa-video-celular.webp)
