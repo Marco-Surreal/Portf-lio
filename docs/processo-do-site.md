@@ -186,3 +186,6 @@ As datas e os títulos vêm dos pull requests no GitHub.
 
 ## 27. Capa: diagramação (rodada 95)
 - Sem "aqui". As pílulas (tattoo, cerâmica, design) viram caixa alta, um pouco menores que o texto. O texto fica em linhas curtas (sonho e realidade / tradição, psicodelia e surrealismo / estudo multidisciplinar) e a chamada ganha um espaço acima; no celular as pílulas descem para a linha de baixo.
+
+## 28. Capa em 3 linhas (rodada 96)
+- As pílulas voltaram para minúsculas. O texto virou três linhas: "Entre o sonho e a realidade, misturo tradição, psicodelia e surrealismo." / "Estudo a arte de forma multidisciplinar." / "Conheça meus trabalhos de tattoo, cerâmica e design". No celular as pílulas descem para a linha de baixo.
