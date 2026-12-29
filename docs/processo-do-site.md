@@ -174,3 +174,6 @@ As datas e os títulos vêm dos pull requests no GitHub.
 - No fim do Sobre: "Para entrar em contato comigo:" e os botões de WhatsApp, Instagram e e-mail no centro, sem sombra.
 - No vídeo do computador, o tribal (borneo) ficou no meio do seu painel.
 - O texto do flash book voltou para a letra de antes.
+
+## 24. Capa mais direta (rodada 92)
+- A capa agora diz o que o Marco faz, sem rodeio: "Faço tattoo, cerâmica e design e estudo a arte de forma multidisciplinar."
