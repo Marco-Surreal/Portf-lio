@@ -169,3 +169,8 @@ As datas e os títulos vêm dos pull requests no GitHub.
 ## 22. Sobre mais limpo (rodada 90)
 - O Sobre abre direto com a frase "É proibido não sonhar.", um pouco menor, sem o título "Sobre" em cima.
 - O texto termina na cerâmica; logo depois vêm os botões de WhatsApp, Instagram e e-mail.
+
+## 23. Contato centralizado e o tribal no meio (rodada 91)
+- No fim do Sobre: "Para entrar em contato comigo:" e os botões de WhatsApp, Instagram e e-mail no centro, sem sombra.
+- No vídeo do computador, o tribal (borneo) ficou no meio do seu painel.
+- O texto do flash book voltou para a letra de antes.
