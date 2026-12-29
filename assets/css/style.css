@@ -1264,6 +1264,10 @@ body.nav-capa .nav-lang__menu a:hover { background: rgba(236, 232, 212, 0.1); }
 .capa-linha { display: block; }
 .pill { height: 1.6em; padding: 0 0.6em 0.05em; }
 @media (min-width: 961px) { .capa-linha { white-space: nowrap; } }
+/* rodada 95: pílulas em caixa alta; a chamada ("Conheça meus trabalhos de...") fica separada e alinhada pela base do texto */
+.capa-lead .pill { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.84em; vertical-align: 0.06em; }
+.capa-linha--chamada { margin-top: 0.9em; }
+@media (max-width: 960px) { .capa-pills { display: block; margin-top: 0.35em; } }
 
 /* ---------- Sobre: foto grande à esquerda, texto e fatos à direita ---------- */
 .sobre { padding: calc(var(--u) * 1.5) var(--pad); }
