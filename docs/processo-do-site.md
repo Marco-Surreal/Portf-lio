@@ -165,3 +165,7 @@ As datas e os títulos vêm dos pull requests no GitHub.
 - O tribal (borneo) voltou ao vídeo: só a agulha no dragão do começo mudou.
 - No Sobre, a frase "É proibido não sonhar." aparece como citação, entre aspas e em letra itálica. O texto usa o nome Marco Machado, diz que ele nasceu em Goiânia e termina com um convite simples para conversar.
 - O texto do flash book passou para a mesma letra do resto do site (PRINTED BOY).
+
+## 22. Sobre mais limpo (rodada 90)
+- O Sobre abre direto com a frase "É proibido não sonhar.", um pouco menor, sem o título "Sobre" em cima.
+- O texto termina na cerâmica; logo depois vêm os botões de WhatsApp, Instagram e e-mail.
