@@ -1668,11 +1668,18 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
 
 /* ==========================================================================
    Rodada 89: a frase do Marco no Sobre ("É proibido não sonhar.") como citação, entre aspas, na Cormorant Garamond
-   itálica (a mesma do & da capa; pedido dele: "letras de poetas... tipo de citação"). O texto do flash book na PRINTED BOY.
+   itálica (a mesma do & da capa; pedido dele: "letras de poetas... tipo de citação").
    ========================================================================== */
 .sobre-intro { font-family: var(--font-editorial); font-style: italic; font-weight: 600; letter-spacing: 0;
   font-size: clamp(2rem, 3.2vw, 2.9rem); line-height: 1.1; max-width: none; margin: 0 0 calc(var(--u) * 2.5); }
-.flashbook .fb-intro .section-lead { font-family: var(--f-ui), var(--font-mono); font-style: normal; font-weight: 400; letter-spacing: 0.01em; }
 
 /* Rodada 90: sem o título "Sobre" na tela, a frase do Marco abre a seção, um pouco menor */
 .sobre-intro { font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin-top: 0; }
+
+/* Rodada 91: "Para entrar em contato comigo:" e os botões centralizados na coluna do texto, sem a sombra dura */
+.sobre-canais-titulo { font-family: var(--f-ui), var(--font-mono); font-size: clamp(1rem, 1.12vw, 1.1rem); letter-spacing: 0.01em;
+  text-align: center; margin: calc(var(--u) * 2.5) 0 0; }
+.sobre-canais { justify-content: center; margin-top: calc(var(--u) * 1.25); }
+.sobre-canais .btn--canal, .sobre-canais .btn--canal:hover, .sobre-canais .btn--canal:active { box-shadow: none; }
+.sobre-canais .btn--canal:hover { transform: translateY(-2px); }
+.sobre-canais .btn--canal:active { transform: translateY(1px); }
