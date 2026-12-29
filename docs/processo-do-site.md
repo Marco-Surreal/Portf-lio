@@ -180,3 +180,6 @@ As datas e os títulos vêm dos pull requests no GitHub.
 
 ## 25. Capa em formato de introdução (rodada 93)
 - O texto da rodada 92 ("Faço tattoo, cerâmica e design e estudo a arte de forma multidisciplinar.") ficou seco. Agora são três linhas: o que ele faz, de onde vem o trabalho (sonho e imaginação; tradição, psicodelia dos anos 60 e surrealismo, como no Sobre) e o estudo multidisciplinar da arte.
+
+## 26. Capa: pílulas no fim (rodada 94)
+- O texto da capa abre com "entre o sonho e a realidade, misturando a tradição, a psicodelia e surrealismo.", segue com o estudo multidisciplinar da arte e fecha com a chamada "Conheça meus trabalhos de tattoo, cerâmica e design aqui." (as três áreas são pílulas).
