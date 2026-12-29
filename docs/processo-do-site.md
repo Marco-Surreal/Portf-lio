@@ -177,3 +177,6 @@ As datas e os títulos vêm dos pull requests no GitHub.
 
 ## 24. Capa mais direta (rodada 92)
 - A capa agora diz o que o Marco faz, sem rodeio: "Faço tattoo, cerâmica e design e estudo a arte de forma multidisciplinar."
+
+## 25. Capa em formato de introdução (rodada 93)
+- O texto da rodada 92 ("Faço tattoo, cerâmica e design e estudo a arte de forma multidisciplinar.") ficou seco. Agora são três linhas: o que ele faz, de onde vem o trabalho (sonho e imaginação; tradição, psicodelia dos anos 60 e surrealismo, como no Sobre) e o estudo multidisciplinar da arte.
