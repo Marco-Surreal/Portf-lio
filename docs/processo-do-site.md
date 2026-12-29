@@ -160,3 +160,8 @@ As datas e os títulos vêm dos pull requests no GitHub.
 - O Sobre agora tem o texto que o Marco escreveu, abrindo com "É proibido não sonhar.". No computador, a foto e o texto ficaram alinhados: o bloco está no centro da página e a foto vai do título até os botões de contato.
 - A capa diz: "Da tradição ao surreal, um universo próprio em tattoo, cerâmica e design."
 - No vídeo, a agulha no dragão do começo é outra filmagem (IMG_2730) e, no meio, entrou a agulha fazendo o traço no lugar do tribal (borneo). O resto do vídeo é o mesmo.
+
+## 21. Ajustes do Marco no Sobre e no vídeo (rodada 89)
+- O tribal (borneo) voltou ao vídeo: só a agulha no dragão do começo mudou.
+- No Sobre, a frase "É proibido não sonhar." aparece como citação, entre aspas e em letra itálica. O texto usa o nome Marco Machado, diz que ele nasceu em Goiânia e termina com um convite simples para conversar.
+- O texto do flash book passou para a mesma letra do resto do site (PRINTED BOY).

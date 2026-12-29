@@ -1665,3 +1665,11 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
   .sobre-mais p { max-width: 68ch; }
   .sobre-canais { margin-top: calc(var(--u) * 2.5); }
 }
+
+/* ==========================================================================
+   Rodada 89: a frase do Marco no Sobre ("É proibido não sonhar.") como citação, entre aspas, na Cormorant Garamond
+   itálica (a mesma do & da capa; pedido dele: "letras de poetas... tipo de citação"). O texto do flash book na PRINTED BOY.
+   ========================================================================== */
+.sobre-intro { font-family: var(--font-editorial); font-style: italic; font-weight: 600; letter-spacing: 0;
+  font-size: clamp(2rem, 3.2vw, 2.9rem); line-height: 1.1; max-width: none; margin: 0 0 calc(var(--u) * 2.5); }
+.flashbook .fb-intro .section-lead { font-family: var(--f-ui), var(--font-mono); font-style: normal; font-weight: 400; letter-spacing: 0.01em; }
