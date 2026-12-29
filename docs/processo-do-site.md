@@ -183,3 +183,6 @@ As datas e os títulos vêm dos pull requests no GitHub.
 
 ## 26. Capa: pílulas no fim (rodada 94)
 - O texto da capa abre com "entre o sonho e a realidade, misturando a tradição, a psicodelia e surrealismo.", segue com o estudo multidisciplinar da arte e fecha com a chamada "Conheça meus trabalhos de tattoo, cerâmica e design aqui." (as três áreas são pílulas).
+
+## 27. Capa: diagramação (rodada 95)
+- Sem "aqui". As pílulas (tattoo, cerâmica, design) viram caixa alta, um pouco menores que o texto. O texto fica em linhas curtas (sonho e realidade / tradição, psicodelia e surrealismo / estudo multidisciplinar) e a chamada ganha um espaço acima; no celular as pílulas descem para a linha de baixo.
