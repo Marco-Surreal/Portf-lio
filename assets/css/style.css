@@ -1651,3 +1651,17 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
   /* menu do topo: área de toque maior, sem mudar o desenho */
   .nav-links a { padding-block: 0.7rem; }
 }
+
+/* ==========================================================================
+   Rodada 88: Sobre no computador alinhado (pedido do Marco: texto muito à esquerda, botões muito embaixo, foto desalinhada).
+   O bloco foto + texto fica centrado na página; a foto ficou um pouco maior e tem a altura do texto
+   (o topo alinha com o título "Sobre" e a base com os botões de contato). No celular nada muda.
+   ========================================================================== */
+@media (min-width: 961px) {
+  .sobre-grid { max-width: 84rem; margin-inline: auto; grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+    gap: calc(var(--u) * 4) clamp(2.5rem, 5vw, 4.5rem); align-items: stretch; }
+  .sobre-foto { width: 100%; max-width: none; aspect-ratio: auto; height: auto; min-height: 30rem; }
+  .sobre-texto { max-width: none; display: flex; flex-direction: column; justify-content: center; }
+  .sobre-mais p { max-width: 68ch; }
+  .sobre-canais { margin-top: calc(var(--u) * 2.5); }
+}
