@@ -238,7 +238,8 @@
           "cor_es": "Blanco",
           "cor_hex": "#f3f2ee"
         }
-      ]
+      ],
+      "preco": 55.0
     },
     {
       "id": "p-docin",
@@ -478,7 +479,8 @@
           "cor_es": "Blanco",
           "cor_hex": "#f3f2ee"
         }
-      ]
+      ],
+      "preco": 55.0
     },
     {
       "id": "p-salzin",
@@ -718,7 +720,8 @@
           "cor_es": "Blanco",
           "cor_hex": "#f3f2ee"
         }
-      ]
+      ],
+      "preco": 55.0
     },
     {
       "id": "p-tempo",
@@ -958,7 +961,8 @@
           "cor_es": "Blanco",
           "cor_hex": "#f3f2ee"
         }
-      ]
+      ],
+      "preco": 55.0
     },
     {
       "id": "p-cogumelos-2025",
@@ -1198,7 +1202,8 @@
           "cor_es": "Blanco",
           "cor_hex": "#f3f2ee"
         }
-      ]
+      ],
+      "preco": 55.0
     }
   ]
 }
