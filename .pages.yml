@@ -103,6 +103,7 @@ content:
               - { name: formato, label: Formato, type: string, description: "Opcional. Ex.: Pôster, Quadro · moldura preta. Os botões de formato aparecem em cima dos tamanhos." }
               - { name: formato_en, label: Formato em inglês, type: string }
               - { name: formato_es, label: Formato em espanhol, type: string }
+              - { name: tipo, label: Tipo do formato (não mexa), type: string, description: "poster, tradicional ou filete: escolhe o texto do formato na página." }
               - { name: cor, label: Moldura (cor), type: string, description: "Opcional. Ex.: Preta, Branca. Aparece como bolinha de cor entre o formato e o tamanho." }
               - { name: cor_en, label: Moldura em inglês, type: string }
               - { name: cor_es, label: Moldura em espanhol, type: string }

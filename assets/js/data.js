@@ -113,7 +113,7 @@
       p.tamanhos = lista(p.tamanhos).filter(function (s) { return s && texto(s.tamanho); }).map(function (s) {
         // formato (ex.: Pôster, Quadro · moldura preta), produto da YouDraw do formato e a foto dele (posição em imagens, a partir de 0)
         return { tamanho: texto(s.tamanho), preco: numeroOuNulo(s.preco), variante: numeroOuNulo(s.youdraw_variante),
-                 formato: texto(s.formato), cor: texto(s.cor), cor_hex: texto(s.cor_hex),
+                 formato: texto(s.formato), tipo: texto(s.tipo), cor: texto(s.cor), cor_hex: texto(s.cor_hex),
                  produto: numeroOuNulo(s.youdraw_produto), foto: numeroOuNulo(s.foto) };
       });
       // sem preço próprio, vale o menor preço entre os tamanhos ("a partir de")

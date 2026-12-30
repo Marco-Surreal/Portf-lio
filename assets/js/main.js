@@ -64,7 +64,18 @@
       'Cerâmicas e peças originais são vendidas direto comigo.': 'Ceramics and original pieces are sold directly by me.',
       'Oi, Marco! Quero comprar: {itens}.': "Hi Marco! I'd like to buy: {itens}.", 'Chamar no WhatsApp': 'Message me on WhatsApp',
       'Por enquanto o pagamento aceita um item por vez (1 unidade). Deixe só um na sacola e finalize.': 'For now, checkout takes one item at a time (1 unit). Leave just one in the bag and check out.',
-      'Não foi possível abrir o pagamento agora. Tente de novo em instantes.': "Couldn't open the payment page right now. Please try again in a moment."
+      'Não foi possível abrir o pagamento agora. Tente de novo em instantes.': "Couldn't open the payment page right now. Please try again in a moment.",
+      'Só a impressão': 'Print only', 'Moldura clássica': 'Classic frame', 'Moldura fina': 'Slim frame',
+      'Impresso em papel premium, em alta resolução. Vai enrolado num tubo de papelão duro, para chegar inteiro.': 'Printed on premium paper in high resolution. Shipped rolled in a hard cardboard tube, so it arrives intact.',
+      'Moldura tradicional, acrílico na frente e gancho para pendurar. Chega pronto para a parede. O acrílico é leve, transparente como vidro e não quebra no envio.': 'Classic frame, acrylic front and a hook to hang. Arrives ready for the wall. Acrylic is light, clear as glass and does not break in shipping.',
+      'Moldura fina e discreta, acrílico na frente e gancho para pendurar. Chega pronto para a parede. O acrílico é leve, transparente como vidro e não quebra no envio.': 'Slim, discreet frame, acrylic front and a hook to hang. Arrives ready for the wall. Acrylic is light, clear as glass and does not break in shipping.',
+      'Oi, Marco! Tenho uma dúvida sobre o print {nome}.': 'Hi Marco! I have a question about the print {nome}.',
+      'Você está em': 'You are here', 'Print de Marco Surreal': 'Print by Marco Surreal', 'Comprar': 'Buy',
+      'Pagamento seguro com Pix ou cartão': 'Secure payment with Pix or card',
+      'Feito sob encomenda, produzido em 2 a 5 dias úteis. Frete calculado no pagamento, com o seu CEP.': 'Made to order, produced in 2 to 5 business days. Shipping is calculated at payment (Brazil only).',
+      'Dúvidas? Fale comigo no WhatsApp': 'Questions? Message me on WhatsApp',
+      'Remover': 'Remove', 'Pagar este item': 'Pay for this item', 'Frete calculado no pagamento, com o seu CEP.': 'Shipping is calculated at payment.',
+      'Por enquanto cada item é pago separado, com o frete de cada um. Use "Pagar este item" em cada linha.': 'For now each item is paid separately, each with its own shipping. Use "Pay for this item" on each line.'
     },
     es: {
       'Adesivo': 'Sticker', 'Cerâmica': 'Cerámica', 'Adesivos': 'Stickers', 'Cerâmicas': 'Cerámicas',
@@ -108,7 +119,18 @@
       'Cerâmicas e peças originais são vendidas direto comigo.': 'Las cerámicas y piezas originales las vendo directamente.',
       'Oi, Marco! Quero comprar: {itens}.': '¡Hola, Marco! Quiero comprar: {itens}.', 'Chamar no WhatsApp': 'Escríbeme por WhatsApp',
       'Por enquanto o pagamento aceita um item por vez (1 unidade). Deixe só um na sacola e finalize.': 'Por ahora el pago acepta un artículo a la vez (1 unidad). Deja solo uno en la bolsa y finaliza.',
-      'Não foi possível abrir o pagamento agora. Tente de novo em instantes.': 'No se pudo abrir el pago ahora. Intenta de nuevo en un momento.'
+      'Não foi possível abrir o pagamento agora. Tente de novo em instantes.': 'No se pudo abrir el pago ahora. Intenta de nuevo en un momento.',
+      'Só a impressão': 'Solo la impresión', 'Moldura clássica': 'Marco clásico', 'Moldura fina': 'Marco fino',
+      'Impresso em papel premium, em alta resolução. Vai enrolado num tubo de papelão duro, para chegar inteiro.': 'Impreso en papel premium, en alta resolución. Se envía enrollado en un tubo de cartón duro, para que llegue intacto.',
+      'Moldura tradicional, acrílico na frente e gancho para pendurar. Chega pronto para a parede. O acrílico é leve, transparente como vidro e não quebra no envio.': 'Marco tradicional, acrílico al frente y gancho para colgar. Llega listo para la pared. El acrílico es liviano, transparente como el vidrio y no se rompe en el envío.',
+      'Moldura fina e discreta, acrílico na frente e gancho para pendurar. Chega pronto para a parede. O acrílico é leve, transparente como vidro e não quebra no envio.': 'Marco fino y discreto, acrílico al frente y gancho para colgar. Llega listo para la pared. El acrílico es liviano, transparente como el vidrio y no se rompe en el envío.',
+      'Oi, Marco! Tenho uma dúvida sobre o print {nome}.': '¡Hola, Marco! Tengo una duda sobre el print {nome}.',
+      'Você está em': 'Estás en', 'Print de Marco Surreal': 'Print de Marco Surreal', 'Comprar': 'Comprar',
+      'Pagamento seguro com Pix ou cartão': 'Pago seguro con Pix o tarjeta',
+      'Feito sob encomenda, produzido em 2 a 5 dias úteis. Frete calculado no pagamento, com o seu CEP.': 'Hecho por encargo, producido en 2 a 5 días hábiles. El envío se calcula en el pago (solo Brasil).',
+      'Dúvidas? Fale comigo no WhatsApp': '¿Dudas? Escríbeme por WhatsApp',
+      'Remover': 'Quitar', 'Pagar este item': 'Pagar este artículo', 'Frete calculado no pagamento, com o seu CEP.': 'El envío se calcula en el pago.',
+      'Por enquanto cada item é pago separado, com o frete de cada um. Use "Pagar este item" em cada linha.': 'Por ahora cada artículo se paga por separado, con su propio envío. Usa "Pagar este artículo" en cada línea.'
     }
   };
   /** Texto fixo na língua da página; {nome} etc. são trocados pelos valores de v. */
@@ -783,6 +805,150 @@
         ppSpec[t('Disponibilidade')] = DISP[pp.disponibilidade] || pp.disponibilidade;
       }
       Object.assign(ppSpec, pp.detalhes || {});
+      /* Print da YouDraw (rodada 101): página de compra direta. Nome, texto da obra e preço grande no topo; formato,
+         moldura e tamanho em cartões; já abre com uma opção escolhida, então "Comprar agora" funciona de cara;
+         confiança (pagamento, produção, frete) logo abaixo do botão; no celular, barra fixa de compra embaixo. */
+      function paginaPrint() {
+        var TIPOS = {
+          poster: { sub: t('Só a impressão'), txt: t('Impresso em papel premium, em alta resolução. Vai enrolado num tubo de papelão duro, para chegar inteiro.') },
+          tradicional: { sub: t('Moldura clássica'), txt: t('Moldura tradicional, acrílico na frente e gancho para pendurar. Chega pronto para a parede. O acrílico é leve, transparente como vidro e não quebra no envio.') },
+          filete: { sub: t('Moldura fina'), txt: t('Moldura fina e discreta, acrílico na frente e gancho para pendurar. Chega pronto para a parede. O acrílico é leve, transparente como vidro e não quebra no envio.') }
+        };
+        function tipoDe(s) { return s.tipo || (/filete|slim|fino/i.test(s.formato) ? 'filete' : /tradicional|classic/i.test(s.formato) ? 'tradicional' : 'poster'); }
+        var fmts = ppFmt.map(function (f) {
+          var ss = pp.tamanhos.filter(function (s) { return s.formato === f; });
+          var pr = ss.map(function (s) { return s.preco; }).filter(function (v) { return v != null; });
+          return { nome: f, tipo: tipoDe(ss[0]), min: pr.length ? Math.min.apply(null, pr) : null };
+        });
+        var ICO = {
+          cadeado: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+          caixa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>',
+          quadro: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17"/><rect x="7.5" y="6.5" width="9" height="11"/></svg>'
+        };
+        var waTxt = t('Oi, Marco! Tenho uma dúvida sobre o print {nome}.', { nome: pp.nome });
+        productPage.innerHTML =
+          '<nav class="pk-crumb mono-small" aria-label="' + esc(t('Você está em')) + '"><a href="' + INICIO + 'loja/">' + esc(t('Loja')) + '</a><span aria-hidden="true">/</span><span>' + esc(pp.nome) + '</span></nav>' +
+          '<div class="pk">' +
+            '<div class="pk-media">' +
+              '<div class="pk-main" id="pp-main">' + media(fotos[0], pp.nome) + '</div>' +
+              (fotos.length > 1 ? '<div class="pk-thumbs">' + fotos.map(function (f, i) {
+                return '<button type="button" class="pk-thumb' + (i ? '' : ' is-active') + '" data-foto="' + i + '" aria-label="' + t('Foto') + ' ' + (i + 1) + '">' + media(f, '') + '</button>';
+              }).join('') + '</div>' : '') +
+            '</div>' +
+            '<div class="pk-buy">' +
+              '<p class="pk-kicker">' + esc(t('Print de Marco Surreal')) + '</p>' +
+              '<h1 class="pk-title">' + esc(pp.nome) + '</h1>' +
+              (pp.descricao ? '<p class="pk-lede">' + esc(pp.descricao) + '</p>' : '') +
+              '<div class="pk-price"><strong id="pp-price">' + priceText(pp) + '</strong><span id="pk-sel"></span></div>' +
+              '<div class="pk-step"><p class="pk-label" id="pk-l-fmt">' + esc(t('Formato')) + '</p>' +
+                '<div class="pk-opts pk-opts--fmt" role="radiogroup" aria-labelledby="pk-l-fmt">' + fmts.map(function (f, i) {
+                  return '<button type="button" class="pk-opt" role="radio" aria-checked="false" data-fmt="' + i + '"><b>' + esc(f.nome) + '</b>' +
+                    '<span>' + esc(TIPOS[f.tipo].sub) + '</span>' + (f.min != null ? '<em>' + esc(t('A partir de {preco}', { preco: brl.format(f.min) })) + '</em>' : '') + '</button>';
+                }).join('') + '</div></div>' +
+              (ppCores.length ? '<div class="pk-step" id="pp-cores"><p class="pk-label" id="pk-l-cor">' + esc(t('Moldura')) + '</p>' +
+                '<div class="pk-opts pk-opts--cor" role="radiogroup" aria-labelledby="pk-l-cor">' + ppCores.map(function (c, i) {
+                  return '<button type="button" class="pk-opt pk-opt--cor" role="radio" aria-checked="false" data-cor="' + i + '" hidden><i style="background:' + esc(c.hex || 'transparent') + '"></i><b>' + esc(c.cor) + '</b></button>';
+                }).join('') + '</div></div>' : '') +
+              '<div class="pk-step"><p class="pk-label" id="pk-l-tam">' + esc(t('Tamanho')) + '</p>' +
+                '<div class="pk-opts pk-opts--tam" role="radiogroup" aria-labelledby="pk-l-tam">' + pp.tamanhos.map(function (s, i) {
+                  return '<button type="button" class="pk-opt pk-opt--tam" role="radio" aria-checked="false" data-tam="' + i + '" hidden' + (s.preco == null ? ' disabled' : '') + '>' +
+                    '<b>' + esc(s.tamanho) + '</b><span>' + (s.preco != null ? brl.format(s.preco) : '') + '</span></button>';
+                }).join('') + '</div></div>' +
+              '<div class="pk-cta" id="pk-cta">' +
+                (ppYD ? '<a class="btn btn--primary pk-comprar" id="pp-comprar" href="#">' + esc(t('Comprar agora')) + '</a>' : '') +
+                '<button type="button" class="btn pk-add" data-add="' + esc(pp.id) + '">' + esc(t('Adicionar à sacola')) + '</button>' +
+              '</div>' +
+              '<p class="form-status" id="pp-status" role="status" aria-live="polite"></p>' +
+              '<ul class="pk-trust">' +
+                '<li>' + ICO.cadeado + '<span>' + esc(t('Pagamento seguro com Pix ou cartão')) + '</span></li>' +
+                '<li>' + ICO.caixa + '<span>' + esc(t('Feito sob encomenda, produzido em 2 a 5 dias úteis. Frete calculado no pagamento, com o seu CEP.')) + '</span></li>' +
+                '<li>' + ICO.quadro + '<span id="pk-fmt-txt"></span></li>' +
+              '</ul>' +
+              (CFG.whatsapp ? '<a class="pk-wa" href="' + esc(waLink(waTxt)) + '" target="_blank" rel="noopener">' + esc(t('Dúvidas? Fale comigo no WhatsApp')) + '</a>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="pk-bar" id="pk-bar" aria-hidden="true"><div class="pk-bar-txt"><b>' + esc(pp.nome) + '</b><span id="pk-bar-sel"></span></div>' +
+            '<a class="btn btn--primary" id="pk-bar-btn" href="#" tabindex="-1">' + esc(t('Comprar')) + '</a></div>';
+        var rel = (DATA.produtos || []).filter(function (q) { return q.id !== pp.id; })
+          .sort(function (x, y) { return (y.categoria === pp.categoria) - (x.categoria === pp.categoria); }).slice(0, 4);
+        if (rel.length) {
+          productPage.insertAdjacentHTML('beforeend', '<div class="pp-related"><h2 class="section-title">' + t('Você também pode gostar') + '</h2>' +
+            '<div class="shop-grid vitrine vitrine--linha" id="pp-related">' + rel.map(productCard).join('') + '</div></div>');
+        }
+        var ppAdd = $('.pk-add', productPage), ppBuy = $('#pp-comprar'), bar = $('#pk-bar'), barBtn = $('#pk-bar-btn');
+        function marca(sel, attr, v) {
+          $$(sel, productPage).forEach(function (b) { var on = +b.getAttribute(attr) === v; b.classList.toggle('is-active', on); b.setAttribute('aria-checked', String(on)); });
+        }
+        function mostraFoto(n) {
+          if (n == null || !fotos[n]) return;
+          $('#pp-main').innerHTML = media(fotos[n], pp.nome);
+          $$('.pk-thumb', productPage).forEach(function (b) { b.classList.toggle('is-active', +b.getAttribute('data-foto') === n); });
+        }
+        var fmtSel = 0, corSel = null, tamSel = null;
+        function escolheTamanho(i, semFoto) {
+          var s = pp.tamanhos[i], f = fmts[fmtSel];
+          tamSel = i;
+          marca('[data-tam]', 'data-tam', i);
+          var desc = s.formato + (s.cor ? ' · ' + t('moldura {cor}', { cor: s.cor.toLowerCase() }) : '') + ' · ' + s.tamanho;
+          $('#pp-price').textContent = brl.format(s.preco);
+          $('#pk-sel').textContent = desc;
+          $('#pk-bar-sel').textContent = brl.format(s.preco) + ' · ' + desc;
+          $('#pk-fmt-txt').textContent = TIPOS[f.tipo].txt;
+          ppAdd.setAttribute('data-var', String(s.variante != null ? s.variante : i));
+          if (ppBuy && s.variante != null) {
+            var link = window.Commerce.linkDireto({ youdraw: { produto: s.produto || pp.youdraw, variante: s.variante } });
+            ppBuy.href = link; barBtn.href = link;
+            ppBuy.textContent = t('Comprar agora') + ' · ' + brl.format(s.preco);
+          }
+          if (!semFoto) mostraFoto(s.foto);
+          $('#pp-status').textContent = '';
+        }
+        // trocar formato ou moldura mantém o tamanho, se ele existir na combinação nova; senão, o 30x40 (ou o primeiro)
+        function atualiza(semFoto) {
+          var f = ppFmt[fmtSel];
+          marca('[data-fmt]', 'data-fmt', fmtSel);
+          var cores = ppCores.map(function (c, i) { return c.formato === f ? i : -1; }).filter(function (i) { return i >= 0; });
+          if (cores.indexOf(corSel) < 0) {
+            var antes = corSel != null ? ppCores[corSel].cor : null;
+            corSel = cores.filter(function (i) { return ppCores[i].cor === antes; })[0];
+            if (corSel == null) corSel = cores.length ? cores[0] : null;
+          }
+          $$('[data-cor]', productPage).forEach(function (b) { b.hidden = cores.indexOf(+b.getAttribute('data-cor')) < 0; });
+          if ($('#pp-cores')) $('#pp-cores').hidden = !cores.length;
+          marca('[data-cor]', 'data-cor', corSel == null ? -1 : corSel);
+          var cor = corSel != null ? ppCores[corSel].cor : '';
+          var antesTam = tamSel != null ? pp.tamanhos[tamSel].tamanho : '30x40 cm', novo = null, primeiro = null;
+          $$('[data-tam]', productPage).forEach(function (b) {
+            var i = +b.getAttribute('data-tam'), s = pp.tamanhos[i], ok = s.formato === f && (s.cor || '') === cor;
+            b.hidden = !ok;
+            if (ok && s.preco != null) { if (primeiro == null) primeiro = i; if (s.tamanho === antesTam) novo = i; }
+          });
+          if (novo == null) novo = primeiro;
+          if (novo != null) escolheTamanho(novo, semFoto);
+        }
+        // abre na foto do formato escolhido (fundo transparente, a arte grande); a parede e o detalhe ficam nas miniaturas
+        atualiza();
+        productPage.addEventListener('click', function (e) {
+          var fb = e.target.closest('[data-fmt]');
+          if (fb) { fmtSel = +fb.getAttribute('data-fmt'); atualiza(); return; }
+          var cb = e.target.closest('[data-cor]');
+          if (cb) { corSel = +cb.getAttribute('data-cor'); atualiza(); return; }
+          var b = e.target.closest('[data-tam]');
+          if (b) { escolheTamanho(+b.getAttribute('data-tam')); return; }
+          var th = e.target.closest('[data-foto]');
+          if (th) mostraFoto(+th.getAttribute('data-foto'));
+        });
+        // barra fixa (celular): aparece quando o botão de compra sai da tela, rolando para baixo
+        if (bar && 'IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) {
+            var fora = !en[0].isIntersecting && en[0].boundingClientRect.top < 0;
+            bar.classList.toggle('is-on', fora);
+            bar.setAttribute('aria-hidden', String(!fora));
+            barBtn.tabIndex = fora ? 0 : -1;
+          }).observe($('#pk-cta'));
+        }
+      }
+      if (ppTam && ppFmt.length) { paginaPrint(); } else {
       productPage.innerHTML =
         '<a class="pp-back mono-small" href="' + INICIO + 'loja/"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + t('Voltar para a loja') + '</a>' +
         '<a class="pp-crumb mono-small" href="' + INICIO + 'loja/?categoria=' + encodeURIComponent(pp.categoria) + '">' + esc(t('Ver {cat}', { cat: (PROD_CAT_PL[pp.categoria] || pp.categoria).toLowerCase() })) + '</a>' +
@@ -912,6 +1078,7 @@
         $('#pp-main').innerHTML = media(fotos[+t.getAttribute('data-foto')], pp.nome);
         $$('.pp-thumb', productPage).forEach(function (b) { b.classList.toggle('is-active', b === t); });
       });
+      }
     }
   }
 
@@ -2027,9 +2194,12 @@
       if (!s || s.preco == null) return null;
     } else if (parts.length > 1) return null;
     var prod = s && (s.produto || p.youdraw);
+    var sub = s ? (s.formato ? s.formato + ' · ' : '') + (s.cor ? t('moldura {cor}', { cor: s.cor.toLowerCase() }) + ' · ' : '') + s.tamanho : '';
     return {
       p: p, preco: s ? s.preco : p.preco,
-      nome: p.nome + (s ? ' · ' + (s.formato ? s.formato + ' · ' : '') + (s.cor ? t('moldura {cor}', { cor: s.cor.toLowerCase() }) + ' · ' : '') + s.tamanho : ''),
+      nome: p.nome + (sub ? ' · ' + sub : ''),
+      titulo: p.nome, sub: sub,
+      foto: (p.imagens || [])[s && s.foto != null ? s.foto : 0] || (p.imagens || [])[0] || '',
       max: p.youdraw ? 20 : p.estoque, // a YouDraw aceita até 20 unidades de cada item
       youdraw: prod && s.variante != null ? { produto: prod, variante: s.variante } : null
     };
@@ -2055,6 +2225,7 @@
   var bagBtn = $('#bag-toggle');
   $('#drawer-note').hidden = window.Commerce && window.Commerce.connected;
 
+  var umPorVez = false;
   function renderCart(bump) {
     var ids = Object.keys(cart);
     var list = $('#cart-list');
@@ -2062,22 +2233,34 @@
     if (!ids.length) {
       list.innerHTML = '<li class="cart-empty">' + t('A sacola está vazia.') + '</li>';
     } else {
+      // rodada 101: foto da opção escolhida, nome da obra, formato/moldura/tamanho, preço, quantidade e remover.
+      // Enquanto o checkout da YouDraw aceita um item por vez (umPorVez), cada linha ganha o botão "Pagar este item".
       list.innerHTML = ids.map(function (id) {
         var l = cartLine(id), q = cart[id];
         total += l.preco * q; count += q;
         return '' +
-          '<li class="cart-item">' +
-            '<div><h4>' + esc(l.nome) + '</h4><p class="mono-small">' + brl.format(l.preco) + (l.max === 1 ? ' · ' + esc(t('peça única')) : '') + '</p></div>' +
-            '<div class="qty">' +
-              '<button data-dec="' + esc(id) + '" aria-label="' + esc(t('Diminuir quantidade de {nome}', { nome: l.nome })) + '">−</button>' +
-              '<span aria-live="polite">' + q + '</span>' +
-              '<button data-inc="' + esc(id) + '" aria-label="' + esc(t('Aumentar quantidade de {nome}', { nome: l.nome })) + '"' + (q >= l.max ? ' disabled' : '') + '>+</button>' +
+          '<li class="cart-item' + (l.foto ? ' cart-item--foto' : '') + '">' +
+            (l.foto ? '<div class="cart-foto">' + media(l.foto, '') + '</div>' : '') +
+            '<div class="cart-info"><h4>' + esc(l.titulo) + '</h4>' + (l.sub ? '<p class="cart-sub">' + esc(l.sub) + '</p>' : '') +
+              '<p class="cart-preco">' + brl.format(l.preco * q) + (q > 1 ? ' <span>(' + q + ' × ' + brl.format(l.preco) + ')</span>' : '') + (l.max === 1 ? ' · ' + esc(t('peça única')) : '') + '</p>' +
+              '<div class="cart-acoes">' +
+                '<div class="qty">' +
+                  '<button data-dec="' + esc(id) + '" aria-label="' + esc(t('Diminuir quantidade de {nome}', { nome: l.nome })) + '">−</button>' +
+                  '<span aria-live="polite">' + q + '</span>' +
+                  '<button data-inc="' + esc(id) + '" aria-label="' + esc(t('Aumentar quantidade de {nome}', { nome: l.nome })) + '"' + (q >= l.max ? ' disabled' : '') + '>+</button>' +
+                '</div>' +
+                '<button class="cart-remove" data-del="' + esc(id) + '">' + esc(t('Remover')) + '</button>' +
+              '</div>' +
+              (umPorVez && l.youdraw && window.Commerce ? '<a class="btn btn--small cart-pagar" href="' + esc(window.Commerce.linkDireto(l)) + '">' + esc(t('Pagar este item')) + '</a>' : '') +
             '</div>' +
           '</li>';
       }).join('');
     }
     // o frete é calculado no checkout, com o CEP de quem compra
-    $('#cart-total').textContent = brl.format(total) + (ids.some(function (id) { return cartLine(id).youdraw; }) ? ' ' + t('+ frete') : '');
+    $('#cart-total').textContent = brl.format(total);
+    var nota = $('#cart-frete');
+    if (!nota) { $('.cart-total').insertAdjacentHTML('afterend', '<p class="cart-frete mono-small" id="cart-frete"></p>'); nota = $('#cart-frete'); }
+    nota.textContent = ids.some(function (id) { return cartLine(id).youdraw; }) ? t('Frete calculado no pagamento, com o seu CEP.') : '';
     $('#bag-count').textContent = count;
     $('#checkout').disabled = !ids.length;
     if (bump) { bagBtn.classList.remove('bump'); void bagBtn.offsetWidth; bagBtn.classList.add('bump'); }
@@ -2103,7 +2286,10 @@
   $('#cart-list').addEventListener('click', function (e) {
     var inc = e.target.closest('[data-inc]');
     var dec = e.target.closest('[data-dec]');
-    if (inc) {
+    var del = e.target.closest('[data-del]');
+    if (del) {
+      delete cart[del.getAttribute('data-del')];
+    } else if (inc) {
       var id = inc.getAttribute('data-inc');
       cart[id] = Math.min(cartLine(id).max, cart[id] + 1);
     } else if (dec) {
@@ -2147,7 +2333,11 @@
         st.innerHTML = esc(t('Cerâmicas e peças originais são vendidas direto comigo.')) +
           (CFG.whatsapp ? ' <a href="' + esc(waLink(t('Oi, Marco! Quero comprar: {itens}.', { itens: lista }))) + '" target="_blank" rel="noopener">' + esc(t('Chamar no WhatsApp')) + '</a>' : '');
       } else if (motivo === 'um-por-vez') {
-        st.textContent = t('Por enquanto o pagamento aceita um item por vez (1 unidade). Deixe só um na sacola e finalize.');
+        // em vez de travar, cada item ganha o próprio botão de pagamento
+        umPorVez = true;
+        renderCart(false);
+        st.className = 'form-status';
+        st.textContent = t('Por enquanto cada item é pago separado, com o frete de cada um. Use "Pagar este item" em cada linha.');
       } else if (window.Commerce && window.Commerce.connected) {
         st.textContent = t('Não foi possível abrir o pagamento agora. Tente de novo em instantes.');
       } else {
