@@ -101,6 +101,8 @@ content:
             list: true
             fields:
               - { name: tamanho, label: Tamanho, type: string, description: "Ex.: 20x30 cm, M, G." }
+              - { name: tamanho_en, label: Tamanho em inglês, type: string, description: "Vazio = mostra o português." }
+              - { name: tamanho_es, label: Tamanho em espanhol, type: string }
               - { name: preco, label: Preço (R$), type: number }
               - { name: youdraw_variante, label: YouDraw - número da variante, type: number, description: "Peça para a IA preencher." }
           - { name: destaque, label: Mostrar na página inicial, type: boolean, default: true }
