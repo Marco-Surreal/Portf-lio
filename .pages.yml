@@ -100,11 +100,16 @@ content:
             description: "Um por tamanho. O preço tem que ser o mesmo da YouDraw: o pagamento usa o preço de lá."
             list: true
             fields:
+              - { name: formato, label: Formato, type: string, description: "Opcional. Ex.: Pôster, Quadro · moldura preta. Os botões de formato aparecem em cima dos tamanhos." }
+              - { name: formato_en, label: Formato em inglês, type: string }
+              - { name: formato_es, label: Formato em espanhol, type: string }
               - { name: tamanho, label: Tamanho, type: string, description: "Ex.: 20x30 cm, M, G." }
               - { name: tamanho_en, label: Tamanho em inglês, type: string, description: "Vazio = mostra o português." }
               - { name: tamanho_es, label: Tamanho em espanhol, type: string }
               - { name: preco, label: Preço (R$), type: number }
               - { name: youdraw_variante, label: YouDraw - número da variante, type: number, description: "Peça para a IA preencher." }
+              - { name: youdraw_produto, label: YouDraw - número do produto deste formato, type: number, description: "Só se o formato for outro produto na YouDraw (ex.: o quadro). Vazio = o número do produto lá em cima." }
+              - { name: foto, label: Foto deste formato, type: number, description: "Qual foto mostrar ao escolher: 0 = a primeira, 1 = a segunda..." }
           - { name: destaque, label: Mostrar na página inicial, type: boolean, default: true }
           - { name: demo, label: Exemplo (mostra o selo DEMO), type: boolean, default: false, description: "Desmarque quando o produto for real." }
           - { name: id, label: Código (não mexa), type: string, description: "Usado no endereço da página do produto. Deixe vazio num produto novo: o site cria sozinho." }

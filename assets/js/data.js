@@ -111,7 +111,9 @@
       p.youdraw = numeroOuNulo(p.youdraw_produto);
       delete p.youdraw_produto;
       p.tamanhos = lista(p.tamanhos).filter(function (s) { return s && texto(s.tamanho); }).map(function (s) {
-        return { tamanho: texto(s.tamanho), preco: numeroOuNulo(s.preco), variante: numeroOuNulo(s.youdraw_variante) };
+        // formato (ex.: Pôster, Quadro · moldura preta), produto da YouDraw do formato e a foto dele (posição em imagens, a partir de 0)
+        return { tamanho: texto(s.tamanho), preco: numeroOuNulo(s.preco), variante: numeroOuNulo(s.youdraw_variante),
+                 formato: texto(s.formato), produto: numeroOuNulo(s.youdraw_produto), foto: numeroOuNulo(s.foto) };
       });
       // sem preço próprio, vale o menor preço entre os tamanhos ("a partir de")
       if (p.preco == null && p.tamanhos.length) {

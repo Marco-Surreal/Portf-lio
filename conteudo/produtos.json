@@ -1,17 +1,15 @@
 {
   "produtos": [
     {
-      "id": "p-tempo-poster",
-      "nome": "Tempo · Pôster",
-      "nome_en": "Tempo · Poster",
-      "nome_es": "Tempo · Póster",
+      "id": "p-tempo",
+      "nome": "Tempo",
       "categoria": "print",
-      "edicao": "Pôster",
-      "edicao_en": "Poster",
-      "edicao_es": "Póster",
-      "descricao": "Pôster impresso em papel premium, em alta resolução. Vai enrolado num tubo de papelão duro para chegar intacto. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Poster printed on premium paper, in high resolution. Shipped rolled in a hard cardboard tube. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Póster impreso en papel premium, en alta resolución. Se envía enrollado en un tubo de cartón duro. Hecho y enviado por YouDraw (solo Brasil).",
+      "edicao": "Pôster ou quadro",
+      "edicao_en": "Poster or framed",
+      "edicao_es": "Póster o cuadro",
+      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadro: moldura tradicional preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
+      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic black or white frame, acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
+      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadro: marco tradicional negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
       "detalhes": [
         {
           "campo": "Papel",
@@ -33,125 +31,114 @@
       "destaque": true,
       "demo": false,
       "imagens": [
-        "assets/img/fotos/loja/p-tempo-poster-parede.webp",
-        "https://cdn.youdraw.com.br/store/2243/products/52422/07347935bab433d4.png"
+        "assets/img/fotos/loja/p-tempo-poster.webp",
+        "assets/img/fotos/loja/p-tempo-quadro-preto.webp",
+        "assets/img/fotos/loja/p-tempo-quadro-branco.webp"
       ],
       "youdraw_produto": 52422,
       "tamanhos": [
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "20x30 cm",
           "preco": 55.0,
-          "youdraw_variante": 2920399
+          "youdraw_produto": 52422,
+          "youdraw_variante": 2920399,
+          "foto": 0
         },
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "30x40 cm",
           "preco": 75.0,
-          "youdraw_variante": 2920400
+          "youdraw_produto": 52422,
+          "youdraw_variante": 2920400,
+          "foto": 0
         },
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "40x60 cm",
           "preco": 155.0,
-          "youdraw_variante": 2920401
+          "youdraw_produto": 52422,
+          "youdraw_variante": 2920401,
+          "foto": 0
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "20x30 cm",
+          "preco": 95.0,
+          "youdraw_produto": 52423,
+          "youdraw_variante": 2920403,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "30x40 cm",
+          "preco": 150.0,
+          "youdraw_produto": 52423,
+          "youdraw_variante": 2920405,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "40x60 cm",
+          "preco": 275.0,
+          "youdraw_produto": 52423,
+          "youdraw_variante": 2920407,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "20x30 cm",
+          "preco": 95.0,
+          "youdraw_produto": 52423,
+          "youdraw_variante": 2920402,
+          "foto": 2
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "30x40 cm",
+          "preco": 150.0,
+          "youdraw_produto": 52423,
+          "youdraw_variante": 2920404,
+          "foto": 2
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "40x60 cm",
+          "preco": 275.0,
+          "youdraw_produto": 52423,
+          "youdraw_variante": 2920406,
+          "foto": 2
         }
       ]
     },
     {
-      "id": "p-tempo-quadro",
-      "nome": "Tempo · Quadro",
-      "nome_en": "Tempo · Framed print",
-      "nome_es": "Tempo · Cuadro",
+      "id": "p-le-jardin",
+      "nome": "Le Jardin",
       "categoria": "print",
-      "edicao": "Quadro com moldura",
-      "edicao_en": "Framed",
-      "edicao_es": "Con marco",
-      "descricao": "Quadro com moldura tradicional (preta ou branca), acrílico na frente e gancho para pendurar. Impressão em papel premium. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Framed print with a classic frame (black or white), acrylic front and a hook to hang. Printed on premium paper. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Cuadro con marco tradicional (negro o blanco), acrílico al frente y gancho para colgar. Impreso en papel premium. Hecho y enviado por YouDraw (solo Brasil).",
-      "detalhes": [
-        {
-          "campo": "Moldura",
-          "valor": "Tradicional, preta ou branca, com acrílico",
-          "campo_en": "Frame",
-          "valor_en": "Classic, black or white, with acrylic",
-          "campo_es": "Marco",
-          "valor_es": "Tradicional, negro o blanco, con acrílico"
-        },
-        {
-          "campo": "Produção e envio",
-          "valor": "YouDraw, 2 a 5 dias úteis",
-          "campo_en": "Production and shipping",
-          "valor_en": "YouDraw, 2 to 5 business days",
-          "campo_es": "Producción y envío",
-          "valor_es": "YouDraw, 2 a 5 días hábiles"
-        }
-      ],
-      "estoque": 20,
-      "disponibilidade": "disponivel",
-      "destaque": true,
-      "demo": false,
-      "imagens": [
-        "assets/img/fotos/loja/p-tempo-quadro-parede.webp",
-        "https://cdn.youdraw.com.br/store/2243/products/52423/56e5cb29bc759654.png",
-        "https://cdn.youdraw.com.br/store/2243/products/52423/67680ceab7658d1b.png"
-      ],
-      "youdraw_produto": 52423,
-      "tamanhos": [
-        {
-          "tamanho": "20x30 cm · moldura preta",
-          "tamanho_en": "20x30 cm · black frame",
-          "tamanho_es": "20x30 cm · marco negro",
-          "preco": 95.0,
-          "youdraw_variante": 2920403
-        },
-        {
-          "tamanho": "20x30 cm · moldura branca",
-          "tamanho_en": "20x30 cm · white frame",
-          "tamanho_es": "20x30 cm · marco blanco",
-          "preco": 95.0,
-          "youdraw_variante": 2920402
-        },
-        {
-          "tamanho": "30x40 cm · moldura preta",
-          "tamanho_en": "30x40 cm · black frame",
-          "tamanho_es": "30x40 cm · marco negro",
-          "preco": 150.0,
-          "youdraw_variante": 2920405
-        },
-        {
-          "tamanho": "30x40 cm · moldura branca",
-          "tamanho_en": "30x40 cm · white frame",
-          "tamanho_es": "30x40 cm · marco blanco",
-          "preco": 150.0,
-          "youdraw_variante": 2920404
-        },
-        {
-          "tamanho": "40x60 cm · moldura preta",
-          "tamanho_en": "40x60 cm · black frame",
-          "tamanho_es": "40x60 cm · marco negro",
-          "preco": 275.0,
-          "youdraw_variante": 2920407
-        },
-        {
-          "tamanho": "40x60 cm · moldura branca",
-          "tamanho_en": "40x60 cm · white frame",
-          "tamanho_es": "40x60 cm · marco blanco",
-          "preco": 275.0,
-          "youdraw_variante": 2920406
-        }
-      ]
-    },
-    {
-      "id": "p-le-jardin-poster",
-      "nome": "Le Jardin · Pôster",
-      "nome_en": "Le Jardin · Poster",
-      "nome_es": "Le Jardin · Póster",
-      "categoria": "print",
-      "edicao": "Pôster",
-      "edicao_en": "Poster",
-      "edicao_es": "Póster",
-      "descricao": "Pôster impresso em papel premium, em alta resolução. Vai enrolado num tubo de papelão duro para chegar intacto. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Poster printed on premium paper, in high resolution. Shipped rolled in a hard cardboard tube. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Póster impreso en papel premium, en alta resolución. Se envía enrollado en un tubo de cartón duro. Hecho y enviado por YouDraw (solo Brasil).",
+      "edicao": "Pôster ou quadro",
+      "edicao_en": "Poster or framed",
+      "edicao_es": "Póster o cuadro",
+      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadro: moldura tradicional preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
+      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic black or white frame, acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
+      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadro: marco tradicional negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
       "detalhes": [
         {
           "campo": "Papel",
@@ -173,125 +160,114 @@
       "destaque": true,
       "demo": false,
       "imagens": [
-        "assets/img/fotos/loja/p-le-jardin-poster-parede.webp",
-        "https://cdn.youdraw.com.br/store/2243/products/52424/d5e2d9715ee2e870.png"
+        "assets/img/fotos/loja/p-le-jardin-poster.webp",
+        "assets/img/fotos/loja/p-le-jardin-quadro-preto.webp",
+        "assets/img/fotos/loja/p-le-jardin-quadro-branco.webp"
       ],
       "youdraw_produto": 52424,
       "tamanhos": [
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "20x30 cm",
           "preco": 55.0,
-          "youdraw_variante": 2920342
+          "youdraw_produto": 52424,
+          "youdraw_variante": 2920342,
+          "foto": 0
         },
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "30x40 cm",
           "preco": 75.0,
-          "youdraw_variante": 2920343
+          "youdraw_produto": 52424,
+          "youdraw_variante": 2920343,
+          "foto": 0
         },
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "40x60 cm",
           "preco": 155.0,
-          "youdraw_variante": 2920344
+          "youdraw_produto": 52424,
+          "youdraw_variante": 2920344,
+          "foto": 0
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "20x30 cm",
+          "preco": 95.0,
+          "youdraw_produto": 52425,
+          "youdraw_variante": 2920409,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "30x40 cm",
+          "preco": 150.0,
+          "youdraw_produto": 52425,
+          "youdraw_variante": 2920411,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "40x60 cm",
+          "preco": 275.0,
+          "youdraw_produto": 52425,
+          "youdraw_variante": 2920413,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "20x30 cm",
+          "preco": 95.0,
+          "youdraw_produto": 52425,
+          "youdraw_variante": 2920408,
+          "foto": 2
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "30x40 cm",
+          "preco": 150.0,
+          "youdraw_produto": 52425,
+          "youdraw_variante": 2920410,
+          "foto": 2
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "40x60 cm",
+          "preco": 275.0,
+          "youdraw_produto": 52425,
+          "youdraw_variante": 2920412,
+          "foto": 2
         }
       ]
     },
     {
-      "id": "p-le-jardin-quadro",
-      "nome": "Le Jardin · Quadro",
-      "nome_en": "Le Jardin · Framed print",
-      "nome_es": "Le Jardin · Cuadro",
+      "id": "p-docin",
+      "nome": "Docin",
       "categoria": "print",
-      "edicao": "Quadro com moldura",
-      "edicao_en": "Framed",
-      "edicao_es": "Con marco",
-      "descricao": "Quadro com moldura tradicional (preta ou branca), acrílico na frente e gancho para pendurar. Impressão em papel premium. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Framed print with a classic frame (black or white), acrylic front and a hook to hang. Printed on premium paper. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Cuadro con marco tradicional (negro o blanco), acrílico al frente y gancho para colgar. Impreso en papel premium. Hecho y enviado por YouDraw (solo Brasil).",
-      "detalhes": [
-        {
-          "campo": "Moldura",
-          "valor": "Tradicional, preta ou branca, com acrílico",
-          "campo_en": "Frame",
-          "valor_en": "Classic, black or white, with acrylic",
-          "campo_es": "Marco",
-          "valor_es": "Tradicional, negro o blanco, con acrílico"
-        },
-        {
-          "campo": "Produção e envio",
-          "valor": "YouDraw, 2 a 5 dias úteis",
-          "campo_en": "Production and shipping",
-          "valor_en": "YouDraw, 2 to 5 business days",
-          "campo_es": "Producción y envío",
-          "valor_es": "YouDraw, 2 a 5 días hábiles"
-        }
-      ],
-      "estoque": 20,
-      "disponibilidade": "disponivel",
-      "destaque": true,
-      "demo": false,
-      "imagens": [
-        "assets/img/fotos/loja/p-le-jardin-quadro-parede.webp",
-        "https://cdn.youdraw.com.br/store/2243/products/52425/7fbd1e6a9287b7e3.png",
-        "https://cdn.youdraw.com.br/store/2243/products/52425/c610489e674e3479.png"
-      ],
-      "youdraw_produto": 52425,
-      "tamanhos": [
-        {
-          "tamanho": "20x30 cm · moldura preta",
-          "tamanho_en": "20x30 cm · black frame",
-          "tamanho_es": "20x30 cm · marco negro",
-          "preco": 95.0,
-          "youdraw_variante": 2920409
-        },
-        {
-          "tamanho": "20x30 cm · moldura branca",
-          "tamanho_en": "20x30 cm · white frame",
-          "tamanho_es": "20x30 cm · marco blanco",
-          "preco": 95.0,
-          "youdraw_variante": 2920408
-        },
-        {
-          "tamanho": "30x40 cm · moldura preta",
-          "tamanho_en": "30x40 cm · black frame",
-          "tamanho_es": "30x40 cm · marco negro",
-          "preco": 150.0,
-          "youdraw_variante": 2920411
-        },
-        {
-          "tamanho": "30x40 cm · moldura branca",
-          "tamanho_en": "30x40 cm · white frame",
-          "tamanho_es": "30x40 cm · marco blanco",
-          "preco": 150.0,
-          "youdraw_variante": 2920410
-        },
-        {
-          "tamanho": "40x60 cm · moldura preta",
-          "tamanho_en": "40x60 cm · black frame",
-          "tamanho_es": "40x60 cm · marco negro",
-          "preco": 275.0,
-          "youdraw_variante": 2920413
-        },
-        {
-          "tamanho": "40x60 cm · moldura branca",
-          "tamanho_en": "40x60 cm · white frame",
-          "tamanho_es": "40x60 cm · marco blanco",
-          "preco": 275.0,
-          "youdraw_variante": 2920412
-        }
-      ]
-    },
-    {
-      "id": "p-docin-poster",
-      "nome": "Docin · Pôster",
-      "nome_en": "Docin · Poster",
-      "nome_es": "Docin · Póster",
-      "categoria": "print",
-      "edicao": "Pôster",
-      "edicao_en": "Poster",
-      "edicao_es": "Póster",
-      "descricao": "Pôster impresso em papel premium, em alta resolução. Vai enrolado num tubo de papelão duro para chegar intacto. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Poster printed on premium paper, in high resolution. Shipped rolled in a hard cardboard tube. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Póster impreso en papel premium, en alta resolución. Se envía enrollado en un tubo de cartón duro. Hecho y enviado por YouDraw (solo Brasil).",
+      "edicao": "Pôster ou quadro",
+      "edicao_en": "Poster or framed",
+      "edicao_es": "Póster o cuadro",
+      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadro: moldura tradicional preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
+      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic black or white frame, acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
+      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadro: marco tradicional negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
       "detalhes": [
         {
           "campo": "Papel",
@@ -313,125 +289,114 @@
       "destaque": true,
       "demo": false,
       "imagens": [
-        "assets/img/fotos/loja/p-docin-poster-parede.webp",
-        "https://cdn.youdraw.com.br/store/2243/products/52426/caeafcaff3db1e6c.png"
+        "assets/img/fotos/loja/p-docin-poster.webp",
+        "assets/img/fotos/loja/p-docin-quadro-preto.webp",
+        "assets/img/fotos/loja/p-docin-quadro-branco.webp"
       ],
       "youdraw_produto": 52426,
       "tamanhos": [
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "20x30 cm",
           "preco": 55.0,
-          "youdraw_variante": 2920339
+          "youdraw_produto": 52426,
+          "youdraw_variante": 2920339,
+          "foto": 0
         },
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "30x40 cm",
           "preco": 75.0,
-          "youdraw_variante": 2920340
+          "youdraw_produto": 52426,
+          "youdraw_variante": 2920340,
+          "foto": 0
         },
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "40x60 cm",
           "preco": 155.0,
-          "youdraw_variante": 2920341
+          "youdraw_produto": 52426,
+          "youdraw_variante": 2920341,
+          "foto": 0
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "20x30 cm",
+          "preco": 95.0,
+          "youdraw_produto": 52427,
+          "youdraw_variante": 2920415,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "30x40 cm",
+          "preco": 150.0,
+          "youdraw_produto": 52427,
+          "youdraw_variante": 2920417,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "40x60 cm",
+          "preco": 275.0,
+          "youdraw_produto": 52427,
+          "youdraw_variante": 2920419,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "20x30 cm",
+          "preco": 95.0,
+          "youdraw_produto": 52427,
+          "youdraw_variante": 2920414,
+          "foto": 2
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "30x40 cm",
+          "preco": 150.0,
+          "youdraw_produto": 52427,
+          "youdraw_variante": 2920416,
+          "foto": 2
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "40x60 cm",
+          "preco": 275.0,
+          "youdraw_produto": 52427,
+          "youdraw_variante": 2920418,
+          "foto": 2
         }
       ]
     },
     {
-      "id": "p-docin-quadro",
-      "nome": "Docin · Quadro",
-      "nome_en": "Docin · Framed print",
-      "nome_es": "Docin · Cuadro",
+      "id": "p-salzin",
+      "nome": "Salzin",
       "categoria": "print",
-      "edicao": "Quadro com moldura",
-      "edicao_en": "Framed",
-      "edicao_es": "Con marco",
-      "descricao": "Quadro com moldura tradicional (preta ou branca), acrílico na frente e gancho para pendurar. Impressão em papel premium. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Framed print with a classic frame (black or white), acrylic front and a hook to hang. Printed on premium paper. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Cuadro con marco tradicional (negro o blanco), acrílico al frente y gancho para colgar. Impreso en papel premium. Hecho y enviado por YouDraw (solo Brasil).",
-      "detalhes": [
-        {
-          "campo": "Moldura",
-          "valor": "Tradicional, preta ou branca, com acrílico",
-          "campo_en": "Frame",
-          "valor_en": "Classic, black or white, with acrylic",
-          "campo_es": "Marco",
-          "valor_es": "Tradicional, negro o blanco, con acrílico"
-        },
-        {
-          "campo": "Produção e envio",
-          "valor": "YouDraw, 2 a 5 dias úteis",
-          "campo_en": "Production and shipping",
-          "valor_en": "YouDraw, 2 to 5 business days",
-          "campo_es": "Producción y envío",
-          "valor_es": "YouDraw, 2 a 5 días hábiles"
-        }
-      ],
-      "estoque": 20,
-      "disponibilidade": "disponivel",
-      "destaque": true,
-      "demo": false,
-      "imagens": [
-        "assets/img/fotos/loja/p-docin-quadro-parede.webp",
-        "https://cdn.youdraw.com.br/store/2243/products/52427/669c9789841c9e51.png",
-        "https://cdn.youdraw.com.br/store/2243/products/52427/9b9f0361c060efd3.png"
-      ],
-      "youdraw_produto": 52427,
-      "tamanhos": [
-        {
-          "tamanho": "20x30 cm · moldura preta",
-          "tamanho_en": "20x30 cm · black frame",
-          "tamanho_es": "20x30 cm · marco negro",
-          "preco": 95.0,
-          "youdraw_variante": 2920415
-        },
-        {
-          "tamanho": "20x30 cm · moldura branca",
-          "tamanho_en": "20x30 cm · white frame",
-          "tamanho_es": "20x30 cm · marco blanco",
-          "preco": 95.0,
-          "youdraw_variante": 2920414
-        },
-        {
-          "tamanho": "30x40 cm · moldura preta",
-          "tamanho_en": "30x40 cm · black frame",
-          "tamanho_es": "30x40 cm · marco negro",
-          "preco": 150.0,
-          "youdraw_variante": 2920417
-        },
-        {
-          "tamanho": "30x40 cm · moldura branca",
-          "tamanho_en": "30x40 cm · white frame",
-          "tamanho_es": "30x40 cm · marco blanco",
-          "preco": 150.0,
-          "youdraw_variante": 2920416
-        },
-        {
-          "tamanho": "40x60 cm · moldura preta",
-          "tamanho_en": "40x60 cm · black frame",
-          "tamanho_es": "40x60 cm · marco negro",
-          "preco": 275.0,
-          "youdraw_variante": 2920419
-        },
-        {
-          "tamanho": "40x60 cm · moldura branca",
-          "tamanho_en": "40x60 cm · white frame",
-          "tamanho_es": "40x60 cm · marco blanco",
-          "preco": 275.0,
-          "youdraw_variante": 2920418
-        }
-      ]
-    },
-    {
-      "id": "p-salzin-poster",
-      "nome": "Salzin · Pôster",
-      "nome_en": "Salzin · Poster",
-      "nome_es": "Salzin · Póster",
-      "categoria": "print",
-      "edicao": "Pôster",
-      "edicao_en": "Poster",
-      "edicao_es": "Póster",
-      "descricao": "Pôster impresso em papel premium, em alta resolução. Vai enrolado num tubo de papelão duro para chegar intacto. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Poster printed on premium paper, in high resolution. Shipped rolled in a hard cardboard tube. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Póster impreso en papel premium, en alta resolución. Se envía enrollado en un tubo de cartón duro. Hecho y enviado por YouDraw (solo Brasil).",
+      "edicao": "Pôster ou quadro",
+      "edicao_en": "Poster or framed",
+      "edicao_es": "Póster o cuadro",
+      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadro: moldura tradicional preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
+      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic black or white frame, acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
+      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadro: marco tradicional negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
       "detalhes": [
         {
           "campo": "Papel",
@@ -453,125 +418,114 @@
       "destaque": true,
       "demo": false,
       "imagens": [
-        "assets/img/fotos/loja/p-salzin-poster-parede.webp",
-        "https://cdn.youdraw.com.br/store/2243/products/52428/0b8d0fb60bdb975f.png"
+        "assets/img/fotos/loja/p-salzin-poster.webp",
+        "assets/img/fotos/loja/p-salzin-quadro-preto.webp",
+        "assets/img/fotos/loja/p-salzin-quadro-branco.webp"
       ],
       "youdraw_produto": 52428,
       "tamanhos": [
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "20x30 cm",
           "preco": 55.0,
-          "youdraw_variante": 2920375
+          "youdraw_produto": 52428,
+          "youdraw_variante": 2920375,
+          "foto": 0
         },
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "30x40 cm",
           "preco": 75.0,
-          "youdraw_variante": 2920376
+          "youdraw_produto": 52428,
+          "youdraw_variante": 2920376,
+          "foto": 0
         },
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "40x60 cm",
           "preco": 155.0,
-          "youdraw_variante": 2920377
+          "youdraw_produto": 52428,
+          "youdraw_variante": 2920377,
+          "foto": 0
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "20x30 cm",
+          "preco": 95.0,
+          "youdraw_produto": 52429,
+          "youdraw_variante": 2920421,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "30x40 cm",
+          "preco": 150.0,
+          "youdraw_produto": 52429,
+          "youdraw_variante": 2920423,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "40x60 cm",
+          "preco": 275.0,
+          "youdraw_produto": 52429,
+          "youdraw_variante": 2920425,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "20x30 cm",
+          "preco": 95.0,
+          "youdraw_produto": 52429,
+          "youdraw_variante": 2920420,
+          "foto": 2
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "30x40 cm",
+          "preco": 150.0,
+          "youdraw_produto": 52429,
+          "youdraw_variante": 2920422,
+          "foto": 2
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "40x60 cm",
+          "preco": 275.0,
+          "youdraw_produto": 52429,
+          "youdraw_variante": 2920424,
+          "foto": 2
         }
       ]
     },
     {
-      "id": "p-salzin-quadro",
-      "nome": "Salzin · Quadro",
-      "nome_en": "Salzin · Framed print",
-      "nome_es": "Salzin · Cuadro",
+      "id": "p-metamorfose",
+      "nome": "Metamorfose",
       "categoria": "print",
-      "edicao": "Quadro com moldura",
-      "edicao_en": "Framed",
-      "edicao_es": "Con marco",
-      "descricao": "Quadro com moldura tradicional (preta ou branca), acrílico na frente e gancho para pendurar. Impressão em papel premium. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Framed print with a classic frame (black or white), acrylic front and a hook to hang. Printed on premium paper. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Cuadro con marco tradicional (negro o blanco), acrílico al frente y gancho para colgar. Impreso en papel premium. Hecho y enviado por YouDraw (solo Brasil).",
-      "detalhes": [
-        {
-          "campo": "Moldura",
-          "valor": "Tradicional, preta ou branca, com acrílico",
-          "campo_en": "Frame",
-          "valor_en": "Classic, black or white, with acrylic",
-          "campo_es": "Marco",
-          "valor_es": "Tradicional, negro o blanco, con acrílico"
-        },
-        {
-          "campo": "Produção e envio",
-          "valor": "YouDraw, 2 a 5 dias úteis",
-          "campo_en": "Production and shipping",
-          "valor_en": "YouDraw, 2 to 5 business days",
-          "campo_es": "Producción y envío",
-          "valor_es": "YouDraw, 2 a 5 días hábiles"
-        }
-      ],
-      "estoque": 20,
-      "disponibilidade": "disponivel",
-      "destaque": true,
-      "demo": false,
-      "imagens": [
-        "assets/img/fotos/loja/p-salzin-quadro-parede.webp",
-        "https://cdn.youdraw.com.br/store/2243/products/52429/7cf5966d9a34eb1c.png",
-        "https://cdn.youdraw.com.br/store/2243/products/52429/9622abfc81b70db3.png"
-      ],
-      "youdraw_produto": 52429,
-      "tamanhos": [
-        {
-          "tamanho": "20x30 cm · moldura preta",
-          "tamanho_en": "20x30 cm · black frame",
-          "tamanho_es": "20x30 cm · marco negro",
-          "preco": 95.0,
-          "youdraw_variante": 2920421
-        },
-        {
-          "tamanho": "20x30 cm · moldura branca",
-          "tamanho_en": "20x30 cm · white frame",
-          "tamanho_es": "20x30 cm · marco blanco",
-          "preco": 95.0,
-          "youdraw_variante": 2920420
-        },
-        {
-          "tamanho": "30x40 cm · moldura preta",
-          "tamanho_en": "30x40 cm · black frame",
-          "tamanho_es": "30x40 cm · marco negro",
-          "preco": 150.0,
-          "youdraw_variante": 2920423
-        },
-        {
-          "tamanho": "30x40 cm · moldura branca",
-          "tamanho_en": "30x40 cm · white frame",
-          "tamanho_es": "30x40 cm · marco blanco",
-          "preco": 150.0,
-          "youdraw_variante": 2920422
-        },
-        {
-          "tamanho": "40x60 cm · moldura preta",
-          "tamanho_en": "40x60 cm · black frame",
-          "tamanho_es": "40x60 cm · marco negro",
-          "preco": 275.0,
-          "youdraw_variante": 2920425
-        },
-        {
-          "tamanho": "40x60 cm · moldura branca",
-          "tamanho_en": "40x60 cm · white frame",
-          "tamanho_es": "40x60 cm · marco blanco",
-          "preco": 275.0,
-          "youdraw_variante": 2920424
-        }
-      ]
-    },
-    {
-      "id": "p-metamorfose-poster",
-      "nome": "Metamorfose · Pôster",
-      "nome_en": "Metamorfose · Poster",
-      "nome_es": "Metamorfose · Póster",
-      "categoria": "print",
-      "edicao": "Pôster",
-      "edicao_en": "Poster",
-      "edicao_es": "Póster",
-      "descricao": "Pôster impresso em papel premium, em alta resolução. Vai enrolado num tubo de papelão duro para chegar intacto. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Poster printed on premium paper, in high resolution. Shipped rolled in a hard cardboard tube. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Póster impreso en papel premium, en alta resolución. Se envía enrollado en un tubo de cartón duro. Hecho y enviado por YouDraw (solo Brasil).",
+      "edicao": "Pôster ou quadro",
+      "edicao_en": "Poster or framed",
+      "edicao_es": "Póster o cuadro",
+      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadro: moldura tradicional preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
+      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic black or white frame, acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
+      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadro: marco tradicional negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
       "detalhes": [
         {
           "campo": "Papel",
@@ -593,125 +547,114 @@
       "destaque": true,
       "demo": false,
       "imagens": [
-        "assets/img/fotos/loja/p-metamorfose-poster-parede.webp",
-        "https://cdn.youdraw.com.br/store/2243/products/52430/adf92f6a6626a14d.png"
+        "assets/img/fotos/loja/p-metamorfose-poster.webp",
+        "assets/img/fotos/loja/p-metamorfose-quadro-preto.webp",
+        "assets/img/fotos/loja/p-metamorfose-quadro-branco.webp"
       ],
       "youdraw_produto": 52430,
       "tamanhos": [
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "20x30 cm",
           "preco": 55.0,
-          "youdraw_variante": 2920378
+          "youdraw_produto": 52430,
+          "youdraw_variante": 2920378,
+          "foto": 0
         },
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "30x40 cm",
           "preco": 75.0,
-          "youdraw_variante": 2920379
+          "youdraw_produto": 52430,
+          "youdraw_variante": 2920379,
+          "foto": 0
         },
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "40x60 cm",
           "preco": 155.0,
-          "youdraw_variante": 2920380
+          "youdraw_produto": 52430,
+          "youdraw_variante": 2920380,
+          "foto": 0
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "20x30 cm",
+          "preco": 95.0,
+          "youdraw_produto": 52431,
+          "youdraw_variante": 2920427,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "30x40 cm",
+          "preco": 150.0,
+          "youdraw_produto": 52431,
+          "youdraw_variante": 2920429,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "40x60 cm",
+          "preco": 275.0,
+          "youdraw_produto": 52431,
+          "youdraw_variante": 2920431,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "20x30 cm",
+          "preco": 95.0,
+          "youdraw_produto": 52431,
+          "youdraw_variante": 2920426,
+          "foto": 2
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "30x40 cm",
+          "preco": 150.0,
+          "youdraw_produto": 52431,
+          "youdraw_variante": 2920428,
+          "foto": 2
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "40x60 cm",
+          "preco": 275.0,
+          "youdraw_produto": 52431,
+          "youdraw_variante": 2920430,
+          "foto": 2
         }
       ]
     },
     {
-      "id": "p-metamorfose-quadro",
-      "nome": "Metamorfose · Quadro",
-      "nome_en": "Metamorfose · Framed print",
-      "nome_es": "Metamorfose · Cuadro",
+      "id": "p-cogumelos-2025",
+      "nome": "Cogumelos 2025",
       "categoria": "print",
-      "edicao": "Quadro com moldura",
-      "edicao_en": "Framed",
-      "edicao_es": "Con marco",
-      "descricao": "Quadro com moldura tradicional (preta ou branca), acrílico na frente e gancho para pendurar. Impressão em papel premium. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Framed print with a classic frame (black or white), acrylic front and a hook to hang. Printed on premium paper. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Cuadro con marco tradicional (negro o blanco), acrílico al frente y gancho para colgar. Impreso en papel premium. Hecho y enviado por YouDraw (solo Brasil).",
-      "detalhes": [
-        {
-          "campo": "Moldura",
-          "valor": "Tradicional, preta ou branca, com acrílico",
-          "campo_en": "Frame",
-          "valor_en": "Classic, black or white, with acrylic",
-          "campo_es": "Marco",
-          "valor_es": "Tradicional, negro o blanco, con acrílico"
-        },
-        {
-          "campo": "Produção e envio",
-          "valor": "YouDraw, 2 a 5 dias úteis",
-          "campo_en": "Production and shipping",
-          "valor_en": "YouDraw, 2 to 5 business days",
-          "campo_es": "Producción y envío",
-          "valor_es": "YouDraw, 2 a 5 días hábiles"
-        }
-      ],
-      "estoque": 20,
-      "disponibilidade": "disponivel",
-      "destaque": true,
-      "demo": false,
-      "imagens": [
-        "assets/img/fotos/loja/p-metamorfose-quadro-parede.webp",
-        "https://cdn.youdraw.com.br/store/2243/products/52431/8ef5461eb5c474a5.png",
-        "https://cdn.youdraw.com.br/store/2243/products/52431/095785fddce65b18.png"
-      ],
-      "youdraw_produto": 52431,
-      "tamanhos": [
-        {
-          "tamanho": "20x30 cm · moldura preta",
-          "tamanho_en": "20x30 cm · black frame",
-          "tamanho_es": "20x30 cm · marco negro",
-          "preco": 95.0,
-          "youdraw_variante": 2920427
-        },
-        {
-          "tamanho": "20x30 cm · moldura branca",
-          "tamanho_en": "20x30 cm · white frame",
-          "tamanho_es": "20x30 cm · marco blanco",
-          "preco": 95.0,
-          "youdraw_variante": 2920426
-        },
-        {
-          "tamanho": "30x40 cm · moldura preta",
-          "tamanho_en": "30x40 cm · black frame",
-          "tamanho_es": "30x40 cm · marco negro",
-          "preco": 150.0,
-          "youdraw_variante": 2920429
-        },
-        {
-          "tamanho": "30x40 cm · moldura branca",
-          "tamanho_en": "30x40 cm · white frame",
-          "tamanho_es": "30x40 cm · marco blanco",
-          "preco": 150.0,
-          "youdraw_variante": 2920428
-        },
-        {
-          "tamanho": "40x60 cm · moldura preta",
-          "tamanho_en": "40x60 cm · black frame",
-          "tamanho_es": "40x60 cm · marco negro",
-          "preco": 275.0,
-          "youdraw_variante": 2920431
-        },
-        {
-          "tamanho": "40x60 cm · moldura branca",
-          "tamanho_en": "40x60 cm · white frame",
-          "tamanho_es": "40x60 cm · marco blanco",
-          "preco": 275.0,
-          "youdraw_variante": 2920430
-        }
-      ]
-    },
-    {
-      "id": "p-cogumelos-2025-poster",
-      "nome": "Cogumelos 2025 · Pôster",
-      "nome_en": "Cogumelos 2025 · Poster",
-      "nome_es": "Cogumelos 2025 · Póster",
-      "categoria": "print",
-      "edicao": "Pôster",
-      "edicao_en": "Poster",
-      "edicao_es": "Póster",
-      "descricao": "Pôster impresso em papel premium, em alta resolução. Vai enrolado num tubo de papelão duro para chegar intacto. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Poster printed on premium paper, in high resolution. Shipped rolled in a hard cardboard tube. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Póster impreso en papel premium, en alta resolución. Se envía enrollado en un tubo de cartón duro. Hecho y enviado por YouDraw (solo Brasil).",
+      "edicao": "Pôster ou quadro",
+      "edicao_en": "Poster or framed",
+      "edicao_es": "Póster o cuadro",
+      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadro: moldura tradicional preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
+      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic black or white frame, acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
+      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadro: marco tradicional negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
       "detalhes": [
         {
           "campo": "Papel",
@@ -733,110 +676,101 @@
       "destaque": true,
       "demo": false,
       "imagens": [
-        "assets/img/fotos/loja/p-cogumelos-2025-poster-parede.webp",
-        "https://cdn.youdraw.com.br/store/2243/products/52284/023c3e09106e9bcf.png"
+        "assets/img/fotos/loja/p-cogumelos-2025-poster.webp",
+        "assets/img/fotos/loja/p-cogumelos-2025-quadro-preto.webp",
+        "assets/img/fotos/loja/p-cogumelos-2025-quadro-branco.webp"
       ],
       "youdraw_produto": 52284,
       "tamanhos": [
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "20x30 cm",
           "preco": 55.0,
-          "youdraw_variante": 2916716
+          "youdraw_produto": 52284,
+          "youdraw_variante": 2916716,
+          "foto": 0
         },
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "30x40 cm",
           "preco": 75.0,
-          "youdraw_variante": 2916717
+          "youdraw_produto": 52284,
+          "youdraw_variante": 2916717,
+          "foto": 0
         },
         {
+          "formato": "Pôster",
+          "formato_en": "Poster",
+          "formato_es": "Póster",
           "tamanho": "40x60 cm",
           "preco": 155.0,
-          "youdraw_variante": 2916718
-        }
-      ]
-    },
-    {
-      "id": "p-cogumelos-2025-quadro",
-      "nome": "Cogumelos 2025 · Quadro",
-      "nome_en": "Cogumelos 2025 · Framed print",
-      "nome_es": "Cogumelos 2025 · Cuadro",
-      "categoria": "print",
-      "edicao": "Quadro com moldura",
-      "edicao_en": "Framed",
-      "edicao_es": "Con marco",
-      "descricao": "Quadro com moldura tradicional (preta ou branca), acrílico na frente e gancho para pendurar. Impressão em papel premium. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Framed print with a classic frame (black or white), acrylic front and a hook to hang. Printed on premium paper. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Cuadro con marco tradicional (negro o blanco), acrílico al frente y gancho para colgar. Impreso en papel premium. Hecho y enviado por YouDraw (solo Brasil).",
-      "detalhes": [
-        {
-          "campo": "Moldura",
-          "valor": "Tradicional, preta ou branca, com acrílico",
-          "campo_en": "Frame",
-          "valor_en": "Classic, black or white, with acrylic",
-          "campo_es": "Marco",
-          "valor_es": "Tradicional, negro o blanco, con acrílico"
+          "youdraw_produto": 52284,
+          "youdraw_variante": 2916718,
+          "foto": 0
         },
         {
-          "campo": "Produção e envio",
-          "valor": "YouDraw, 2 a 5 dias úteis",
-          "campo_en": "Production and shipping",
-          "valor_en": "YouDraw, 2 to 5 business days",
-          "campo_es": "Producción y envío",
-          "valor_es": "YouDraw, 2 a 5 días hábiles"
-        }
-      ],
-      "estoque": 20,
-      "disponibilidade": "disponivel",
-      "destaque": true,
-      "demo": false,
-      "imagens": [
-        "assets/img/fotos/loja/p-cogumelos-2025-quadro-parede.webp",
-        "https://cdn.youdraw.com.br/store/2243/products/52432/8ab16404d5d8c69f.png",
-        "https://cdn.youdraw.com.br/store/2243/products/52432/5f48b60855b3431e.png"
-      ],
-      "youdraw_produto": 52432,
-      "tamanhos": [
-        {
-          "tamanho": "20x30 cm · moldura preta",
-          "tamanho_en": "20x30 cm · black frame",
-          "tamanho_es": "20x30 cm · marco negro",
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "20x30 cm",
           "preco": 95.0,
-          "youdraw_variante": 2920382
+          "youdraw_produto": 52432,
+          "youdraw_variante": 2920382,
+          "foto": 1
         },
         {
-          "tamanho": "20x30 cm · moldura branca",
-          "tamanho_en": "20x30 cm · white frame",
-          "tamanho_es": "20x30 cm · marco blanco",
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "30x40 cm",
+          "preco": 150.0,
+          "youdraw_produto": 52432,
+          "youdraw_variante": 2920384,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura preta",
+          "formato_en": "Framed · black frame",
+          "formato_es": "Cuadro · marco negro",
+          "tamanho": "40x60 cm",
+          "preco": 275.0,
+          "youdraw_produto": 52432,
+          "youdraw_variante": 2920386,
+          "foto": 1
+        },
+        {
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "20x30 cm",
           "preco": 95.0,
-          "youdraw_variante": 2920381
+          "youdraw_produto": 52432,
+          "youdraw_variante": 2920381,
+          "foto": 2
         },
         {
-          "tamanho": "30x40 cm · moldura preta",
-          "tamanho_en": "30x40 cm · black frame",
-          "tamanho_es": "30x40 cm · marco negro",
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "30x40 cm",
           "preco": 150.0,
-          "youdraw_variante": 2920384
+          "youdraw_produto": 52432,
+          "youdraw_variante": 2920383,
+          "foto": 2
         },
         {
-          "tamanho": "30x40 cm · moldura branca",
-          "tamanho_en": "30x40 cm · white frame",
-          "tamanho_es": "30x40 cm · marco blanco",
-          "preco": 150.0,
-          "youdraw_variante": 2920383
-        },
-        {
-          "tamanho": "40x60 cm · moldura preta",
-          "tamanho_en": "40x60 cm · black frame",
-          "tamanho_es": "40x60 cm · marco negro",
+          "formato": "Quadro · moldura branca",
+          "formato_en": "Framed · white frame",
+          "formato_es": "Cuadro · marco blanco",
+          "tamanho": "40x60 cm",
           "preco": 275.0,
-          "youdraw_variante": 2920386
-        },
-        {
-          "tamanho": "40x60 cm · moldura branca",
-          "tamanho_en": "40x60 cm · white frame",
-          "tamanho_es": "40x60 cm · marco blanco",
-          "preco": 275.0,
-          "youdraw_variante": 2920385
+          "youdraw_produto": 52432,
+          "youdraw_variante": 2920385,
+          "foto": 2
         }
       ]
     },
