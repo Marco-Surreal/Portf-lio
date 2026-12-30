@@ -776,9 +776,12 @@
         if (s.cor && !ppCores.some(function (c) { return c.formato === s.formato && c.cor === s.cor; })) ppCores.push({ formato: s.formato, cor: s.cor, hex: s.cor_hex });
       });
       var ppSpec = {};
-      ppSpec[t('Categoria')] = PROD_CAT[pp.categoria] || pp.categoria;
-      ppSpec[t('Edição')] = pp.edicao;
-      ppSpec[t('Disponibilidade')] = DISP[pp.disponibilidade] || pp.disponibilidade;
+      // nos prints da YouDraw (com tamanhos) categoria, edição e disponibilidade só repetiam o que a página já mostra
+      if (!ppTam) {
+        ppSpec[t('Categoria')] = PROD_CAT[pp.categoria] || pp.categoria;
+        ppSpec[t('Edição')] = pp.edicao;
+        ppSpec[t('Disponibilidade')] = DISP[pp.disponibilidade] || pp.disponibilidade;
+      }
       Object.assign(ppSpec, pp.detalhes || {});
       productPage.innerHTML =
         '<a class="pp-back mono-small" href="' + INICIO + 'loja/"><svg class="arw" viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + t('Voltar para a loja') + '</a>' +

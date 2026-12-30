@@ -18,6 +18,14 @@
           "campo_es": "Papel"
         },
         {
+          "campo": "Frente do quadro",
+          "valor": "Acrílico (não é vidro): mais leve e não quebra no envio",
+          "campo_en": "Frame front",
+          "valor_en": "Acrylic (not glass): lighter and does not break in shipping",
+          "campo_es": "Frente del cuadro",
+          "valor_es": "Acrílico (no es vidrio): más liviano y no se rompe en el envío"
+        },
+        {
           "campo": "Produção e envio",
           "valor": "YouDraw, 2 a 5 dias úteis",
           "campo_en": "Production and shipping",
@@ -257,6 +265,14 @@
           "valor": "Premium",
           "campo_en": "Paper",
           "campo_es": "Papel"
+        },
+        {
+          "campo": "Frente do quadro",
+          "valor": "Acrílico (não é vidro): mais leve e não quebra no envio",
+          "campo_en": "Frame front",
+          "valor_en": "Acrylic (not glass): lighter and does not break in shipping",
+          "campo_es": "Frente del cuadro",
+          "valor_es": "Acrílico (no es vidrio): más liviano y no se rompe en el envío"
         },
         {
           "campo": "Produção e envio",
@@ -500,6 +516,14 @@
           "campo_es": "Papel"
         },
         {
+          "campo": "Frente do quadro",
+          "valor": "Acrílico (não é vidro): mais leve e não quebra no envio",
+          "campo_en": "Frame front",
+          "valor_en": "Acrylic (not glass): lighter and does not break in shipping",
+          "campo_es": "Frente del cuadro",
+          "valor_es": "Acrílico (no es vidrio): más liviano y no se rompe en el envío"
+        },
+        {
           "campo": "Produção e envio",
           "valor": "YouDraw, 2 a 5 dias úteis",
           "campo_en": "Production and shipping",
@@ -741,6 +765,14 @@
           "campo_es": "Papel"
         },
         {
+          "campo": "Frente do quadro",
+          "valor": "Acrílico (não é vidro): mais leve e não quebra no envio",
+          "campo_en": "Frame front",
+          "valor_en": "Acrylic (not glass): lighter and does not break in shipping",
+          "campo_es": "Frente del cuadro",
+          "valor_es": "Acrílico (no es vidrio): más liviano y no se rompe en el envío"
+        },
+        {
           "campo": "Produção e envio",
           "valor": "YouDraw, 2 a 5 dias úteis",
           "campo_en": "Production and shipping",
@@ -980,6 +1012,14 @@
           "valor": "Premium",
           "campo_en": "Paper",
           "campo_es": "Papel"
+        },
+        {
+          "campo": "Frente do quadro",
+          "valor": "Acrílico (não é vidro): mais leve e não quebra no envio",
+          "campo_en": "Frame front",
+          "valor_en": "Acrylic (not glass): lighter and does not break in shipping",
+          "campo_es": "Frente del cuadro",
+          "valor_es": "Acrílico (no es vidrio): más liviano y no se rompe en el envío"
         },
         {
           "campo": "Produção e envio",
