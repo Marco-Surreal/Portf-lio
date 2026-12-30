@@ -1,144 +1,15 @@
 {
   "produtos": [
     {
-      "id": "p-tempo",
-      "nome": "Tempo",
-      "categoria": "print",
-      "edicao": "Pôster ou quadro",
-      "edicao_en": "Poster or framed",
-      "edicao_es": "Póster o cuadro",
-      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadro: moldura tradicional preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic black or white frame, acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadro: marco tradicional negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
-      "detalhes": [
-        {
-          "campo": "Papel",
-          "valor": "Premium",
-          "campo_en": "Paper",
-          "campo_es": "Papel"
-        },
-        {
-          "campo": "Produção e envio",
-          "valor": "YouDraw, 2 a 5 dias úteis",
-          "campo_en": "Production and shipping",
-          "valor_en": "YouDraw, 2 to 5 business days",
-          "campo_es": "Producción y envío",
-          "valor_es": "YouDraw, 2 a 5 días hábiles"
-        }
-      ],
-      "estoque": 20,
-      "disponibilidade": "disponivel",
-      "destaque": true,
-      "demo": false,
-      "imagens": [
-        "assets/img/fotos/loja/p-tempo-poster.webp",
-        "assets/img/fotos/loja/p-tempo-quadro-preto.webp",
-        "assets/img/fotos/loja/p-tempo-quadro-branco.webp"
-      ],
-      "youdraw_produto": 52422,
-      "tamanhos": [
-        {
-          "formato": "Pôster",
-          "formato_en": "Poster",
-          "formato_es": "Póster",
-          "tamanho": "20x30 cm",
-          "preco": 55.0,
-          "youdraw_produto": 52422,
-          "youdraw_variante": 2920399,
-          "foto": 0
-        },
-        {
-          "formato": "Pôster",
-          "formato_en": "Poster",
-          "formato_es": "Póster",
-          "tamanho": "30x40 cm",
-          "preco": 75.0,
-          "youdraw_produto": 52422,
-          "youdraw_variante": 2920400,
-          "foto": 0
-        },
-        {
-          "formato": "Pôster",
-          "formato_en": "Poster",
-          "formato_es": "Póster",
-          "tamanho": "40x60 cm",
-          "preco": 155.0,
-          "youdraw_produto": 52422,
-          "youdraw_variante": 2920401,
-          "foto": 0
-        },
-        {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
-          "tamanho": "20x30 cm",
-          "preco": 95.0,
-          "youdraw_produto": 52423,
-          "youdraw_variante": 2920403,
-          "foto": 1
-        },
-        {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
-          "tamanho": "30x40 cm",
-          "preco": 150.0,
-          "youdraw_produto": 52423,
-          "youdraw_variante": 2920405,
-          "foto": 1
-        },
-        {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
-          "tamanho": "40x60 cm",
-          "preco": 275.0,
-          "youdraw_produto": 52423,
-          "youdraw_variante": 2920407,
-          "foto": 1
-        },
-        {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
-          "tamanho": "20x30 cm",
-          "preco": 95.0,
-          "youdraw_produto": 52423,
-          "youdraw_variante": 2920402,
-          "foto": 2
-        },
-        {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
-          "tamanho": "30x40 cm",
-          "preco": 150.0,
-          "youdraw_produto": 52423,
-          "youdraw_variante": 2920404,
-          "foto": 2
-        },
-        {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
-          "tamanho": "40x60 cm",
-          "preco": 275.0,
-          "youdraw_produto": 52423,
-          "youdraw_variante": 2920406,
-          "foto": 2
-        }
-      ]
-    },
-    {
       "id": "p-le-jardin",
       "nome": "Le Jardin",
       "categoria": "print",
       "edicao": "Pôster ou quadro",
       "edicao_en": "Poster or framed",
       "edicao_es": "Póster o cuadro",
-      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadro: moldura tradicional preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic black or white frame, acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadro: marco tradicional negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
+      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadros: moldura tradicional ou filete (mais fina), preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
+      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic or slim frame, black or white, with acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
+      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadros: marco tradicional o fino, negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
       "detalhes": [
         {
           "campo": "Papel",
@@ -161,10 +32,13 @@
       "demo": false,
       "imagens": [
         "assets/img/fotos/loja/p-le-jardin-poster.webp",
-        "assets/img/fotos/loja/p-le-jardin-quadro-preto.webp",
-        "assets/img/fotos/loja/p-le-jardin-quadro-branco.webp"
+        "assets/img/fotos/loja/p-le-jardin-tradicional-preto.webp",
+        "assets/img/fotos/loja/p-le-jardin-tradicional-branco.webp",
+        "assets/img/fotos/loja/p-le-jardin-filete-preto.webp",
+        "assets/img/fotos/loja/p-le-jardin-filete-branco.webp",
+        "assets/img/fotos/loja/p-le-jardin-parede.webp"
       ],
-      "youdraw_produto": 52424,
+      "youdraw_produto": 52459,
       "tamanhos": [
         {
           "formato": "Pôster",
@@ -172,8 +46,8 @@
           "formato_es": "Póster",
           "tamanho": "20x30 cm",
           "preco": 55.0,
-          "youdraw_produto": 52424,
-          "youdraw_variante": 2920342,
+          "youdraw_produto": 52459,
+          "youdraw_variante": 2920956,
           "foto": 0
         },
         {
@@ -182,8 +56,8 @@
           "formato_es": "Póster",
           "tamanho": "30x40 cm",
           "preco": 75.0,
-          "youdraw_produto": 52424,
-          "youdraw_variante": 2920343,
+          "youdraw_produto": 52459,
+          "youdraw_variante": 2920957,
           "foto": 0
         },
         {
@@ -192,69 +66,129 @@
           "formato_es": "Póster",
           "tamanho": "40x60 cm",
           "preco": 155.0,
-          "youdraw_produto": 52424,
-          "youdraw_variante": 2920344,
+          "youdraw_produto": 52459,
+          "youdraw_variante": 2920958,
           "foto": 0
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "20x30 cm",
           "preco": 95.0,
-          "youdraw_produto": 52425,
-          "youdraw_variante": 2920409,
+          "youdraw_produto": 52460,
+          "youdraw_variante": 2920960,
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "30x40 cm",
           "preco": 150.0,
-          "youdraw_produto": 52425,
-          "youdraw_variante": 2920411,
+          "youdraw_produto": 52460,
+          "youdraw_variante": 2920962,
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "40x60 cm",
           "preco": 275.0,
-          "youdraw_produto": 52425,
-          "youdraw_variante": 2920413,
+          "youdraw_produto": 52460,
+          "youdraw_variante": 2920964,
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "20x30 cm",
           "preco": 95.0,
-          "youdraw_produto": 52425,
-          "youdraw_variante": 2920408,
+          "youdraw_produto": 52460,
+          "youdraw_variante": 2920959,
           "foto": 2
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "30x40 cm",
           "preco": 150.0,
-          "youdraw_produto": 52425,
-          "youdraw_variante": 2920410,
+          "youdraw_produto": 52460,
+          "youdraw_variante": 2920961,
           "foto": 2
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "40x60 cm",
           "preco": 275.0,
-          "youdraw_produto": 52425,
-          "youdraw_variante": 2920412,
+          "youdraw_produto": 52460,
+          "youdraw_variante": 2920963,
           "foto": 2
+        },
+        {
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "20x30 cm",
+          "preco": 179.0,
+          "youdraw_produto": 52461,
+          "youdraw_variante": 2920970,
+          "foto": 3
+        },
+        {
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "30x40 cm",
+          "preco": 209.0,
+          "youdraw_produto": 52461,
+          "youdraw_variante": 2920965,
+          "foto": 3
+        },
+        {
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "40x60 cm",
+          "preco": 399.0,
+          "youdraw_produto": 52461,
+          "youdraw_variante": 2920966,
+          "foto": 3
+        },
+        {
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "20x30 cm",
+          "preco": 179.0,
+          "youdraw_produto": 52461,
+          "youdraw_variante": 2920969,
+          "foto": 4
+        },
+        {
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "30x40 cm",
+          "preco": 209.0,
+          "youdraw_produto": 52461,
+          "youdraw_variante": 2920968,
+          "foto": 4
+        },
+        {
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "40x60 cm",
+          "preco": 399.0,
+          "youdraw_produto": 52461,
+          "youdraw_variante": 2920967,
+          "foto": 4
         }
       ]
     },
@@ -265,9 +199,9 @@
       "edicao": "Pôster ou quadro",
       "edicao_en": "Poster or framed",
       "edicao_es": "Póster o cuadro",
-      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadro: moldura tradicional preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic black or white frame, acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadro: marco tradicional negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
+      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadros: moldura tradicional ou filete (mais fina), preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
+      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic or slim frame, black or white, with acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
+      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadros: marco tradicional o fino, negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
       "detalhes": [
         {
           "campo": "Papel",
@@ -290,8 +224,11 @@
       "demo": false,
       "imagens": [
         "assets/img/fotos/loja/p-docin-poster.webp",
-        "assets/img/fotos/loja/p-docin-quadro-preto.webp",
-        "assets/img/fotos/loja/p-docin-quadro-branco.webp"
+        "assets/img/fotos/loja/p-docin-tradicional-preto.webp",
+        "assets/img/fotos/loja/p-docin-tradicional-branco.webp",
+        "assets/img/fotos/loja/p-docin-filete-preto.webp",
+        "assets/img/fotos/loja/p-docin-filete-branco.webp",
+        "assets/img/fotos/loja/p-docin-parede.webp"
       ],
       "youdraw_produto": 52426,
       "tamanhos": [
@@ -326,9 +263,9 @@
           "foto": 0
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "20x30 cm",
           "preco": 95.0,
           "youdraw_produto": 52427,
@@ -336,9 +273,9 @@
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "30x40 cm",
           "preco": 150.0,
           "youdraw_produto": 52427,
@@ -346,9 +283,9 @@
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "40x60 cm",
           "preco": 275.0,
           "youdraw_produto": 52427,
@@ -356,9 +293,9 @@
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "20x30 cm",
           "preco": 95.0,
           "youdraw_produto": 52427,
@@ -366,9 +303,9 @@
           "foto": 2
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "30x40 cm",
           "preco": 150.0,
           "youdraw_produto": 52427,
@@ -376,14 +313,74 @@
           "foto": 2
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "40x60 cm",
           "preco": 275.0,
           "youdraw_produto": 52427,
           "youdraw_variante": 2920418,
           "foto": 2
+        },
+        {
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "20x30 cm",
+          "preco": 179.0,
+          "youdraw_produto": 52462,
+          "youdraw_variante": 2920976,
+          "foto": 3
+        },
+        {
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "30x40 cm",
+          "preco": 209.0,
+          "youdraw_produto": 52462,
+          "youdraw_variante": 2920971,
+          "foto": 3
+        },
+        {
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "40x60 cm",
+          "preco": 399.0,
+          "youdraw_produto": 52462,
+          "youdraw_variante": 2920972,
+          "foto": 3
+        },
+        {
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "20x30 cm",
+          "preco": 179.0,
+          "youdraw_produto": 52462,
+          "youdraw_variante": 2920975,
+          "foto": 4
+        },
+        {
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "30x40 cm",
+          "preco": 209.0,
+          "youdraw_produto": 52462,
+          "youdraw_variante": 2920974,
+          "foto": 4
+        },
+        {
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "40x60 cm",
+          "preco": 399.0,
+          "youdraw_produto": 52462,
+          "youdraw_variante": 2920973,
+          "foto": 4
         }
       ]
     },
@@ -394,9 +391,9 @@
       "edicao": "Pôster ou quadro",
       "edicao_en": "Poster or framed",
       "edicao_es": "Póster o cuadro",
-      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadro: moldura tradicional preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic black or white frame, acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadro: marco tradicional negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
+      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadros: moldura tradicional ou filete (mais fina), preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
+      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic or slim frame, black or white, with acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
+      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadros: marco tradicional o fino, negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
       "detalhes": [
         {
           "campo": "Papel",
@@ -419,10 +416,13 @@
       "demo": false,
       "imagens": [
         "assets/img/fotos/loja/p-salzin-poster.webp",
-        "assets/img/fotos/loja/p-salzin-quadro-preto.webp",
-        "assets/img/fotos/loja/p-salzin-quadro-branco.webp"
+        "assets/img/fotos/loja/p-salzin-tradicional-preto.webp",
+        "assets/img/fotos/loja/p-salzin-tradicional-branco.webp",
+        "assets/img/fotos/loja/p-salzin-filete-preto.webp",
+        "assets/img/fotos/loja/p-salzin-filete-branco.webp",
+        "assets/img/fotos/loja/p-salzin-parede.webp"
       ],
-      "youdraw_produto": 52428,
+      "youdraw_produto": 52463,
       "tamanhos": [
         {
           "formato": "Pôster",
@@ -430,8 +430,8 @@
           "formato_es": "Póster",
           "tamanho": "20x30 cm",
           "preco": 55.0,
-          "youdraw_produto": 52428,
-          "youdraw_variante": 2920375,
+          "youdraw_produto": 52463,
+          "youdraw_variante": 2920977,
           "foto": 0
         },
         {
@@ -440,8 +440,8 @@
           "formato_es": "Póster",
           "tamanho": "30x40 cm",
           "preco": 75.0,
-          "youdraw_produto": 52428,
-          "youdraw_variante": 2920376,
+          "youdraw_produto": 52463,
+          "youdraw_variante": 2920978,
           "foto": 0
         },
         {
@@ -450,82 +450,142 @@
           "formato_es": "Póster",
           "tamanho": "40x60 cm",
           "preco": 155.0,
-          "youdraw_produto": 52428,
-          "youdraw_variante": 2920377,
+          "youdraw_produto": 52463,
+          "youdraw_variante": 2920979,
           "foto": 0
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "20x30 cm",
           "preco": 95.0,
-          "youdraw_produto": 52429,
-          "youdraw_variante": 2920421,
+          "youdraw_produto": 52464,
+          "youdraw_variante": 2920981,
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "30x40 cm",
           "preco": 150.0,
-          "youdraw_produto": 52429,
-          "youdraw_variante": 2920423,
+          "youdraw_produto": 52464,
+          "youdraw_variante": 2920983,
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "40x60 cm",
           "preco": 275.0,
-          "youdraw_produto": 52429,
-          "youdraw_variante": 2920425,
+          "youdraw_produto": 52464,
+          "youdraw_variante": 2920985,
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "20x30 cm",
           "preco": 95.0,
-          "youdraw_produto": 52429,
-          "youdraw_variante": 2920420,
+          "youdraw_produto": 52464,
+          "youdraw_variante": 2920980,
           "foto": 2
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "30x40 cm",
           "preco": 150.0,
-          "youdraw_produto": 52429,
-          "youdraw_variante": 2920422,
+          "youdraw_produto": 52464,
+          "youdraw_variante": 2920982,
           "foto": 2
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "40x60 cm",
           "preco": 275.0,
-          "youdraw_produto": 52429,
-          "youdraw_variante": 2920424,
+          "youdraw_produto": 52464,
+          "youdraw_variante": 2920984,
           "foto": 2
+        },
+        {
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "20x30 cm",
+          "preco": 179.0,
+          "youdraw_produto": 52466,
+          "youdraw_variante": 2920991,
+          "foto": 3
+        },
+        {
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "30x40 cm",
+          "preco": 209.0,
+          "youdraw_produto": 52466,
+          "youdraw_variante": 2920986,
+          "foto": 3
+        },
+        {
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "40x60 cm",
+          "preco": 399.0,
+          "youdraw_produto": 52466,
+          "youdraw_variante": 2920987,
+          "foto": 3
+        },
+        {
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "20x30 cm",
+          "preco": 179.0,
+          "youdraw_produto": 52466,
+          "youdraw_variante": 2920990,
+          "foto": 4
+        },
+        {
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "30x40 cm",
+          "preco": 209.0,
+          "youdraw_produto": 52466,
+          "youdraw_variante": 2920989,
+          "foto": 4
+        },
+        {
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "40x60 cm",
+          "preco": 399.0,
+          "youdraw_produto": 52466,
+          "youdraw_variante": 2920988,
+          "foto": 4
         }
       ]
     },
     {
-      "id": "p-metamorfose",
-      "nome": "Metamorfose",
+      "id": "p-tempo",
+      "nome": "Tempo",
       "categoria": "print",
       "edicao": "Pôster ou quadro",
       "edicao_en": "Poster or framed",
       "edicao_es": "Póster o cuadro",
-      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadro: moldura tradicional preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic black or white frame, acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadro: marco tradicional negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
+      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadros: moldura tradicional ou filete (mais fina), preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
+      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic or slim frame, black or white, with acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
+      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadros: marco tradicional o fino, negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
       "detalhes": [
         {
           "campo": "Papel",
@@ -547,11 +607,14 @@
       "destaque": true,
       "demo": false,
       "imagens": [
-        "assets/img/fotos/loja/p-metamorfose-poster.webp",
-        "assets/img/fotos/loja/p-metamorfose-quadro-preto.webp",
-        "assets/img/fotos/loja/p-metamorfose-quadro-branco.webp"
+        "assets/img/fotos/loja/p-tempo-poster.webp",
+        "assets/img/fotos/loja/p-tempo-tradicional-preto.webp",
+        "assets/img/fotos/loja/p-tempo-tradicional-branco.webp",
+        "assets/img/fotos/loja/p-tempo-filete-preto.webp",
+        "assets/img/fotos/loja/p-tempo-filete-branco.webp",
+        "assets/img/fotos/loja/p-tempo-parede.webp"
       ],
-      "youdraw_produto": 52430,
+      "youdraw_produto": 52467,
       "tamanhos": [
         {
           "formato": "Pôster",
@@ -559,8 +622,8 @@
           "formato_es": "Póster",
           "tamanho": "20x30 cm",
           "preco": 55.0,
-          "youdraw_produto": 52430,
-          "youdraw_variante": 2920378,
+          "youdraw_produto": 52467,
+          "youdraw_variante": 2920992,
           "foto": 0
         },
         {
@@ -569,8 +632,8 @@
           "formato_es": "Póster",
           "tamanho": "30x40 cm",
           "preco": 75.0,
-          "youdraw_produto": 52430,
-          "youdraw_variante": 2920379,
+          "youdraw_produto": 52467,
+          "youdraw_variante": 2920993,
           "foto": 0
         },
         {
@@ -579,69 +642,129 @@
           "formato_es": "Póster",
           "tamanho": "40x60 cm",
           "preco": 155.0,
-          "youdraw_produto": 52430,
-          "youdraw_variante": 2920380,
+          "youdraw_produto": 52467,
+          "youdraw_variante": 2920994,
           "foto": 0
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "20x30 cm",
           "preco": 95.0,
-          "youdraw_produto": 52431,
-          "youdraw_variante": 2920427,
+          "youdraw_produto": 52468,
+          "youdraw_variante": 2920996,
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "30x40 cm",
           "preco": 150.0,
-          "youdraw_produto": 52431,
-          "youdraw_variante": 2920429,
+          "youdraw_produto": 52468,
+          "youdraw_variante": 2920998,
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "40x60 cm",
           "preco": 275.0,
-          "youdraw_produto": 52431,
-          "youdraw_variante": 2920431,
+          "youdraw_produto": 52468,
+          "youdraw_variante": 2921000,
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "20x30 cm",
           "preco": 95.0,
-          "youdraw_produto": 52431,
-          "youdraw_variante": 2920426,
+          "youdraw_produto": 52468,
+          "youdraw_variante": 2920995,
           "foto": 2
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "30x40 cm",
           "preco": 150.0,
-          "youdraw_produto": 52431,
-          "youdraw_variante": 2920428,
+          "youdraw_produto": 52468,
+          "youdraw_variante": 2920997,
           "foto": 2
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "40x60 cm",
           "preco": 275.0,
-          "youdraw_produto": 52431,
-          "youdraw_variante": 2920430,
+          "youdraw_produto": 52468,
+          "youdraw_variante": 2920999,
           "foto": 2
+        },
+        {
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "20x30 cm",
+          "preco": 179.0,
+          "youdraw_produto": 52469,
+          "youdraw_variante": 2921014,
+          "foto": 3
+        },
+        {
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "30x40 cm",
+          "preco": 209.0,
+          "youdraw_produto": 52469,
+          "youdraw_variante": 2921009,
+          "foto": 3
+        },
+        {
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "40x60 cm",
+          "preco": 399.0,
+          "youdraw_produto": 52469,
+          "youdraw_variante": 2921010,
+          "foto": 3
+        },
+        {
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "20x30 cm",
+          "preco": 179.0,
+          "youdraw_produto": 52469,
+          "youdraw_variante": 2921013,
+          "foto": 4
+        },
+        {
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "30x40 cm",
+          "preco": 209.0,
+          "youdraw_produto": 52469,
+          "youdraw_variante": 2921012,
+          "foto": 4
+        },
+        {
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "40x60 cm",
+          "preco": 399.0,
+          "youdraw_produto": 52469,
+          "youdraw_variante": 2921011,
+          "foto": 4
         }
       ]
     },
@@ -652,9 +775,9 @@
       "edicao": "Pôster ou quadro",
       "edicao_en": "Poster or framed",
       "edicao_es": "Póster o cuadro",
-      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadro: moldura tradicional preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
-      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic black or white frame, acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
-      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadro: marco tradicional negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
+      "descricao": "Impressão em papel premium, em alta resolução. Pôster: vai enrolado num tubo de papelão duro. Quadros: moldura tradicional ou filete (mais fina), preta ou branca, com acrílico na frente e gancho para pendurar. Produzido e enviado pela YouDraw.",
+      "descricao_en": "Printed on premium paper, in high resolution. Poster: shipped rolled in a hard cardboard tube. Framed: classic or slim frame, black or white, with acrylic front and a hook to hang. Made and shipped by YouDraw (Brazil only).",
+      "descricao_es": "Impreso en papel premium, en alta resolución. Póster: se envía enrollado en un tubo de cartón duro. Cuadros: marco tradicional o fino, negro o blanco, con acrílico al frente y gancho para colgar. Hecho y enviado por YouDraw (solo Brasil).",
       "detalhes": [
         {
           "campo": "Papel",
@@ -677,10 +800,13 @@
       "demo": false,
       "imagens": [
         "assets/img/fotos/loja/p-cogumelos-2025-poster.webp",
-        "assets/img/fotos/loja/p-cogumelos-2025-quadro-preto.webp",
-        "assets/img/fotos/loja/p-cogumelos-2025-quadro-branco.webp"
+        "assets/img/fotos/loja/p-cogumelos-2025-tradicional-preto.webp",
+        "assets/img/fotos/loja/p-cogumelos-2025-tradicional-branco.webp",
+        "assets/img/fotos/loja/p-cogumelos-2025-filete-preto.webp",
+        "assets/img/fotos/loja/p-cogumelos-2025-filete-branco.webp",
+        "assets/img/fotos/loja/p-cogumelos-2025-parede.webp"
       ],
-      "youdraw_produto": 52284,
+      "youdraw_produto": 52470,
       "tamanhos": [
         {
           "formato": "Pôster",
@@ -688,8 +814,8 @@
           "formato_es": "Póster",
           "tamanho": "20x30 cm",
           "preco": 55.0,
-          "youdraw_produto": 52284,
-          "youdraw_variante": 2916716,
+          "youdraw_produto": 52470,
+          "youdraw_variante": 2921039,
           "foto": 0
         },
         {
@@ -698,8 +824,8 @@
           "formato_es": "Póster",
           "tamanho": "30x40 cm",
           "preco": 75.0,
-          "youdraw_produto": 52284,
-          "youdraw_variante": 2916717,
+          "youdraw_produto": 52470,
+          "youdraw_variante": 2921040,
           "foto": 0
         },
         {
@@ -708,204 +834,131 @@
           "formato_es": "Póster",
           "tamanho": "40x60 cm",
           "preco": 155.0,
-          "youdraw_produto": 52284,
-          "youdraw_variante": 2916718,
+          "youdraw_produto": 52470,
+          "youdraw_variante": 2921041,
           "foto": 0
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "20x30 cm",
           "preco": 95.0,
-          "youdraw_produto": 52432,
-          "youdraw_variante": 2920382,
+          "youdraw_produto": 52471,
+          "youdraw_variante": 2921043,
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "30x40 cm",
           "preco": 150.0,
-          "youdraw_produto": 52432,
-          "youdraw_variante": 2920384,
+          "youdraw_produto": 52471,
+          "youdraw_variante": 2921045,
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura preta",
-          "formato_en": "Framed · black frame",
-          "formato_es": "Cuadro · marco negro",
+          "formato": "Quadro tradicional preto",
+          "formato_en": "Classic frame, black",
+          "formato_es": "Marco tradicional negro",
           "tamanho": "40x60 cm",
           "preco": 275.0,
-          "youdraw_produto": 52432,
-          "youdraw_variante": 2920386,
+          "youdraw_produto": 52471,
+          "youdraw_variante": 2921047,
           "foto": 1
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "20x30 cm",
           "preco": 95.0,
-          "youdraw_produto": 52432,
-          "youdraw_variante": 2920381,
+          "youdraw_produto": 52471,
+          "youdraw_variante": 2921042,
           "foto": 2
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "30x40 cm",
           "preco": 150.0,
-          "youdraw_produto": 52432,
-          "youdraw_variante": 2920383,
+          "youdraw_produto": 52471,
+          "youdraw_variante": 2921044,
           "foto": 2
         },
         {
-          "formato": "Quadro · moldura branca",
-          "formato_en": "Framed · white frame",
-          "formato_es": "Cuadro · marco blanco",
+          "formato": "Quadro tradicional branco",
+          "formato_en": "Classic frame, white",
+          "formato_es": "Marco tradicional blanco",
           "tamanho": "40x60 cm",
           "preco": 275.0,
-          "youdraw_produto": 52432,
-          "youdraw_variante": 2920385,
+          "youdraw_produto": 52471,
+          "youdraw_variante": 2921046,
           "foto": 2
-        }
-      ]
-    },
-    {
-      "id": "p-vaso-olho-do-sol",
-      "nome": "Vaso Totem \"Olho do Sol\"",
-      "categoria": "ceramica",
-      "preco": 540,
-      "estoque": 1,
-      "disponibilidade": "disponivel",
-      "edicao": "Peça única",
-      "destaque": true,
-      "demo": true,
-      "imagens": [],
-      "descricao": "[A PREENCHER: descrição da peça]",
-      "detalhes": [
-        {
-          "campo": "Material",
-          "valor": "[grés]"
         },
         {
-          "campo": "Acabamento",
-          "valor": "[esmalte]"
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "20x30 cm",
+          "preco": 179.0,
+          "youdraw_produto": 52472,
+          "youdraw_variante": 2921053,
+          "foto": 3
         },
         {
-          "campo": "Dimensões",
-          "valor": "[cm]"
-        }
-      ]
-    },
-    {
-      "id": "p-serigrafia-01",
-      "nome": "[Serigrafia — título] (A2)",
-      "categoria": "print",
-      "preco": 260,
-      "estoque": 30,
-      "disponibilidade": "disponivel",
-      "edicao": "[Tiragem de 30]",
-      "destaque": true,
-      "demo": true,
-      "imagens": [],
-      "descricao": "[A PREENCHER]",
-      "detalhes": [
-        {
-          "campo": "Técnica",
-          "valor": "[serigrafia]"
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "30x40 cm",
+          "preco": 209.0,
+          "youdraw_produto": 52472,
+          "youdraw_variante": 2921048,
+          "foto": 3
         },
         {
-          "campo": "Papel",
-          "valor": "[—]"
+          "formato": "Quadro filete preto",
+          "formato_en": "Slim frame, black",
+          "formato_es": "Marco fino negro",
+          "tamanho": "40x60 cm",
+          "preco": 399.0,
+          "youdraw_produto": 52472,
+          "youdraw_variante": 2921049,
+          "foto": 3
         },
         {
-          "campo": "Formato",
-          "valor": "A2"
-        }
-      ]
-    },
-    {
-      "id": "p-print-01",
-      "nome": "[Print — título] (A3)",
-      "categoria": "print",
-      "preco": 190,
-      "estoque": 10,
-      "disponibilidade": "disponivel",
-      "edicao": "",
-      "destaque": true,
-      "demo": true,
-      "imagens": [],
-      "descricao": "[A PREENCHER]",
-      "detalhes": [
-        {
-          "campo": "Papel",
-          "valor": "[—]"
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "20x30 cm",
+          "preco": 179.0,
+          "youdraw_produto": 52472,
+          "youdraw_variante": 2921052,
+          "foto": 4
         },
         {
-          "campo": "Formato",
-          "valor": "A3"
-        }
-      ]
-    },
-    {
-      "id": "p-camiseta-01",
-      "nome": "[Camiseta — estampa]",
-      "categoria": "camiseta",
-      "preco": null,
-      "estoque": 10,
-      "disponibilidade": "disponivel",
-      "edicao": "",
-      "destaque": true,
-      "demo": true,
-      "imagens": [],
-      "descricao": "[A PREENCHER]",
-      "detalhes": [
-        {
-          "campo": "Tamanhos",
-          "valor": "[—]"
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "30x40 cm",
+          "preco": 209.0,
+          "youdraw_produto": 52472,
+          "youdraw_variante": 2921051,
+          "foto": 4
         },
         {
-          "campo": "Tecido",
-          "valor": "[—]"
+          "formato": "Quadro filete branco",
+          "formato_en": "Slim frame, white",
+          "formato_es": "Marco fino blanco",
+          "tamanho": "40x60 cm",
+          "preco": 399.0,
+          "youdraw_produto": 52472,
+          "youdraw_variante": 2921050,
+          "foto": 4
         }
       ]
-    },
-    {
-      "id": "p-adesivo-01",
-      "nome": "[Adesivo — nome]",
-      "categoria": "adesivo",
-      "preco": null,
-      "estoque": 50,
-      "disponibilidade": "disponivel",
-      "edicao": "",
-      "destaque": true,
-      "demo": true,
-      "imagens": [],
-      "descricao": "[A PREENCHER]",
-      "detalhes": [
-        {
-          "campo": "Tamanho",
-          "valor": "[cm]"
-        }
-      ]
-    },
-    {
-      "id": "p-produto-06",
-      "nome": "[Produto — nome]",
-      "categoria": "camiseta",
-      "preco": null,
-      "estoque": 10,
-      "disponibilidade": "disponivel",
-      "edicao": "",
-      "destaque": true,
-      "demo": true,
-      "imagens": [],
-      "descricao": "[A PREENCHER]",
-      "detalhes": []
     }
   ]
 }

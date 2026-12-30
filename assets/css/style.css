@@ -912,6 +912,10 @@ a.product-media { display: block; color: inherit; }
 .pp-sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 1.25rem; }
 .pp-sizes .mono-small { margin-right: 0.25rem; }
 .pp-sizes .filter:disabled { opacity: 0.4; cursor: not-allowed; }
+.pp-sizes .filter { white-space: normal; text-align: left; }
+/* muitas fotos (uma por formato): as miniaturas rolam para o lado em vez de alargar a página */
+.pp-thumbs { overflow-x: auto; scrollbar-width: thin; }
+.pp-thumb { flex: 0 0 auto; }
 .pp-note { margin: 1rem 0 0; max-width: 52ch; opacity: 0.8; }
 #pp-status { margin-top: 0.75rem; }
 .pp-missing { text-align: left; }
@@ -1046,7 +1050,7 @@ a.product-media { display: block; color: inherit; }
 /* ---------- Responsivo ---------- */
 @media (max-width: 960px) {
   .shop-grid:not(.vitrine) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pp-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .pp-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wp-related .card:nth-child(3) { display: none; } /* em 2 colunas, "Outros trabalhos" mostra 2, sem sobrar um sozinho */
   .contact-grid { grid-template-columns: 1fr; }
