@@ -93,6 +93,16 @@ content:
               - { name: valor_en, label: Valor em inglês, type: string }
               - { name: campo_es, label: Campo em espanhol, type: string }
               - { name: valor_es, label: Valor em espanhol, type: string }
+          - { name: youdraw_produto, label: YouDraw - número do produto, type: number, description: "Só para produto feito pela YouDraw (print, camiseta). É o número no link do produto na loja da YouDraw: youdraw.store/marcosurreal/produto/52284-... = 52284. Vazio = peça vendida direto por você." }
+          - name: tamanhos
+            label: Tamanhos (YouDraw)
+            type: object
+            description: "Um por tamanho. O preço tem que ser o mesmo da YouDraw: o pagamento usa o preço de lá."
+            list: true
+            fields:
+              - { name: tamanho, label: Tamanho, type: string, description: "Ex.: 20x30 cm, M, G." }
+              - { name: preco, label: Preço (R$), type: number }
+              - { name: youdraw_variante, label: YouDraw - número da variante, type: number, description: "Peça para a IA preencher." }
           - { name: destaque, label: Mostrar na página inicial, type: boolean, default: true }
           - { name: demo, label: Exemplo (mostra o selo DEMO), type: boolean, default: false, description: "Desmarque quando o produto for real." }
           - { name: id, label: Código (não mexa), type: string, description: "Usado no endereço da página do produto. Deixe vazio num produto novo: o site cria sozinho." }
