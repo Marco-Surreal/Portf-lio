@@ -913,6 +913,14 @@ a.product-media { display: block; color: inherit; }
 .pp-sizes .mono-small { margin-right: 0.25rem; }
 .pp-sizes .filter:disabled { opacity: 0.4; cursor: not-allowed; }
 .pp-sizes .filter { white-space: normal; text-align: left; }
+.pp-sizes .mono-small { flex: 0 0 100%; margin: 0 0 -0.1rem; }
+/* tamanho com o preço embaixo, como na YouDraw */
+.pp-tam { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.pp-tam small { font-weight: 400; opacity: 0.8; letter-spacing: 0; text-transform: none; }
+.pp-sizes[hidden], .pp-sizes [hidden] { display: none !important; }
+/* moldura: bolinha com a cor */
+.pp-cor { display: inline-flex; align-items: center; gap: 0.5rem; }
+.pp-cor i { width: 1rem; height: 1rem; border-radius: 50%; border: 1.5px solid currentColor; flex: none; }
 /* muitas fotos (uma por formato): as miniaturas rolam para o lado em vez de alargar a página */
 .pp-thumbs { overflow-x: auto; scrollbar-width: thin; }
 .pp-thumb { flex: 0 0 auto; }

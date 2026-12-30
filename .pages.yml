@@ -103,6 +103,10 @@ content:
               - { name: formato, label: Formato, type: string, description: "Opcional. Ex.: Pôster, Quadro · moldura preta. Os botões de formato aparecem em cima dos tamanhos." }
               - { name: formato_en, label: Formato em inglês, type: string }
               - { name: formato_es, label: Formato em espanhol, type: string }
+              - { name: cor, label: Moldura (cor), type: string, description: "Opcional. Ex.: Preta, Branca. Aparece como bolinha de cor entre o formato e o tamanho." }
+              - { name: cor_en, label: Moldura em inglês, type: string }
+              - { name: cor_es, label: Moldura em espanhol, type: string }
+              - { name: cor_hex, label: Cor da bolinha, type: string, description: "Ex.: #1b1b1b" }
               - { name: tamanho, label: Tamanho, type: string, description: "Ex.: 20x30 cm, M, G." }
               - { name: tamanho_en, label: Tamanho em inglês, type: string, description: "Vazio = mostra o português." }
               - { name: tamanho_es, label: Tamanho em espanhol, type: string }

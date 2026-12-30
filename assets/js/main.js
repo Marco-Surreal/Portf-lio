@@ -58,7 +58,7 @@
       'A sacola está vazia.': 'Your bag is empty.', 'peça única': 'one of a kind',
       'Diminuir quantidade de {nome}': 'Decrease quantity of {nome}', 'Aumentar quantidade de {nome}': 'Increase quantity of {nome}',
       'Demonstração: a loja ainda não está conectada a uma plataforma de pagamento. Nenhum pedido foi feito.': "Demo: the shop isn't connected to a payment platform yet. No order was placed.",
-      'A partir de {preco}': 'From {preco}', 'Ver opções': 'See options', 'Formato': 'Format', 'Tamanho': 'Size', 'Comprar agora': 'Buy now',
+      'A partir de {preco}': 'From {preco}', 'Ver opções': 'See options', 'Formato': 'Format', 'Moldura': 'Frame', 'moldura {cor}': '{cor} frame', 'Tamanho': 'Size', 'Comprar agora': 'Buy now',
       'Feito e enviado pela YouDraw. O pagamento (Pix ou cartão) e o frete ficam no checkout seguro da YouDraw.': 'Made and shipped by YouDraw. Payment (Pix or card) and shipping are handled in the secure YouDraw checkout (Brazil only).',
       'Escolha um tamanho.': 'Choose a size.', '+ frete': '+ shipping', 'Indo para o pagamento…': 'Going to payment…',
       'Cerâmicas e peças originais são vendidas direto comigo.': 'Ceramics and original pieces are sold directly by me.',
@@ -102,7 +102,7 @@
       'A sacola está vazia.': 'La bolsa está vacía.', 'peça única': 'pieza única',
       'Diminuir quantidade de {nome}': 'Disminuir la cantidad de {nome}', 'Aumentar quantidade de {nome}': 'Aumentar la cantidad de {nome}',
       'Demonstração: a loja ainda não está conectada a uma plataforma de pagamento. Nenhum pedido foi feito.': 'Demostración: la tienda todavía no está conectada a una plataforma de pago. No se hizo ningún pedido.',
-      'A partir de {preco}': 'Desde {preco}', 'Ver opções': 'Ver opciones', 'Formato': 'Formato', 'Tamanho': 'Tamaño', 'Comprar agora': 'Comprar ahora',
+      'A partir de {preco}': 'Desde {preco}', 'Ver opções': 'Ver opciones', 'Formato': 'Formato', 'Moldura': 'Marco', 'moldura {cor}': 'marco {cor}', 'Tamanho': 'Tamaño', 'Comprar agora': 'Comprar ahora',
       'Feito e enviado pela YouDraw. O pagamento (Pix ou cartão) e o frete ficam no checkout seguro da YouDraw.': 'Hecho y enviado por YouDraw. El pago (Pix o tarjeta) y el envío se hacen en el checkout seguro de YouDraw (solo Brasil).',
       'Escolha um tamanho.': 'Elige un tamaño.', '+ frete': '+ envío', 'Indo para o pagamento…': 'Yendo al pago…',
       'Cerâmicas e peças originais são vendidas direto comigo.': 'Las cerámicas y piezas originales las vendo directamente.',
@@ -770,6 +770,11 @@
       var ppTam = temTamanhos(pp);
       var ppYD = !!pp.youdraw && ppTam && window.Commerce && window.Commerce.connected;
       var ppFmt = ppTam ? pp.tamanhos.map(function (s) { return s.formato; }).filter(function (f, i, a) { return f && a.indexOf(f) === i; }) : [];
+      // molduras: uma por formato + cor (ex.: Quadro filete + Preta)
+      var ppCores = [];
+      if (ppTam) pp.tamanhos.forEach(function (s) {
+        if (s.cor && !ppCores.some(function (c) { return c.formato === s.formato && c.cor === s.cor; })) ppCores.push({ formato: s.formato, cor: s.cor, hex: s.cor_hex });
+      });
       var ppSpec = {};
       ppSpec[t('Categoria')] = PROD_CAT[pp.categoria] || pp.categoria;
       ppSpec[t('Edição')] = pp.edicao;
@@ -789,17 +794,23 @@
             '<span class="mono-tag">#' + esc(t('Loja').toUpperCase()) + ' · ' + esc((PROD_CAT[pp.categoria] || pp.categoria).toUpperCase()) + (pp.demo ? ' · DEMO' : '') + '</span>' +
             '<h1 class="pp-title">' + esc(pp.nome) + '</h1>' +
             '<p class="pp-price" id="pp-price">' + priceText(pp) + '</p>' +
-            // formato (pôster, quadro com moldura preta ou branca) e tamanho: os tamanhos mostrados são os do formato escolhido
+            // escolha em 3 passos (como na YouDraw): formato (pôster, quadro tradicional, quadro filete) > moldura (cor, só nos quadros) > tamanho com o preço
             (ppFmt.length ? '<div class="pp-sizes" role="radiogroup" aria-label="' + esc(t('Formato')) + '">' +
               '<span class="mono-small">' + esc(t('Formato')) + '</span>' +
               ppFmt.map(function (f, i) {
                 return '<button type="button" class="filter" role="radio" aria-checked="false" data-fmt="' + i + '">' + esc(f) + '</button>';
               }).join('') + '</div>' : '') +
+            (ppCores.length ? '<div class="pp-sizes" id="pp-cores" role="radiogroup" aria-label="' + esc(t('Moldura')) + '">' +
+              '<span class="mono-small">' + esc(t('Moldura')) + '</span>' +
+              ppCores.map(function (c, i) {
+                return '<button type="button" class="filter pp-cor" role="radio" aria-checked="false" data-cor="' + i + '" hidden>' +
+                  '<i style="background:' + esc(c.hex || 'transparent') + '"></i>' + esc(c.cor) + '</button>';
+              }).join('') + '</div>' : '') +
             (ppTam ? '<div class="pp-sizes" role="radiogroup" aria-label="' + esc(t('Tamanho')) + '">' +
               '<span class="mono-small">' + esc(t('Tamanho')) + '</span>' +
               pp.tamanhos.map(function (s, i) {
-                return '<button type="button" class="filter" role="radio" aria-checked="false" data-tam="' + i + '"' + (s.preco == null ? ' disabled' : '') +
-                  (ppFmt.length && s.formato !== ppFmt[0] ? ' hidden' : '') + '>' + esc(s.tamanho) + '</button>';
+                return '<button type="button" class="filter pp-tam" role="radio" aria-checked="false" data-tam="' + i + '"' + (s.preco == null ? ' disabled' : '') +
+                  (ppFmt.length ? ' hidden' : '') + '>' + esc(s.tamanho) + (s.preco != null ? '<small>' + brl.format(s.preco) + '</small>' : '') + '</button>';
               }).join('') + '</div>' : '') +
             (pp.descricao ? '<p class="pp-desc">' + esc(pp.descricao) + '</p>' : '') +
             '<dl class="spec">' + Object.keys(ppSpec).filter(function (k) { return ppSpec[k]; }).map(function (k) {
@@ -846,29 +857,43 @@
         mostraFoto(s.foto);
         $('#pp-status').textContent = '';
       }
-      // trocar o formato mostra os tamanhos dele, troca a foto e mantém o mesmo tamanho, se ele existir no formato novo
-      function escolheFormato(fi) {
-        var f = ppFmt[fi], antes = tamSel != null ? pp.tamanhos[tamSel].tamanho : null, novo = null;
-        marca('[data-fmt]', 'data-fmt', fi);
+      // formato e moldura escolhidos; trocar um deles mantém o mesmo tamanho, se ele existir na combinação nova
+      var fmtSel = 0, corSel = null;
+      function atualiza() {
+        var f = ppFmt[fmtSel];
+        marca('[data-fmt]', 'data-fmt', fmtSel);
+        var cores = ppCores.map(function (c, i) { return c.formato === f ? i : -1; }).filter(function (i) { return i >= 0; });
+        if (cores.indexOf(corSel) < 0) {
+          // mesma cor no formato novo (preta continua preta), senão a primeira
+          var antes = corSel != null ? ppCores[corSel].cor : null;
+          corSel = cores.filter(function (i) { return ppCores[i].cor === antes; })[0];
+          if (corSel == null) corSel = cores.length ? cores[0] : null;
+        }
+        $$('[data-cor]', productPage).forEach(function (b) { b.hidden = cores.indexOf(+b.getAttribute('data-cor')) < 0; });
+        if ($('#pp-cores')) $('#pp-cores').hidden = !cores.length;
+        marca('[data-cor]', 'data-cor', corSel == null ? -1 : corSel);
+        var cor = corSel != null ? ppCores[corSel].cor : '';
+        var antesTam = tamSel != null ? pp.tamanhos[tamSel].tamanho : null, novo = null, deste = [];
         $$('[data-tam]', productPage).forEach(function (b) {
-          var s = pp.tamanhos[+b.getAttribute('data-tam')];
-          b.hidden = s.formato !== f;
-          if (s.formato === f && s.tamanho === antes) novo = +b.getAttribute('data-tam');
+          var i = +b.getAttribute('data-tam'), s = pp.tamanhos[i], ok = s.formato === f && (s.cor || '') === cor;
+          b.hidden = !ok;
+          if (ok) { deste.push(s); if (s.tamanho === antesTam) novo = i; }
         });
         if (novo != null) { escolheTamanho(novo); return; }
         tamSel = null;
         marca('[data-tam]', 'data-tam', -1);
         if (ppAdd) ppAdd.disabled = true;
         if (ppBuy) { ppBuy.setAttribute('href', '#'); ppBuy.setAttribute('aria-disabled', 'true'); }
-        var deste = pp.tamanhos.filter(function (s) { return s.formato === f; });
         var precos = deste.map(function (s) { return s.preco; }).filter(function (v) { return v != null; });
         if (precos.length) $('#pp-price').textContent = t('A partir de {preco}', { preco: brl.format(Math.min.apply(null, precos)) });
         mostraFoto(deste.length ? deste[0].foto : null);
       }
-      if (ppFmt.length) escolheFormato(0);
+      if (ppFmt.length) atualiza();
       if (ppTam) productPage.addEventListener('click', function (e) {
         var fb = e.target.closest('[data-fmt]');
-        if (fb) { escolheFormato(+fb.getAttribute('data-fmt')); return; }
+        if (fb) { fmtSel = +fb.getAttribute('data-fmt'); atualiza(); return; }
+        var cb = e.target.closest('[data-cor]');
+        if (cb) { corSel = +cb.getAttribute('data-cor'); atualiza(); return; }
         var b = e.target.closest('[data-tam]');
         if (b) { escolheTamanho(+b.getAttribute('data-tam')); return; }
         if (e.target.closest('#pp-comprar[aria-disabled], [data-add][disabled]')) {
@@ -2000,7 +2025,8 @@
     } else if (parts.length > 1) return null;
     var prod = s && (s.produto || p.youdraw);
     return {
-      p: p, preco: s ? s.preco : p.preco, nome: p.nome + (s ? ' · ' + (s.formato ? s.formato + ' · ' : '') + s.tamanho : ''),
+      p: p, preco: s ? s.preco : p.preco,
+      nome: p.nome + (s ? ' · ' + (s.formato ? s.formato + ' · ' : '') + (s.cor ? t('moldura {cor}', { cor: s.cor.toLowerCase() }) + ' · ' : '') + s.tamanho : ''),
       max: p.youdraw ? 20 : p.estoque, // a YouDraw aceita até 20 unidades de cada item
       youdraw: prod && s.variante != null ? { produto: prod, variante: s.variante } : null
     };
