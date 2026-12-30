@@ -1,0 +1,9 @@
+// Configuração da Cloudflare (Workers & Pages): publica o site como arquivos estáticos, sem build.
+// O projeto na Cloudflare se chama "sitesurreal" e publica a branch main.
+{
+  "name": "sitesurreal",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}

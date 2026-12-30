@@ -1,0 +1,11 @@
+.git
+.github
+wrangler.jsonc
+.assetsignore
+tools
+docs
+material-do-marco
+AGENTS.md
+CLAUDE.md
+README.md
+.pages.yml
