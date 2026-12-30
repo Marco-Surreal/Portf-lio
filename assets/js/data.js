@@ -18,6 +18,8 @@
  * - produtos: categoria "camiseta" | "print" | "adesivo" | "ceramica" | "objeto";
  *   preco vazio = "Preço a definir" (sem botão de compra); estoque = máximo na sacola;
  *   disponibilidade "disponivel" | "esgotado" | "sob-encomenda".
+ *   youdraw_produto (número do produto na YouDraw) + tamanhos [{tamanho, preco, youdraw_variante}]: produto feito e enviado
+ *   pela YouDraw, pago no checkout dela (commerce.js). Viram p.youdraw e p.tamanhos [{tamanho, preco, variante}].
  * - trabalhos: categoria "tatuagem" | "design" | "ceramica"; produtoId liga o trabalho a um produto.
  *   blocos (lista): a página do trabalho (trabalho/?id=), como no Behance. Cada bloco é uma linha com
  *   imagens (fotos lado a lado), legendas (uma por foto, na mesma ordem; aparecem no visor da tatuagem), video (link) + formato ("horizontal" | "vertical" | "quadrado") e/ou texto.
@@ -105,6 +107,17 @@
       p.disponibilidade = p.disponibilidade || 'disponivel';
       p.imagens = lista(p.imagens).map(foto).filter(Boolean);
       p.detalhes = pares(p.detalhes);
+      // feito pela YouDraw: número do produto lá e os tamanhos (cada um com preço e número da variante)
+      p.youdraw = numeroOuNulo(p.youdraw_produto);
+      delete p.youdraw_produto;
+      p.tamanhos = lista(p.tamanhos).filter(function (s) { return s && texto(s.tamanho); }).map(function (s) {
+        return { tamanho: texto(s.tamanho), preco: numeroOuNulo(s.preco), variante: numeroOuNulo(s.youdraw_variante) };
+      });
+      // sem preço próprio, vale o menor preço entre os tamanhos ("a partir de")
+      if (p.preco == null && p.tamanhos.length) {
+        var precos = p.tamanhos.map(function (s) { return s.preco; }).filter(function (v) { return v != null; });
+        if (precos.length) p.preco = Math.min.apply(null, precos);
+      }
       return p;
     });
     idsUnicos(produtos, 'p', function (p) { return p.nome; });

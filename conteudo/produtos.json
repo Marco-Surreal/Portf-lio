@@ -1,6 +1,41 @@
 {
   "produtos": [
     {
+      "id": "p-poster-001",
+      "nome": "Produto #001 de Marco",
+      "categoria": "print",
+      "estoque": 20,
+      "disponibilidade": "disponivel",
+      "edicao": "Pôster",
+      "edicao_en": "Poster",
+      "edicao_es": "Póster",
+      "destaque": true,
+      "demo": false,
+      "imagens": [
+        "https://cdn.youdraw.com.br/versoes/grande/store/2243/products/52284/023c3e09106e9bcf.png.webp",
+        "https://cdn.youdraw.com.br/versoes/grande/store/2243/products/52284/260c541747984438.png.webp"
+      ],
+      "descricao": "Pôster impresso em alta qualidade em papel premium. Dá para colar com fita dupla face ou emoldurar. Vai enrolado num tubo de papelão duro para chegar intacto. Produzido e enviado pela YouDraw.",
+      "detalhes": [
+        {
+          "campo": "Papel",
+          "valor": "Premium"
+        },
+        {
+          "campo": "Produção e envio",
+          "valor": "YouDraw, 2 a 5 dias úteis"
+        }
+      ],
+      "youdraw_produto": 52284,
+      "tamanhos": [
+        { "tamanho": "15x20 cm", "preco": 47.00, "youdraw_variante": 2916715 },
+        { "tamanho": "20x30 cm", "preco": 52.72, "youdraw_variante": 2916716 },
+        { "tamanho": "30x40 cm", "preco": 58.44, "youdraw_variante": 2916717 },
+        { "tamanho": "40x60 cm", "preco": 107.06, "youdraw_variante": 2916718 },
+        { "tamanho": "60x90 cm", "preco": 178.56, "youdraw_variante": 2916714 }
+      ]
+    },
+    {
       "id": "p-vaso-olho-do-sol",
       "nome": "Vaso Totem \"Olho do Sol\"",
       "categoria": "ceramica",

@@ -907,6 +907,13 @@ a.product-media { display: block; color: inherit; }
 .pp-desc { margin: 0; max-width: 52ch; line-height: 1.5; }
 .pp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 2rem; }
 .pp-actions .btn:not(.btn--primary) { background: transparent; color: inherit; }
+.pp-actions .btn[aria-disabled], .pp-actions .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+/* tamanhos (produtos da YouDraw): os mesmos botões dos filtros da loja */
+.pp-sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 1.25rem; }
+.pp-sizes .mono-small { margin-right: 0.25rem; }
+.pp-sizes .filter:disabled { opacity: 0.4; cursor: not-allowed; }
+.pp-note { margin: 1rem 0 0; max-width: 52ch; opacity: 0.8; }
+#pp-status { margin-top: 0.75rem; }
 .pp-missing { text-align: left; }
 .pp-missing .section-lead { margin-bottom: 2rem; }
 /* ---------- Página do trabalho (trabalho/?id=...): o projeto como no Behance ----------

@@ -57,7 +57,14 @@
       'Enviando…': 'Sending…', 'Mensagem enviada! Logo eu respondo.': "Message sent! I'll reply soon.", 'Enviar mensagem': 'Send message',
       'A sacola está vazia.': 'Your bag is empty.', 'peça única': 'one of a kind',
       'Diminuir quantidade de {nome}': 'Decrease quantity of {nome}', 'Aumentar quantidade de {nome}': 'Increase quantity of {nome}',
-      'Demonstração: a loja ainda não está conectada a uma plataforma de pagamento. Nenhum pedido foi feito.': "Demo: the shop isn't connected to a payment platform yet. No order was placed."
+      'Demonstração: a loja ainda não está conectada a uma plataforma de pagamento. Nenhum pedido foi feito.': "Demo: the shop isn't connected to a payment platform yet. No order was placed.",
+      'A partir de {preco}': 'From {preco}', 'Escolher tamanho': 'Choose size', 'Tamanho': 'Size', 'Comprar agora': 'Buy now',
+      'Feito e enviado pela YouDraw. O pagamento (Pix ou cartão) e o frete ficam no checkout seguro da YouDraw.': 'Made and shipped by YouDraw. Payment (Pix or card) and shipping are handled in the secure YouDraw checkout (Brazil only).',
+      'Escolha um tamanho.': 'Choose a size.', '+ frete': '+ shipping', 'Indo para o pagamento…': 'Going to payment…',
+      'Cerâmicas e peças originais são vendidas direto comigo.': 'Ceramics and original pieces are sold directly by me.',
+      'Oi, Marco! Quero comprar: {itens}.': "Hi Marco! I'd like to buy: {itens}.", 'Chamar no WhatsApp': 'Message me on WhatsApp',
+      'Por enquanto o pagamento aceita um item por vez (1 unidade). Deixe só um na sacola e finalize.': 'For now, checkout takes one item at a time (1 unit). Leave just one in the bag and check out.',
+      'Não foi possível abrir o pagamento agora. Tente de novo em instantes.': "Couldn't open the payment page right now. Please try again in a moment."
     },
     es: {
       'Adesivo': 'Sticker', 'Cerâmica': 'Cerámica', 'Adesivos': 'Stickers', 'Cerâmicas': 'Cerámicas',
@@ -94,7 +101,14 @@
       'Mensagem enviada! Logo eu respondo.': '¡Mensaje enviado! Te respondo pronto.', 'Enviar mensagem': 'Enviar mensaje',
       'A sacola está vazia.': 'La bolsa está vacía.', 'peça única': 'pieza única',
       'Diminuir quantidade de {nome}': 'Disminuir la cantidad de {nome}', 'Aumentar quantidade de {nome}': 'Aumentar la cantidad de {nome}',
-      'Demonstração: a loja ainda não está conectada a uma plataforma de pagamento. Nenhum pedido foi feito.': 'Demostración: la tienda todavía no está conectada a una plataforma de pago. No se hizo ningún pedido.'
+      'Demonstração: a loja ainda não está conectada a uma plataforma de pagamento. Nenhum pedido foi feito.': 'Demostración: la tienda todavía no está conectada a una plataforma de pago. No se hizo ningún pedido.',
+      'A partir de {preco}': 'Desde {preco}', 'Escolher tamanho': 'Elegir tamaño', 'Tamanho': 'Tamaño', 'Comprar agora': 'Comprar ahora',
+      'Feito e enviado pela YouDraw. O pagamento (Pix ou cartão) e o frete ficam no checkout seguro da YouDraw.': 'Hecho y enviado por YouDraw. El pago (Pix o tarjeta) y el envío se hacen en el checkout seguro de YouDraw (solo Brasil).',
+      'Escolha um tamanho.': 'Elige un tamaño.', '+ frete': '+ envío', 'Indo para o pagamento…': 'Yendo al pago…',
+      'Cerâmicas e peças originais são vendidas direto comigo.': 'Las cerámicas y piezas originales las vendo directamente.',
+      'Oi, Marco! Quero comprar: {itens}.': '¡Hola, Marco! Quiero comprar: {itens}.', 'Chamar no WhatsApp': 'Escríbeme por WhatsApp',
+      'Por enquanto o pagamento aceita um item por vez (1 unidade). Deixe só um na sacola e finalize.': 'Por ahora el pago acepta un artículo a la vez (1 unidad). Deja solo uno en la bolsa y finaliza.',
+      'Não foi possível abrir o pagamento agora. Tente de novo em instantes.': 'No se pudo abrir el pago ahora. Intenta de nuevo en un momento.'
     }
   };
   /** Texto fixo na língua da página; {nome} etc. são trocados pelos valores de v. */
@@ -597,7 +611,13 @@
   (DATA.produtos || []).forEach(function (p) { products[p.id] = p; });
 
   function canBuy(p) { return p.preco != null && p.disponibilidade === 'disponivel' && p.estoque > 0; }
-  function priceText(p) { return p.preco != null ? brl.format(p.preco) : t('Preço a definir'); }
+  /** Produto com tamanhos (YouDraw): escolhe o tamanho na página do produto. */
+  function temTamanhos(p) { return !!(p.tamanhos && p.tamanhos.length); }
+  function priceText(p) {
+    if (p.preco == null) return t('Preço a definir');
+    var varia = temTamanhos(p) && p.tamanhos.some(function (s) { return s.preco != null && s.preco !== p.preco; });
+    return varia ? t('A partir de {preco}', { preco: brl.format(p.preco) }) : brl.format(p.preco);
+  }
 
   /* ---------- [02] Loja: produtos em destaque ---------- */
   // Vitrine: grade de 6 produtos (3 × 2). Se houver mais, ela desliza para o lado (setas, arrastar ou rolar).
@@ -643,7 +663,9 @@
         '<div class="product-foot">' +
           '<span class="price">' + priceText(p) + '</span>' +
           '<span class="product-btns">' +
-            (canBuy(p) ? '<button class="btn btn--small" data-add="' + esc(p.id) + '" aria-label="' + esc(t('Adicionar à sacola') + ': ' + p.nome) + '">' + esc(t('+ Sacola')) + '</button>' : '') +
+            (!canBuy(p) ? '' : temTamanhos(p)
+              ? '<a class="btn btn--small" href="' + esc(linkProduto(p.id)) + '" aria-label="' + esc(t('Escolher tamanho') + ': ' + p.nome) + '">' + esc(t('Escolher tamanho')) + '</a>'
+              : '<button class="btn btn--small" data-add="' + esc(p.id) + '" aria-label="' + esc(t('Adicionar à sacola') + ': ' + p.nome) + '">' + esc(t('+ Sacola')) + '</button>') +
           '</span>' +
         '</div>' +
       '</article>';
@@ -745,6 +767,8 @@
     } else {
       document.title = pp.nome + ' · ' + t('Loja') + ' · Marco Surreal';
       var fotos = (pp.imagens || []).length ? pp.imagens : [''];
+      var ppTam = temTamanhos(pp);
+      var ppYD = !!pp.youdraw && ppTam && window.Commerce && window.Commerce.connected;
       var ppSpec = {};
       ppSpec[t('Categoria')] = PROD_CAT[pp.categoria] || pp.categoria;
       ppSpec[t('Edição')] = pp.edicao;
@@ -763,16 +787,24 @@
           '<div class="pp-info">' +
             '<span class="mono-tag">#' + esc(t('Loja').toUpperCase()) + ' · ' + esc((PROD_CAT[pp.categoria] || pp.categoria).toUpperCase()) + (pp.demo ? ' · DEMO' : '') + '</span>' +
             '<h1 class="pp-title">' + esc(pp.nome) + '</h1>' +
-            '<p class="pp-price">' + priceText(pp) + '</p>' +
+            '<p class="pp-price" id="pp-price">' + priceText(pp) + '</p>' +
+            (ppTam ? '<div class="pp-sizes" role="radiogroup" aria-label="' + esc(t('Tamanho')) + '">' +
+              '<span class="mono-small">' + esc(t('Tamanho')) + '</span>' +
+              pp.tamanhos.map(function (s, i) {
+                return '<button type="button" class="filter" role="radio" aria-checked="false" data-tam="' + i + '"' + (s.preco == null ? ' disabled' : '') + '>' + esc(s.tamanho) + '</button>';
+              }).join('') + '</div>' : '') +
             (pp.descricao ? '<p class="pp-desc">' + esc(pp.descricao) + '</p>' : '') +
             '<dl class="spec">' + Object.keys(ppSpec).filter(function (k) { return ppSpec[k]; }).map(function (k) {
               return '<dt>' + esc(k) + '</dt><dd>' + esc(ppSpec[k]) + '</dd>';
             }).join('') + '</dl>' +
             '<div class="pp-actions">' +
-              (canBuy(pp) ? '<button class="btn btn--primary" data-add="' + esc(pp.id) + '">' + esc(t('+ Sacola')) + '</button>'
+              (canBuy(pp) ? '<button class="btn btn--primary" data-add="' + esc(pp.id) + '"' + (ppTam ? ' disabled' : '') + '>' + esc(t('+ Sacola')) + '</button>' +
+                  (ppYD ? '<a class="btn" id="pp-comprar" href="#" aria-disabled="true">' + esc(t('Comprar agora')) + '</a>' : '')
                 : '<p class="mono-small">' + (pp.preco == null ? t('Preço a definir. Fale comigo para saber mais.') : (DISP[pp.disponibilidade] || '')) + '</p>') +
               '<a class="btn" href="' + INICIO + '#contato">' + t('Tirar dúvidas') + '</a>' +
             '</div>' +
+            (ppYD ? '<p class="pp-note mono-small">' + esc(t('Feito e enviado pela YouDraw. O pagamento (Pix ou cartão) e o frete ficam no checkout seguro da YouDraw.')) + '</p>' : '') +
+            (ppTam ? '<p class="form-status" id="pp-status" role="status" aria-live="polite"></p>' : '') +
           '</div>' +
         '</div>';
       // Você também pode gostar: primeiro os da mesma categoria, depois os outros (até 3)
@@ -782,6 +814,29 @@
         productPage.insertAdjacentHTML('beforeend', '<div class="pp-related"><h2 class="section-title">' + t('Você também pode gostar') + '</h2>' +
           '<div class="shop-grid vitrine vitrine--linha" id="pp-related">' + rel.map(productCard).join('') + '</div></div>');
       }
+      // Tamanhos: escolher um tamanho troca o preço e libera "+ Sacola" e "Comprar agora" (link direto do checkout da YouDraw)
+      var ppAdd = $('.pp-actions [data-add]', productPage), ppBuy = $('#pp-comprar');
+      function escolheTamanho(i) {
+        var s = pp.tamanhos[i];
+        $$('[data-tam]', productPage).forEach(function (b) { b.classList.toggle('is-active', +b.getAttribute('data-tam') === i); b.setAttribute('aria-checked', String(+b.getAttribute('data-tam') === i)); });
+        $('#pp-price').textContent = brl.format(s.preco);
+        if (ppAdd) { ppAdd.disabled = false; ppAdd.setAttribute('data-var', String(s.variante != null ? s.variante : i)); }
+        if (ppBuy && s.variante != null) {
+          ppBuy.href = window.Commerce.linkDireto({ youdraw: { produto: pp.youdraw, variante: s.variante } });
+          ppBuy.removeAttribute('aria-disabled');
+        }
+        $('#pp-status').textContent = '';
+      }
+      if (ppTam) productPage.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-tam]');
+        if (b) { escolheTamanho(+b.getAttribute('data-tam')); return; }
+        if (e.target.closest('#pp-comprar[aria-disabled], [data-add][disabled]')) {
+          e.preventDefault();
+          var st = $('#pp-status');
+          st.className = 'form-status err';
+          st.textContent = t('Escolha um tamanho.');
+        }
+      });
       productPage.addEventListener('click', function (e) {
         var t = e.target.closest('[data-foto]');
         if (!t) return;
@@ -1893,14 +1948,29 @@
   }
 
   /* ---------- Sacola ---------- */
+  // Cada linha da sacola tem uma chave: o id do produto, ou "id|variante" quando o produto tem tamanhos (YouDraw).
+  function cartLine(key) {
+    var parts = String(key).split('|'), p = products[parts[0]];
+    if (!p || !canBuy(p)) return null;
+    var s = null;
+    if (temTamanhos(p)) {
+      s = p.tamanhos.filter(function (x, i) { return String(x.variante != null ? x.variante : i) === parts[1]; })[0];
+      if (!s || s.preco == null) return null;
+    } else if (parts.length > 1) return null;
+    return {
+      p: p, preco: s ? s.preco : p.preco, nome: p.nome + (s ? ' · ' + s.tamanho : ''),
+      max: p.youdraw ? 20 : p.estoque, // a YouDraw aceita até 20 unidades de cada item
+      youdraw: p.youdraw && s && s.variante != null ? { produto: p.youdraw, variante: s.variante } : null
+    };
+  }
   var cart = loadCart();
   function loadCart() {
     try {
       var raw = JSON.parse(localStorage.getItem(CART_KEY)) || {};
       var clean = {};
-      Object.keys(raw).forEach(function (id) {
-        var p = products[id];
-        if (p && canBuy(p)) clean[id] = Math.min(p.estoque, Math.max(1, parseInt(raw[id], 10) || 1));
+      Object.keys(raw).forEach(function (key) {
+        var l = cartLine(key);
+        if (l) clean[key] = Math.min(l.max, Math.max(1, parseInt(raw[key], 10) || 1));
       });
       return clean;
     } catch (err) { return {}; }
@@ -1922,29 +1992,31 @@
       list.innerHTML = '<li class="cart-empty">' + t('A sacola está vazia.') + '</li>';
     } else {
       list.innerHTML = ids.map(function (id) {
-        var p = products[id], q = cart[id];
-        total += p.preco * q; count += q;
+        var l = cartLine(id), q = cart[id];
+        total += l.preco * q; count += q;
         return '' +
           '<li class="cart-item">' +
-            '<div><h4>' + esc(p.nome) + '</h4><p class="mono-small">' + brl.format(p.preco) + (p.estoque === 1 ? ' · ' + esc(t('peça única')) : '') + '</p></div>' +
+            '<div><h4>' + esc(l.nome) + '</h4><p class="mono-small">' + brl.format(l.preco) + (l.max === 1 ? ' · ' + esc(t('peça única')) : '') + '</p></div>' +
             '<div class="qty">' +
-              '<button data-dec="' + esc(id) + '" aria-label="' + esc(t('Diminuir quantidade de {nome}', { nome: p.nome })) + '">−</button>' +
+              '<button data-dec="' + esc(id) + '" aria-label="' + esc(t('Diminuir quantidade de {nome}', { nome: l.nome })) + '">−</button>' +
               '<span aria-live="polite">' + q + '</span>' +
-              '<button data-inc="' + esc(id) + '" aria-label="' + esc(t('Aumentar quantidade de {nome}', { nome: p.nome })) + '"' + (q >= p.estoque ? ' disabled' : '') + '>+</button>' +
+              '<button data-inc="' + esc(id) + '" aria-label="' + esc(t('Aumentar quantidade de {nome}', { nome: l.nome })) + '"' + (q >= l.max ? ' disabled' : '') + '>+</button>' +
             '</div>' +
           '</li>';
       }).join('');
     }
-    $('#cart-total').textContent = brl.format(total);
+    // o frete é calculado no checkout, com o CEP de quem compra
+    $('#cart-total').textContent = brl.format(total) + (ids.some(function (id) { return cartLine(id).youdraw; }) ? ' ' + t('+ frete') : '');
     $('#bag-count').textContent = count;
     $('#checkout').disabled = !ids.length;
     if (bump) { bagBtn.classList.remove('bump'); void bagBtn.offsetWidth; bagBtn.classList.add('bump'); }
     saveCart();
   }
-  function addToCart(id) {
-    var p = products[id];
-    if (!p || !canBuy(p)) return;
-    cart[id] = Math.min(p.estoque, (cart[id] || 0) + 1);
+  function addToCart(id, variante) {
+    var key = variante != null && variante !== '' ? id + '|' + variante : id;
+    var l = cartLine(key);
+    if (!l) return;
+    cart[key] = Math.min(l.max, (cart[key] || 0) + 1);
     $('#cart-status').textContent = '';
     renderCart(true);
     closeModal();
@@ -1954,7 +2026,7 @@
   // Botões de produto podem estar na loja ou dentro do modal
   document.addEventListener('click', function (e) {
     var add = e.target.closest('[data-add]');
-    if (add) addToCart(add.getAttribute('data-add'));
+    if (add) addToCart(add.getAttribute('data-add'), add.getAttribute('data-var'));
   });
 
   $('#cart-list').addEventListener('click', function (e) {
@@ -1962,12 +2034,13 @@
     var dec = e.target.closest('[data-dec]');
     if (inc) {
       var id = inc.getAttribute('data-inc');
-      cart[id] = Math.min(products[id].estoque, cart[id] + 1);
+      cart[id] = Math.min(cartLine(id).max, cart[id] + 1);
     } else if (dec) {
       var d = dec.getAttribute('data-dec');
       cart[d] -= 1;
       if (cart[d] <= 0) delete cart[d];
     } else return;
+    $('#cart-status').textContent = '';
     renderCart(true);
   });
 
@@ -1985,12 +2058,38 @@
 
   $('#checkout').addEventListener('click', function () {
     var st = $('#cart-status');
-    var items = Object.keys(cart).map(function (id) { return { id: id, nome: products[id].nome, preco: products[id].preco, quantidade: cart[id] }; });
-    window.Commerce.checkout(items).catch(function () {
-      // Sem plataforma conectada: nenhum pedido é criado e a sacola fica como está.
-      st.className = 'form-status err';
-      st.textContent = t('Demonstração: a loja ainda não está conectada a uma plataforma de pagamento. Nenhum pedido foi feito.');
+    var items = Object.keys(cart).map(function (key) {
+      var l = cartLine(key);
+      return { id: l.p.id, nome: l.nome, preco: l.preco, quantidade: cart[key], youdraw: l.youdraw };
     });
+    var btn = $('#checkout');
+    btn.disabled = true;
+    st.className = 'form-status'; st.textContent = t('Indo para o pagamento…');
+    window.Commerce.checkout(items).catch(function (e) {
+      // nenhum pedido é criado e a sacola fica como está
+      btn.disabled = false;
+      st.className = 'form-status err';
+      var motivo = e && e.motivo;
+      if (motivo === 'fora-da-youdraw') {
+        // cerâmica e peças originais: venda direta com o Marco, pelo WhatsApp, com a lista da sacola na mensagem
+        var lista = items.map(function (i) { return i.quantidade + '× ' + i.nome; }).join(', ');
+        st.innerHTML = esc(t('Cerâmicas e peças originais são vendidas direto comigo.')) +
+          (CFG.whatsapp ? ' <a href="' + esc(waLink(t('Oi, Marco! Quero comprar: {itens}.', { itens: lista }))) + '" target="_blank" rel="noopener">' + esc(t('Chamar no WhatsApp')) + '</a>' : '');
+      } else if (motivo === 'um-por-vez') {
+        st.textContent = t('Por enquanto o pagamento aceita um item por vez (1 unidade). Deixe só um na sacola e finalize.');
+      } else if (window.Commerce && window.Commerce.connected) {
+        st.textContent = t('Não foi possível abrir o pagamento agora. Tente de novo em instantes.');
+      } else {
+        st.textContent = t('Demonstração: a loja ainda não está conectada a uma plataforma de pagamento. Nenhum pedido foi feito.');
+      }
+    });
+  });
+
+  // voltando do checkout pelo "voltar" do navegador, a sacola volta a funcionar
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    $('#checkout').disabled = !Object.keys(cart).length;
+    $('#cart-status').textContent = '';
   });
 
   renderCart(false);
