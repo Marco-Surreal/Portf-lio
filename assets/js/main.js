@@ -74,6 +74,7 @@
       'Pagamento seguro com Pix ou cartão': 'Secure payment with Pix or card',
       'Feito sob encomenda, produzido em 2 a 5 dias úteis. Frete calculado no pagamento, com o seu CEP.': 'Made to order, produced in 2 to 5 business days. Shipping is calculated at payment (Brazil only).',
       'Dúvidas? Fale comigo no WhatsApp': 'Questions? Message me on WhatsApp',
+      'No pagamento, ajuste a quantidade para {n} no botão +.': 'At checkout, set the quantity to {n} with the + button.',
       'Remover': 'Remove', 'Pagar este item': 'Pay for this item', 'Frete calculado no pagamento, com o seu CEP.': 'Shipping is calculated at payment.',
       'Por enquanto cada item é pago separado, com o frete de cada um. Use "Pagar este item" em cada linha.': 'For now each item is paid separately, each with its own shipping. Use "Pay for this item" on each line.'
     },
@@ -129,7 +130,8 @@
       'Pagamento seguro com Pix ou cartão': 'Pago seguro con Pix o tarjeta',
       'Feito sob encomenda, produzido em 2 a 5 dias úteis. Frete calculado no pagamento, com o seu CEP.': 'Hecho por encargo, producido en 2 a 5 días hábiles. El envío se calcula en el pago (solo Brasil).',
       'Dúvidas? Fale comigo no WhatsApp': '¿Dudas? Escríbeme por WhatsApp',
-      'Remover': 'Quitar', 'Pagar este item': 'Pagar este artículo', 'Frete calculado no pagamento, com o seu CEP.': 'El envío se calcula en el pago.',
+      'No pagamento, ajuste a quantidade para {n} no botão +.': 'En el pago, ajusta la cantidad a {n} con el botón +.',
+      'Remover': 'Quitar', 'Pagar este artículo': 'Pagar este artículo', 'Pagar este item': 'Pagar este artículo', 'Frete calculado no pagamento, com o seu CEP.': 'El envío se calcula en el pago.',
       'Por enquanto cada item é pago separado, com o frete de cada um. Use "Pagar este item" em cada linha.': 'Por ahora cada artículo se paga por separado, con su propio envío. Usa "Pagar este artículo" en cada línea.'
     }
   };
@@ -2322,7 +2324,13 @@
     var btn = $('#checkout');
     btn.disabled = true;
     st.className = 'form-status'; st.textContent = t('Indo para o pagamento…');
-    window.Commerce.checkout(items).catch(function (e) {
+    // um item com 2 ou mais unidades: o checkout abre com 1, e o comprador ajusta no + de lá (o link não leva a quantidade)
+    var espera = 0;
+    if (items.length === 1 && items[0].quantidade > 1) {
+      st.textContent = t('No pagamento, ajuste a quantidade para {n} no botão +.', { n: items[0].quantidade });
+      espera = 2200;
+    }
+    new Promise(function (ok) { setTimeout(ok, espera); }).then(function () { return window.Commerce.checkout(items); }).catch(function (e) {
       // nenhum pedido é criado e a sacola fica como está
       btn.disabled = false;
       st.className = 'form-status err';

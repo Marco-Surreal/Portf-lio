@@ -64,7 +64,8 @@ window.Commerce = (function () {
       var self = this;
       if (!items.length) return Promise.reject(falha('vazio'));
       if (!items.every(function (i) { return self.vendeAqui(i); })) return Promise.reject(falha('fora-da-youdraw'));
-      var umSo = items.length === 1 && items[0].quantidade === 1;
+      // um item só (com qualquer quantidade): o link direto abre o checkout, que tem o + e − da quantidade
+      var umSo = items.length === 1;
       return criarCarrinho(items).catch(function () {
         if (umSo) return linkDireto(items[0]);
         throw falha('um-por-vez');

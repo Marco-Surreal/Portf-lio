@@ -727,8 +727,8 @@
       "preco": 55.0
     },
     {
-      "id": "p-tempo",
-      "nome": "Tempo",
+      "id": "p-memento-mori",
+      "nome": "Memento Mori",
       "categoria": "print",
       "edicao": "Pôster ou quadro",
       "edicao_en": "Poster or framed",
@@ -742,13 +742,13 @@
       "destaque": true,
       "demo": false,
       "imagens": [
-        "assets/img/fotos/loja/tempo-parede.webp",
-        "assets/img/fotos/loja/tempo-poster.webp",
-        "assets/img/fotos/loja/tempo-tradicional-preta.webp",
-        "assets/img/fotos/loja/tempo-tradicional-branca.webp",
-        "assets/img/fotos/loja/tempo-filete-preta.webp",
-        "assets/img/fotos/loja/tempo-filete-branca.webp",
-        "assets/img/fotos/loja/tempo-detalhe.webp"
+        "assets/img/fotos/loja/memento-mori-parede.webp",
+        "assets/img/fotos/loja/memento-mori-poster.webp",
+        "assets/img/fotos/loja/memento-mori-tradicional-preta.webp",
+        "assets/img/fotos/loja/memento-mori-tradicional-branca.webp",
+        "assets/img/fotos/loja/memento-mori-filete-preta.webp",
+        "assets/img/fotos/loja/memento-mori-filete-branca.webp",
+        "assets/img/fotos/loja/memento-mori-detalhe.webp"
       ],
       "youdraw_produto": 52530,
       "tamanhos": [
