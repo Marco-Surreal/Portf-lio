@@ -60,10 +60,12 @@ content:
               values:
                 - { name: camiseta, label: Camiseta }
                 - { name: print, label: Print }
+                - { name: ecobag, label: Ecobag }
                 - { name: adesivo, label: Adesivo }
                 - { name: ceramica, label: Cerâmica }
                 - { name: objeto, label: Objeto }
           - { name: imagens, label: Fotos, type: image, list: true, description: "A primeira foto é a capa." }
+          - { name: miniaturas, label: Miniaturas (não mexa), type: number, list: true, description: "Quais fotos aparecem embaixo da foto grande (posição na lista de fotos, a partir de 0). Vazio = todas." }
           - { name: preco, label: Preço (R$), type: number, description: "Só o número, ex.: 190. Vazio mostra \"Preço a definir\" e esconde o botão de compra." }
           - { name: estoque, label: Estoque, type: number, default: 1, description: "Quantas dá para pôr na sacola. Peça única = 1." }
           - name: disponibilidade
@@ -103,7 +105,7 @@ content:
               - { name: formato, label: Formato, type: string, description: "Opcional. Ex.: Pôster, Quadro · moldura preta. Os botões de formato aparecem em cima dos tamanhos." }
               - { name: formato_en, label: Formato em inglês, type: string }
               - { name: formato_es, label: Formato em espanhol, type: string }
-              - { name: tipo, label: Tipo do formato (não mexa), type: string, description: "poster, tradicional ou filete: escolhe o texto do formato na página." }
+              - { name: tipo, label: Tipo do formato (não mexa), type: string, description: "poster, tradicional, filete ou ecobag: escolhe o texto do formato na página." }
               - { name: cor, label: Moldura (cor), type: string, description: "Opcional. Ex.: Preta, Branca. Aparece como bolinha de cor entre o formato e o tamanho." }
               - { name: cor_en, label: Moldura em inglês, type: string }
               - { name: cor_es, label: Moldura em espanhol, type: string }

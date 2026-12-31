@@ -1804,3 +1804,17 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
 .product-foot .price { text-transform: uppercase; letter-spacing: 0.04em; }
 .pk-opt b, .pk-price span, .pk-trust span, .cart-sub { text-transform: uppercase; letter-spacing: 0.03em; }
 @media (max-width: 700px) { .product h3 { font-size: 1rem; } }
+
+/* ---------- Rodada 104 ----------
+   PRINTED BOY mais legível: a fonte só tem um peso, então o "negrito" era falso (o navegador engrossava o traço e as letras
+   embolavam). Preços e textos pequenos ficam no peso normal, sem negrito falso, e com mais espaço entre as letras. */
+.pk-price strong { font-weight: 400; font-synthesis: none; letter-spacing: 0.06em; }
+.price, .product-foot .price, .cart-preco, .cart-total, .pk-bar-txt span { font-weight: 400; font-synthesis: none; letter-spacing: 0.07em; }
+/* texto em minúsculas na PRINTED BOY abaixo de ~14 pt (Sobre e a frase da capa no celular): letras mais afastadas */
+.sobre-mais p, .sobre-canais-titulo { letter-spacing: 0.05em; word-spacing: 0.08em; }
+.cart-email input { font-weight: 400; font-synthesis: none; letter-spacing: 0.05em; }
+@media (max-width: 1240px) { .capa-lead { letter-spacing: 0.05em; } }
+.pk-opt b, .pk-opt--tam span { font-weight: 400; font-synthesis: none; }
+/* tamanhos: os 5 cabem numa linha no computador (3 por linha no celular) */
+.pk-opts--tam { grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); }
+@media (max-width: 900px) { .pk-opts--tam { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

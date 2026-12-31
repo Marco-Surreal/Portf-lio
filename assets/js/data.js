@@ -15,7 +15,7 @@
  * - imagem / imagens: caminho da foto (ex.: "assets/img/fotos/vaso.jpg"). Vazio mostra o placeholder hachurado.
  * - destaque: true  → aparece na página inicial.
  * - demo: true      → dado de demonstração; mostra o selo "DEMO".
- * - produtos: categoria "camiseta" | "print" | "adesivo" | "ceramica" | "objeto";
+ * - produtos: categoria "camiseta" | "print" | "ecobag" | "adesivo" | "ceramica" | "objeto";
  *   preco vazio = "Preço a definir" (sem botão de compra); estoque = máximo na sacola;
  *   disponibilidade "disponivel" | "esgotado" | "sob-encomenda".
  *   youdraw_produto (número do produto na YouDraw) + tamanhos [{tamanho, preco, youdraw_variante}]: produto feito e enviado
@@ -106,6 +106,8 @@
       p.estoque = est == null ? 1 : est;
       p.disponibilidade = p.disponibilidade || 'disponivel';
       p.imagens = lista(p.imagens).map(foto).filter(Boolean);
+      // rodada 104: quais fotos aparecem nas miniaturas (posições em imagens); vazio = todas
+      p.miniaturas = lista(p.miniaturas).map(numeroOuNulo).filter(function (i) { return i != null && i < p.imagens.length; });
       p.detalhes = pares(p.detalhes);
       // feito pela YouDraw: número do produto lá e os tamanhos (cada um com preço e número da variante)
       p.youdraw = numeroOuNulo(p.youdraw_produto);

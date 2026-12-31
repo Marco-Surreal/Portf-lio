@@ -71,6 +71,9 @@
       'Moldura fina e discreta, acrílico na frente e gancho para pendurar. Chega pronto para a parede. O acrílico é leve, transparente como vidro e não quebra no envio.': 'Slim, discreet frame, acrylic front and a hook to hang. Arrives ready for the wall. Acrylic is light, clear as glass and does not break in shipping.',
       'Oi, Marco! Tenho uma dúvida sobre o print {nome}.': 'Hi Marco! I have a question about the print {nome}.',
       'Você está em': 'You are here', 'Print de Marco Surreal': 'Print by Marco Surreal', 'Comprar': 'Buy',
+      'Ecobag': 'Tote bag', 'Ecobags': 'Tote bags', 'Ecobag de Marco Surreal': 'Tote bag by Marco Surreal', 'Sacola de algodão': 'Cotton tote',
+      'Ecobag de algodão cru (bege), com a estampa na frente.': 'Raw cotton tote bag (beige), printed on the front.',
+      'Oi, Marco! Tenho uma dúvida sobre a ecobag {nome}.': 'Hi Marco! I have a question about the {nome} tote bag.',
       'Pagamento seguro com Pix ou cartão': 'Secure payment with Pix or card',
       'Feito sob encomenda, produzido em 2 a 5 dias úteis. Frete calculado no pagamento, com o seu CEP.': 'Made to order, produced in 2 to 5 business days. Shipping is calculated at payment (Brazil only).',
       'Dúvidas? Fale comigo no WhatsApp': 'Questions? Message me on WhatsApp',
@@ -129,6 +132,9 @@
       'Moldura fina e discreta, acrílico na frente e gancho para pendurar. Chega pronto para a parede. O acrílico é leve, transparente como vidro e não quebra no envio.': 'Marco fino y discreto, acrílico al frente y gancho para colgar. Llega listo para la pared. El acrílico es liviano, transparente como el vidrio y no se rompe en el envío.',
       'Oi, Marco! Tenho uma dúvida sobre o print {nome}.': '¡Hola, Marco! Tengo una duda sobre el print {nome}.',
       'Você está em': 'Estás en', 'Print de Marco Surreal': 'Print de Marco Surreal', 'Comprar': 'Comprar',
+      'Ecobag': 'Bolsa de tela', 'Ecobags': 'Bolsas de tela', 'Ecobag de Marco Surreal': 'Bolsa de tela de Marco Surreal', 'Sacola de algodão': 'Bolsa de algodón',
+      'Ecobag de algodão cru (bege), com a estampa na frente.': 'Bolsa de algodón crudo (beige), con la estampa al frente.',
+      'Oi, Marco! Tenho uma dúvida sobre a ecobag {nome}.': '¡Hola, Marco! Tengo una duda sobre la bolsa {nome}.',
       'Pagamento seguro com Pix ou cartão': 'Pago seguro con Pix o tarjeta',
       'Feito sob encomenda, produzido em 2 a 5 dias úteis. Frete calculado no pagamento, com o seu CEP.': 'Hecho por encargo, producido en 2 a 5 días hábiles. El envío se calcula en el pago (solo Brasil).',
       'Dúvidas? Fale comigo no WhatsApp': '¿Dudas? Escríbeme por WhatsApp',
@@ -632,8 +638,8 @@
   if (modal) $$('[data-close]', modal).forEach(function (el) { el.addEventListener('click', closeModal); });
 
   /* ---------- Loja: dados e textos de produto ---------- */
-  var PROD_CAT = { camiseta: t('Camiseta'), print: 'Print', adesivo: t('Adesivo'), ceramica: t('Cerâmica'), objeto: t('Objeto') };
-  var PROD_CAT_PL = { camiseta: t('Camisetas'), print: 'Prints', adesivo: t('Adesivos'), ceramica: t('Cerâmicas'), objeto: t('Objetos') };
+  var PROD_CAT = { camiseta: t('Camiseta'), print: 'Print', ecobag: t('Ecobag'), adesivo: t('Adesivo'), ceramica: t('Cerâmica'), objeto: t('Objeto') };
+  var PROD_CAT_PL = { camiseta: t('Camisetas'), print: 'Prints', ecobag: t('Ecobags'), adesivo: t('Adesivos'), ceramica: t('Cerâmicas'), objeto: t('Objetos') };
   var DISP = { disponivel: t('Disponível'), esgotado: t('Esgotado'), 'sob-encomenda': t('Sob encomenda') };
   var products = {};
   (DATA.produtos || []).forEach(function (p) { products[p.id] = p; });
@@ -692,7 +698,7 @@
           '<span class="price">' + priceText(p) + '</span>' +
           '<span class="product-btns">' +
             (!canBuy(p) ? '' : temTamanhos(p)
-              ? '<a class="btn btn--small" href="' + esc(linkProduto(p.id)) + '" aria-label="' + esc(t('Ver opções') + ': ' + p.nome) + '">' + esc(t('Ver opções')) + '</a>'
+              ? (function (rot) { return '<a class="btn btn--small" href="' + esc(linkProduto(p.id)) + '" aria-label="' + esc(rot + ': ' + p.nome) + '">' + esc(rot) + '</a>'; })(p.tamanhos.length > 1 ? t('Ver opções') : t('Ver detalhes'))
               : '<button class="btn btn--small" data-add="' + esc(p.id) + '" aria-label="' + esc(t('Adicionar à sacola') + ': ' + p.nome) + '">' + esc(t('+ Sacola')) + '</button>') +
           '</span>' +
         '</div>' +
@@ -818,9 +824,15 @@
         var TIPOS = {
           poster: { sub: t('Só a impressão'), txt: t('Impresso em papel premium, em alta resolução. Vai enrolado num tubo de papelão duro, para chegar inteiro.') },
           tradicional: { sub: t('Moldura clássica'), txt: t('Moldura tradicional, acrílico na frente e gancho para pendurar. Chega pronto para a parede. O acrílico é leve, transparente como vidro e não quebra no envio.') },
-          filete: { sub: t('Moldura fina'), txt: t('Moldura fina e discreta, acrílico na frente e gancho para pendurar. Chega pronto para a parede. O acrílico é leve, transparente como vidro e não quebra no envio.') }
+          filete: { sub: t('Moldura fina'), txt: t('Moldura fina e discreta, acrílico na frente e gancho para pendurar. Chega pronto para a parede. O acrílico é leve, transparente como vidro e não quebra no envio.') },
+          ecobag: { sub: t('Sacola de algodão'), txt: t('Ecobag de algodão cru (bege), com a estampa na frente.') }
         };
-        function tipoDe(s) { return s.tipo || (/filete|slim|fino/i.test(s.formato) ? 'filete' : /tradicional|classic/i.test(s.formato) ? 'tradicional' : 'poster'); }
+        function tipoDe(s) { return s.tipo || (/filete|slim|fino/i.test(s.formato) ? 'filete' : /tradicional|classic/i.test(s.formato) ? 'tradicional' : /ecobag|tote|bolsa/i.test(s.formato) ? 'ecobag' : 'poster'); }
+        var ehEco = pp.categoria === 'ecobag';
+        // rodada 104: as miniaturas são só as fotos principais; as da outra proporção (3:4 ou 2:3) aparecem quando o tamanho pede
+        var minis = (pp.miniaturas || []).filter(function (i) { return fotos[i]; });
+        if (!minis.length) minis = fotos.map(function (f, i) { return i; });
+        var umTam = pp.tamanhos.length === 1;
         var fmts = ppFmt.map(function (f) {
           var ss = pp.tamanhos.filter(function (s) { return s.formato === f; });
           var pr = ss.map(function (s) { return s.preco; }).filter(function (v) { return v != null; });
@@ -831,22 +843,23 @@
           caixa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>',
           quadro: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17"/><rect x="7.5" y="6.5" width="9" height="11"/></svg>'
         };
-        var waTxt = t('Oi, Marco! Tenho uma dúvida sobre o print {nome}.', { nome: pp.nome });
+        var waTxt = ehEco ? t('Oi, Marco! Tenho uma dúvida sobre a ecobag {nome}.', { nome: pp.nome }) : t('Oi, Marco! Tenho uma dúvida sobre o print {nome}.', { nome: pp.nome });
         productPage.innerHTML =
           '<nav class="pk-crumb mono-small" aria-label="' + esc(t('Você está em')) + '"><a href="' + INICIO + 'loja/">' + esc(t('Loja')) + '</a><span aria-hidden="true">/</span><span>' + esc(pp.nome) + '</span></nav>' +
           '<div class="pk">' +
             '<div class="pk-media">' +
               '<div class="pk-main" id="pp-main">' + media(fotos[0], pp.nome) + '</div>' +
-              (fotos.length > 1 ? '<div class="pk-thumbs">' + fotos.map(function (f, i) {
-                return '<button type="button" class="pk-thumb' + (i ? '' : ' is-active') + '" data-foto="' + i + '" aria-label="' + t('Foto') + ' ' + (i + 1) + '">' + media(f, '') + '</button>';
+              (minis.length > 1 ? '<div class="pk-thumbs">' + minis.map(function (i, k) {
+                return '<button type="button" class="pk-thumb' + (i ? '' : ' is-active') + '" data-foto="' + i + '" aria-label="' + t('Foto') + ' ' + (k + 1) + '">' + media(fotos[i], '') + '</button>';
               }).join('') + '</div>' : '') +
             '</div>' +
             '<div class="pk-buy">' +
-              '<p class="pk-kicker">' + esc(t('Print de Marco Surreal')) + '</p>' +
+              '<p class="pk-kicker">' + esc(ehEco ? t('Ecobag de Marco Surreal') : t('Print de Marco Surreal')) + '</p>' +
               '<h1 class="pk-title">' + esc(pp.nome) + '</h1>' +
               (pp.descricao ? '<p class="pk-lede">' + esc(pp.descricao) + '</p>' : '') +
               '<div class="pk-price"><strong id="pp-price">' + priceText(pp) + '</strong><span id="pk-sel"></span></div>' +
-              '<div class="pk-step"><p class="pk-label" id="pk-l-fmt">' + esc(t('Formato')) + '</p>' +
+              // com um formato só (ecobag) a escolha de formato some; com um tamanho só, a de tamanho também
+              '<div class="pk-step"' + (fmts.length < 2 ? ' hidden' : '') + '><p class="pk-label" id="pk-l-fmt">' + esc(t('Formato')) + '</p>' +
                 '<div class="pk-opts pk-opts--fmt" role="radiogroup" aria-labelledby="pk-l-fmt">' + fmts.map(function (f, i) {
                   return '<button type="button" class="pk-opt" role="radio" aria-checked="false" data-fmt="' + i + '"><b>' + esc(f.nome) + '</b>' +
                     '<span>' + esc(TIPOS[f.tipo].sub) + '</span>' + (f.min != null ? '<em>' + esc(t('A partir de {preco}', { preco: brl.format(f.min) })) + '</em>' : '') + '</button>';
@@ -855,7 +868,7 @@
                 '<div class="pk-opts pk-opts--cor" role="radiogroup" aria-labelledby="pk-l-cor">' + ppCores.map(function (c, i) {
                   return '<button type="button" class="pk-opt pk-opt--cor" role="radio" aria-checked="false" data-cor="' + i + '" hidden><i style="background:' + esc(c.hex || 'transparent') + '"></i><b>' + esc(c.cor) + '</b></button>';
                 }).join('') + '</div></div>' : '') +
-              '<div class="pk-step"><p class="pk-label" id="pk-l-tam">' + esc(t('Tamanho')) + '</p>' +
+              '<div class="pk-step"' + (umTam ? ' hidden' : '') + '><p class="pk-label" id="pk-l-tam">' + esc(t('Tamanho')) + '</p>' +
                 '<div class="pk-opts pk-opts--tam" role="radiogroup" aria-labelledby="pk-l-tam">' + pp.tamanhos.map(function (s, i) {
                   return '<button type="button" class="pk-opt pk-opt--tam" role="radio" aria-checked="false" data-tam="' + i + '" hidden' + (s.preco == null ? ' disabled' : '') + '>' +
                     '<b>' + esc(s.tamanho) + '</b><span>' + (s.preco != null ? brl.format(s.preco) : '') + '</span></button>';
