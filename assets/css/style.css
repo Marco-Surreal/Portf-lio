@@ -1792,3 +1792,15 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
 .cart-remove:hover { opacity: 1; }
 .cart-pagar { align-self: flex-start; margin-top: 0.5rem; }
 .cart-frete { margin: -0.2rem 0 0; opacity: 0.75; }
+
+/* sacola (rodada 103): e-mail para pagar tudo junto */
+.cart-email { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; }
+.cart-email[hidden] { display: none; }
+.cart-email input { font: inherit; font-size: 1rem; padding: 0.7rem 0.8rem; border: var(--border); border-radius: 3px; background: #fff; color: #121110; }
+.cart-email input:focus { outline: 2px solid var(--accent-ochre); outline-offset: 1px; }
+
+/* loja (rodada 103): nome do print do mesmo tamanho dos títulos dos Trabalhos; textos em PRINTED BOY em caixa alta */
+.product h3 { font-size: 1.2rem; line-height: 1.3; }
+.product-foot .price { text-transform: uppercase; letter-spacing: 0.04em; }
+.pk-opt b, .pk-price span, .pk-trust span, .cart-sub { text-transform: uppercase; letter-spacing: 0.03em; }
+@media (max-width: 700px) { .product h3 { font-size: 1rem; } }

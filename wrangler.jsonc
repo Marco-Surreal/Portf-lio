@@ -1,9 +1,13 @@
 // Configuração da Cloudflare (Workers & Pages): publica o site como arquivos estáticos, sem build.
 // O projeto na Cloudflare se chama "sitesurreal" e publica a branch main.
+// worker/index.js só responde /api/* (a sacola com vários itens); o resto são os arquivos do site.
 {
   "name": "sitesurreal",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   }
 }

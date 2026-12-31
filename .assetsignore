@@ -1,6 +1,7 @@
 .git
 .github
 wrangler.jsonc
+worker
 .assetsignore
 tools
 docs

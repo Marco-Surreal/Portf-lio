@@ -75,6 +75,8 @@
       'Feito sob encomenda, produzido em 2 a 5 dias úteis. Frete calculado no pagamento, com o seu CEP.': 'Made to order, produced in 2 to 5 business days. Shipping is calculated at payment (Brazil only).',
       'Dúvidas? Fale comigo no WhatsApp': 'Questions? Message me on WhatsApp',
       'No pagamento, ajuste a quantidade para {n} no botão +.': 'At checkout, set the quantity to {n} with the + button.',
+      'Seu e-mail': 'Your email', 'voce@email.com': 'you@email.com',
+      'Coloque seu e-mail para pagar tudo junto, com um frete só.': 'Enter your email to pay for everything together, with a single shipping fee.',
       'Remover': 'Remove', 'Pagar este item': 'Pay for this item', 'Frete calculado no pagamento, com o seu CEP.': 'Shipping is calculated at payment.',
       'Por enquanto cada item é pago separado, com o frete de cada um. Use "Pagar este item" em cada linha.': 'For now each item is paid separately, each with its own shipping. Use "Pay for this item" on each line.'
     },
@@ -131,6 +133,8 @@
       'Feito sob encomenda, produzido em 2 a 5 dias úteis. Frete calculado no pagamento, com o seu CEP.': 'Hecho por encargo, producido en 2 a 5 días hábiles. El envío se calcula en el pago (solo Brasil).',
       'Dúvidas? Fale comigo no WhatsApp': '¿Dudas? Escríbeme por WhatsApp',
       'No pagamento, ajuste a quantidade para {n} no botão +.': 'En el pago, ajusta la cantidad a {n} con el botón +.',
+      'Seu e-mail': 'Tu correo', 'voce@email.com': 'tu@correo.com',
+      'Coloque seu e-mail para pagar tudo junto, com um frete só.': 'Escribe tu correo para pagar todo junto, con un solo envío.',
       'Remover': 'Quitar', 'Pagar este artículo': 'Pagar este artículo', 'Pagar este item': 'Pagar este artículo', 'Frete calculado no pagamento, com o seu CEP.': 'El envío se calcula en el pago.',
       'Por enquanto cada item é pago separado, com o frete de cada um. Use "Pagar este item" em cada linha.': 'Por ahora cada artículo se paga por separado, con su propio envío. Usa "Pagar este artículo" en cada línea.'
     }
@@ -2261,8 +2265,17 @@
     // o frete é calculado no checkout, com o CEP de quem compra
     $('#cart-total').textContent = brl.format(total);
     var nota = $('#cart-frete');
-    if (!nota) { $('.cart-total').insertAdjacentHTML('afterend', '<p class="cart-frete mono-small" id="cart-frete"></p>'); nota = $('#cart-frete'); }
-    nota.textContent = ids.some(function (id) { return cartLine(id).youdraw; }) ? t('Frete calculado no pagamento, com o seu CEP.') : '';
+    if (!nota) {
+      // rodada 103: e-mail de quem compra, para a YouDraw montar o carrinho com todos os itens e um frete só
+      $('.cart-total').insertAdjacentHTML('afterend', '<p class="cart-frete mono-small" id="cart-frete"></p>' +
+        '<label class="cart-email" id="cart-email-box" hidden><span>' + esc(t('Seu e-mail')) + '</span>' +
+        '<input type="email" id="cart-email" autocomplete="email" inputmode="email" placeholder="' + esc(t('voce@email.com')) + '"></label>');
+      nota = $('#cart-frete');
+      try { $('#cart-email').value = localStorage.getItem(CART_KEY + ':email') || ''; } catch (err) { /* modo privado */ }
+    }
+    var temYD = ids.some(function (id) { return cartLine(id).youdraw; });
+    nota.textContent = temYD ? t('Frete calculado no pagamento, com o seu CEP.') : '';
+    $('#cart-email-box').hidden = !temYD;
     $('#bag-count').textContent = count;
     $('#checkout').disabled = !ids.length;
     if (bump) { bagBtn.classList.remove('bump'); void bagBtn.offsetWidth; bagBtn.classList.add('bump'); }
@@ -2322,15 +2335,26 @@
       return { id: l.p.id, nome: l.nome, preco: l.preco, quantidade: cart[key], youdraw: l.youdraw };
     });
     var btn = $('#checkout');
+    var campo = $('#cart-email'), email = campo ? campo.value.trim() : '';
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    var soYD = items.every(function (i) { return i.youdraw; });
+    // vários itens: o e-mail é o que deixa a YouDraw juntar tudo num pagamento só
+    if (soYD && items.length > 1 && !emailOk) {
+      st.className = 'form-status err';
+      st.textContent = t('Coloque seu e-mail para pagar tudo junto, com um frete só.');
+      if (campo) campo.focus();
+      return;
+    }
+    if (emailOk) { try { localStorage.setItem(CART_KEY + ':email', email); } catch (err) { /* modo privado */ } }
     btn.disabled = true;
     st.className = 'form-status'; st.textContent = t('Indo para o pagamento…');
-    // um item com 2 ou mais unidades: o checkout abre com 1, e o comprador ajusta no + de lá (o link não leva a quantidade)
+    // um item com 2 ou mais unidades e sem e-mail: o link direto abre com 1, e o comprador ajusta no + de lá
     var espera = 0;
-    if (items.length === 1 && items[0].quantidade > 1) {
+    if (items.length === 1 && items[0].quantidade > 1 && !emailOk) {
       st.textContent = t('No pagamento, ajuste a quantidade para {n} no botão +.', { n: items[0].quantidade });
       espera = 2200;
     }
-    new Promise(function (ok) { setTimeout(ok, espera); }).then(function () { return window.Commerce.checkout(items); }).catch(function (e) {
+    new Promise(function (ok) { setTimeout(ok, espera); }).then(function () { return window.Commerce.checkout(items, emailOk ? { email: email } : null); }).catch(function (e) {
       // nenhum pedido é criado e a sacola fica como está
       btn.disabled = false;
       st.className = 'form-status err';

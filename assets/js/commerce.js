@@ -47,6 +47,24 @@ window.Commerce = (function () {
     });
   }
 
+  /** Carrinho com vários itens pelo Worker do site (rota /api/carrinho). Precisa do e-mail de quem compra. */
+  function carrinhoPeloSite(items, contato) {
+    if (!contato || !contato.email) return Promise.reject(falha('sem-email'));
+    return fetch('/api/carrinho', {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: contato.email, nome: contato.nome || '', itens: items.map(function (i) {
+        return { produto: i.youdraw.produto, variante: i.youdraw.variante, quantidade: i.quantidade };
+      }) })
+    }).then(function (r) {
+      if (!r.ok) throw falha('site-' + r.status);
+      return r.json();
+    }).then(function (res) {
+      if (!res || !res.checkout_url) throw falha('site-sem-url');
+      return res.checkout_url;
+    });
+  }
+
   return {
     /** true: a sacola leva ao pagamento de verdade. */
     connected: true,
@@ -60,13 +78,16 @@ window.Commerce = (function () {
      *   'fora-da-youdraw' há item que não é da YouDraw (vendido direto com o Marco)
      *   'um-por-vez'      vários itens e a API ainda não está ligada
      */
-    checkout: function (items) {
+    checkout: function (items, contato) {
       var self = this;
       if (!items.length) return Promise.reject(falha('vazio'));
       if (!items.every(function (i) { return self.vendeAqui(i); })) return Promise.reject(falha('fora-da-youdraw'));
       // um item só (com qualquer quantidade): o link direto abre o checkout, que tem o + e − da quantidade
       var umSo = items.length === 1;
       return criarCarrinho(items).catch(function () {
+        // rodada 103: sem o Só checkout, o carrinho com vários itens sai pelo Worker do site (worker/index.js)
+        return carrinhoPeloSite(items, contato);
+      }).catch(function () {
         if (umSo) return linkDireto(items[0]);
         throw falha('um-por-vez');
       }).then(function (url) {
