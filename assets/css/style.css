@@ -1813,6 +1813,10 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
 /* texto em minúsculas na PRINTED BOY abaixo de ~14 pt (Sobre e a frase da capa no celular): letras mais afastadas */
 .sobre-mais p, .sobre-canais-titulo { letter-spacing: 0.05em; word-spacing: 0.08em; }
 .cart-email input { font-weight: 400; font-synthesis: none; letter-spacing: 0.05em; }
+
+/* Rodada 105: o card é quadrado e a foto da parede é 4:5; o recorte desce para 30% para o quadro (e a ecobag)
+   ficar inteiro e centralizado no card, com folga em cima (antes cortava o topo da moldura) */
+.product[data-cat="print"] .product-media img, .product[data-cat="ecobag"] .product-media img { object-fit: cover; object-position: 50% 30%; }
 @media (max-width: 1240px) { .capa-lead { letter-spacing: 0.05em; } }
 .pk-opt b, .pk-opt--tam span { font-weight: 400; font-synthesis: none; }
 /* tamanhos: os 5 cabem numa linha no computador (3 por linha no celular) */
