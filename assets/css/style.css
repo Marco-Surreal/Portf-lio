@@ -1822,3 +1822,14 @@ body[data-pagina="inicio"] .vitrine { grid-auto-columns: calc((100% - (var(--col
 /* tamanhos: os 5 cabem numa linha no computador (3 por linha no celular) */
 .pk-opts--tam { grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); }
 @media (max-width: 900px) { .pk-opts--tam { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Rodada 106: abaixa o bloco da capa para deixar o vídeo mais visível
+   (pouco no computador; bem mais no celular, mantendo a proporção) e reduz a logo em 10% só no celular,
+   alinhada à margem esquerda do texto. */
+section.capa { padding-bottom: 0; }
+.capa-conteudo { padding-bottom: clamp(1.75rem, 4.6vh, 3rem); }
+@media (max-width: 640px) {
+  .capa-conteudo { padding-bottom: 0.75rem; }
+  .capa .hero-logo.capa-logo { width: min(59.4vw, 270px); margin-left: -0.1rem; }
+  .capa-lead { line-height: 1.7; }
+}
